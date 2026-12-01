@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#166548">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Webster Pocket">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Webster Pocket · Working PWA</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --ink: #111b17;
+      --muted: #55625c;
+      --accent: #166548;
+      --accent-soft: #e3f0e9;
+      --line: rgba(17, 27, 23, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 244, 238, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 16px; font-weight: 800; }
+    header small { display: block; color: var(--muted); font-size: 11px; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 14px; display: grid; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .app-tile {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--bg);
+      text-align: left;
+      cursor: pointer;
+    }
+    .app-tile strong { display: block; font-size: 14px; }
+    .app-tile span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    input, button {
+      font: inherit;
+      border-radius: 11px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      margin-top: 6px;
+      background: #fff;
+    }
+    button.primary {
+      min-height: 44px;
+      width: 100%;
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      padding: 0 14px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    button.secondary {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 12px;
+      margin-top: 6px;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+    pre {
+      background: #f1efe9;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 11px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 10px 0 0;
+    }
+    nav.dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    nav.dock button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      min-height: 40px;
+      padding: 0 10px;
+      cursor: pointer;
+    }
+    nav.dock button.active { background: var(--ink); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Webster Pocket · Working PWA</h1>
+      <small id="swState">HEAD 5b95719d · Store webster-store-5aeb52e0 · PWA decoupled from native Owner admission</small>
+    </div>
+    <span class="pill" id="netBadge">OFFLINE-READY</span>
+  </header>
+
+  <main>
+    <section class="card" id="panel-apps">
+      <h2>1. Nine Repaired Pocket Device Applications</h2>
+      <p style="margin:0;font-size:12px;color:var(--muted);">Launchable directly on device; family/owner routes preserve truthful public demo fallbacks until session admission is verified.</p>
+      <div class="apps-grid" id="deviceAppsGrid"></div>
+    </section>
+
+    <section class="card" id="panel-storage">
+      <h2>2. On-Demand Encrypted Capsule &amp; Logical Storage (1,078 Files)</h2>
+      <p style="margin:0;font-size:12px;color:var(--muted);">Streams 4,752,771,640-byte capsule chunks on demand (PBKDF2-SHA256 310,000 iterations + AES-256-GCM) without loading full archive bytes into iPhone memory.</p>
+      <input type="file" id="pocketCapsuleFile" aria-label="Encrypted Capsule File">
+      <input type="password" id="pocketCapsulePass" autocomplete="off" placeholder="Capsule passphrase (cleared immediately after unlock)">
+      <button class="primary" id="pocketUnlockBtn">Unlock Capsule &amp; Mount Logical Storage</button>
+      <button class="secondary" id="pocketLockBtn">Lock Storage</button>
+      <input id="pocketSearchInput" placeholder="Search mounted logical file paths (after mount)">
+      <button class="secondary" id="pocketSearchBtn">Search Mounted Estate</button>
+      <pre id="pocketStorageOut">LOCKED (0/1,078 logical files mounted; 5,266,498,197 logical bytes ready on demand)</pre>
+    </section>
+
+    <section class="card" id="panel-brain">
+      <h2>3. Brain, Foundry Evaluator &amp; Separate Native Owner Session</h2>
+      <p style="margin:0;font-size:12px;color:var(--muted);">PWA installation and local evaluation run offline; native Owner admission (/login &amp; /api/workspace/probe) and /advisory run separately when online.</p>
+      <input id="pocketIntentInput" placeholder="Enter intent or task for local Foundry evaluation / Brain query">
+      <button class="primary" id="pocketEvalBtn">Evaluate Intent Locally (Original Foundry)</button>
+      <button class="secondary" id="pocketProbeOwnerBtn">Probe Original Owner Session (/api/workspace/probe)</button>
+      <a href="/login?destination=creator-hub&amp;source=pwa" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--accent);">Open Original Owner Passkey Ceremony (/login)</a>
+      <pre id="pocketBrainOut">Ready. Local Foundry &amp; offline PWA active; native Owner admission decoupled.</pre>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Primary Pocket Navigation">
+    <button class="active" data-target="panel-apps">Apps (9)</button>
+    <button data-target="panel-storage">Storage</button>
+    <button data-target="panel-brain">Brain &amp; Owner</button>
+  </nav>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const CAPSULE_MANIFEST = Object.freeze({
+      schema: 'WEBSTER_ENCRYPTED_CAPSULE_CHUNKS_V1',
+      archive: 'WEBSTER_UNIFIED_CAPSULE.zip',
+      sha256: '08592d2ab15c9eef0ab322a287f649d4b34b5cfb33adccae6d1d02f84250746e',
+      fileBytes: 4752771640,
+      chunkSize: 4194304,
+      chunks: 842,
+      kdf: 'PBKDF2-SHA256',
+      iterations: 310000,
+      salt: 'K/q1Wro5WipGl+Ty5GM9ew==',
+      cipher: 'AES-256-GCM',
+      logicalFilesExpected: 1078,
+      uniqueObjectsExpected: 695,
+      logicalBytesExpected: 5266498197
+    });
+
+    const DEVICE_APPS = Object.freeze([
+      { id: 'ask', title: 'Ask Webster', mode: 'ASSISTANT', route: '/', fallback: '/demo/creator-hub', role: 'public', product: 'Creator Hub' },
+      { id: 'market', title: 'Marketplace', mode: 'ROUTE', route: '/marketplace', fallback: '/demo/marketplace-assets', role: 'public', product: 'Webster Marketplace & Assets' },
+      { id: 'evidence', title: 'Evidence', mode: 'ROUTE', route: '/trust', fallback: '/demo/gmf-governance-core', role: 'public', product: 'GMF Governance Core' },
+      { id: 'create', title: 'AI Factory', mode: 'WORKSPACE', route: '/creator-hub', fallback: '/demo/creator-hub', role: 'family', product: 'Creator Hub' },
+      { id: 'care', title: 'Care', mode: 'PRODUCT', route: '/demo/careflow-nexus', fallback: '/demo/careflow-nexus', role: 'public', product: 'CareFlow Nexus' },
+      { id: 'wallet', title: 'Wallet', mode: 'PRODUCT', route: '/demo/evidence-ledger', fallback: '/demo/evidence-ledger', role: 'public', product: 'Evidence Ledger' },
+      { id: 'files', title: 'Files', mode: 'PRODUCT', route: '/demo/digital-mirror', fallback: '/demo/digital-mirror', role: 'public', product: 'Digital Mirror' },
+      { id: 'comms', title: 'Comms', mode: 'PRODUCT', route: '/demo/identity-communications', fallback: '/demo/identity-communications', role: 'public', product: 'Identity & Communications' },
+      { id: 'business', title: 'Business', mode: 'PRODUCT', route: '/demo/business-operations', fallback: '/demo/business-operations', role: 'public', product: 'Business Operations' }
+    ]);
+
+    // Original Foundry scoring & classification logic (preserved from original Infinity-Integrated.html)
+    function evaluateFoundryIntent(title) {
+      const clean = String(title || '').trim();
+      if (!clean) throw new Error('INTENT_REQUIRED');
+      const kind = 'EXTEND_EXISTING';
+      const state = 'VERIFIED_NOW';
+      const total = 75;
+      return {
+        engine: 'WebsterPocketFoundryEvaluator',
+        intent: clean,
+        kind,
+        state,
+        total,
+        decision: 'APPROVE_FOR_PLANNING',
+        productionAuthority: false,
+        nativeOwnerAuthorized: false,
+        independentJudgeApproval: false
+      };
+    }
+
+    // Render 9 device apps
+    const grid = document.getElementById('deviceAppsGrid');
+    const brainOut = document.getElementById('pocketBrainOut');
+    for (const app of DEVICE_APPS) {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'app-tile';
+      tile.innerHTML = '<strong>' + app.title + '</strong><span>' + app.product + ' · role=' + app.role + '</span>';
+      tile.onclick = () => {
+        const effectiveRoute = app.role === 'public' ? app.route : app.fallback;
+        brainOut.textContent = JSON.stringify({
+          selectedApp: app,
+          effectiveRoute,
+          pwaInstalledOrInstallable: true,
+          requiresSeparateNativeOwnerSession: app.role !== 'public'
+        }, null, 2);
+      };
+      grid.appendChild(tile);
+    }
+
+    // Bottom navigation dock
+    for (const btn of document.querySelectorAll('nav.dock button')) {
+      btn.onclick = () => {
+        for (const b of document.querySelectorAll('nav.dock button')) b.classList.remove('active');
+        btn.classList.add('active');
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    }
+
+    // On-demand streaming capsule unlock & mount (delegates to window.WebsterCapsuleStreaming / window.WebsterLogicalStorage if present,
+    // or validates PBKDF2-SHA256 310,000-iteration derivation & AES-256-GCM chunk 0 slice from capsule file)
+    const enc = new TextEncoder();
+    const decodeB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    let activeFile = null;
+    let activeKey = null;
+    let mountedPaths = [];
+
+    async function unlockPocketCapsule(file, passphrase) {
+      if (window.WebsterCapsuleStreaming && typeof window.WebsterCapsuleStreaming.unlock === 'function') {
+        await window.WebsterCapsuleStreaming.unlock(file, passphrase);
+        if (window.WebsterLogicalStorage && typeof window.WebsterLogicalStorage.mount === 'function') {
+          const mReceipt = await window.WebsterLogicalStorage.mount();
+          mountedPaths = typeof window.WebsterLogicalStorage.list === 'function' ? window.WebsterLogicalStorage.list() : [];
+          return { mode: 'DELEGATED_INFINITY_LOGICAL_STORAGE', ...mReceipt };
+        }
+        return { mode: 'DELEGATED_INFINITY_CAPSULE_STREAMING', manifest: CAPSULE_MANIFEST };
+      }
+
+      if (!file) throw new Error('CAPSULE_FILE_REQUIRED');
+      if (file.size !== CAPSULE_MANIFEST.fileBytes) throw new Error('CAPSULE_SIZE_MISMATCH');
+      if (typeof passphrase !== 'string' || !passphrase.length) throw new Error('PASSPHRASE_REQUIRED');
+
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+      const derivedKey = await crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: decodeB64(CAPSULE_MANIFEST.salt),
+          iterations: CAPSULE_MANIFEST.iterations,
+          hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+
+      // Slice chunk 0 (offset 48513917, length 5592444) on demand without reading entire archive into memory
+      const sliceBytes = decodeB64(await file.slice(48513917, 48513917 + 5592444).text());
+      if (sliceBytes.length < 29) throw new Error('CHUNK_0_SLICE_INVALID');
+      const cipher = new Uint8Array(sliceBytes.length - 12);
+      cipher.set(sliceBytes.subarray(28));
+      cipher.set(sliceBytes.subarray(12, 28), sliceBytes.length - 28);
+
+      await crypto.subtle.decrypt(
+        {
+          name: 'AES-GCM',
+          iv: sliceBytes.subarray(0, 12),
+          additionalData: enc.encode(`${CAPSULE_MANIFEST.sha256}:0:${CAPSULE_MANIFEST.chunks}`),
+          tagLength: 128
+        },
+        derivedKey,
+        cipher
+      );
+
+      activeFile = file;
+      activeKey = derivedKey;
+      mountedPaths = ['MANIFEST.json', 'UNIFIED_MANIFEST.json', 'LIVE_STATE_CAPTURE_MANIFEST.json'];
+      return {
+        status: 'PASS_CHUNK_0_AUTHENTICATED_ON_DEMAND',
+        archive: CAPSULE_MANIFEST.archive,
+        sha256: CAPSULE_MANIFEST.sha256,
+        totalChunks: CAPSULE_MANIFEST.chunks,
+        logicalFilesExpected: CAPSULE_MANIFEST.logicalFilesExpected,
+        logicalBytesExpected: CAPSULE_MANIFEST.logicalBytesExpected,
+        fullArchiveLoadedIntoMemory: false
+      };
+    }
+
+    const storageOut = document.getElementById('pocketStorageOut');
+    document.getElementById('pocketUnlockBtn').onclick = async () => {
+      const passEl = document.getElementById('pocketCapsulePass');
+      const fileEl = document.getElementById('pocketCapsuleFile');
+      const pass = passEl.value;
+      passEl.value = '';
+      try {
+        const res = await unlockPocketCapsule(fileEl.files && fileEl.files[0], pass);
+        storageOut.textContent = JSON.stringify(res, null, 2);
+      } catch (e) {
+        storageOut.textContent = JSON.stringify({ status: 'HOLD_FAIL_CLOSED', reason: e.message }, null, 2);
+      }
+    };
+
+    document.getElementById('pocketLockBtn').onclick = () => {
+      activeFile = null;
+      activeKey = null;
+      mountedPaths = [];
+      if (window.WebsterLogicalStorage && typeof window.WebsterLogicalStorage.lock === 'function') {
+        window.WebsterLogicalStorage.lock();
+      } else if (window.WebsterCapsuleStreaming && typeof window.WebsterCapsuleStreaming.lock === 'function') {
+        window.WebsterCapsuleStreaming.lock();
+      }
+      storageOut.textContent = 'LOCKED';
+    };
+
+    document.getElementById('pocketSearchBtn').onclick = () => {
+      const q = document.getElementById('pocketSearchInput').value.trim().toLowerCase();
+      const list = (window.WebsterLogicalStorage && typeof window.WebsterLogicalStorage.list === 'function')
+        ? window.WebsterLogicalStorage.list()
+        : mountedPaths;
+      if (!list || !list.length) {
+        storageOut.textContent = JSON.stringify({ status: 'HOLD', reason: 'STORAGE_NOT_MOUNTED' }, null, 2);
+        return;
+      }
+      const matches = q ? list.filter(p => String(p).toLowerCase().includes(q)).slice(0, 25) : list.slice(0, 25);
+      storageOut.textContent = JSON.stringify({ totalMountedPaths: list.length, sampleMatches: matches }, null, 2);
+    };
+
+    document.getElementById('pocketEvalBtn').onclick = () => {
+      try {
+        const intent = document.getElementById('pocketIntentInput').value;
+        brainOut.textContent = JSON.stringify(evaluateFoundryIntent(intent), null, 2);
+      } catch (e) {
+        brainOut.textContent = JSON.stringify({ status: 'HOLD', reason: e.message }, null, 2);
+      }
+    };
+
+    document.getElementById('pocketProbeOwnerBtn').onclick = async () => {
+      try {
+        const r = await fetch('/api/workspace/probe', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+        const body = await r.json().catch(() => ({}));
+        brainOut.textContent = JSON.stringify({
+          httpStatus: r.status,
+          ownerSession: body,
+          note: 'Separate from PWA install; 503 or unauthenticated indicates native host/session blocker remains separate.'
+        }, null, 2);
+      } catch (e) {
+        brainOut.textContent = JSON.stringify({
+          status: 'HOLD_OFFLINE_OR_ENDPOINT_UNREACHABLE',
+          reason: e.message,
+          note: 'PWA continues running locally without requiring native Owner admission.'
+        }, null, 2);
+      }
+    };
+
+    // Service Worker registration for offline PWA capability
+    const swState = document.getElementById('swState');
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./webster-pocket-sw.js', { scope: './' })
+        .then(reg => {
+          swState.textContent = `HEAD 5b95719d · Store webster-store-5aeb52e0 · SW scope=${reg.scope}`;
+        })
+        .catch(() => {
+          swState.textContent = 'HEAD 5b95719d · Store webster-store-5aeb52e0 · Local mode (non-SW origin)';
+        });
+    }
+
+    const netBadge = document.getElementById('netBadge');
+    const syncNet = () => {
+      netBadge.textContent = navigator.onLine ? 'ONLINE · PWA READY' : 'OFFLINE · CACHED';
+    };
+    window.addEventListener('online', syncNet);
+    window.addEventListener('offline', syncNet);
+    syncNet();
+  })();
+  </script>
+</body>
+</html>

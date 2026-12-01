@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#166548">
+<title>Webster Pocket · Unified Entrance</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:#f6f4ee;color:#111b17;padding:16px}
+main{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.card{background:#fff;border:1px solid rgba(17,27,23,.14);border-radius:16px;padding:16px}
+h1{font-size:18px;margin:0} h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#166548;margin:0 0 8px}
+p,li{font-size:14px;line-height:1.5} small{color:#55625c}
+a{color:#166548;font-weight:700} button{min-height:44px;border:0;background:#111b17;color:#fff;font-weight:700;border-radius:11px;padding:0 14px;cursor:pointer}
+pre{background:#f1efe9;border:1px solid rgba(17,27,23,.14);border-radius:12px;padding:11px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+<h1>Webster Pocket · Unified Entrance</h1>
+<p>One entrance. Lightweight at startup — this page loads no capsule, no archive, no Brain. Everything else opens on demand, after the Passkey probe.</p>
+<small>HEAD 5b95719d · Store webster-store-5aeb52e0 · Capsule SHA 08592d2a… · 1,078 logical files on demand</small>
+<pre id="status">STATIC ONLY — verified in the sandbox. Live Edge / iPhone / HTTPS acceptance is still pending. See the checklist below.</pre>
+</section>
+
+<section class="card">
+<h2>1. Authenticate — existing Passkey ceremony only</h2>
+<p><a href="/login?destination=creator-hub&amp;source=pwa">Open Original Owner Passkey Ceremony (/login)</a></p>
+<button id="probeBtn">Probe Owner Session (/api/workspace/probe)</button>
+<pre id="probeOut">Not probed yet. This is the only network call on this page, same-origin only.</pre>
+</section>
+
+<section class="card">
+<h2>2. Open Webster</h2>
+<ul>
+<li><a href="./index.html">Pocket shell — 9 apps, capsule unlock, Brain / Foundry, Owner probe</a> (18,343 bytes, the PWA index)</li>
+<li><a href="./Webster-Canonical-Pocket-Integrated-v2-20261129.html">Infinity — canonical v2, 212,437 bytes</a> — File Tree, terminal, development environment, recovered inventions, on-demand streaming storage. Opens only when you tap it.</li>
+<li><a href="./webster-pocket-ecosystem.json">Ecosystem pointers — webster-pocket-ecosystem.json</a> — every component, Drive ID, hash, and status. No code, just pointers.</li>
+</ul>
+<p><small>Communicate: use the Brain panel in the shell, or the advisory panel in Infinity. Develop: use Infinity. Recover: use the capsule panel in the shell. Continue: the ecosystem file lists unfinished work and where it lives.</small></p>
+</section>
+
+<section class="card">
+<h2>3. What is verified, what is not</h2>
+<ul>
+<li><b>Verified static:</b> v2 file 212,437 bytes, round-trip to base, 6/6 inline scripts pass node --check. Manifest 882 valid, SW-D caches only the 3-file allowlist and deletes only webster-pocket-* caches. No external URLs in index.html, v2, manifest, or SW-D.</li>
+<li><b>Not verified live:</b> Edge open, iPhone Home Screen install, offline reload, Passkey login, capsule mount, Brain run, node --test. Those need the protected host and your iPhone.</li>
+<li><b>Stubs, not working code:</b> Virtual Computer — no file. Primary Virtual Cell — proof receipt only, HOLD. Self-Healer, Experimental Lab, Integration Pipeline — no files found. Five Judges — no ruling found. Continuation controller — no single canonical file. Do not claim any of these run yet.</li>
+<li><b>Known mismatch:</b> capsule SHA is claimed for 4,752,771,640 bytes and also for 3,528,117,856 bytes. The shell fails closed on size mismatch. Live unlock must settle it.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>4. Recover / restart</h2>
+<p>Recovery checkpoint: RECOVERY_CHECKPOINT_20261129.json in this package. Run <code>node verify-pwa.mjs</code> in the package folder to re-check every hash, the manifest, the service worker, and that no runtime file calls an external URL. It does not run Webster code, it only verifies files.</p>
+</section>
+</main>
+<script>
+(() => {
+  'use strict';
+  document.getElementById('probeBtn').onclick = async () => {
+    const out = document.getElementById('probeOut');
+    try {
+      const r = await fetch('/api/workspace/probe', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      const body = await r.json().catch(() => ({}));
+      out.textContent = JSON.stringify({ httpStatus: r.status, ownerSession: body }, null, 2);
+    } catch (e) {
+      out.textContent = JSON.stringify({ status: 'HOLD_OFFLINE_OR_ENDPOINT_UNREACHABLE', reason: e.message, note: 'The entrance still works locally without Owner admission.' }, null, 2);
+    }
+  };
+})();
+</script>
+</body>
+</html>
