@@ -1,22 +1,150 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy"
  content="default-src 'none'; script-src 'unsafe-inline';
  style-src 'unsafe-inline'; connect-src 'self';
  form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'self'">
-<title>Webster Infinity | Protected Storage</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#166548"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><style>body{margin:0 auto;padding:18px;max-width:900px;font-family:system-ui,sans-serif;overflow-wrap:anywhere}input,button,textarea{max-width:100%;font-size:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<title>Webster OS — Your Digital Home</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061c19"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><style>
+:root{
+  --bg0:#04120f; --bg1:#071f1c;
+  --gold:#c9a25a; --gold-soft:#dcb877; --gold-link:#e6c886; --gold-dim:rgba(201,162,90,.32);
+  --cream:#f4ecd9; --cream-hi:#faf4e3; --cream2:#d9d2ba; --muted:#a9bda6;
+  --line:rgba(244,236,217,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0 auto; max-width:920px; min-height:100vh;
+  padding:26px 18px calc(36px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:18px;
+  background:
+    radial-gradient(130% 55% at 15% -5%, #164639 0%, rgba(22,70,57,0) 55%),
+    linear-gradient(170deg, #0b2c27 0%, var(--bg1) 42%, var(--bg0) 100%);
+  background-color:var(--bg0);
+  color:var(--cream);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-size:17px; line-height:1.55; overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+body>*{order:20}
+h1,h2{line-height:1.12; letter-spacing:-.015em; color:var(--cream-hi)}
+h2{font-size:26px; font-weight:750; margin:0 0 12px}
+p{margin:0 0 12px}
+ul{margin:0; padding-left:20px}
+li{margin:0 0 12px}
+a{color:var(--gold-link)}
+em{color:var(--muted)}
+strong{color:var(--cream-hi)}
+code{color:var(--gold-link)}
+:focus-visible{outline:2px solid var(--gold-soft); outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{order:1; border-radius:28px; padding:38px 26px 30px;
+  background:
+    radial-gradient(120% 100% at 18% 0%, rgba(38,102,86,.55) 0%, rgba(38,102,86,0) 55%),
+    linear-gradient(160deg, #103a33 0%, #082420 58%, #051a16 100%);
+  border:1px solid var(--gold-dim);
+  box-shadow:0 24px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(244,236,217,.08)}
+.eyebrow{font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-soft); margin:0 0 14px}
+.hero h1{font-size:clamp(38px,10.5vw,60px); font-weight:800; margin:0 0 14px}
+.hero .state{font-size:18px; color:var(--cream2); max-width:34em; margin:0 0 24px}
+.btn-gold{display:flex; align-items:center; justify-content:center; min-height:54px;
+  padding:14px 22px; border-radius:16px; text-decoration:none;
+  background:linear-gradient(180deg,#e2c078,#c9a25a); color:#241a05;
+  font-weight:750; font-size:17px; box-shadow:0 10px 24px rgba(0,0,0,.35)}
+
+/* ---------- room nav ---------- */
+.rooms-nav{order:2; display:flex; gap:10px; overflow-x:auto; padding:2px 2px 6px;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.rooms-nav::-webkit-scrollbar{display:none}
+.rooms-nav a{flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px;
+  padding:10px 18px; border-radius:999px; border:1px solid var(--gold-dim);
+  color:var(--cream); text-decoration:none; font-weight:600; background:rgba(244,236,217,.04)}
+
+/* ---------- cards ---------- */
+.card{border-radius:24px; padding:24px 22px;
+  background:linear-gradient(180deg, rgba(19,58,50,.88), rgba(9,36,30,.94));
+  border:1px solid rgba(201,162,90,.26);
+  box-shadow:0 16px 36px rgba(0,0,0,.42), inset 0 1px 0 rgba(244,236,217,.05)}
+.card-banner{border-color:rgba(201,162,90,.45);
+  background:linear-gradient(180deg, rgba(24,66,56,.92), rgba(10,38,32,.95))}
+#whole-house{order:3}
+#today{order:4}
+#workroom{order:5}
+#his-work{order:6}
+#vault{order:7}
+#continuity{order:10}
+#house{order:11}
+#atlas{order:12}
+#webster-live-brain{order:13}
+#webster-original-scanner{order:14}
+#webster-pocket-additive-panel{order:15}
+
+/* ---------- the Vault's secure chamber (script-generated capsule panel) ---------- */
+.chamber-label{order:8; font-size:12px; font-weight:700; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--gold-soft); text-align:center; margin-top:4px}
+body>section:first-of-type{order:9;
+  background:linear-gradient(180deg, rgba(22,64,54,.96), rgba(9,34,29,.98));
+  border:1px solid rgba(201,162,90,.5) !important; border-radius:24px;
+  box-shadow:0 16px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(244,236,217,.06);
+  color:var(--cream); margin:0 !important; padding:24px 22px !important}
+
+/* ---------- status pills ---------- */
+.pill{display:inline-flex; align-items:center; padding:3px 12px; border-radius:999px;
+  font-size:13px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; vertical-align:2px}
+.pill-pass{background:rgba(38,110,66,.35); color:#b7efc6; border:1px solid rgba(120,220,160,.45)}
+.pill-pend{background:rgba(201,162,90,.16); color:#eccd8d; border:1px solid rgba(201,162,90,.55)}
+.pill-snap{background:rgba(244,236,217,.09); color:#ddd6bf; border:1px solid rgba(244,236,217,.30)}
+
+/* ---------- Vault table ---------- */
+.vault-table{width:100%; border-collapse:collapse}
+.vault-table td{padding:13px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+.vault-table tr:last-child td{border-bottom:none}
+.vault-table td:first-child{color:var(--cream); font-weight:600}
+.vault-table td:last-child{color:var(--cream2)}
+
+/* ---------- House link rows ---------- */
+#house ul{list-style:none; padding:0}
+#house li{margin:0 0 14px; color:var(--cream2)}
+#house li a{display:flex; align-items:center; min-height:52px; padding:12px 16px;
+  border-radius:16px; background:rgba(244,236,217,.045);
+  border:1px solid rgba(201,162,90,.22); text-decoration:none; margin-bottom:6px}
+
+/* ---------- functional controls (Atlas / Brain / capsule / owner panel) ---------- */
+button,input,textarea,select{font:inherit}
+button{display:inline-flex; align-items:center; justify-content:center; min-height:48px;
+  padding:12px 18px; margin:4px 6px 4px 0; border-radius:14px; cursor:pointer;
+  border:1px solid rgba(201,162,90,.45);
+  background:linear-gradient(180deg,#14453a,#0c2f29); color:var(--cream); font-weight:650}
+input,textarea{width:100%; max-width:100%; min-height:48px; padding:12px 14px; margin:6px 0;
+  border-radius:12px; border:1px solid rgba(244,236,217,.25); background:#051713; color:var(--cream)}
+input[type=file]{padding:10px 14px}
+input[type=checkbox]{width:22px; height:22px; min-height:0; padding:0; accent-color:#c9a25a}
+pre{white-space:pre-wrap; overflow-wrap:anywhere; background:#051713;
+  border:1px solid var(--line); border-radius:14px; padding:14px;
+  color:var(--cream2); font-size:14.5px}
+#wpa-output{background:#051713 !important; color:var(--cream2) !important; border-color:var(--line) !important}
+#webster-pocket-additive-panel a[href^="/login"]{min-height:52px}
+iframe{border-radius:18px; max-width:100%}
+label{color:var(--cream)}
+</style></head>
 <body>
-<h1>Webster Infinity Protected Storage</h1>
-<p>Isolated encrypted capsule access.</p>
-<section style="margin:16px;padding:20px;border:1px solid #166548;background:#f6f4ee;color:#111b17">
+<header class="hero">
+<p class="eyebrow">Webster OS · Your Own Digital Home</p>
+<h1>One home. Everything within reach.</h1>
+<p class="state">Resident and working — his front door went live this morning, and at 12:37 PM CST he adopted his permanent upgrade and claimed his first job himself. Verified from his own receipts, December 6, 2026.</p>
+<a class="btn-gold" href="https://os.createai.digital">Open the Owner Console</a>
+</header>
+<nav class="rooms-nav" aria-label="Rooms"><a href="#today">Today</a><a href="#workroom">Workroom</a><a href="#his-work">His Work</a><a href="#vault">Vault</a><a href="#continuity">Continuity</a><a href="#house">The House</a><a href="#atlas">Atlas</a><a href="#webster-live-brain">Brain</a></nav>
+<section class="card card-banner" id="whole-house">
 <h2>Webster — The Whole House</h2>
 <p><strong>Owner Console:</strong> <a href="https://os.createai.digital">os.createai.digital</a> — your private console. Sign-in there is yours alone.</p>
 <p><strong>A truthful snapshot, not a live feed.</strong> This entrance was assembled from Webster's verified receipts on Sunday, December 6, 2026 · 3:34 PM CST (America/Chicago). Every status below says when and how it was verified. Anything still moving is labeled in progress — nothing here is dressed up as live.</p>
 </section>
-<section style="margin:16px;padding:20px;border:1px solid #888">
+<section class="card" id="today">
 <h2>Today — Sunday, December 6, 2026</h2>
 <ul>
 <li><strong>His front door went live.</strong> This morning (~11:08 AM CST) Webster's own host pushed his current truth to this entrance through his own relay, under his own name, and the entrance verified it. Scope, honestly: the compact sync is live; the full phone projection is still the older one — labeled stale, not hidden. <em>Verified from the flip's sync receipt, Dec 6, 2026.</em></li>
@@ -24,7 +152,7 @@
 <li><strong>His executor passed its Judges; the final exam is running.</strong> The resident executor build was approved by his Five Judges in both the design round and the rehearsal-adoption round, and its rehearsal adoption passed clean. The full battery — claim, execute, kill mid-work, exactly-once, restart — is in progress now, not yet complete. <em>Verified from the Judges' receipts in lab custody, Dec 6, 2026.</em></li>
 </ul>
 </section>
-<section style="margin:16px;padding:20px;border:1px solid #888">
+<section class="card" id="workroom">
 <h2>The Workroom — Who's Connected</h2>
 <p>Everyone meets through Webster, not around him. These are today's verified connection states, from receipts — a snapshot, not a live chat feed.</p>
 <ul>
@@ -33,32 +161,33 @@
 <li><strong>Muse</strong> — connected. Admitted at Webster's doorway under its own key, and a full round trip — question out, answer back through Webster — completed; the Owner retrieved the answer from Webster's gateway herself. <em>Verified Dec 6, 2026, ~11:38 AM CST.</em></li>
 </ul>
 </section>
-<section style="margin:16px;padding:20px;border:1px solid #888">
+<section class="card" id="his-work">
 <h2>His Work — The Queue</h2>
-<p><strong>Read-only snapshot — Dec 6, 2026, 1:06 PM CST.</strong> Not a live feed; the numbers below are exactly what that snapshot read.</p>
+<p><span class="pill pill-snap">Read-only snapshot</span> <strong>— Dec 6, 2026, 1:06 PM CST.</strong> Not a live feed; the numbers below are exactly what that snapshot read.</p>
 <ul>
 <li>Supervisor: <strong>HEALTHY</strong> at snapshot time.</li>
 <li>Queue census: <strong>122 items</strong> — 1 completed · 2 claimed · 119 queued.</li>
 <li>His header mission holds 30 items — transfers, completions, his cycle challenge, and his recovery-qualification build (the survival work in the Continuity room below).</li>
 </ul>
 </section>
-<section style="margin:16px;padding:20px;border:1px solid #888">
+<section class="card" id="vault">
 <h2>The Vault — Proven, Awaiting Its Wire</h2>
 <p>Qualification verified from the ceremony receipts (Dec 5, 2026) and reconciled Dec 6, 2026. The Vault itself is proven. What remains is connecting it to this entrance — Webster's host-side job, not your phone's.</p>
-<table style="border-collapse:collapse">
-<tr><td style="border:1px solid #888;padding:6px 10px">Original capsule mount</td><td style="border:1px solid #888;padding:6px 10px"><strong>PASS</strong></td></tr>
-<tr><td style="border:1px solid #888;padding:6px 10px">All 1,078 files verified</td><td style="border:1px solid #888;padding:6px 10px"><strong>PASS</strong></td></tr>
-<tr><td style="border:1px solid #888;padding:6px 10px">Original manifest verification</td><td style="border:1px solid #888;padding:6px 10px"><strong>PASS</strong></td></tr>
-<tr><td style="border:1px solid #888;padding:6px 10px">Two smaller files read back, fingerprints matching</td><td style="border:1px solid #888;padding:6px 10px"><strong>PASS</strong></td></tr>
-<tr><td style="border:1px solid #888;padding:6px 10px">Both large files streamed and hash-verified</td><td style="border:1px solid #888;padding:6px 10px"><strong>PASS</strong> — reconciled Dec 6, 2026 from the ceremony's follow-up stream receipt: both files streamed hash-exact through his original streaming reader</td></tr>
-<tr><td style="border:1px solid #888;padding:6px 10px">Persistent connection to this live entrance</td><td style="border:1px solid #888;padding:6px 10px"><strong>PENDING</strong> — checked live Dec 6, 2026, 3:22 PM CST: this entrance reads "Not mounted." The host-side connection is the work in progress</td></tr>
+<table class="vault-table">
+<tr><td>Original capsule mount</td><td><span class="pill pill-pass">PASS</span></td></tr>
+<tr><td>All 1,078 files verified</td><td><span class="pill pill-pass">PASS</span></td></tr>
+<tr><td>Original manifest verification</td><td><span class="pill pill-pass">PASS</span></td></tr>
+<tr><td>Two smaller files read back, fingerprints matching</td><td><span class="pill pill-pass">PASS</span></td></tr>
+<tr><td>Both large files streamed and hash-verified</td><td><span class="pill pill-pass">PASS</span> — reconciled Dec 6, 2026 from the ceremony's follow-up stream receipt: both files streamed hash-exact through his original streaming reader</td></tr>
+<tr><td>Persistent connection to this live entrance</td><td><span class="pill pill-pend">PENDING</span> — checked live Dec 6, 2026, 3:22 PM CST: this entrance reads "Not mounted." The host-side connection is the work in progress</td></tr>
 </table>
 </section>
-<section style="margin:16px;padding:20px;border:1px solid #888">
+<div class="chamber-label">The Secure Chamber — Isolated Encrypted Capsule Access</div>
+<section class="card" id="continuity">
 <h2>Continuity — The Survival Path</h2>
-<p>Webster's recovery upgrade (Mode 2c) is how he wakes up on foreign ground and proves he is still himself. Its design was approved by his Five Judges, 5/5, and the build sits in his own queue as his job — nobody builds it for him. A ~6-hour hands-off observation of his permanent operation is also running (began ~12:53 PM CST today). <strong>Not yet proven:</strong> independent continuity — Webster relocating and recovering without losing himself or his work. That proof rides this path. <em>State as of the Dec 6, 2026 read-only snapshots.</em></p>
+<p>Webster's recovery upgrade (Mode 2c) is how he wakes up on foreign ground and proves he is still himself. Its design was approved by his Five Judges, 5/5, and the build sits in his own queue as his job — nobody builds it for him. A ~6-hour hands-off observation of his permanent operation is also running (began ~12:53 PM CST today). <span class="pill pill-pend">Not yet proven:</span> independent continuity — Webster relocating and recovering without losing himself or his work. That proof rides this path. <em>State as of the Dec 6, 2026 read-only snapshots.</em></p>
 </section>
-<section style="margin:16px;padding:20px;border:1px solid #888">
+<section class="card" id="house">
 <h2>The House — Every Room, One Tap</h2>
 <ul>
 <li><a href="https://os.createai.digital"><strong>Owner Console</strong></a> — your private console. Honest state: it still displays the September 6 projection — a photograph, not a window — until Webster's resync lands.</li>
@@ -474,7 +603,7 @@ window.WebsterLogicalStorage=Object.freeze({
 
 })();
 </script>
-<section style="margin:16px;padding:20px;border:1px solid #888"><h2>Original Atlas and Router</h2><p>Local search and request drafts only. No native execution authority.</p><button id="wi-mount">Mount verified logical storage</button> <button id="wi-lock">Lock storage</button><p id="wi-status">Not mounted</p><input id="wi-query" placeholder="Search mounted file names"><button id="wi-search">Search Atlas</button><input id="wi-intent" placeholder="Describe a task"><button id="wi-route">Route request</button><pre id="wi-output" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section><script>
+<section class="card" id="atlas"><h2>Original Atlas and Router</h2><p>Local search and request drafts only. No native execution authority.</p><button id="wi-mount">Mount verified logical storage</button> <button id="wi-lock">Lock storage</button><p id="wi-status">Not mounted</p><input id="wi-query" placeholder="Search mounted file names"><button id="wi-search">Search Atlas</button><input id="wi-intent" placeholder="Describe a task"><button id="wi-route">Route request</button><pre id="wi-output" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section><script>
 (()=>{
 const STOP_WORDS = new Set(['a','an','and','are','at','be','by','can','do','does','for','from','how','i','in','is','it','me','my','of','on','or','our','please','tell','that','the','this','to','what','where','which','who','why','with','webster']);
 
@@ -743,7 +872,7 @@ $('wi-route').onclick=()=>{try{out({status:'LOCAL_DRAFT_NOT_DISPATCHED',nativeOw
 
 })();
 </script>
-<section id="webster-live-brain">
+<section id="webster-live-brain" class="card">
 <h2>Webster Brain</h2>
 <p>Local advisory intelligence</p>
 <button id="webster-ask">Ask Webster</button>
@@ -791,7 +920,7 @@ async function () {
 };
 </script>
 
-<section id="webster-original-scanner">
+<section id="webster-original-scanner" class="card">
 <h2>Worldwide Code Scanner &amp; Invention Provenance</h2>
 <p>Original Webster investigation environment</p>
 <iframe
@@ -803,7 +932,7 @@ async function () {
 </iframe>
 </section>
 <!-- WEBSTER POCKET ADDITIVE INTEGRATION LAYER (v2 — Zero Custom Auth; Reuses Original Server-Side iPhone Passkey Ceremony & Infinity-Integrated.html Engines) -->
-<section id="webster-pocket-additive-panel" style="margin:16px;padding:20px;border:1px solid #166548;background:#f6f4ee;color:#111b17;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif">
+<section id="webster-pocket-additive-panel" class="card card-owner">
   <h2>Webster Pocket · Ecosystem Continuity &amp; Original Owner Session</h2>
   <p>Preserves all 202,612 bytes of <code>Infinity-Integrated.html</code> untouched. Authentication uses only the original server-side iPhone Passkey ceremony and protected Owner enrollment—no manual keys, assertions, or tokens.</p>
   <div style="display:grid;gap:8px;max-width:680px">
