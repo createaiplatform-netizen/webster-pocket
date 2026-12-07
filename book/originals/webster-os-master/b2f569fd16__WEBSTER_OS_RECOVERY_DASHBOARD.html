@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Webster OS Recovery Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 20px; background:#f6f7fb; color:#141414; }
+h1 { margin-bottom: 0; }
+.small { color:#555; }
+.card { background:white; border:1px solid #ddd; border-radius:16px; padding:16px; margin:14px 0; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
+.metric { background:#f0f3f7; border-radius:12px; padding:12px; }
+.metric b { display:block; }
+.metric span { font-size:24px; }
+table { width:100%; border-collapse: collapse; background:white; font-size: 12px; }
+th, td { border-bottom:1px solid #e7e7e7; text-align:left; vertical-align:top; padding:8px; }
+th { position: sticky; top:0; background:#fff; z-index:1; }
+.status { font-weight:700; padding:3px 7px; border-radius:999px; display:inline-block; }
+.verified_seen { background:#dff7df; }
+.reported_only { background:#fff0c2; }
+.blocked { background:#ffd8d8; }
+.unknown { background:#e8e8ee; }
+code { background:#eee; padding:2px 5px; border-radius:5px; }
+</style>
+</head>
+<body>
+<h1>Webster OS Recovery Dashboard</h1>
+<p class="small">Generated 2026-06-22T16:35:20.421740+00:00. Authority: <code>webster-os-master-control</code>.</p>
+
+<div class="card">
+<h2>Canonical Runtime Candidate</h2>
+<p><b>webster-os-master-control-onefile.app.html</b></p>
+<p>Reason: Direct artifact states single authoritative Webster OS master control surface with embedded manifest, 14 modules, 12 adapters, and 8 company/app surfaces.</p>
+</div>
+
+<div class="card">
+<h2>Status Summary</h2>
+<div class="grid"><div class='metric'><b>verified_seen</b><span>8</span></div>
+<div class='metric'><b>reported_only</b><span>12</span></div>
+<div class='metric'><b>blocked</b><span>1</span></div>
+<div class='metric'><b>unknown</b><span>1</span></div></div>
+</div>
+
+<div class="card">
+<h2>Fail-Closed Rules</h2>
+<ul>
+<li>verified_seen does not mean runtime_verified.</li>
+<li>reported_only does not mean active.</li>
+<li>configured does not mean public.</li>
+<li>money-making requires payment/customer evidence.</li>
+<li>third parties are adapters only.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Master Asset Registry</h2>
+<table>
+<thead>
+<tr>
+<th>Asset ID</th><th>Name</th><th>Type</th><th>Source</th><th>Status</th><th>Evidence</th><th>Location</th><th>Parent</th><th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>app-webster-os-master-control</td><td><b>Webster OS Master Control</b></td><td>app</td><td>webster_os_master_control</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>webster-os-master-control-onefile.app.html / webster-os-master-control.app.html</td><td></td><td>Provisional authority. Direct artifact states it is a single authoritative Webster OS master control surface with 14 modules, 12 adapters, and company/app dashboard.</td></tr><tr><td>release-webster-os-master-control-onefile</td><td><b>webster-os-master-control-onefile.app.html</b></td><td>release_artifact</td><td>local_files</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>File Library / local Webster OS artifacts</td><td>app-webster-os-master-control</td><td>Strongest canonical candidate. Embedded manifest: MASTER_ONE_FILE, 14 modules, 12 adapters, 8 company/app surfaces.</td></tr><tr><td>config-webster-os-master-manifest</td><td><b>webster-os-master-control.manifest.json</b></td><td>configuration</td><td>local_files</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>File Library / local Webster OS artifacts</td><td>release-webster-os-master-control-onefile</td><td>Manifest declares version MASTER, 14 modules, 12 adapters, Webster OS control plane authority, and owner approval release gate.</td></tr><tr><td>runtime-webster-os-phone</td><td><b>Webster OS Phone Runtime</b></td><td>runtime_instance</td><td>local_files</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>iPhone Files / local browser runtime</td><td>release-webster-os-master-control-onefile</td><td>14-module phone runtime lineage referenced by unified platform and local runtime evidence.</td></tr><tr><td>evidence-webster-os-v20-ready</td><td><b>WEBSTER_OS_V20_READY / index.html</b></td><td>evidence_package</td><td>local_files</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>index.html / WEBSTER_OS_V20_READY</td><td>app-webster-os-master-control</td><td>Runtime snapshot containing Dashboard, Creator Hub, Evidence Log, Vault, Integrations, Governance Center, Recovery/Backup, public release blocked, owner approval required.</td></tr><tr><td>release-webster-os-unified-public-launch</td><td><b>webster-os-unified-public-launch.app.html</b></td><td>release_artifact</td><td>local_files</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>File Library / local Webster OS artifacts</td><td>app-webster-os-master-control</td><td>Public launch control surface with owner approval gate, public mode lock, evidence export, 14 modules, and 12 integrations.</td></tr><tr><td>config-webster-os-unified-public-launch-manifest</td><td><b>webster-os-unified-public-launch.manifest.json</b></td><td>configuration</td><td>local_files</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>File Library / local Webster OS artifacts</td><td>release-webster-os-unified-public-launch</td><td>Manifest purpose: unified Webster OS phone/public launch control surface. Modules: 14. Integrations: 12.</td></tr><tr><td>workspace-creator-hub-evidence-vault</td><td><b>WEBSTER_OS_ALL_IN_ONE_CREATOR_HUB_EVIDENCE_VAULT_NAV.html</b></td><td>workspace</td><td>creator_hub</td><td><span class='status verified_seen'>verified_seen</span></td><td>direct_artifact</td><td>File Library / local Webster OS artifacts</td><td>app-webster-os-master-control</td><td>Creator Hub + Vault + Evidence + Sync navigation. Contains Dashboard, Projects, Vault, Evidence, Sync, Controls, owner approval locks.</td></tr><tr><td>repo-webster-node-origin</td><td><b>webster-node-origin</b></td><td>repository</td><td>github</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>GitHub / createaiplatform-netizen / webster-node-origin</td><td>app-webster-os-master-control</td><td>Candidate source repository for Webster Node Origin. Needs live GitHub connector or repo export for direct verification.</td></tr><tr><td>repo-webster-node</td><td><b>webster-node</b></td><td>repository</td><td>github</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>GitHub / createaiplatform-netizen / webster-node</td><td>app-webster-os-master-control</td><td>Related Webster Node repository. Needs direct GitHub verification.</td></tr><tr><td>repo-createai-brain</td><td><b>createai-brain</b></td><td>repository</td><td>github</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>GitHub / createaiplatform-netizen / createai-brain</td><td>app-webster-os-master-control</td><td>Reported central AI/governance hub. Needs direct GitHub verification.</td></tr><tr><td>repo-global-jubilee</td><td><b>Global-Jubilee</b></td><td>repository</td><td>github</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>GitHub / createaiplatform-netizen / Global-Jubilee</td><td>app-webster-os-master-control</td><td>Reported governance/Jubilee repository. Needs direct GitHub verification.</td></tr><tr><td>repo-global-healthcare-ai</td><td><b>Global-Healthcare-AI</b></td><td>repository</td><td>github</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>GitHub / createaiplatform-netizen / Global-Healthcare-AI</td><td>app-webster-os-master-control</td><td>Reported healthcare AI repository. Needs direct GitHub verification.</td></tr><tr><td>repo-hyperscale-cloud-native-design</td><td><b>hyperscale-cloud-native-design</b></td><td>repository</td><td>github</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>GitHub / createaiplatform-netizen / hyperscale-cloud-native-design</td><td>app-webster-os-master-control</td><td>Reported infrastructure design repository. Needs direct GitHub verification.</td></tr><tr><td>repo-zenith-worlds</td><td><b>zenith-worlds</b></td><td>repository</td><td>github</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>GitHub / createaiplatform-netizen / zenith-worlds</td><td>app-webster-os-master-control</td><td>Reported Python/system module repository. Needs direct GitHub verification.</td></tr><tr><td>deployment-v0-webster-node-origin</td><td><b>v0-webster-node-origin</b></td><td>deployment</td><td>vercel</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>v0-webster-node-origin.vercel.app</td><td>repo-webster-node-origin</td><td>Deployment candidate for public Webster Node runtime. Ready/runtime status needs live Vercel or public reachability verification.</td></tr><tr><td>deployment-webster-node</td><td><b>webster-node.vercel.app</b></td><td>deployment</td><td>vercel</td><td><span class='status reported_only'>reported_only</span></td><td>screenshot</td><td>webster-node.vercel.app</td><td>repo-webster-node</td><td>Vercel deployment seen in screenshot evidence. Needs direct Vercel verification.</td></tr><tr><td>deployment-v0-sovereign-os-ui</td><td><b>v0-sovereign-os-ui</b></td><td>deployment</td><td>vercel</td><td><span class='status reported_only'>reported_only</span></td><td>reported</td><td>Vercel project</td><td>app-webster-os-master-control</td><td>Reported Vercel deployment/project. Needs direct verification.</td></tr><tr><td>domain-os-websterintegrity-com</td><td><b>os.websterintegrity.com</b></td><td>domain</td><td>namecheap</td><td><span class='status blocked'>blocked</span></td><td>screenshot</td><td>https://os.websterintegrity.com</td><td>deployment-v0-webster-node-origin</td><td>DNS record was updated to Vercel CNAME in observed screenshots; public runtime verification remains pending.</td></tr><tr><td>workflow-gemini-ai-flow</td><td><b>Gemini AI Flow</b></td><td>workflow</td><td>make</td><td><span class='status reported_only'>reported_only</span></td><td>reported</td><td>Make.com scenario</td><td>app-webster-os-master-control</td><td>Reported Make/Gemini automation flow. No direct platform evidence in this generated registry.</td></tr><tr><td>app-agent-master-plan</td><td><b>Agent-Master-Plan</b></td><td>app</td><td>replit</td><td><span class='status reported_only'>reported_only</span></td><td>reported</td><td>Replit workspace</td><td>app-webster-os-master-control</td><td>Reported Replit automation/orchestration app. Needs direct Replit verification.</td></tr><tr><td>identity-canonical-email</td><td><b>Canonical Webster OS Email Identity</b></td><td>configuration</td><td>identity_and_communications</td><td><span class='status unknown'>unknown</span></td><td>unknown</td><td>To be selected by owner; no new third-party required in this package</td><td>app-webster-os-master-control</td><td>Policy placeholder for single outbound/inbound identity. A real mail server/provider is required for actual email transport; HTML app can only control routing/policy.</td></tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

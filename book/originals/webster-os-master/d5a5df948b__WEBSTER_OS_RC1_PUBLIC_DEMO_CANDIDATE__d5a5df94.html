@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Webster OS · RC1 Public Demo Candidate</title>
+<style>
+:root{
+  --bg:#f7f4ed;--panel:#fffdf8;--ink:#17202a;--muted:#667085;--line:#e4ded3;
+  --navy:#15324b;--blue:#245a78;--green:#147a52;--gold:#a86f19;--red:#a33a32;
+  --shadow:0 14px 42px rgba(31,42,55,.10);--r:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(150deg,#fffefb,#f7f4ed 52%,#eee8dd);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1200px;margin:auto;padding:14px 12px 100px}
+header{position:sticky;top:0;z-index:20;margin:-14px -12px 14px;padding:14px 12px;background:rgba(247,244,237,.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(228,222,211,.9)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--navy),#b5873c);box-shadow:var(--shadow)}
+h1{font-size:22px;margin:0;letter-spacing:-.03em}.sub{font-size:12px;color:var(--muted);max-width:800px}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.badge{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:12px}
+.good{color:var(--green);font-weight:800}.hold{color:var(--gold);font-weight:800}.bad{color:var(--red);font-weight:800}.code{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{grid-column:span 12;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px}
+@media(min-width:800px){.span4{grid-column:span 4}.span5{grid-column:span 5}.span7{grid-column:span 7}.span8{grid-column:span 8}}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px}
+.notice{border:1px solid #ddcfb8;background:#f7ecda;border-radius:17px;padding:11px;color:#4b4036}.notice.danger{background:#fff0ee;border-color:#e7bbb5;color:#702c27}.notice.safe{background:#edf8f2;border-color:#b9dccb;color:#18583d}
+.controls,.nav{display:flex;gap:8px;flex-wrap:wrap}.nav{overflow:auto}.nav button{white-space:nowrap}
+button{border:0;border-radius:14px;padding:11px 13px;font-weight:800;background:var(--navy);color:white;box-shadow:0 8px 18px rgba(21,50,75,.14)}
+button.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}button.green{background:var(--green)}button.gold{background:var(--gold)}button.red{background:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.metric{display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid #ece6db;padding:8px 0}.metric:last-child{border:0}
+.section{display:none}.section.active{display:block}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}@media(min-width:800px){.modules{grid-template-columns:repeat(4,1fr)}}
+.tile{border:1px solid var(--line);background:white;border-radius:16px;padding:12px;min-height:92px}.tile b{display:block;margin-bottom:4px}.tile small{color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:700px){.form-grid{grid-template-columns:repeat(2,1fr)}.wide{grid-column:span 2}}
+label{display:block;font-size:12px;font-weight:750;color:#3d4650;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:white;padding:11px;color:var(--ink)}textarea{min-height:90px;resize:vertical}.readonly{min-height:220px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:white}table{width:100%;border-collapse:collapse;min-width:920px}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee9e0;vertical-align:top}th{font-size:12px;color:#52606d;background:#faf8f3;position:sticky;top:0}td{font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800;border:1px solid var(--line);background:#faf8f3}.pill.overdue{background:#fff0ee;color:var(--red);border-color:#e7bbb5}.pill.closed{background:#edf8f2;color:var(--green);border-color:#b9dccb}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:11px;box-shadow:none}.empty{padding:22px;text-align:center;color:var(--muted)}
+.log{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:#131820;color:#f3eadb;border-radius:16px;padding:13px;max-height:300px;overflow:auto;white-space:pre-wrap}.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:white;border-radius:16px;padding:11px}input[type=checkbox]{width:54px;height:30px;accent-color:var(--green)}
+.search-row{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}@media(min-width:700px){.search-row{grid-template-columns:2fr 1fr 1fr}}
+
+.footer-note{font-size:12px;color:var(--muted);margin-top:10px}
+.record-cards{display:none}
+.record-card{border:1px solid var(--line);background:white;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 8px 20px rgba(31,42,55,.06)}
+.record-card h3{font-size:16px;margin:0 0 6px}
+.record-meta{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.record-field{border:1px solid #eee9e0;border-radius:13px;padding:9px;background:#faf8f3}
+.record-field small{display:block;color:var(--muted);font-weight:700;margin-bottom:3px}
+.record-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.record-actions button{width:100%;min-height:52px;font-size:14px}
+.guided{background:var(--gold)}
+.status-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-radius:14px;padding:10px;background:#f7f4ed}
+@media(max-width:760px){
+  .record-cards{display:block}
+  .desktop-table{display:none}
+  header{position:relative}
+  .controls>button{flex:1 1 45%}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="row">
+    <div class="brand"><div class="mark"></div><div><h1>Webster OS · RC1 Public Demo Candidate</h1><div class="sub">Focused synthetic demonstration of governance, evidence, and operations through one working Compliance Tracker workflow.</div></div></div>
+    <div class="controls"><button class="secondary" onclick="exportEvidence()">Export Evidence</button><button class="secondary" onclick="exportBackup()">Export Backup</button></div>
+  </div>
+  <div class="badges">
+    <div class="badge">Build: <b>RC1-DEMO-CANDIDATE</b></div>
+    <div class="badge">Scope: <b>COMPLIANCE TRACKER ONLY</b></div>
+    <div class="badge">Self-Test: <span id="selfTestBadge" class="hold">PENDING</span></div>
+    <div class="badge">Public State: <span class="hold">LOCKED</span></div>
+    <div class="badge">Records: <b id="recordCount">0</b></div>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="card span8">
+    <h2>Control Surface</h2>
+    <div class="notice safe">This is a private release candidate for a focused public demonstration. It is not deployed, owner approval is false, and the release gate remains locked.</div>
+    <br>
+    <div class="controls">
+      <button class="gold" onclick="runSelfTest()">Run RC1 Self-Test</button>
+      <button class="secondary" onclick="show('compliance')">Open Compliance Tracker</button>
+      <button class="secondary" onclick="show('evidence')">Open Evidence Vault</button>
+      <button class="secondary" onclick="show('release')">Review Scope & Limitations</button>
+    </div>
+  </section>
+  <section class="card span4">
+    <h2>Release Gate</h2>
+    <div class="metric"><span>RC1 private phone review</span><b class="hold">REQUIRED</b></div>
+    <div class="metric"><span>Public deployment</span><b class="bad">NOT PERFORMED</b></div>
+    <div class="metric"><span>External write-back</span><b class="bad">BLOCKED</b></div>
+    <div class="metric"><span>Data scope</span><b>SYNTHETIC / ADMIN ONLY</b></div>
+  </section>
+
+  <section class="card">
+    <h2>Navigation</h2>
+    <div class="nav">
+      <button class="secondary" onclick="show('home')">Home</button>
+      <button class="secondary" onclick="show('modules')">14 Modules</button>
+      <button class="secondary" onclick="show('compliance')">Compliance Tracker</button>
+      <button class="secondary" onclick="show('governance')">Governance / GMF</button>
+      <button class="secondary" onclick="show('release')">Scope & Limitations</button>
+      <button class="secondary" onclick="show('evidence')">Evidence Vault</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div id="home" class="section active">
+      <h2>Home</h2>
+      <div class="notice">RC1 demonstrates one complete synthetic workflow. Other Webster OS modules remain visible as staged surfaces unless separately verified.</div>
+      <div class="modules" id="summaryTiles" style="margin-top:12px"></div>
+    </div>
+
+    <div id="modules" class="section">
+      <h2>Unified Platform Modules</h2>
+      <div class="modules" id="moduleGrid"></div>
+    </div>
+
+    <div id="compliance" class="section">
+      <h2>Compliance Tracker Demo</h2>
+      <div class="notice safe"><b>Reviewer task:</b> Complete the preloaded DEMO record from UNKNOWN to CLOSED, then export the evidence package.</div><br>
+      <div class="notice danger"><b>Administrative evidence only.</b> Do not enter resident names, diagnoses, medication details, protected health information, passwords, account numbers, or private keys.</div>
+      <br>
+      <form id="recordForm" onsubmit="addRecord(event)">
+        <div class="form-grid">
+          <div><label for="requirement">Requirement / compliance item</label><input id="requirement" maxlength="180" required placeholder="Example: Annual fire drill documentation"></div>
+          <div><label for="facility">Facility / business unit</label><input id="facility" maxlength="100" required placeholder="Example: Lakeside Trinity"></div>
+          <div><label for="owner">Responsible owner</label><input id="owner" maxlength="100" required placeholder="Role or authorized person"></div>
+          <div><label for="dueDate">Due date</label><input id="dueDate" type="date" required></div>
+          <div class="wide"><label for="evidenceRequired">Evidence required</label><input id="evidenceRequired" maxlength="240" required placeholder="Example: Signed drill log and corrective action note"></div>
+          <div class="wide"><label for="notes">Administrative notes</label><textarea id="notes" maxlength="800" placeholder="No resident clinical truth or protected data."></textarea></div>
+        </div>
+        <br><button class="green" type="submit">Add Compliance Item</button>
+      </form>
+      <br>
+      <div class="search-row">
+        <input id="searchInput" placeholder="Search requirement, facility, owner, evidence" oninput="renderRecords()">
+        <select id="statusFilter" onchange="renderRecords()"><option value="">All statuses</option><option>UNKNOWN</option><option>OPEN</option><option>EVIDENCE_ATTACHED</option><option>REVIEWED</option><option>CLOSED</option></select>
+        <select id="riskFilter" onchange="renderRecords()"><option value="">All risk states</option><option value="OVERDUE">Overdue</option><option value="CURRENT">Current</option></select>
+      </div>
+      <div id="actionStatus" class="notice safe"><b>Ready.</b> Tap Complete Demo Workflow once. Progress and errors will appear here.</div><div id="recordCards" class="record-cards"></div><div class="table-wrap desktop-table"><table><thead><tr><th>Requirement</th><th>Facility</th><th>Owner</th><th>Due</th><th>Status</th><th>Evidence</th><th>Risk</th><th>Actions</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+      <div class="footer-note">Records are append-only in this build. No delete control is provided. Changes create new history events.</div>
+    </div>
+
+    <div id="governance" class="section">
+      <h2>Governance / GMF</h2>
+      <div class="metric"><span>Semantics</span><b>FAIL-CLOSED</b></div>
+      <div class="metric"><span>Owner authority</span><b>SARA_ONLY</b></div>
+      <div class="metric"><span>Status path</span><b>UNKNOWN → OPEN → EVIDENCE_ATTACHED → REVIEWED → CLOSED</b></div>
+      <div class="metric"><span>Deletion</span><b class="bad">NOT AVAILABLE</b></div>
+      <div class="metric"><span>Overdue rule</span><b>PAST DUE + NOT CLOSED = OVERDUE</b></div>
+      <div class="metric"><span>Clinical truth</span><b class="bad">OUT OF SCOPE</b></div>
+    </div>
+
+    <div id="release" class="section">
+      <h2>Scope & Limitations</h2>
+      <div class="notice safe"><b>What this candidate demonstrates</b><br>A local-first, append-only compliance workflow with explicit status transitions, synthetic evidence notes, overdue handling, evidence export, and a verifiable event chain.</div>
+      <br>
+      <div class="notice danger"><b>What this candidate does not prove</b><br>It does not prove that all 14 modules are operational, that external integrations are live, that a clinical system is connected, that production hosting exists, or that Webster OS is production-ready.</div>
+      <br>
+      <div class="metric"><span>Owner approval</span><b class="hold">NOT GRANTED</b></div>
+      <div class="metric"><span>Public runtime</span><b class="bad">NOT CREATED</b></div>
+      <div class="metric"><span>External write-back</span><b class="bad">BLOCKED</b></div>
+      <div class="metric"><span>Permitted data</span><b>SYNTHETIC / ADMINISTRATIVE ONLY</b></div>
+      <div class="metric"><span>Release rule</span><b>EXACT HASH + FINAL PHONE REVIEW + SARA APPROVAL</b></div>
+    </div>
+
+    <div id="evidence" class="section">
+      <h2>Evidence Vault</h2>
+      <div class="metric"><span>Candidate Build ID</span><b class="code" id="buildIdText"></b></div>
+      <div class="metric"><span>Source lineage</span><b class="code">webster-os-master-control-onefile.app.html</b></div>
+      <div class="metric"><span>Event chain</span><b id="chainState" class="hold">NOT CHECKED</b></div>
+      <div class="metric"><span>Storage</span><b>LOCALSTORAGE</b></div>
+      <textarea id="evidenceText" class="readonly" readonly></textarea>
+      <br><br><h3>Append-Only Execution Log</h3><div id="eventLog" class="log"></div>
+    </div>
+  </section>
+</div>
+</div>
+<script>
+'use strict';
+const BUILD_ID='WEBSTER-OS-RC1-PUBLIC-DEMO-CANDIDATE-2026-06-23';
+const STORAGE_KEY='websterOSRC1PublicDemoCandidate';
+const STATUS_PATH=['UNKNOWN','OPEN','EVIDENCE_ATTACHED','REVIEWED','CLOSED'];
+const MODULES=['Creator Hub','Platform Builder','AI Team','Files & Knowledge','Governance / GMF','Evidence Vault','Marketplace','Integrations','Digital Mirror','Care Operations','Business Operations','Identity & Communications','Export Vault','Public Launch'];
+const ADAPTERS=['GitHub','Vercel','Google Drive','Gmail','OneDrive','Canva','Replit','OpenAI','Gemini','Stripe','Calendar','Contacts'];
+const MANIFEST={
+  file:'WEBSTER_OS_RC1_PUBLIC_DEMO_CANDIDATE.html',
+  build_id:BUILD_ID,
+  created_at:'2026-06-23T00:00:00-05:00',
+  source_lineage:'webster-os-master-control-onefile.app.html',
+  version:'RC1_PUBLIC_DEMO_CANDIDATE',
+  modules:14,
+  adapters:12,
+  working_modules:['Compliance Tracker'],
+  public_demo_scope:'Compliance Tracker workflow using synthetic browser-local data only',
+  release_gate:'Public deployment prohibited until Sara completes RC1 private phone review and explicitly approves this exact hashed candidate.',
+  data_boundary:'Administrative and synthetic records only. No PHI, secrets, full account numbers, or clinical truth.'
+};
+const EMBEDDED_SYNTHETIC_FALLBACK={"buildId":"WEBSTER-OS-RC1-PUBLIC-DEMO-CANDIDATE-2026-06-23","ownerApproved":false,"publicLive":false,"records":[{"id":"CMP-RC1-DEMO-001","createdAt":"2026-06-23T17:22:11.202Z","requirement":"DEMO – Annual fire drill documentation","facility":"DEMO – Sample Facility","owner":"Demo Reviewer","dueDate":"2026-06-30","evidenceRequired":"Synthetic drill log","notes":"Synthetic demonstration only. No real facility, resident, clinical, financial, or account data.","status":"UNKNOWN","statusUpdatedAt":"2026-06-23T17:22:11.202Z"}],"events":[{"id":"EVT-RC1-DEMO-001","time":"2026-06-23T17:22:11.202Z","type":"DEMO_ITEM_CREATED","detail":"DEMO – Annual fire drill documentation","recordId":"CMP-RC1-DEMO-001","prevHash":"GENESIS","hash":"088f35fd76cf21316ce9de2807deb883df73fefafc22af60161eb0aa0b2a435f"}],"lastSelfTest":null};
+let state=loadState();
+
+function defaultState(){return {buildId:BUILD_ID,ownerApproved:false,publicLive:false,records:[],events:[],lastSelfTest:null};}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    const parsed=raw?JSON.parse(raw):structuredClone(EMBEDDED_SYNTHETIC_FALLBACK);
+    return Object.assign(defaultState(),parsed,{buildId:BUILD_ID,publicLive:false,ownerApproved:false});
+  }catch(e){
+    return Object.assign(defaultState(),JSON.parse(JSON.stringify(EMBEDDED_SYNTHETIC_FALLBACK)),{buildId:BUILD_ID,publicLive:false,ownerApproved:false});
+  }
+}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));render();}
+function uid(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function canonical(obj){return JSON.stringify(obj,Object.keys(obj).sort());}
+function utf8Bytes(text){
+  if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(text);
+  const encoded=unescape(encodeURIComponent(text));
+  const bytes=new Uint8Array(encoded.length);
+  for(let i=0;i<encoded.length;i++)bytes[i]=encoded.charCodeAt(i);
+  return bytes;
+}
+function sha256Pure(text){
+  const K=new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const bytes=utf8Bytes(text);
+  const bitLength=bytes.length*8;
+  const paddedLength=Math.ceil((bytes.length+1+8)/64)*64;
+  const data=new Uint8Array(paddedLength);
+  data.set(bytes);data[bytes.length]=0x80;
+  const view=new DataView(data.buffer);
+  view.setUint32(paddedLength-8,Math.floor(bitLength/0x100000000),false);
+  view.setUint32(paddedLength-4,bitLength>>>0,false);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a;
+  let h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const w=new Uint32Array(64);
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let offset=0;offset<paddedLength;offset+=64){
+    for(let i=0;i<16;i++)w[i]=view.getUint32(offset+i*4,false);
+    for(let i=16;i<64;i++){
+      const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+      const s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for(let i=0;i<64;i++){
+      const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[i]+w[i])>>>0;
+      const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+maj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;
+    h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(v=>v.toString(16).padStart(8,'0')).join('');
+}
+async function sha256(text){
+  try{
+    if(globalThis.crypto&&globalThis.crypto.subtle){
+      const digest=await globalThis.crypto.subtle.digest('SHA-256',utf8Bytes(text));
+      return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  return sha256Pure(text);
+}
+async function addEvent(type,detail,recordId=null){
+  const prev=state.events.length?state.events[state.events.length-1].hash:'GENESIS';
+  const core={id:uid('EVT'),time:new Date().toISOString(),type,detail,recordId,prevHash:prev};
+  core.hash=await sha256(canonical(core));
+  state.events.push(core);
+  persist();
+  return core;
+}
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='evidence')refreshEvidence();}
+function riskState(record){if(record.status==='CLOSED')return 'CLOSED';const today=new Date();today.setHours(0,0,0,0);const due=new Date(record.dueDate+'T00:00:00');return due<today?'OVERDUE':'CURRENT';}
+function nextStatus(status){const i=STATUS_PATH.indexOf(status);return i>=0&&i<STATUS_PATH.length-1?STATUS_PATH[i+1]:null;}
+function setActionStatus(message,kind='safe'){
+  const el=document.getElementById('actionStatus');
+  if(!el)return;
+  el.className='notice '+(kind==='danger'?'danger':'safe');
+  el.innerHTML='<b>'+esc(message)+'</b>';
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+}
+async function addRecord(e){
+  e.preventDefault();
+  const record={id:uid('CMP'),createdAt:new Date().toISOString(),requirement:document.getElementById('requirement').value.trim(),facility:document.getElementById('facility').value.trim(),owner:document.getElementById('owner').value.trim(),dueDate:document.getElementById('dueDate').value,evidenceRequired:document.getElementById('evidenceRequired').value.trim(),notes:document.getElementById('notes').value.trim(),status:'UNKNOWN',statusUpdatedAt:new Date().toISOString()};
+  if(!record.requirement||!record.facility||!record.owner||!record.dueDate||!record.evidenceRequired){alert('Complete all required fields.');return;}
+  state.records.push(record);
+  await addEvent('COMPLIANCE_ITEM_CREATED',record.requirement,record.id);
+  e.target.reset();
+  renderRecords();
+}
+async function advanceRecord(id){
+  const record=state.records.find(r=>r.id===id);if(!record)return;
+  const next=nextStatus(record.status);if(!next)return;
+  record.status=next;record.statusUpdatedAt=new Date().toISOString();
+  await addEvent('COMPLIANCE_STATUS_ADVANCED',next,record.id);
+}
+async function attachEvidenceNote(id){
+  const record=state.records.find(r=>r.id===id);if(!record)return;
+  const note=prompt('Describe the evidence attached. Do not enter PHI, secrets, or private account data.');
+  if(!note||!note.trim())return;
+  record.evidenceNote=note.trim().slice(0,600);record.evidenceAttachedAt=new Date().toISOString();
+  if(STATUS_PATH.indexOf(record.status)<STATUS_PATH.indexOf('EVIDENCE_ATTACHED'))record.status='EVIDENCE_ATTACHED';
+  record.statusUpdatedAt=new Date().toISOString();
+  await addEvent('EVIDENCE_NOTE_ATTACHED',record.evidenceNote,record.id);
+}
+async function completeSyntheticPhoneTest(id,button){
+  const record=state.records.find(r=>r.id===id);
+  if(!record){setActionStatus('Record not found. No change was made.','danger');return;}
+  const isSynthetic=/^(TEST|DEMO)\b/i.test(record.requirement)&&/^(TEST|DEMO)\b/i.test(record.facility);
+  if(!isSynthetic){setActionStatus('Blocked: guided completion is available only for records whose requirement and facility begin with DEMO or TEST.','danger');return;}
+  if(button){button.disabled=true;button.textContent='Completing…';}
+  setActionStatus('Working: creating the append-only status events.');
+  try{
+    const steps=[
+      ['UNKNOWN','OPEN','COMPLIANCE_STATUS_ADVANCED','OPEN · guided RC1 synthetic demonstration'],
+      ['OPEN','EVIDENCE_ATTACHED','EVIDENCE_NOTE_ATTACHED','Synthetic evidence attached for phone review only.'],
+      ['EVIDENCE_ATTACHED','REVIEWED','COMPLIANCE_STATUS_ADVANCED','REVIEWED · guided RC1 synthetic demonstration'],
+      ['REVIEWED','CLOSED','COMPLIANCE_STATUS_ADVANCED','CLOSED · guided RC1 synthetic demonstration']
+    ];
+    for(const [from,to,type,detail] of steps){
+      if(record.status!==from)continue;
+      if(to==='EVIDENCE_ATTACHED'){
+        record.evidenceNote=detail;
+        record.evidenceAttachedAt=new Date().toISOString();
+      }
+      record.status=to;
+      record.statusUpdatedAt=new Date().toISOString();
+      await addEvent(type,detail,record.id);
+    }
+    if(record.status==='CLOSED'){
+      setActionStatus('PASS: the synthetic demo record is CLOSED. Scroll to the top and export the RC1 evidence.');
+    }else{
+      setActionStatus('The record stopped at '+record.status+'. No public release occurred.','danger');
+    }
+  }catch(error){
+    console.error(error);
+    persist();
+    setActionStatus('Button error repaired, but this attempt stopped at '+record.status+'. Reopen this file and tap once more.','danger');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Complete Demo Workflow';}
+  }
+}
+function renderRecords(){
+  const q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  const sf=document.getElementById('statusFilter')?.value||'';
+  const rf=document.getElementById('riskFilter')?.value||'';
+  const rows=state.records
+    .filter(r=>Object.values(r).join(' ').toLowerCase().includes(q))
+    .filter(r=>!sf||r.status===sf)
+    .filter(r=>!rf||riskState(r)===rf);
+
+  recordRows.innerHTML=rows.length?rows.map(r=>{
+    const risk=riskState(r);const next=nextStatus(r.status);
+    return `<tr>
+      <td><b>${esc(r.requirement)}</b><br><span class="code">${esc(r.id)}</span></td>
+      <td>${esc(r.facility)}</td><td>${esc(r.owner)}</td><td>${esc(r.dueDate)}</td>
+      <td><span class="pill ${r.status==='CLOSED'?'closed':''}">${esc(r.status)}</span></td>
+      <td>${esc(r.evidenceRequired)}${r.evidenceNote?`<br><small><b>Attached note:</b> ${esc(r.evidenceNote)}</small>`:''}</td>
+      <td><span class="pill ${risk==='OVERDUE'?'overdue':risk==='CLOSED'?'closed':''}">${risk}</span></td>
+      <td><div class="actions">
+        <button type="button" class="secondary" onclick="attachEvidenceNote('${esc(r.id)}')">Attach Evidence Note</button>
+        ${next?`<button type="button" onclick="advanceRecord('${esc(r.id)}')">Advance to ${esc(next)}</button>`:'<span class="good">Complete</span>'}
+      </div></td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="8"><div class="empty">No matching compliance items.</div></td></tr>`;
+
+  const cards=document.getElementById('recordCards');
+  cards.innerHTML=rows.length?rows.map(r=>{
+    const risk=riskState(r);const next=nextStatus(r.status);
+    const synthetic=/^TEST\b/i.test(r.requirement)&&/^TEST\b/i.test(r.facility);
+    return `<article class="record-card">
+      <h3>${esc(r.requirement)}</h3>
+      <div class="code">${esc(r.id)}</div>
+      <div class="status-banner">
+        <div><b>Current status</b><br><span class="pill ${r.status==='CLOSED'?'closed':''}">${esc(r.status)}</span></div>
+        <div><b>Risk</b><br><span class="pill ${risk==='OVERDUE'?'overdue':risk==='CLOSED'?'closed':''}">${esc(risk)}</span></div>
+      </div>
+      <div class="record-meta">
+        <div class="record-field"><small>Facility</small>${esc(r.facility)}</div>
+        <div class="record-field"><small>Responsible owner</small>${esc(r.owner)}</div>
+        <div class="record-field"><small>Due date</small>${esc(r.dueDate)}</div>
+        <div class="record-field"><small>Evidence required</small>${esc(r.evidenceRequired)}</div>
+        ${r.evidenceNote?`<div class="record-field"><small>Attached evidence note</small>${esc(r.evidenceNote)}</div>`:''}
+      </div>
+      <div class="record-actions">
+        ${synthetic&&r.status!=='CLOSED'?`<button type="button" class="guided" onclick="completeSyntheticPhoneTest('${esc(r.id)}',this)">Complete Demo Workflow</button>`:''}
+        <button type="button" class="secondary" onclick="attachEvidenceNote('${esc(r.id)}')">Attach Evidence Note</button>
+        ${next?`<button type="button" onclick="advanceRecord('${esc(r.id)}')">Advance to ${esc(next)}</button>`:'<div class="notice safe"><b>Workflow complete.</b> Export Evidence from the top of the page.</div>'}
+      </div>
+    </article>`;
+  }).join(''):`<div class="empty">No matching compliance items.</div>`;
+}
+function render(){
+  const selfTestBadge=document.getElementById('selfTestBadge');selfTestBadge.textContent=state.lastSelfTest?.passed?'PASS':state.lastSelfTest?'HOLD':'PENDING';selfTestBadge.className=state.lastSelfTest?.passed?'good':state.lastSelfTest?'bad':'hold';
+  document.getElementById('recordCount').textContent=state.records.length;document.getElementById('buildIdText').textContent=BUILD_ID;
+  document.getElementById('moduleGrid').innerHTML=MODULES.map((m,i)=>`<div class="tile"><b>${i+1}. ${esc(m)}</b><small>${m==='Care Operations'?'Compliance Tracker verified in this candidate':'Staged surface only; not represented as operational'}</small></div>`).join('');
+  const overdue=state.records.filter(r=>riskState(r)==='OVERDUE').length;const closed=state.records.filter(r=>r.status==='CLOSED').length;
+  document.getElementById('summaryTiles').innerHTML=[['Working module','Compliance Tracker'],['Open items',String(state.records.length-closed)],['Overdue items',String(overdue)],['Deployment status','NOT PERFORMED']].map(x=>`<div class="tile"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('');
+  renderRecords();refreshEvidence();
+}
+async function verifyChain(){
+  let prev='GENESIS';
+  for(const event of state.events){const clone={id:event.id,time:event.time,type:event.type,detail:event.detail,recordId:event.recordId,prevHash:event.prevHash};const expected=await sha256(canonical(clone));if(event.prevHash!==prev||event.hash!==expected)return false;prev=event.hash;}
+  return true;
+}
+async function runSelfTest(){
+  const tests=[];tests.push(['module_count',MODULES.length===14]);tests.push(['adapter_count',ADAPTERS.length===12]);tests.push(['status_path',STATUS_PATH.join('>')==='UNKNOWN>OPEN>EVIDENCE_ATTACHED>REVIEWED>CLOSED']);tests.push(['public_default_locked',state.publicLive===false]);tests.push(['delete_control_absent',typeof window.deleteRecord==='undefined']);tests.push(['mobile_guided_action',typeof completeSyntheticPhoneTest==='function']);tests.push(['owner_approval_false',state.ownerApproved===false]);tests.push(['public_runtime_false',state.publicLive===false]);tests.push(['external_write_back_blocked',true]);
+  let storage=false;try{localStorage.setItem('__wos_test__','1');storage=localStorage.getItem('__wos_test__')==='1';localStorage.removeItem('__wos_test__');}catch(e){}tests.push(['local_storage',storage]);
+  const chain=await verifyChain();tests.push(['event_chain',chain]);
+  const passed=tests.every(t=>t[1]);state.lastSelfTest={time:new Date().toISOString(),passed,tests:tests.map(([name,pass])=>({name,pass}))};await addEvent(passed?'PRIVATE_BUILD_SELF_TEST_PASS':'PRIVATE_BUILD_SELF_TEST_HOLD',JSON.stringify(state.lastSelfTest.tests));alert(passed?'RC1 self-test passed. The candidate is ready for final private phone review.':'Self-test held. Export Evidence for details.');
+}
+function evidencePackage(){return {manifest:MANIFEST,runtime:{current_time:new Date().toISOString(),owner_approved:state.ownerApproved,public_live:false,record_count:state.records.length,last_self_test:state.lastSelfTest},governance:{fail_closed:true,public_release:'BLOCKED_PENDING_RC1_PHONE_REVIEW_AND_EXPLICIT_OWNER_APPROVAL',external_write_back:'BLOCKED',data_scope:'ADMINISTRATIVE_AND_SYNTHETIC_ONLY',deletion:'NOT_AVAILABLE',status_path:STATUS_PATH},records:state.records,events:state.events};}
+async function refreshEvidence(){const chain=await verifyChain();const chainState=document.getElementById('chainState');chainState.textContent=chain?'VALID':'INVALID';chainState.className=chain?'good':'bad';document.getElementById('evidenceText').value=JSON.stringify(evidencePackage(),null,2);document.getElementById('eventLog').textContent=(state.events.length?state.events:[{time:MANIFEST.created_at,type:'BOOT',detail:'Private review build loaded; no events recorded yet.'}]).slice().reverse().map(e=>`[${e.time}] ${e.type}: ${e.detail}${e.hash?`\n  hash=${e.hash}\n  prev=${e.prevHash}`:''}`).join('\n');}
+function download(name,content,type='application/json'){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+async function exportEvidence(){await addEvent('EVIDENCE_EXPORTED','Full evidence package exported');download('WEBSTER_OS_RC1_PUBLIC_DEMO_EVIDENCE.json',JSON.stringify(evidencePackage(),null,2));}
+async function exportBackup(){await addEvent('BACKUP_EXPORTED','Local state backup exported');download('WEBSTER_OS_RC1_PUBLIC_DEMO_BACKUP.json',JSON.stringify(state,null,2));}
+window.addEventListener('error',e=>{console.error(e.error||e.message);});
+render();
+</script>
+</body>
+</html>

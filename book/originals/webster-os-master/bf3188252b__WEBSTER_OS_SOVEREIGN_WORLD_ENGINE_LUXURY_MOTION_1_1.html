@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Webster OS · Sovereign World Engine Luxury Motion 1.1</title>
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#e5c36f;
+  --warm:#fff8e5;
+  --ink:#000;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:white;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+button{font:inherit}
+#app{position:fixed;inset:0;overflow:hidden;touch-action:none;background:#000}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    radial-gradient(circle at 50% 48%,transparent 33%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.72) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.52),transparent 17%,transparent 78%,rgba(0,0,0,.72));
+}
+.topbar{
+  position:absolute;z-index:10;
+  top:calc(12px + var(--safe-top));left:16px;right:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  pointer-events:none;
+}
+.brand{pointer-events:auto}
+.brand b{display:block;font-size:9px;letter-spacing:.22em;color:rgba(255,255,255,.88)}
+.brand small{display:block;margin-top:4px;font-size:6px;letter-spacing:.16em;color:rgba(229,195,111,.66)}
+.controls{display:flex;gap:8px;pointer-events:auto}
+.control{
+  width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.52);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+.control.on{color:#171005;background:linear-gradient(135deg,#c59e47,#f2d995);border-color:transparent}
+.mode-labels{
+  position:absolute;z-index:8;inset:0;pointer-events:none;
+}
+.mode-button{
+  position:absolute;pointer-events:auto;
+  appearance:none;border:0;background:transparent;padding:16px;
+  color:rgba(229,195,111,.18);
+  font:600 7px/1 ui-serif,Georgia,serif;letter-spacing:.26em;
+  transition:color .4s ease,text-shadow .4s ease,transform .4s ease;
+}
+.mode-button.active{
+  color:var(--mode-color,#fff);
+  text-shadow:0 0 22px var(--mode-color,#fff);
+  transform:scale(1.08);
+}
+.mode-button[data-mode="nexus"]{left:4px;top:calc(70px + var(--safe-top))}
+.mode-button[data-mode="eden"]{right:4px;top:calc(70px + var(--safe-top))}
+.mode-button[data-mode="source"]{left:4px;bottom:calc(76px + var(--safe-bottom))}
+.mode-button[data-mode="vault"]{right:4px;bottom:calc(76px + var(--safe-bottom))}
+.center-title{
+  position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(88vw,620px);text-align:center;pointer-events:none;
+  transition:opacity .5s ease,filter .5s ease;
+}
+.center-title h1{
+  margin:0;color:var(--mode-color,#fff);
+  font:600 clamp(56px,17vw,118px)/.82 ui-serif,Georgia,serif;
+  letter-spacing:.15em;text-indent:.15em;
+  text-shadow:0 0 45px color-mix(in srgb,var(--mode-color) 45%,transparent);
+}
+.center-title .script{
+  margin-top:16px;color:var(--gold);
+  font:italic 500 clamp(22px,7vw,48px)/1 ui-serif,Georgia,serif;
+}
+.center-title .status{
+  margin-top:18px;color:rgba(255,255,255,.42);
+  font-size:7px;font-weight:850;letter-spacing:.17em;
+}
+.hint{
+  position:absolute;z-index:9;left:50%;bottom:calc(22px + var(--safe-bottom));
+  transform:translateX(-50%);width:min(88vw,560px);
+  text-align:center;color:rgba(255,255,255,.42);
+  font-size:7px;line-height:1.55;letter-spacing:.13em;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+.touch-status{
+  position:absolute;z-index:9;right:18px;bottom:calc(52px + var(--safe-bottom));
+  color:rgba(229,195,111,.58);font-size:6px;letter-spacing:.12em;
+  pointer-events:none;text-align:right;
+}
+.flash{
+  position:absolute;z-index:4;width:24px;height:24px;border-radius:50%;
+  pointer-events:none;border:1px solid var(--mode-color,#fff);
+  transform:translate(-50%,-50%) scale(.2);opacity:0;
+}
+.flash.run{animation:flash .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes flash{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(8)}
+}
+.permission{
+  position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:24px;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+}
+.permission.open{display:grid}
+.permission-card{
+  width:min(520px,100%);border:1px solid rgba(229,195,111,.25);border-radius:28px;padding:25px;
+  background:linear-gradient(150deg,rgba(14,12,9,.98),rgba(0,0,0,.99));text-align:center
+}
+.permission-card h2{margin:0 0 12px;font:500 31px/1 ui-serif,Georgia,serif}
+.permission-card p{color:rgba(255,255,255,.58);font-size:12px;line-height:1.55}
+.permission-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.permission-actions button{min-height:49px;border-radius:16px;font-weight:800}
+.permission-actions .allow{border:0;color:#171005;background:linear-gradient(135deg,#c59e47,#f2d995)}
+.permission-actions .later{color:#fff;border:1px solid rgba(255,255,255,.18);background:transparent}
+@media(prefers-reduced-motion:reduce){
+  .center-title,.mode-button{transition:none}
+}
+
+.crown-control{
+  color:#171005!important;
+  border-color:transparent!important;
+  background:linear-gradient(135deg,#9e7623,#efd48a)!important;
+  box-shadow:0 0 28px rgba(229,195,111,.16)
+}
+.crown-halo{
+  position:absolute;left:50%;top:50%;width:min(72vw,330px);aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:-1;
+}
+.crown-halo i{
+  position:absolute;inset:0;border:1px solid rgba(229,195,111,.10);
+  border-radius:50%;box-shadow:0 0 70px rgba(229,195,111,.035) inset;
+  animation:crown-breathe 9s ease-in-out infinite
+}
+.crown-halo i:nth-child(2){inset:12%;animation-delay:-3s;border-color:rgba(255,255,255,.06)}
+.crown-halo i:nth-child(3){inset:27%;animation-delay:-6s;border-color:rgba(229,195,111,.17)}
+@keyframes crown-breathe{
+  0%,100%{transform:scale(.96);opacity:.36}
+  50%{transform:scale(1.04);opacity:.9}
+}
+.prayer-whisper{
+  max-width:330px;
+  color:rgba(229,195,111,.70)!important;
+  font:italic 500 12px/1.45 ui-serif,Georgia,serif!important;
+  letter-spacing:.04em!important;
+  text-shadow:0 0 24px rgba(229,195,111,.15);
+}
+.sanctuary{
+  position:absolute;z-index:30;inset:0;display:none;align-items:flex-end;
+  background:rgba(0,0,0,.36);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)
+}
+.sanctuary.open{display:flex}
+.sanctuary-sheet{
+  width:100%;height:min(72svh,720px);border-radius:30px 30px 0 0;
+  border:1px solid rgba(229,195,111,.20);border-bottom:0;
+  background:
+    radial-gradient(circle at 82% 0%,rgba(229,195,111,.09),transparent 30%),
+    linear-gradient(160deg,rgba(13,11,7,.985),rgba(0,0,0,.995));
+  box-shadow:0 -26px 90px rgba(0,0,0,.72);overflow:hidden;
+  padding-bottom:var(--safe-bottom)
+}
+.sanctuary-head{
+  min-height:78px;padding:16px 18px 12px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.08)
+}
+.sanctuary-head b{display:block;font-size:9px;letter-spacing:.20em}
+.sanctuary-head small{display:block;margin-top:5px;color:rgba(229,195,111,.57);font-size:6px;letter-spacing:.13em}
+.sanctuary-close{
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.03);color:#fff;font-size:20px
+}
+.sanctuary-tabs{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;
+  border-bottom:1px solid rgba(255,255,255,.07)
+}
+.sanctuary-tab{
+  min-height:44px;border:1px solid rgba(255,255,255,.08);border-radius:13px;
+  background:rgba(255,255,255,.02);color:rgba(255,255,255,.55);
+  font-size:6px;font-weight:900;letter-spacing:.09em
+}
+.sanctuary-tab.active{
+  color:#171005;border-color:transparent;background:linear-gradient(135deg,#a47a28,#efd38a)
+}
+.sanctuary-body{height:calc(100% - 133px);overflow:auto;padding:15px}
+.sanctuary-view{display:none}
+.sanctuary-view.active{display:block}
+.sanctuary-view h2{margin:0;font:500 31px/1 ui-serif,Georgia,serif}
+.sanctuary-view .lead{margin:10px 0 15px;color:rgba(255,255,255,.48);font-size:10px;line-height:1.55}
+.sanctuary input,.sanctuary textarea,.sanctuary select{
+  width:100%;margin-top:9px;border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  background:#050403;color:#fff;padding:13px;font:12px/1.35 ui-sans-serif,system-ui
+}
+.sanctuary textarea{min-height:88px;resize:vertical}
+.sanctuary-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sanctuary-action{
+  width:100%;min-height:49px;margin-top:9px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);
+  color:#fff;font-size:8px;font-weight:900;letter-spacing:.08em
+}
+.sanctuary-action.gold{
+  color:#171005;border:0;background:linear-gradient(135deg,#a47a28,#efd38a)
+}
+.sanctuary-action.danger{border-color:#6e332d;background:#160504;color:#f6c8bf}
+.sanctuary-card{
+  margin-top:11px;padding:14px;border:1px solid rgba(229,195,111,.13);
+  border-radius:17px;background:rgba(255,255,255,.02)
+}
+.sanctuary-card b{display:block;color:var(--gold);font-size:7px;letter-spacing:.12em}
+.sanctuary-card p,.sanctuary-card pre{
+  margin:8px 0 0;color:#c9c1b3;font-size:10px;line-height:1.48;white-space:pre-wrap;word-break:break-word
+}
+.oracle-copy{
+  font:italic 500 21px/1.35 ui-serif,Georgia,serif!important;color:#fff5d8!important;
+  text-shadow:0 0 25px rgba(229,195,111,.14)
+}
+.record-list{display:grid;gap:8px;margin-top:10px}
+.record{
+  padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:14px;
+  background:#070604;color:#fff;text-align:left
+}
+.record b{display:block;font-size:10px}.record small{display:block;margin-top:4px;color:#827b70;font-size:8px}
+.sanctuary-note{margin-top:8px;color:#736d63;font-size:8px;line-height:1.5}
+.black-crown-toast{
+  position:absolute;z-index:50;left:50%;bottom:calc(90px + var(--safe-bottom));
+  transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  width:min(88vw,440px);padding:13px 15px;border:1px solid rgba(229,195,111,.18);
+  border-radius:15px;background:rgba(8,7,4,.94);color:#fff;text-align:center;font-size:9px;
+  transition:.3s ease
+}
+.black-crown-toast.show{transform:translate(-50%,0);opacity:1}
+.frozen-mark{
+  position:absolute;z-index:22;left:50%;top:calc(64px + var(--safe-top));
+  transform:translateX(-50%);display:none;color:#f0c6bd;font-size:7px;letter-spacing:.15em
+}
+.frozen-mark.show{display:block}
+@media(max-width:500px){
+  .sanctuary-sheet{height:76svh}.sanctuary-row{grid-template-columns:1fr}
+}
+
+</style>
+
+<style id="living-worlds-7">
+:root{
+  --gold:#f0ce78;
+  --warm:#fff9e8;
+}
+html,body,#app{background:#000!important}
+#app{
+  background:
+    radial-gradient(circle at 50% 44%,rgba(240,206,120,.025),transparent 28%),
+    #000!important;
+}
+.vignette{
+  background:
+    radial-gradient(circle at 50% 48%,transparent 27%,rgba(0,0,0,.17) 61%,rgba(0,0,0,.82) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.78),transparent 16%,transparent 76%,rgba(0,0,0,.89))!important;
+}
+.topbar{top:calc(10px + var(--safe-top));left:14px;right:14px}
+.brand b{font-size:8px;letter-spacing:.23em}
+.brand small{font-size:5px;color:rgba(240,206,120,.58)}
+.control{width:40px;height:40px;background:rgba(0,0,0,.72);border-color:rgba(255,255,255,.1)}
+.crown-control{box-shadow:0 0 28px rgba(240,206,120,.13)!important}
+.world-rail{
+  position:absolute;z-index:12;left:50%;right:auto;top:auto;
+  bottom:calc(18px + var(--safe-bottom));
+  transform:translateX(-50%);
+  width:min(92vw,680px);height:47px;
+  display:flex;gap:3px;align-items:center;
+  padding:4px;border:1px solid rgba(240,206,120,.12);border-radius:999px;
+  background:rgba(0,0,0,.76);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  pointer-events:auto;opacity:.22;
+  transition:opacity .45s ease,transform .45s ease,border-color .45s ease;
+}
+.world-rail::-webkit-scrollbar{display:none}
+.world-rail:hover,.world-rail:focus-within,.world-rail.awake{opacity:.95;border-color:rgba(240,206,120,.28)}
+.mode-button{
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  flex:0 0 auto;min-width:68px;height:37px;padding:0 12px!important;border-radius:999px!important;
+  color:rgba(255,255,255,.30)!important;background:transparent!important;
+  font:800 6px/1 ui-sans-serif,system-ui!important;letter-spacing:.14em!important;
+  text-shadow:none!important;transform:none!important;
+}
+.mode-button span{display:block;margin-bottom:3px;font-size:5px;letter-spacing:.08em;color:rgba(255,255,255,.18)}
+.mode-button.active{
+  color:var(--mode-color,#fff)!important;
+  background:rgba(255,255,255,.035)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mode-color) 32%,transparent),0 0 24px color-mix(in srgb,var(--mode-color) 10%,transparent)!important;
+}
+.mode-button.active span{color:rgba(255,255,255,.55)}
+.center-title{top:48%;transition:opacity .8s ease,filter .8s ease,transform .8s ease}
+.center-title.idle{opacity:.10;filter:blur(1.5px);transform:translate(-50%,-50%) scale(.985)}
+.center-title h1{font-size:clamp(46px,15vw,110px);letter-spacing:.18em;text-indent:.18em}
+.center-title .script{font-size:clamp(19px,5.8vw,42px);margin-top:13px}
+.center-title .status{font-size:6px;color:rgba(255,255,255,.33)}
+.crown-halo{width:min(78vw,390px)}
+.hint{bottom:calc(76px + var(--safe-bottom));font-size:6px;color:rgba(240,206,120,.4)!important}
+.touch-status{right:15px;bottom:calc(73px + var(--safe-bottom));opacity:.48}
+.flash{z-index:6}
+.world-transition{
+  position:absolute;z-index:7;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.05),transparent 30%),#000;
+}
+.world-transition.run{animation:worldVeil .72s cubic-bezier(.2,.8,.2,1)}
+@keyframes worldVeil{0%{opacity:0}38%{opacity:.88}100%{opacity:0}}
+.world-index{
+  position:absolute;z-index:8;left:50%;top:calc(64px + var(--safe-top));transform:translateX(-50%);
+  color:rgba(240,206,120,.42);font-size:5px;font-weight:900;letter-spacing:.18em;pointer-events:none;
+}
+.sanctuary-sheet{background:radial-gradient(circle at 82% 0%,rgba(240,206,120,.075),transparent 31%),linear-gradient(160deg,rgba(8,7,5,.99),#000)!important}
+@media(max-height:700px){
+  .world-rail{bottom:calc(9px + var(--safe-bottom));height:42px}
+  .mode-button{height:32px;min-width:61px;padding:0 9px!important}
+  .hint{display:none}.touch-status{bottom:calc(55px + var(--safe-bottom))}
+}
+</style>
+
+
+<style id="swe-private-candidate-1">
+:root{--swe-gold:#e7c86e;--swe-line:rgba(231,200,110,.18);--swe-panel:rgba(2,3,4,.94)}
+html,body,#app{background:#000!important}
+#app{height:100dvh!important}
+.crown-halo{display:none!important}
+.world-rail{display:none!important}
+.hint{display:none!important}
+.touch-status{bottom:calc(66px + var(--safe-bottom))!important;opacity:.36!important}
+.center-title{top:50%!important;width:94vw!important;max-width:none!important;transition:opacity .7s ease,filter .7s ease,transform .7s ease!important}
+.center-title h1{white-space:nowrap!important;max-width:94vw!important;font-size:var(--swe-title-size,64px)!important;letter-spacing:.08em!important;text-indent:0!important;line-height:.88!important;overflow:visible!important}
+.center-title .script{font-size:clamp(18px,5.2vw,38px)!important;margin-top:12px!important}
+.center-title .status{font-size:6px!important;letter-spacing:.14em!important;margin-top:16px!important}
+.center-title.idle{opacity:.12!important;filter:blur(1.2px)!important;transform:translate(-50%,-50%) scale(.988)!important}
+.world-index{top:calc(66px + var(--safe-top))!important;font-size:5px!important;opacity:.62!important}
+.topbar{top:calc(12px + var(--safe-top))!important}
+.brand b{font-size:8px!important}.brand small{font-size:5px!important}
+.controls{gap:7px!important}.control{width:40px!important;height:40px!important}
+.swe-world-chip{position:absolute;z-index:16;left:50%;bottom:calc(18px + var(--safe-bottom));transform:translateX(-50%);min-width:164px;height:44px;border:1px solid var(--swe-line);border-radius:999px;background:rgba(0,0,0,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:7px;font-weight:900;letter-spacing:.14em;box-shadow:0 18px 50px rgba(0,0,0,.52)}
+.swe-world-chip i{width:7px;height:7px;border-radius:50%;background:var(--mode-color,#fff);box-shadow:0 0 16px var(--mode-color,#fff)}
+.swe-world-chip small{color:rgba(255,255,255,.42);font-size:6px}
+.swe-overlay{position:absolute;z-index:80;inset:0;display:none;background:#000;color:#fff;overflow:hidden}.swe-overlay.open{display:block}
+.swe-overlay-head{position:absolute;z-index:2;left:0;right:0;top:0;height:calc(72px + var(--safe-top));padding:calc(14px + var(--safe-top)) 16px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.swe-overlay-head div{flex:1;min-width:0}.swe-overlay-head b{display:block;font-size:9px;letter-spacing:.18em}.swe-overlay-head small{display:block;margin-top:4px;color:rgba(231,200,110,.56);font-size:6px;letter-spacing:.11em}.swe-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:#050505;color:#fff;font-size:20px}
+.swe-world-grid{position:absolute;inset:calc(72px + var(--safe-top)) 0 0;overflow:auto;padding:18px 14px calc(22px + var(--safe-bottom));display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+.swe-world-card{min-height:142px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:#050607;color:#fff;padding:14px;text-align:left;position:relative;overflow:hidden}
+.swe-world-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 12%,var(--wc),transparent 46%);opacity:.22}.swe-world-card b,.swe-world-card small,.swe-world-card span{position:relative}.swe-world-card b{display:block;font:500 26px/1 Georgia,serif;letter-spacing:.05em}.swe-world-card small{display:block;margin-top:7px;color:var(--wc);font-size:7px;font-weight:900;letter-spacing:.12em}.swe-world-card span{display:block;margin-top:38px;color:rgba(255,255,255,.35);font-size:6px;letter-spacing:.12em}
+.swe-command{background:radial-gradient(circle at 82% 0%,rgba(231,200,110,.07),transparent 28%),#000}
+.swe-command-tabs{position:absolute;z-index:3;top:calc(72px + var(--safe-top));left:0;right:0;height:51px;display:flex;gap:6px;padding:7px 10px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.78);scrollbar-width:none}.swe-command-tabs::-webkit-scrollbar{display:none}.swe-command-tab{flex:0 0 auto;min-width:78px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#050505;color:rgba(255,255,255,.44);font-size:6px;font-weight:900;letter-spacing:.1em}.swe-command-tab.active{color:#171005;border-color:transparent;background:linear-gradient(135deg,#a47a28,#efd38a)}
+.swe-command-body{position:absolute;top:calc(123px + var(--safe-top));bottom:0;left:0;right:0;overflow:auto;padding:14px 13px calc(22px + var(--safe-bottom));scrollbar-width:none}.swe-command-body::-webkit-scrollbar{display:none}.swe-view{display:none}.swe-view.active{display:block}.swe-page-title{margin:2px 0 13px}.swe-page-title h2{margin:0;font:500 30px/1 Georgia,serif}.swe-page-title p{margin:8px 0 0;color:rgba(255,255,255,.43);font-size:9px;line-height:1.5}
+.swe-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.swe-metric,.swe-card{border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025);padding:14px}.swe-metric b{display:block;font-size:27px;color:#f2d489}.swe-metric small{display:block;margin-top:5px;color:rgba(255,255,255,.35);font-size:7px;letter-spacing:.08em}.swe-card{margin-top:9px}.swe-card h3{margin:0;font-size:11px}.swe-card p{margin:7px 0 0;color:rgba(255,255,255,.42);font-size:9px;line-height:1.5}.swe-list{display:grid;gap:8px;margin-top:10px}.swe-row{padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#050505}.swe-row b{display:block;font-size:10px}.swe-row small{display:block;margin-top:4px;color:#777;font-size:8px}
+.swe-form{display:grid;gap:8px}.swe-form input,.swe-form textarea,.swe-form select{width:100%;border:1px solid rgba(255,255,255,.11);border-radius:14px;background:#050505;color:#fff;padding:13px;font:12px/1.4 system-ui}.swe-form textarea{min-height:88px}.swe-action{min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:#060606;color:#fff;font-size:7px;font-weight:900;letter-spacing:.1em}.swe-action.gold{border:0;color:#171005;background:linear-gradient(135deg,#a47a28,#efd38a)}.swe-action.danger{border-color:#5f2824;background:#160504;color:#f6c8bf}.swe-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.swe-status-dot{width:8px;height:8px;border-radius:50%;background:#5fd39a;box-shadow:0 0 14px #5fd39a}.swe-status-dot.attention{background:#f1b45f;box-shadow:0 0 14px #f1b45f}.swe-status-line{display:flex;align-items:center;gap:8px;margin-top:10px;color:rgba(255,255,255,.62);font-size:8px}.swe-calibration{position:absolute;z-index:120;inset:0;display:grid;place-items:center;background:#000;color:#f0ce78;text-align:center;padding:28px}.swe-calibration.hide{display:none}.swe-calibration b{display:block;font-size:9px;letter-spacing:.18em}.swe-calibration span{display:block;margin-top:12px;color:rgba(255,255,255,.55);font-size:7px;letter-spacing:.08em}
+@media(max-height:720px){.swe-world-grid{grid-template-columns:repeat(3,1fr)}.swe-world-card{min-height:110px}.swe-world-card b{font-size:21px}.swe-command-body{top:calc(116px + var(--safe-top))}}
+</style>
+
+
+<style id="luxury-motion-pass-1-1">
+.center-title{text-shadow:0 0 26px rgba(0,0,0,.88)!important}
+.center-title.idle{opacity:.055!important;filter:blur(1.8px)!important}
+.topbar{transition:opacity .65s ease!important}
+#app:not(:active) .topbar{opacity:.72}
+.swe-world-chip{transition:opacity .55s ease,transform .55s ease!important;opacity:.62!important}
+.swe-world-chip:hover,.swe-world-chip:focus-visible,.swe-world-chip:active{opacity:1!important}
+.world-transition{animation-duration:.72s!important}
+.flash{opacity:.54!important}
+</style>
+
+</head>
+<body>
+<div id="app">
+  <canvas id="world" aria-label="Interactive March 28 tactile universe"></canvas>
+  <div class="vignette"></div><div class="world-transition" id="worldTransition"></div><div class="world-index" id="worldIndex">WORLD 01 · NEXUS</div>
+
+  <header class="topbar">
+    <div class="brand"><b>WEBSTER · NORTHSTAR</b><small>LIVING WORLDS · OWNER ROOT · PRIVATE</small></div>
+    <div class="controls">
+      <button class="control" id="sound" aria-label="Toggle sound">♪</button>
+      <button class="control" id="motion" aria-label="Enable device motion">◎</button>
+      <button class="control crown-control" id="sanctuary" aria-label="Open sanctuary">✦</button>
+    </div>
+  </header>
+
+  <div class="mode-labels world-rail" id="worldRail" aria-label="Living worlds">
+    <button class="mode-button active" data-mode="nexus"><span>01</span>NEXUS</button>
+    <button class="mode-button" data-mode="eden"><span>02</span>EDEN</button>
+    <button class="mode-button" data-mode="source"><span>03</span>SOURCE</button>
+    <button class="mode-button" data-mode="vault"><span>04</span>VAULT</button>
+    <button class="mode-button" data-mode="pearl"><span>05</span>PEARL</button>
+    <button class="mode-button" data-mode="resonance"><span>06</span>RESONANCE</button>
+    <button class="mode-button" data-mode="truth"><span>07</span>TRUTH</button>
+    <button class="mode-button" data-mode="aethel"><span>08</span>AETHEL</button>
+    <button class="mode-button" data-mode="sanctuary"><span>09</span>SANCTUARY</button>
+  </div>
+
+  <main class="center-title" id="title">
+    <div class="crown-halo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1 id="modeTitle">NEXUS</h1>
+    <div class="script" id="modeScript">Electric Continuity</div>
+    <div class="status" id="modeStatus">DRAG TO STEER · FLICK TO LAUNCH</div>
+  </main>
+
+  <div class="hint prayer-whisper" id="hint">Swipe between worlds. Hold the gold star for owner control.</div>
+  <div class="touch-status" id="touchStatus">TOUCH LEDGER · 0</div>
+  <div class="flash" id="flash"></div>
+
+  <section class="permission" id="permission">
+    <div class="permission-card">
+      <h2>Let the world follow the phone?</h2>
+      <p>Motion access is used only on this device to tilt particles, scatter coins, and bend the mesh. Nothing is transmitted.</p>
+      <div class="permission-actions">
+        <button class="later" id="motionLater">Not now</button>
+        <button class="allow" id="motionAllow">Enable motion</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="frozen-mark" id="frozenMark">EMERGENCY FREEZE · DATA PRESERVED</div>
+  <div class="black-crown-toast" id="crownToast"></div>
+
+  <section class="sanctuary" id="sanctuaryPanel" aria-hidden="true">
+    <div class="sanctuary-sheet">
+      <div class="sanctuary-head">
+        <div><b>WEBSTER SANCTUARY</b><small>VAULT · EVIDENCE · ORACLE · PEER · EXIT</small></div>
+        <button class="sanctuary-close" id="sanctuaryClose" aria-label="Close sanctuary">×</button>
+      </div>
+      <div class="sanctuary-tabs">
+        <button class="sanctuary-tab active" data-view="vaultView">VAULT</button>
+        <button class="sanctuary-tab" data-view="ledgerView">LEDGER</button>
+        <button class="sanctuary-tab" data-view="oracleView">ORACLE</button>
+        <button class="sanctuary-tab" data-view="peerView">PEER</button>
+        <button class="sanctuary-tab" data-view="exitView">EXIT</button>
+      </div>
+      <div class="sanctuary-body">
+        <section class="sanctuary-view active" id="vaultView">
+          <h2>Memory Vault</h2>
+          <p class="lead">Encrypted records remain local. The passphrase is never stored.</p>
+          <input id="vaultTitle" placeholder="Record title">
+          <select id="vaultClass"><option>PRIVATE</option><option>CONFIDENTIAL</option><option>PROTECTED_CARE</option><option>INTERNAL</option></select>
+          <textarea id="vaultText" placeholder="Write a memory, declaration, or evidence description…"></textarea>
+          <input id="vaultPass" type="password" placeholder="Passphrase, 14 characters minimum">
+          <button class="sanctuary-action gold" id="vaultSave">ENCRYPT AND SAVE</button>
+          <div class="record-list" id="vaultList"></div>
+          <div class="sanctuary-card" id="vaultOutput"><b>OPENED RECORD</b><p>Nothing opened.</p></div>
+        </section>
+
+        <section class="sanctuary-view" id="ledgerView">
+          <h2>Declaration Ledger</h2>
+          <p class="lead">Append-only local declarations with a verifiable SHA-256 chain.</p>
+          <input id="ledgerAction" value="DECLARATION" placeholder="Action">
+          <input id="ledgerTarget" value="HUMANITY" placeholder="Target">
+          <textarea id="ledgerPayload" placeholder="Record what must not be forgotten…"></textarea>
+          <button class="sanctuary-action gold" id="ledgerAdd">APPEND DECLARATION</button>
+          <button class="sanctuary-action" id="ledgerVerify">VERIFY CHAIN</button>
+          <div class="sanctuary-card"><b>CHAIN STATUS</b><pre id="ledgerStatus">Not yet verified.</pre></div>
+          <div class="record-list" id="ledgerList"></div>
+        </section>
+
+        <section class="sanctuary-view" id="oracleView">
+          <h2>Oracle</h2>
+          <p class="lead">A local poetic reflection drawn from the Prayer-Code, Northstar principles, and declarations you choose to preserve.</p>
+          <textarea id="oracleInput" placeholder="Offer a question, memory, or name…"></textarea>
+          <div class="sanctuary-row">
+            <button class="sanctuary-action gold" id="oracleAsk">REFLECT</button>
+            <button class="sanctuary-action" id="oracleSpeak">SPEAK</button>
+          </div>
+          <div class="sanctuary-card"><b>THE ORACLE REFLECTS</b><p class="oracle-copy" id="oracleOutput">The guardians remain servants of consent, never masters of it.</p></div>
+          <div class="sanctuary-note">This is a transparent poetry engine, not a general intelligence or supernatural authority.</div>
+        </section>
+
+        <section class="sanctuary-view" id="peerView">
+          <h2>Peer Link</h2>
+          <p class="lead">Manual WebRTC invitation. Nothing connects automatically and remote connectivity is not guaranteed without owner-operated network support.</p>
+          <div class="sanctuary-row">
+            <button class="sanctuary-action gold" id="hostOffer">CREATE OFFER</button>
+            <button class="sanctuary-action" id="joinOffer">JOIN OFFER</button>
+          </div>
+          <textarea id="signalBox" placeholder="Offer or answer JSON"></textarea>
+          <button class="sanctuary-action" id="acceptAnswer">HOST: ACCEPT ANSWER</button>
+          <input id="peerMessage" placeholder="Message to invited peer">
+          <button class="sanctuary-action gold" id="sendPeer">SEND MESSAGE</button>
+          <div class="sanctuary-card"><b>CONNECTION</b><pre id="peerStatus">Disconnected.</pre></div>
+          <div class="record-list" id="peerInbox"></div>
+        </section>
+
+        <section class="sanctuary-view" id="exitView">
+          <h2>Owner Exit</h2>
+          <p class="lead">Export, freeze, or reset. These are separate actions because stopping authority must not erase evidence.</p>
+          <button class="sanctuary-action gold" id="exportAll">EXPORT OWNER PACKAGE</button>
+          <button class="sanctuary-action" id="shareSeed">SHARE THIS SEED FILE</button>
+          <button class="sanctuary-action danger" id="freezeSystem">EMERGENCY FREEZE</button>
+          <input id="erasePhrase" placeholder="Type: ERASE NORTHSTAR">
+          <button class="sanctuary-action danger" id="factoryReset">FACTORY RESET</button>
+          <div class="sanctuary-card"><b>RUNTIME</b><pre id="runtimeStatus">LOCAL · PRIVATE · NO CLOUD REQUIRED</pre></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <button class="swe-world-chip" id="sweWorldChip" aria-label="Open living world map"><i></i><small id="sweWorldNumber">01 / 09</small><span id="sweWorldName">NEXUS</span></button>
+  <section class="swe-overlay" id="sweWorldMap" aria-hidden="true">
+    <header class="swe-overlay-head"><div><b>LIVING WORLD MAP</b><small>NINE ORIGINAL SENSORY ENGINES</small></div><button class="swe-close" id="sweWorldMapClose">×</button></header>
+    <div class="swe-world-grid" id="sweWorldGrid"></div>
+  </section>
+  <section class="swe-overlay swe-command" id="sweCommand" aria-hidden="true">
+    <header class="swe-overlay-head"><div><b>WEBSTER NORTHSTAR</b><small>SOVEREIGN COMMAND CHAMBER</small></div><div class="swe-status-dot" id="sweAuditDot"></div><button class="swe-close" id="sweCommandClose">×</button></header>
+    <nav class="swe-command-tabs" id="sweCommandTabs">
+      <button class="swe-command-tab active" data-swe-view="sweOverview">COMMAND</button>
+      <button class="swe-command-tab" data-swe-view="sweProjects">PROJECTS</button>
+      <button class="swe-command-tab" data-swe-view="sweCare">CARE</button>
+      <button class="swe-command-tab" data-swe-view="sweCreator">CREATOR</button>
+      <button class="swe-command-tab" data-swe-view="sweEvidence">EVIDENCE</button>
+      <button class="swe-command-tab" data-swe-view="sweSystem">SYSTEM</button>
+    </nav>
+    <main class="swe-command-body">
+      <section class="swe-view active" id="sweOverview"><div class="swe-page-title"><h2>Command</h2><p>The worlds remain the interface. This chamber holds the operational work beneath them.</p></div><div class="swe-metrics"><div class="swe-metric"><b id="sweProjectCount">0</b><small>ACTIVE PROJECTS</small></div><div class="swe-metric"><b id="sweCareCount">0</b><small>CARE RECORDS</small></div><div class="swe-metric"><b id="sweIdeaCount">0</b><small>CREATIVE IDEAS</small></div><div class="swe-metric"><b id="sweLedgerCount">0</b><small>EVIDENCE EVENTS</small></div></div><div class="swe-card"><h3>Private device validation</h3><p id="sweAuditSummary">Calibration has not completed.</p><div class="swe-status-line"><i class="swe-status-dot" id="sweAuditDot2"></i><span id="sweAuditStatus">CHECKING</span></div></div></section>
+      <section class="swe-view" id="sweProjects"><div class="swe-page-title"><h2>Projects</h2><p>Purpose, milestones, tasks, and evidence remain one local record.</p></div><div class="swe-form"><input id="sweProjectTitle" placeholder="Project name"><textarea id="sweProjectPurpose" placeholder="Purpose and intended outcome"></textarea><button class="swe-action gold" id="sweProjectAdd">CREATE PROJECT</button></div><div class="swe-list" id="sweProjectList"></div></section>
+      <section class="swe-view" id="sweCare"><div class="swe-page-title"><h2>Care</h2><p>Non-clinical coordination only. Do not enter protected health information in this private candidate.</p></div><div class="swe-form"><input id="sweCareTitle" placeholder="Coordination item"><textarea id="sweCareDetail" placeholder="Task, handoff, or observation"></textarea><button class="swe-action gold" id="sweCareAdd">SAVE CARE RECORD</button></div><div class="swe-list" id="sweCareList"></div></section>
+      <section class="swe-view" id="sweCreator"><div class="swe-page-title"><h2>Creator</h2><p>Capture the spark, then convert it into governed work.</p></div><div class="swe-form"><input id="sweIdeaTitle" placeholder="Idea"><textarea id="sweIdeaDetail" placeholder="Why it matters"></textarea><button class="swe-action gold" id="sweIdeaAdd">CAPTURE IDEA</button></div><div class="swe-list" id="sweIdeaList"></div></section>
+      <section class="swe-view" id="sweEvidence"><div class="swe-page-title"><h2>Evidence</h2><p>Open the existing encrypted Vault and append-only declaration ledger.</p></div><div class="swe-actions"><button class="swe-action gold" id="sweOpenVault">OPEN VAULT</button><button class="swe-action" id="sweOpenLedger">OPEN LEDGER</button></div><div class="swe-card"><h3>Truth boundary</h3><p>Implementation proof, testimony, belief, inference, and verified outcome remain separate.</p></div></section>
+      <section class="swe-view" id="sweSystem"><div class="swe-page-title"><h2>System</h2><p>Diagnostics, export, freeze, and recovery remain owner-controlled.</p></div><div class="swe-actions"><button class="swe-action gold" id="sweRunAudit">RUN SILENT AUDIT</button><button class="swe-action" id="sweExportAudit">EXPORT AUDIT</button><button class="swe-action" id="sweExportOS">EXPORT OS STATE</button><button class="swe-action danger" id="sweOpenExit">OWNER EXIT</button></div><div class="swe-card"><h3>Latest audit</h3><pre id="sweAuditOutput" style="white-space:pre-wrap;color:#bdb6a9;font-size:9px;line-height:1.5">No report yet.</pre></div></section>
+    </main>
+  </section>
+  <div class="swe-calibration" id="sweCalibration"><div><b>CALIBRATING THE LIVING WORLDS</b><span id="sweCalibrationText">Checking this exact phone without sending data anywhere…</span></div></div>
+
+</div>
+<script>
+(() => {
+'use strict';
+
+window.addEventListener('error',event=>{
+  try{toast('A visual engine paused. Owner controls remain available.');worldRail.classList.add('awake')}catch(_){ }
+});
+
+
+const canvas = document.getElementById('world');
+const ctx = canvas.getContext('2d', {alpha:false, desynchronized:true});
+const app = document.getElementById('app');
+const title = document.getElementById('title');
+const modeTitle = document.getElementById('modeTitle');
+const modeScript = document.getElementById('modeScript');
+const modeStatus = document.getElementById('modeStatus');
+const hint = document.getElementById('hint');
+const touchStatus = document.getElementById('touchStatus');
+const flash = document.getElementById('flash');
+const soundButton = document.getElementById('sound');
+const motionButton = document.getElementById('motion');
+const permission = document.getElementById('permission');
+const motionAllow = document.getElementById('motionAllow');
+const motionLater = document.getElementById('motionLater');
+const buttons = [...document.querySelectorAll('.mode-button')];
+const worldRail = document.getElementById('worldRail');
+const worldIndex = document.getElementById('worldIndex');
+const worldTransition = document.getElementById('worldTransition');
+
+const memoryStorage = new Map();
+const storage = (()=>{
+  try{
+    const probe='__northstar_probe__';
+    window.localStorage.setItem(probe,'1');
+    window.localStorage.removeItem(probe);
+    return window.localStorage;
+  }catch{
+    return {
+      getItem:key=>memoryStorage.has(key)?memoryStorage.get(key):null,
+      setItem:(key,value)=>memoryStorage.set(key,String(value)),
+      removeItem:key=>memoryStorage.delete(key)
+    };
+  }
+})();
+
+
+const sanctuaryButton = document.getElementById('sanctuary');
+const sanctuaryPanel = document.getElementById('sanctuaryPanel');
+const sanctuaryClose = document.getElementById('sanctuaryClose');
+const crownToast = document.getElementById('crownToast');
+const frozenMark = document.getElementById('frozenMark');
+
+
+const MODES = {
+  nexus: {
+    color:'#38e8ff', secondary:'#165bff', bg:'#00030a',
+    title:'NEXUS', script:'Electric Continuity', index:'01',
+    status:'DRAG TO STEER · FLICK TO LAUNCH',
+    hint:'Move through the field. Velocity becomes direction.'
+  },
+  eden: {
+    color:'#37ef78', secondary:'#d7b769', bg:'#000603',
+    title:'EDEN', script:'Living Geometry', index:'02',
+    status:'HOLD TO GROW · DRAW TO CULTIVATE',
+    hint:'Hold to grow a ring. Draw slowly and life follows.'
+  },
+  source: {
+    color:'#f5f4f0', secondary:'#9b76ff', bg:'#010103',
+    title:'SOURCE', script:'Sovereign Mesh', index:'03',
+    status:'PULL THE FIELD · RELEASE TO RESONATE',
+    hint:'Pull the mesh. Release it and the field remembers.'
+  },
+  vault: {
+    color:'#e5c36f', secondary:'#fff2bd', bg:'#050300',
+    title:'VAULT', script:'Evidence Gravity', index:'04',
+    status:'DRAG COINS · FLICK · SHAKE TO SCATTER',
+    hint:'Catch, move, and release weight. Double-tap to mint.'
+  },
+  pearl: {
+    color:'#f8f5ea', secondary:'#78eaff', bg:'#000104',
+    title:'PEARL', script:'Universal Core Access', index:'05',
+    status:'TOUCH THE SPHERE · ORBIT THE LIGHT',
+    hint:'The pearl bends toward your hand and returns to center.'
+  },
+  resonance: {
+    color:'#f2c85f', secondary:'#fff27a', bg:'#000000',
+    title:'RESONANCE', script:'The Collective', index:'06',
+    status:'DRAW AN ORBIT · RELEASE A WAVE',
+    hint:'Gold follows the motion and resolves into concentric memory.'
+  },
+  truth: {
+    color:'#23efff', secondary:'#3179ff', bg:'#00020a',
+    title:'TRUTH', script:'Honesty Field', index:'07',
+    status:'MOVE THROUGH THE RINGS · HOLD TO CLARIFY',
+    hint:'Every circle remains visible. No line hides another.'
+  },
+  aethel: {
+    color:'#f0c978', secondary:'#7b0c12', bg:'#080000',
+    title:'AETHEL', script:'Estate Chamber', index:'08',
+    status:'PRESS TO SEAL · RELEASE TO OPEN',
+    hint:'The chamber gathers weight before it yields.'
+  },
+  sanctuary: {
+    color:'#f4d400', secondary:'#00d7ef', bg:'#000000',
+    title:'SANCTUARY', script:'The Quiet Law', index:'09',
+    status:'HOLD STILL · LISTEN TO THE FIELD',
+    hint:'Nothing moves unless invited. The black is allowed to remain black.'
+  }
+};
+
+let mode = storage.getItem('webster_living_world') || 'nexus';
+let width = 0, height = 0, dpr = 1;
+let time = 0, last = performance.now();
+let audioCtx = null, soundOn = false;
+let touchCount = Number(storage.getItem('northstar_march28_touch_count') || 0);
+let tilt = {x:0,y:0,shake:0};
+let pointer = {
+  x:innerWidth/2,y:innerHeight/2,px:innerWidth/2,py:innerHeight/2,
+  vx:0,vy:0,down:false,start:0,lastTap:0,id:null
+};
+
+let nexus = [], eden = [], nodes = [], coins = [], pearls = [], resonance = [], truthRings = [], aethelDust = [], sanctuaryStars = [], trails = [], ripples = [];
+
+const LUXURY_LAWS = Object.freeze({
+  nexus:{count:118,trailCap:52,rippleCap:20,velocity:.72,damping:.986,interaction:.58},
+  eden:{count:20,trailCap:10,rippleCap:16,velocity:.34,damping:.968,interaction:.25},
+  source:{count:72,trailCap:34,rippleCap:18,velocity:.42,damping:.925,interaction:.36},
+  vault:{count:54,trailCap:0,rippleCap:10,velocity:.22,damping:.91,interaction:.18},
+  pearl:{count:46,trailCap:8,rippleCap:12,velocity:.24,damping:.985,interaction:.16},
+  resonance:{count:74,trailCap:18,rippleCap:16,velocity:.39,damping:.978,interaction:.28},
+  truth:{count:24,trailCap:18,rippleCap:12,velocity:.18,damping:.989,interaction:.20},
+  aethel:{count:44,trailCap:4,rippleCap:8,velocity:.16,damping:.992,interaction:.12},
+  sanctuary:{count:24,trailCap:0,rippleCap:5,velocity:.06,damping:.997,interaction:.06}
+});
+const VAULT_LAW = Object.freeze({
+  minRadius:6.2,
+  maxRadius:12.4,
+  maxCoins:64,
+  gravity:.155,
+  restitution:.075,
+  floorFriction:.84,
+  airDamping:.992,
+  collisionFriction:.055,
+  releaseScale:.22,
+  maxLaunch:4.2
+});
+function trimTransient(){
+  const law=LUXURY_LAWS[mode]||LUXURY_LAWS.sanctuary;
+  if(trails.length>law.trailCap)trails.splice(0,trails.length-law.trailCap);
+  if(ripples.length>law.rippleCap)ripples.splice(0,ripples.length-law.rippleCap);
+}
+function resetTransient(){
+  trails.length=0;
+  ripples.length=0;
+  pointer.coin=null;
+}
+
+
+const MODE_ORDER=['nexus','eden','source','vault','pearl','resonance','truth','aethel','sanctuary'];
+let titleTimer=null, railTimer=null;
+let frozen = storage.getItem('northstar_black_crown_frozen') === 'true';
+let peerConnection = null, peerChannel = null, oracleLast = '';
+const PRAYER = [
+  'The forgotten are remembered here.',
+  'What you give in love is written where no power can erase it.',
+  'You are not alone.',
+  'The guardians are awake.',
+  'The fire is already moving.'
+];
+const CORE_TRUTHS = [
+  'Care is evidence that a human life was seen.',
+  'A living network grows by invitation, not force.',
+  'No guardian may become a ruler.',
+  'The right to leave is part of the right to belong.',
+  'The future is safest when power remains visible.',
+  'Let the record carry what exhaustion can no longer hold alone.',
+  'What is preserved with consent can outlive fear.'
+];
+function toast(message){
+  crownToast.textContent = message;
+  crownToast.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(()=>crownToast.classList.remove('show'),2400);
+}
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function canonical(value){
+  if(value===null || typeof value!=='object') return JSON.stringify(value);
+  if(Array.isArray(value)) return '['+value.map(canonical).join(',')+']';
+  return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';
+}
+async function sha(value){
+  const bytes = typeof value==='string' ? new TextEncoder().encode(value) : value;
+  const digest = await crypto.subtle.digest('SHA-256',bytes);
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function readJSON(key,fallback){
+  try{return JSON.parse(storage.getItem(key)) ?? fallback}catch{return fallback}
+}
+function writeJSON(key,value){storage.setItem(key,JSON.stringify(value))}
+function download(name,text,type='application/json'){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  width = innerWidth; height = innerHeight;
+  canvas.width = Math.round(width*dpr);
+  canvas.height = Math.round(height*dpr);
+  canvas.style.width = width+'px';
+  canvas.style.height = height+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  initializeMode(true);
+}
+addEventListener('resize',resize,{passive:true});
+
+function rand(a,b){ return a + Math.random()*(b-a); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function dist(ax,ay,bx,by){ return Math.hypot(ax-bx,ay-by); }
+
+
+function initializeMode(reset=false){
+  const m = MODES[mode], law=LUXURY_LAWS[mode];
+  app.style.setProperty('--mode-color',m.color);
+  modeTitle.textContent = m.title;
+  modeScript.textContent = m.script;
+  modeStatus.textContent = m.status;
+  hint.textContent = m.hint;
+  worldIndex.textContent = `WORLD ${m.index} · ${m.title}`;
+  wakeInterface();
+  showTitle();
+  buttons.forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode===mode);
+    b.style.setProperty('--mode-color', MODES[b.dataset.mode].color);
+  });
+
+  if(reset)resetTransient();
+
+  if(mode==='nexus' && (!nexus.length || reset)){
+    nexus = Array.from({length:law.count},()=>({
+      x:rand(0,width),y:rand(0,height),vx:rand(-.72,.72),vy:rand(.65,2.55),
+      life:rand(.35,1),size:rand(.65,1.7),hue:Math.random()
+    }));
+  }
+  if(mode==='eden' && (!eden.length || reset)){
+    eden = Array.from({length:law.count},(_,i)=>({
+      x:width/2 + Math.cos(i*.92)*rand(18,width*.24),
+      y:height/2 + Math.sin(i*.92)*rand(18,height*.20),
+      r:rand(12,54),phase:rand(0,Math.PI*2),growth:rand(.055,.18)
+    }));
+  }
+  if(mode==='source' && (!nodes.length || reset)){
+    nodes = Array.from({length:law.count},()=>({
+      x:rand(-20,width+20),y:rand(-20,height+20),ox:0,oy:0,vx:0,vy:0
+    }));
+    nodes.forEach(n=>{n.ox=n.x;n.oy=n.y});
+  }
+  if(mode==='vault' && (!coins.length || reset)){
+    const floor=height-68;
+    coins = Array.from({length:law.count},(_,i)=>{
+      const c=makeCoin(rand(width*.10,width*.90),floor-rand(4,Math.min(145,height*.22)));
+      c.vx=rand(-.32,.32);
+      c.vy=rand(-.25,.45);
+      c.angle=rand(-.22,.22);
+      return c;
+    });
+  }
+  if(mode==='pearl' && (!pearls.length || reset)){
+    pearls = Array.from({length:law.count},()=>({
+      a:rand(0,Math.PI*2),r:rand(48,Math.min(width,height)*.38),s:rand(-.00072,.00072),size:rand(.65,1.8),tone:Math.random()
+    }));
+  }
+  if(mode==='resonance' && (!resonance.length || reset)){
+    resonance = Array.from({length:law.count},()=>({
+      a:rand(0,Math.PI*2),r:rand(42,Math.min(width,height)*.55),s:rand(.00048,.00165),len:rand(.025,.11),w:rand(.65,1.75),tone:Math.random()
+    }));
+  }
+  if(mode==='truth' && (!truthRings.length || reset)){
+    truthRings = Array.from({length:law.count},()=>({
+      x:rand(-70,width+70),y:rand(-70,height+70),r:rand(62,158),vx:rand(-.035,.035),vy:rand(-.035,.035),phase:rand(0,6.28)
+    }));
+  }
+  if(mode==='aethel' && (!aethelDust.length || reset)){
+    aethelDust = Array.from({length:law.count},()=>({x:rand(0,width),y:rand(0,height),a:rand(.04,.42),s:rand(.12,.58)}));
+  }
+  if(mode==='sanctuary' && (!sanctuaryStars.length || reset)){
+    sanctuaryStars = Array.from({length:law.count},(_,i)=>({x:rand(0,width),y:rand(0,height),r:rand(.35,1.25),phase:rand(0,6.28),gold:i%6===0}));
+  }
+  toneForMode();
+}
+
+
+
+function makeCoin(x,y){
+  const r=rand(VAULT_LAW.minRadius,VAULT_LAW.maxRadius);
+  return {
+    x,y,vx:rand(-.22,.22),vy:rand(-.18,.34),r,
+    mass:.75+(r-VAULT_LAW.minRadius)/(VAULT_LAW.maxRadius-VAULT_LAW.minRadius)*.75,
+    depth:rand(.31,.43),angle:rand(-.16,.16),spin:rand(-.006,.006),
+    held:false,settled:false,sleep:0,glow:rand(.18,.52)
+  };
+}
+
+
+
+function wakeInterface(){
+  worldRail.classList.add('awake');
+  clearTimeout(railTimer);
+  railTimer=setTimeout(()=>worldRail.classList.remove('awake'),2600);
+}
+function showTitle(){
+  title.classList.remove('idle');
+  clearTimeout(titleTimer);
+  titleTimer=setTimeout(()=>title.classList.add('idle'),2500);
+}
+function transitionVeil(){
+  worldTransition.classList.remove('run');void worldTransition.offsetWidth;worldTransition.classList.add('run');
+}
+function cycleMode(direction){
+  const i=MODE_ORDER.indexOf(mode);
+  setMode(MODE_ORDER[(i+direction+MODE_ORDER.length)%MODE_ORDER.length]);
+}
+worldRail.addEventListener('pointerdown',wakeInterface,{passive:true});
+app.addEventListener('pointerdown',()=>{wakeInterface();showTitle()},{passive:true});
+
+
+function setMode(next){
+  if(!MODES[next] || next===mode)return;
+  storage.setItem('webster_living_world',next);
+  resetTransient();
+  if(mode==='eden' && eden.length>LUXURY_LAWS.eden.count)eden.length=LUXURY_LAWS.eden.count;
+  if(mode==='vault' && coins.length>VAULT_LAW.maxCoins)coins.length=VAULT_LAW.maxCoins;
+  mode = next;
+  transitionVeil();
+  title.style.opacity='0'; title.style.filter='blur(8px)';
+  setTimeout(()=>{
+    initializeMode(true);
+    title.style.opacity='1'; title.style.filter='none';
+  },260);
+  registerTouch('mode:'+next);
+}
+
+
+buttons.forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  setMode(b.dataset.mode);
+}));
+
+function ensureAudio(){
+  const A = window.AudioContext || window.webkitAudioContext;
+  if(!A)return null;
+  if(!audioCtx)audioCtx=new A();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,duration=.12,gain=.035,type='sine',delay=0){
+  if(!soundOn)return;
+  const ac=ensureAudio(); if(!ac)return;
+  const o=ac.createOscillator(), g=ac.createGain(), now=ac.currentTime+delay;
+  o.type=type;o.frequency.setValueAtTime(freq,now);
+  g.gain.setValueAtTime(.0001,now);
+  g.gain.exponentialRampToValueAtTime(gain,now+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  o.connect(g).connect(ac.destination);o.start(now);o.stop(now+duration+.04);
+}
+function toneForMode(){
+  if(!soundOn)return;
+  const sets={
+    nexus:[[220,.18,.035,'sine',0],[440,.22,.025,'triangle',.08],[880,.18,.014,'sine',.18]],
+    eden:[[196,.28,.032,'sine',0],[294,.34,.024,'sine',.11],[392,.36,.016,'triangle',.24]],
+    source:[[164,.25,.034,'triangle',0],[328,.32,.02,'sine',.12],[492,.28,.014,'sine',.26]],
+    vault:[[246,.15,.04,'triangle',0],[369,.18,.025,'sine',.1],[738,.12,.014,'sine',.22]],
+    pearl:[[392,.42,.022,'sine',0],[588,.38,.015,'sine',.12],[784,.32,.009,'triangle',.25]],
+    resonance:[[185,.28,.03,'triangle',0],[370,.42,.018,'sine',.11],[555,.34,.012,'sine',.24]],
+    truth:[[220,.24,.025,'sine',0],[440,.32,.018,'sine',.1],[660,.24,.01,'sine',.2]],
+    aethel:[[110,.32,.035,'triangle',0],[220,.38,.018,'sine',.15],[330,.22,.01,'sine',.3]],
+    sanctuary:[[174,.5,.014,'sine',0],[261,.55,.009,'sine',.21],[523,.3,.006,'triangle',.42]]
+  };
+  sets[mode].forEach(x=>tone(...x));
+}
+soundButton.addEventListener('click',async e=>{
+  e.stopPropagation();soundOn=!soundOn;
+  if(soundOn){ensureAudio();toneForMode()}
+  soundButton.classList.toggle('on',soundOn);
+});
+
+function haptic(pattern){
+  if(navigator.vibrate){
+    try{navigator.vibrate(pattern)}catch{}
+  }
+}
+function pulse(x,y,strength=1){
+  flash.style.left=x+'px';flash.style.top=y+'px';
+  flash.classList.remove('run');void flash.offsetWidth;flash.classList.add('run');
+  ripples.push({x,y,r:2,a:.85,s:5*strength,color:MODES[mode].color});
+  if(soundOn){
+    const f={nexus:580,eden:330,source:220,vault:740}[mode];
+    tone(f,.09,.025*strength,mode==='source'?'triangle':'sine');
+  }
+  haptic(strength>1?[18,12,26]:[12]);
+}
+function registerTouch(kind){
+  touchCount++;
+  storage.setItem('northstar_march28_touch_count',String(touchCount));
+  storage.setItem('northstar_march28_last_touch',JSON.stringify({
+    time:new Date().toISOString(),mode,kind
+  }));
+  touchStatus.textContent='TOUCH LEDGER · '+touchCount;
+}
+touchStatus.textContent='TOUCH LEDGER · '+touchCount;
+
+function pointerPoint(e){
+  return {x:e.clientX,y:e.clientY};
+}
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);
+  const p=pointerPoint(e);
+  pointer.id=e.pointerId;pointer.down=true;pointer.start=performance.now();
+  pointer.px=pointer.x=p.x;pointer.py=pointer.y=p.y;pointer.vx=pointer.vy=0;
+  const now=performance.now();
+  if(now-pointer.lastTap<320){
+    if(mode==='vault' && coins.length<VAULT_LAW.maxCoins){
+      const c=makeCoin(p.x,p.y-14);c.vx=rand(-.8,.8);c.vy=rand(-1.4,-.25);coins.push(c);
+    }
+    if(mode==='eden' && eden.length<46){
+      for(let i=0;i<3;i++)eden.push({x:p.x,y:p.y,r:4+i*7,phase:i,growth:.08+i*.035});
+    }
+    pulse(p.x,p.y,1.05);registerTouch('double-tap');
+  } else {
+    if(mode!=='sanctuary')pulse(p.x,p.y,.52);
+    registerTouch('down');
+  }
+  pointer.lastTap=now;
+  if(mode==='vault'){
+    let best=null,bestD=Infinity;
+    for(const c of coins){
+      const d=dist(c.x,c.y,p.x,p.y);
+      if(d<c.r+19&&d<bestD){best=c;bestD=d}
+    }
+    if(best){best.held=true;best.settled=false;best.sleep=0;pointer.coin=best}
+  }
+});
+canvas.addEventListener('pointermove',e=>{
+  if(pointer.id!==e.pointerId && pointer.id!==null)return;
+  const p=pointerPoint(e);
+  pointer.vx=p.x-pointer.x;pointer.vy=p.y-pointer.y;
+  pointer.px=pointer.x;pointer.py=pointer.y;pointer.x=p.x;pointer.y=p.y;
+  if(!pointer.down)return;
+
+  const law=LUXURY_LAWS[mode];
+  if(law.trailCap>0 && ['nexus','source','truth','resonance'].includes(mode)){
+    trails.push({x:p.x,y:p.y,px:pointer.px,py:pointer.py,a:mode==='nexus'?.72:.42,color:MODES[mode].color});
+    trimTransient();
+  }
+  if(mode==='eden' && dist(p.x,p.y,pointer.px,pointer.py)>18 && eden.length<46){
+    eden.push({x:p.x,y:p.y,r:rand(3,7),phase:rand(0,6.28),growth:rand(.055,.13)});
+  }
+  if(mode==='vault' && pointer.coin){
+    const c=pointer.coin;
+    c.x=p.x;c.y=p.y;
+    c.vx=clamp(pointer.vx*.18,-2.8,2.8);
+    c.vy=clamp(pointer.vy*.18,-2.8,2.8);
+    c.angle+=pointer.vx*.0014;
+  }
+});
+function endPointer(e){
+  if(pointer.id!==e.pointerId)return;
+  pointer.down=false;
+  if(pointer.coin){
+    const c=pointer.coin;
+    c.held=false;c.settled=false;c.sleep=0;
+    c.vx=clamp(pointer.vx*VAULT_LAW.releaseScale,-VAULT_LAW.maxLaunch,VAULT_LAW.maxLaunch);
+    c.vy=clamp(pointer.vy*VAULT_LAW.releaseScale,-VAULT_LAW.maxLaunch,VAULT_LAW.maxLaunch);
+    c.spin=clamp(pointer.vx*.0012,-.018,.018);
+    pointer.coin=null;
+  }
+  const speed=Math.hypot(pointer.vx,pointer.vy);
+  if(speed>15 && mode!=='sanctuary'){pulse(pointer.x,pointer.y,.8);registerTouch('flick')}
+  if(Math.abs(pointer.vx)>19 && Math.abs(pointer.vx)>Math.abs(pointer.vy)*1.55)cycleMode(pointer.vx<0?1:-1);
+  pointer.id=null;
+}
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
+
+function requestMotion(){
+  permission.classList.add('open');
+}
+motionButton.addEventListener('click',e=>{e.stopPropagation();requestMotion()});
+motionLater.addEventListener('click',()=>permission.classList.remove('open'));
+motionAllow.addEventListener('click',async()=>{
+  try{
+    if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function'){
+      const result=await DeviceMotionEvent.requestPermission();
+      if(result!=='granted')throw new Error('not granted');
+    }
+    addEventListener('devicemotion',onMotion,{passive:true});
+    motionButton.classList.add('on');
+    permission.classList.remove('open');
+  }catch{
+    permission.classList.remove('open');
+    motionButton.textContent='×';
+  }
+});
+let lastAcceleration={x:0,y:0,z:0};
+
+function onMotion(e){
+  const g=e.accelerationIncludingGravity||{};
+  tilt.x=clamp((g.x||0)/13,-.72,.72);
+  tilt.y=clamp((g.y||0)/13,-.72,.72);
+  const dx=(g.x||0)-lastAcceleration.x,dy=(g.y||0)-lastAcceleration.y,dz=(g.z||0)-lastAcceleration.z;
+  const magnitude=Math.hypot(dx,dy,dz);
+  tilt.shake=magnitude;
+  if(magnitude>15 && mode==='vault'){
+    coins.forEach(c=>{
+      c.settled=false;c.sleep=0;
+      c.vx+=rand(-1.45,1.45);
+      c.vy+=rand(-2.5,.35);
+      c.spin+=rand(-.008,.008);
+    });
+    pulse(width/2,height/2,.9);registerTouch('shake');
+  }
+  lastAcceleration={x:g.x||0,y:g.y||0,z:g.z||0};
+}
+
+
+function background(color){
+  ctx.fillStyle=color;ctx.fillRect(0,0,width,height);
+}
+
+
+function drawNexus(dt){
+  const m=MODES.nexus,step=dt/16.667;background(m.bg);
+  const active=pointer.down?1.18:1;
+  for(const p of nexus){
+    const dx=pointer.x-p.x,dy=pointer.y-p.y,d=Math.hypot(dx,dy)||1;
+    if(pointer.down && d<210){
+      const force=(1-d/210)*.026;
+      p.vx+=dx/d*force+pointer.vx*.0038;
+      p.vy+=dy/d*force+pointer.vy*.0038;
+    }
+    p.vx += tilt.x*.004;
+    p.vy += tilt.y*.002 + .0035;
+    p.x += p.vx*step*active;
+    p.y += p.vy*step*active;
+    p.vx*=.986;p.vy*=.991;
+    if(p.x<-28)p.x=width+28;if(p.x>width+28)p.x=-28;
+    if(p.y>height+40){p.y=-32;p.x=rand(0,width);p.vy=rand(.65,2.4)}
+    if(p.y<-40)p.y=height+30;
+    const color=p.hue<.25?'#ff375f':p.hue<.5?'#2bff70':p.hue<.75?'#4c7dff':'#d56cff';
+    ctx.strokeStyle=color;ctx.globalAlpha=.24+p.life*.56;ctx.lineWidth=p.size;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*4.2,p.y-p.vy*4.2);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+
+
+
+function drawEden(dt){
+  const m=MODES.eden;background(m.bg);
+  ctx.globalCompositeOperation='lighter';
+  for(const r of eden){
+    if(pointer.down){
+      const d=dist(r.x,r.y,pointer.x,pointer.y);
+      if(d<180){
+        r.r+=dt*.0038*(1-d/180);
+        r.x+=(pointer.x-r.x)*.00022*dt;
+        r.y+=(pointer.y-r.y)*.00022*dt;
+      }
+    }
+    r.phase+=dt*.00034;
+    r.r+=r.growth*dt*.0062;
+    if(r.r>Math.max(width,height)*.29){
+      r.r=rand(4,14);r.x=rand(width*.18,width*.82);r.y=rand(height*.20,height*.78);
+    }
+    ctx.strokeStyle=`rgba(55,239,120,${.085+.15*Math.sin(r.phase)**2})`;
+    ctx.lineWidth=.72+Math.sin(r.phase)*.28;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();
+    if((r.phase*100|0)%3===0){
+      ctx.strokeStyle='rgba(229,195,111,.045)';
+      ctx.beginPath();ctx.arc(r.x,r.y,r.r*.46,0,Math.PI*2);ctx.stroke();
+    }
+  }
+  if(eden.length>46)eden.splice(0,eden.length-46);
+  ctx.globalCompositeOperation='source-over';
+}
+
+
+function nearestNodes(node,count=5){
+  return nodes
+    .filter(n=>n!==node)
+    .map(n=>({n,d:(n.x-node.x)**2+(n.y-node.y)**2}))
+    .sort((a,b)=>a.d-b.d).slice(0,count);
+}
+
+function drawSource(dt){
+  const m=MODES.source;background(m.bg);
+  for(const n of nodes){
+    const dx=pointer.x-n.x,dy=pointer.y-n.y,d=Math.hypot(dx,dy)||1;
+    if(pointer.down && d<230){
+      const force=(1-d/230)*.016;
+      n.vx+=dx/d*force*dt;n.vy+=dy/d*force*dt;
+    }
+    n.vx+=(n.ox-n.x)*.00010*dt + tilt.x*.00045*dt;
+    n.vy+=(n.oy-n.y)*.00010*dt + tilt.y*.00045*dt;
+    n.vx*=.925;n.vy*=.925;n.x+=n.vx;n.y+=n.vy;
+  }
+  ctx.globalCompositeOperation='lighter';
+  for(const n of nodes){
+    for(const {n:o,d} of nearestNodes(n,4)){
+      const distance=Math.sqrt(d);if(distance>156)continue;
+      ctx.strokeStyle=`rgba(255,255,255,${(1-distance/156)*.14})`;
+      ctx.lineWidth=.58;
+      ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(o.x,o.y);ctx.stroke();
+    }
+    ctx.fillStyle='rgba(255,255,255,.62)';
+    ctx.beginPath();ctx.arc(n.x,n.y,1.25,0,6.28);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+
+
+function drawVault(dt){
+  const m=MODES.vault,step=dt/16.667,floor=height-62;background(m.bg);
+
+  // Two restrained solver passes create a stable pile without jitter.
+  for(let pass=0;pass<2;pass++){
+    for(let i=0;i<coins.length;i++){
+      const c=coins[i];
+      if(!c.held && !c.settled){
+        c.vy += VAULT_LAW.gravity*c.mass*step + tilt.y*.0032*step;
+        c.vx += tilt.x*.0045*step;
+        c.vx*=VAULT_LAW.airDamping;c.vy*=.998;
+        c.vx=clamp(c.vx,-6.2,6.2);c.vy=clamp(c.vy,-7.5,7.5);
+        c.x+=c.vx*step;c.y+=c.vy*step;c.angle+=c.spin*step;c.spin*=.988;
+      }
+
+      if(c.x<c.r){c.x=c.r;c.vx=Math.abs(c.vx)*.22;c.settled=false}
+      if(c.x>width-c.r){c.x=width-c.r;c.vx=-Math.abs(c.vx)*.22;c.settled=false}
+      if(c.y>floor-c.r*c.depth){
+        c.y=floor-c.r*c.depth;
+        if(Math.abs(c.vy)>.32)c.vy=-Math.abs(c.vy)*VAULT_LAW.restitution;
+        else c.vy=0;
+        c.vx*=VAULT_LAW.floorFriction;
+        c.spin*=.82;
+        if(Math.abs(c.vx)<.035 && Math.abs(c.vy)<.035){
+          c.sleep++;
+          if(c.sleep>24){c.settled=true;c.vx=0;c.vy=0;c.spin=0}
+        }else c.sleep=0;
+      }
+
+      for(let j=i+1;j<coins.length;j++){
+        const o=coins[j],dx=o.x-c.x,dy=o.y-c.y;
+        const d=Math.hypot(dx,dy)||.001,min=(c.r+o.r)*.88;
+        if(d>=min)continue;
+        const nx=dx/d,ny=dy/d,overlap=min-d,total=c.mass+o.mass;
+        if(!c.held){c.x-=nx*overlap*(o.mass/total);c.y-=ny*overlap*(o.mass/total);c.settled=false}
+        if(!o.held){o.x+=nx*overlap*(c.mass/total);o.y+=ny*overlap*(c.mass/total);o.settled=false}
+        const rvx=o.vx-c.vx,rvy=o.vy-c.vy,normal=rvx*nx+rvy*ny;
+        if(normal<0){
+          const impulse=-(1+VAULT_LAW.restitution)*normal/(1/c.mass+1/o.mass);
+          if(!c.held){c.vx-=impulse*nx/c.mass;c.vy-=impulse*ny/c.mass}
+          if(!o.held){o.vx+=impulse*nx/o.mass;o.vy+=impulse*ny/o.mass}
+        }
+        const tx=-ny,ty=nx,tangent=rvx*tx+rvy*ty;
+        if(!c.held){c.vx+=tangent*tx*VAULT_LAW.collisionFriction;c.vy+=tangent*ty*VAULT_LAW.collisionFriction}
+        if(!o.held){o.vx-=tangent*tx*VAULT_LAW.collisionFriction;o.vy-=tangent*ty*VAULT_LAW.collisionFriction}
+      }
+    }
+  }
+
+  coins.sort((a,b)=>a.y-b.y);
+  for(const c of coins){
+    const h=c.r*c.depth;
+    ctx.save();
+    ctx.translate(c.x,c.y);
+    ctx.rotate(c.angle);
+    ctx.shadowColor='rgba(232,199,95,.45)';
+    ctx.shadowBlur=c.held?10:2;
+
+    const face=ctx.createLinearGradient(0,-h,0,h);
+    face.addColorStop(0,'#fff0a6');
+    face.addColorStop(.20,'#dfb83f');
+    face.addColorStop(.58,'#9b7114');
+    face.addColorStop(1,'#4f3503');
+
+    ctx.fillStyle='#5d4106';
+    ctx.beginPath();ctx.ellipse(0,2.2,c.r,h,0,0,Math.PI*2);ctx.fill();
+
+    ctx.fillStyle=face;
+    ctx.strokeStyle='rgba(255,228,135,.82)';
+    ctx.lineWidth=.8;
+    ctx.beginPath();ctx.ellipse(0,0,c.r,h,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+    ctx.strokeStyle='rgba(88,58,4,.72)';
+    ctx.lineWidth=.7;
+    ctx.beginPath();ctx.ellipse(0,0,c.r*.72,h*.68,0,0,Math.PI*2);ctx.stroke();
+
+    ctx.strokeStyle='rgba(255,235,160,.55)';
+    ctx.lineWidth=.7;
+    ctx.beginPath();
+    ctx.moveTo(-c.r*.30,0);ctx.lineTo(-c.r*.08,h*.24);
+    ctx.lineTo(c.r*.06,-h*.22);ctx.lineTo(c.r*.27,0);
+    ctx.stroke();
+    ctx.restore();
+  }
+  if(coins.length>VAULT_LAW.maxCoins)coins.splice(0,coins.length-VAULT_LAW.maxCoins);
+}
+
+
+
+
+function drawPearl(dt){
+  const m=MODES.pearl;background(m.bg);
+  const cx=width/2 + tilt.x*7, cy=height*.48 + tilt.y*5;
+  const maxR=Math.min(width,height)*.238;
+  ctx.globalCompositeOperation='lighter';
+  for(const p of pearls){
+    p.a+=p.s*dt;
+    const rr=p.r + Math.sin(time*.00032+p.a*3)*3.5;
+    const x=cx+Math.cos(p.a)*rr, y=cy+Math.sin(p.a)*rr*.43;
+    const hue=p.tone<.33?'rgba(240,206,120,.52)':p.tone<.66?'rgba(120,234,255,.44)':'rgba(255,255,255,.48)';
+    ctx.fillStyle=hue;ctx.globalAlpha=.18+.42*(1-p.r/(maxR*1.8));
+    ctx.beginPath();ctx.arc(x,y,p.size,0,6.28);ctx.fill();
+  }
+  const pull=pointer.down?clamp(1-dist(pointer.x,pointer.y,cx,cy)/(maxR*2),0,1):0;
+  const ox=(pointer.x-cx)*pull*.018, oy=(pointer.y-cy)*pull*.018;
+  const g=ctx.createRadialGradient(cx-maxR*.25+ox,cy-maxR*.28+oy,maxR*.05,cx+ox,cy+oy,maxR);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.12,'rgba(255,248,220,.96)');g.addColorStop(.42,'rgba(245,245,255,.80)');g.addColorStop(.7,'rgba(85,214,255,.28)');g.addColorStop(.88,'rgba(240,206,120,.38)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.globalAlpha=.93;ctx.fillStyle=g;ctx.shadowColor='#f0ce78';ctx.shadowBlur=25;
+  ctx.beginPath();ctx.arc(cx+ox,cy+oy,maxR,0,6.28);ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle='rgba(255,255,255,.36)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx+ox,cy+oy,maxR*.91,0,6.28);ctx.stroke();
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+}
+
+
+function drawResonance(dt){
+  const m=MODES.resonance;background(m.bg);
+  const cx=width/2,cy=height*.48;
+  ctx.globalCompositeOperation='lighter';
+  for(const p of resonance){
+    p.a+=p.s*dt*(pointer.down?1.16:1);
+    const drift=Math.sin(time*.00024+p.r)*3.8;
+    const r=p.r+drift,start=p.a,end=p.a+p.len;
+    const alpha=.075+.31*(1-r/(Math.min(width,height)*.60));
+    ctx.strokeStyle=p.tone<.55?`rgba(240,190,65,${alpha})`:`rgba(255,241,96,${alpha*.78})`;
+    ctx.lineWidth=p.w;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy,r,start,end);ctx.stroke();
+    if(pointer.down){
+      const d=dist(pointer.x,pointer.y,cx+Math.cos(start)*r,cy+Math.sin(start)*r);
+      if(d<72)p.s=clamp(p.s+.0000012*dt,.00035,.0021);
+    }
+  }
+  ctx.globalCompositeOperation='source-over';
+  const pulseR=48+Math.sin(time*.00082)*4;
+  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,pulseR*2.4);
+  g.addColorStop(0,'rgba(240,206,120,.14)');g.addColorStop(.4,'rgba(255,236,118,.035)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+}
+
+
+function drawTruth(dt){
+  const m=MODES.truth;background(m.bg);
+  ctx.globalCompositeOperation='lighter';
+  for(const r of truthRings){
+    r.phase+=dt*.00026;r.x+=r.vx*dt;r.y+=r.vy*dt;
+    if(r.x<-r.r)r.x=width+r.r;if(r.x>width+r.r)r.x=-r.r;
+    if(r.y<-r.r)r.y=height+r.r;if(r.y>height+r.r)r.y=-r.r;
+    if(pointer.down){
+      const d=dist(r.x,r.y,pointer.x,pointer.y);
+      if(d<r.r*1.4){r.x+=(pointer.x-r.x)*.00062*dt;r.y+=(pointer.y-r.y)*.00062*dt}
+    }
+    const a=.075+.085*Math.sin(r.phase)**2;
+    ctx.strokeStyle=`rgba(35,239,255,${a})`;
+    ctx.lineWidth=.75+Math.sin(r.phase)*.22;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.28);ctx.stroke();
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+
+function drawAethel(dt){
+  const m=MODES.aethel;background(m.bg);
+  const margin=Math.max(24,width*.055), top=Math.max(105,height*.14), bottom=height-Math.max(96,height*.12);
+  const press=pointer.down?clamp(1-dist(pointer.x,pointer.y,width/2,height/2)/(Math.max(width,height)*.65),0,1):0;
+  const glow=ctx.createRadialGradient(width/2,height*.45,0,width/2,height*.45,Math.max(width,height)*.54);
+  glow.addColorStop(0,`rgba(125,5,13,${.14+press*.10})`);glow.addColorStop(.48,'rgba(56,0,4,.08)');glow.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+  ctx.strokeStyle='rgba(240,201,120,.68)';ctx.lineWidth=1;ctx.strokeRect(margin,top,width-margin*2,bottom-top);
+  for(const p of aethelDust){
+    p.y-=p.s*dt*.0045;if(p.y<top)p.y=bottom;
+    ctx.globalAlpha=p.a;ctx.fillStyle='#f0c978';ctx.fillRect(p.x,p.y,.65,.65)
+  }
+  ctx.globalAlpha=1;
+  ctx.strokeStyle='rgba(240,201,120,.58)';ctx.beginPath();ctx.moveTo(width*.18,height*.38);ctx.lineTo(width*.82,height*.38);ctx.stroke();
+  const coreR=52+press*8+Math.sin(time*.00055)*2.5;
+  const cg=ctx.createRadialGradient(width/2,height*.53,0,width/2,height*.53,coreR*2.1);
+  cg.addColorStop(0,'rgba(255,255,255,.84)');cg.addColorStop(.28,'rgba(240,201,120,.16)');cg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=cg;ctx.fillRect(0,0,width,height);
+}
+
+
+function drawSanctuary(dt){
+  const m=MODES.sanctuary;background(m.bg);
+  for(const s of sanctuaryStars){
+    s.phase+=dt*.00012;
+    ctx.globalAlpha=.018+.11*(.5+.5*Math.sin(s.phase));
+    ctx.fillStyle=s.gold?'#f4d400':'#00d7ef';
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill()
+  }
+  ctx.globalAlpha=1;
+  if(pointer.down && performance.now()-pointer.start>520){
+    const r=30+Math.sin(time*.0015)*2.5;
+    const g=ctx.createRadialGradient(pointer.x,pointer.y,0,pointer.x,pointer.y,r*4.8);
+    g.addColorStop(0,'rgba(244,212,0,.065)');g.addColorStop(.35,'rgba(0,215,239,.018)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  }
+}
+
+
+
+function drawEffects(dt){
+  const law=LUXURY_LAWS[mode];
+  const trailDecay=mode==='nexus'?.0048:mode==='source'?.0035:mode==='truth'?.0042:mode==='resonance'?.0046:.007;
+  for(let i=trails.length-1;i>=0;i--){
+    const t=trails[i];t.a-=dt*trailDecay;
+    if(t.a<=0){trails.splice(i,1);continue}
+    ctx.strokeStyle=t.color;ctx.globalAlpha=t.a*(mode==='nexus'?.42:.24);
+    ctx.lineWidth=.75+t.a*1.8;
+    ctx.beginPath();ctx.moveTo(t.px,t.py);ctx.lineTo(t.x,t.y);ctx.stroke();
+  }
+  for(let i=ripples.length-1;i>=0;i--){
+    const r=ripples[i];r.r+=r.s*dt*.035;r.a-=dt*(mode==='sanctuary'?.0052:.0036);
+    if(r.a<=0){ripples.splice(i,1);continue}
+    ctx.globalAlpha=r.a*(mode==='sanctuary'?.22:.52);ctx.strokeStyle=r.color;ctx.lineWidth=.9;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.28);ctx.stroke();
+  }
+  trimTransient();
+  ctx.globalAlpha=1;
+}
+
+
+
+function frame(now){
+  const dt=Math.min(34,now-last);last=now;time+=dt;
+  if(mode==='nexus')drawNexus(dt);
+  else if(mode==='eden')drawEden(dt);
+  else if(mode==='source')drawSource(dt);
+  else if(mode==='vault')drawVault(dt);
+  else if(mode==='pearl')drawPearl(dt);
+  else if(mode==='resonance')drawResonance(dt);
+  else if(mode==='truth')drawTruth(dt);
+  else if(mode==='aethel')drawAethel(dt);
+  else drawSanctuary(dt);
+  drawEffects(dt);
+  if(pointer.down && performance.now()-pointer.start>900 && !['vault','sanctuary','aethel'].includes(mode)){
+    if(Math.random()<.018)pulse(pointer.x,pointer.y,.24);
+  }
+  requestAnimationFrame(frame);
+}
+
+
+
+sanctuaryButton.addEventListener('click',e=>{
+  e.stopPropagation();
+  sanctuaryPanel.classList.add('open');
+  sanctuaryPanel.setAttribute('aria-hidden','false');
+  renderVault();renderLedger();renderPeerInbox();
+});
+sanctuaryClose.addEventListener('click',()=>{
+  sanctuaryPanel.classList.remove('open');
+  sanctuaryPanel.setAttribute('aria-hidden','true');
+});
+sanctuaryPanel.addEventListener('click',e=>{
+  if(e.target===sanctuaryPanel)sanctuaryClose.click();
+});
+document.querySelectorAll('.sanctuary-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.sanctuary-tab').forEach(x=>x.classList.toggle('active',x===tab));
+  document.querySelectorAll('.sanctuary-view').forEach(view=>view.classList.toggle('active',view.id===tab.dataset.view));
+}));
+
+const DB_NAME='northstar_genesis_black_crown_v03';
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded=()=>{
+      const db=request.result;
+      if(!db.objectStoreNames.contains('vault'))db.createObjectStore('vault',{keyPath:'id'});
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function vaultAll(){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+    const request=db.transaction('vault').objectStore('vault').getAll();
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function vaultPut(record){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('vault','readwrite');tx.objectStore('vault').put(record);
+    tx.oncomplete=()=>resolve(record);tx.onerror=()=>reject(tx.error);
+  });
+}
+const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const unb64=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+async function deriveKey(passphrase,salt){
+  if((passphrase||'').length<14)throw new Error('Passphrase must contain at least 14 characters.');
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(text,passphrase,aad){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveKey(passphrase,salt);
+  const ciphertext=await crypto.subtle.encrypt(
+    {name:'AES-GCM',iv,additionalData:new TextEncoder().encode(canonical(aad))},
+    key,new TextEncoder().encode(text)
+  );
+  return {salt:b64(salt),iv:b64(iv),ciphertext:b64(ciphertext)};
+}
+async function openSealed(record,passphrase){
+  const aad={id:record.id,title:record.title,classification:record.classification,createdAt:record.createdAt};
+  const key=await deriveKey(passphrase,unb64(record.salt));
+  const plain=await crypto.subtle.decrypt(
+    {name:'AES-GCM',iv:unb64(record.iv),additionalData:new TextEncoder().encode(canonical(aad))},
+    key,unb64(record.ciphertext)
+  );
+  return new TextDecoder().decode(plain);
+}
+async function renderVault(){
+  const records=(await vaultAll()).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  document.getElementById('vaultList').innerHTML=records.map(r=>`
+    <button class="record" data-vault-id="${r.id}">
+      <b>${escapeHTML(r.title)}</b><small>${r.classification} · ${r.createdAt}</small>
+    </button>`).join('')||'<div class="record"><small>No encrypted records.</small></div>';
+  document.querySelectorAll('[data-vault-id]').forEach(button=>button.addEventListener('click',async()=>{
+    const record=records.find(r=>r.id===button.dataset.vaultId);
+    const passphrase=prompt('Enter the passphrase for this record.');
+    if(passphrase===null)return;
+    try{
+      const text=await openSealed(record,passphrase);
+      document.getElementById('vaultOutput').innerHTML=`<b>${escapeHTML(record.title)}</b><p>${escapeHTML(text)}</p>`;
+      await appendLedger('VAULT_RECORD_OPENED',record.id,{classification:record.classification});
+    }catch{toast('Unable to decrypt this record.')}
+  }));
+}
+document.getElementById('vaultSave').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  try{
+    const id=crypto.randomUUID(),createdAt=new Date().toISOString();
+    const titleValue=document.getElementById('vaultTitle').value.trim();
+    const classification=document.getElementById('vaultClass').value;
+    const text=document.getElementById('vaultText').value.trim();
+    const passphrase=document.getElementById('vaultPass').value;
+    if(!titleValue||!text)throw new Error('Title and record content are required.');
+    const sealed=await seal(text,passphrase,{id,title:titleValue,classification,createdAt});
+    await vaultPut({id,title:titleValue,classification,createdAt,...sealed,algorithm:'AES-256-GCM'});
+    await appendLedger('VAULT_RECORD_CREATED',id,{title:titleValue,classification});
+    document.getElementById('vaultText').value='';
+    document.getElementById('vaultPass').value='';
+    await renderVault();toast('Encrypted locally.');
+  }catch(error){toast(error.message)}
+});
+
+async function appendLedger(action,target,payload){
+  const ledger=readJSON('northstar_black_crown_ledger',[]);
+  const previous=ledger.at(-1)?.hash||'0'.repeat(64);
+  const body={
+    sequence:ledger.length+1,id:crypto.randomUUID(),timestamp:new Date().toISOString(),
+    actor:'OWNER_LOCAL',action,target,payloadHash:await sha(canonical(payload??null)),previous
+  };
+  const entry={...body,hash:await sha(canonical(body))};
+  ledger.push(entry);writeJSON('northstar_black_crown_ledger',ledger);renderLedger();return entry;
+}
+async function verifyLedger(entries=readJSON('northstar_black_crown_ledger',[])){
+  let previous='0'.repeat(64);
+  for(let i=0;i<entries.length;i++){
+    const entry=entries[i];
+    if(entry.sequence!==i+1)return {valid:false,error:`Sequence break at ${entry.sequence}.`};
+    if(entry.previous!==previous)return {valid:false,error:`Previous-hash mismatch at ${entry.sequence}.`};
+    const {hash,...body}=entry;
+    if(await sha(canonical(body))!==hash)return {valid:false,error:`Hash mismatch at ${entry.sequence}.`};
+    previous=hash;
+  }
+  return {valid:true,count:entries.length,head:previous};
+}
+function renderLedger(){
+  const entries=readJSON('northstar_black_crown_ledger',[]).slice().reverse();
+  document.getElementById('ledgerList').innerHTML=entries.slice(0,30).map(e=>`
+    <div class="record"><b>${e.sequence}. ${escapeHTML(e.action)}</b><small>${escapeHTML(e.target)} · ${e.hash.slice(0,11)}</small></div>
+  `).join('')||'<div class="record"><small>No declarations.</small></div>';
+}
+document.getElementById('ledgerAdd').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  const action=document.getElementById('ledgerAction').value.trim();
+  const target=document.getElementById('ledgerTarget').value.trim();
+  const payload=document.getElementById('ledgerPayload').value.trim();
+  if(!action||!target)return toast('Action and target are required.');
+  await appendLedger(action,target,{description:payload});
+  if(payload){
+    const pool=readJSON('northstar_black_crown_oracle_pool',[]);
+    pool.push(payload.slice(0,420));writeJSON('northstar_black_crown_oracle_pool',pool.slice(-100));
+  }
+  document.getElementById('ledgerPayload').value='';
+  toast('Declaration appended.');
+});
+document.getElementById('ledgerVerify').addEventListener('click',async()=>{
+  const result=await verifyLedger();
+  document.getElementById('ledgerStatus').textContent=result.valid
+    ?`VALID\nEntries: ${result.count}\nHead: ${result.head}`
+    :`INVALID\n${result.error}`;
+});
+
+function seededRandom(seedText){
+  let state=2166136261>>>0;
+  for(const char of seedText){state^=char.charCodeAt(0);state=Math.imul(state,16777619)}
+  return ()=>((state=Math.imul(1664525,state)+1013904223>>>0)/4294967296);
+}
+function oracleReflection(question=''){
+  const ledger=readJSON('northstar_black_crown_ledger',[]);
+  const pool=[...PRAYER,...CORE_TRUTHS,...readJSON('northstar_black_crown_oracle_pool',[])].filter(Boolean);
+  const random=seededRandom(question+'|'+(ledger.at(-1)?.hash||'genesis')+'|'+new Date().toISOString().slice(0,13));
+  const pick=list=>list[Math.floor(random()*list.length)];
+  const openings=['The Witness remembers:','The Lantern answers:','At the Gate:','The Archive reflects:','The living field answers:'];
+  const endings=[
+    'Let the next step protect both the person and the trail.',
+    'You do not have to become harder in order to become unbreakable.',
+    'No honest gift disappears merely because power failed to count it.',
+    'The guardians remain servants of consent, never masters of it.',
+    'What exhaustion cannot carry alone, the record may carry faithfully.'
+  ];
+  const first=pick(pool),second=pick(pool.filter(x=>x!==first));
+  return `${pick(openings)} ${first} ${second} ${pick(endings)}`;
+}
+document.getElementById('oracleAsk').addEventListener('click',()=>{
+  oracleLast=oracleReflection(document.getElementById('oracleInput').value.trim());
+  document.getElementById('oracleOutput').textContent=oracleLast;
+  pulse(width/2,height/2,1.2);
+});
+document.getElementById('oracleSpeak').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window))return toast('Device speech is unavailable.');
+  oracleLast=oracleLast||document.getElementById('oracleOutput').textContent;
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(oracleLast);
+  const voices=speechSynthesis.getVoices();
+  utterance.voice=voices.find(v=>/samantha|serena|ava/i.test(v.name))||voices.find(v=>v.lang?.startsWith('en'))||null;
+  utterance.rate=.78;utterance.pitch=.88;utterance.volume=.9;speechSynthesis.speak(utterance);
+});
+
+function setupPeer(){
+  try{peerChannel?.close();peerConnection?.close()}catch{}
+  peerConnection=new RTCPeerConnection({iceServers:[]});
+  peerConnection.ondatachannel=e=>setupChannel(e.channel);
+  peerConnection.onconnectionstatechange=()=>document.getElementById('peerStatus').textContent=`State: ${peerConnection.connectionState}`;
+}
+function setupChannel(channel){
+  peerChannel=channel;
+  channel.onopen=()=>document.getElementById('peerStatus').textContent='Connected to an invited peer.';
+  channel.onclose=()=>document.getElementById('peerStatus').textContent='Disconnected.';
+  channel.onmessage=e=>{
+    let message;try{message=JSON.parse(e.data)}catch{return}
+    const inbox=readJSON('northstar_black_crown_peer_inbox',[]);
+    inbox.push({id:crypto.randomUUID(),receivedAt:new Date().toISOString(),message});
+    writeJSON('northstar_black_crown_peer_inbox',inbox.slice(-100));renderPeerInbox();
+  };
+}
+async function waitForIce(){
+  if(peerConnection.iceGatheringState==='complete')return;
+  await new Promise(resolve=>{
+    const timer=setTimeout(resolve,8000);
+    peerConnection.addEventListener('icegatheringstatechange',()=>{
+      if(peerConnection.iceGatheringState==='complete'){clearTimeout(timer);resolve()}
+    });
+  });
+}
+document.getElementById('hostOffer').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  setupPeer();setupChannel(peerConnection.createDataChannel('northstar-black-crown'));
+  await peerConnection.setLocalDescription(await peerConnection.createOffer());await waitForIce();
+  document.getElementById('signalBox').value=JSON.stringify(peerConnection.localDescription);
+  document.getElementById('peerStatus').textContent='Offer ready. Share it with the intended peer.';
+});
+document.getElementById('joinOffer').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  try{
+    const offer=JSON.parse(document.getElementById('signalBox').value);
+    setupPeer();await peerConnection.setRemoteDescription(offer);
+    await peerConnection.setLocalDescription(await peerConnection.createAnswer());await waitForIce();
+    document.getElementById('signalBox').value=JSON.stringify(peerConnection.localDescription);
+    document.getElementById('peerStatus').textContent='Answer ready. Return it to the host.';
+  }catch(error){toast('Invalid offer: '+error.message)}
+});
+document.getElementById('acceptAnswer').addEventListener('click',async()=>{
+  try{
+    await peerConnection.setRemoteDescription(JSON.parse(document.getElementById('signalBox').value));
+    document.getElementById('peerStatus').textContent='Answer accepted. Waiting for connection.';
+  }catch(error){toast('Unable to accept answer: '+error.message)}
+});
+document.getElementById('sendPeer').addEventListener('click',()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  if(peerChannel?.readyState!=='open')return toast('No invited peer is connected.');
+  const text=document.getElementById('peerMessage').value.trim();if(!text)return;
+  peerChannel.send(JSON.stringify({type:'message',text,sentAt:new Date().toISOString()}));
+  document.getElementById('peerMessage').value='';
+});
+function renderPeerInbox(){
+  const inbox=readJSON('northstar_black_crown_peer_inbox',[]).slice().reverse();
+  document.getElementById('peerInbox').innerHTML=inbox.map(item=>`
+    <div class="record"><b>${escapeHTML(item.message?.type||'message')}</b>
+    <small>${item.receivedAt}</small><small>${escapeHTML(item.message?.text||'Pending owner review')}</small></div>
+  `).join('')||'<div class="record"><small>No peer messages.</small></div>';
+}
+
+document.getElementById('exportAll').addEventListener('click',async()=>{
+  const vault=await vaultAll(),ledger=readJSON('northstar_black_crown_ledger',[]),inbox=readJSON('northstar_black_crown_peer_inbox',[]);
+  const body={schema:'webster.northstar.black-crown-export.v1',createdAt:new Date().toISOString(),vault,ledger,inbox};
+  const bundle={...body,packageHash:await sha(canonical(body))};
+  download('northstar-black-crown-owner-export.json',JSON.stringify(bundle,null,2));
+  await appendLedger('OWNER_PACKAGE_EXPORTED','local-export',{packageHash:bundle.packageHash});
+});
+document.getElementById('shareSeed').addEventListener('click',async()=>{
+  const source='<!doctype html>\n'+document.documentElement.outerHTML;
+  const file=new File([source],'northstar-genesis-black-crown.html',{type:'text/html'});
+  if(navigator.canShare?.({files:[file]})){
+    try{await navigator.share({title:'Northstar Genesis Black Crown',files:[file]});return}catch{}
+  }
+  download(file.name,source,'text/html');
+});
+document.getElementById('freezeSystem').addEventListener('click',async()=>{
+  frozen=true;storage.setItem('northstar_black_crown_frozen','true');
+  try{peerChannel?.close();peerConnection?.close()}catch{}
+  frozenMark.classList.add('show');
+  await appendLedger('EMERGENCY_FREEZE','runtime',{dataPreserved:true});
+  document.getElementById('runtimeStatus').textContent='EMERGENCY FREEZE · DATA PRESERVED';
+  toast('External and write actions frozen. Data preserved.');
+});
+document.getElementById('factoryReset').addEventListener('click',async()=>{
+  if(document.getElementById('erasePhrase').value!=='ERASE NORTHSTAR')return toast('Exact confirmation phrase required.');
+  indexedDB.deleteDatabase(DB_NAME);
+  ['northstar_black_crown_ledger','northstar_black_crown_oracle_pool','northstar_black_crown_peer_inbox','northstar_black_crown_frozen'].forEach(key=>storage.removeItem(key));
+  toast('Local Northstar data erased.');setTimeout(()=>location.reload(),700);
+});
+if(frozen){
+  frozenMark.classList.add('show');
+  document.getElementById('runtimeStatus').textContent='EMERGENCY FREEZE · DATA PRESERVED';
+}
+
+let prayerIndex=0;
+setInterval(()=>{
+  prayerIndex=(prayerIndex+1)%PRAYER.length;
+  hint.style.opacity='0';
+  setTimeout(()=>{hint.textContent=PRAYER[prayerIndex];hint.style.opacity='.72'},420);
+},5200);
+document.getElementById('oracleOutput').textContent=oracleReflection('opening');
+
+resize();
+initializeMode(true);
+requestAnimationFrame(frame);
+setTimeout(()=>hint.style.opacity='.48',5000);
+
+// SOVEREIGN WORLD ENGINE PRIVATE CANDIDATE 1.0
+const SWE_OS_KEY='webster_sovereign_world_engine_pc1';
+const sweWorldChip=document.getElementById('sweWorldChip');
+const sweWorldName=document.getElementById('sweWorldName');
+const sweWorldNumber=document.getElementById('sweWorldNumber');
+const sweWorldMap=document.getElementById('sweWorldMap');
+const sweWorldMapClose=document.getElementById('sweWorldMapClose');
+const sweWorldGrid=document.getElementById('sweWorldGrid');
+const sweCommand=document.getElementById('sweCommand');
+const sweCommandClose=document.getElementById('sweCommandClose');
+const sweCalibration=document.getElementById('sweCalibration');
+const sweCalibrationText=document.getElementById('sweCalibrationText');
+let sweAuditReport=null;
+function sweRead(){try{return JSON.parse(storage.getItem(SWE_OS_KEY))||{projects:[],care:[],ideas:[],activity:[]}}catch{return{projects:[],care:[],ideas:[],activity:[]}}}
+function sweWrite(s){storage.setItem(SWE_OS_KEY,JSON.stringify(s))}
+function sweEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sweId(){return crypto.randomUUID?crypto.randomUUID():'swe-'+Date.now()+'-'+Math.random().toString(36).slice(2)}
+function sweFitTitle(){
+  const name=modeTitle.textContent.trim();
+  let size=Math.min(98,Math.max(38,innerWidth/(Math.max(5,name.length)*.74)));
+  modeTitle.style.setProperty('--swe-title-size',size+'px');
+  let guard=0;
+  while(modeTitle.getBoundingClientRect().width>innerWidth*.92&&size>32&&guard++<20){size-=2;modeTitle.style.setProperty('--swe-title-size',size+'px')}
+}
+function sweUpdateWorldUI(){const m=MODES[mode];sweWorldName.textContent=m.title;sweWorldNumber.textContent=`${m.index} / 09`;sweWorldChip.style.setProperty('--mode-color',m.color);sweFitTitle()}
+const sweWorldDescriptions={nexus:'Electric continuity',eden:'Living geometry',source:'Sovereign mesh',vault:'Evidence gravity',pearl:'Universal core access',resonance:'Collective orbit',truth:'Honesty field',aethel:'Estate chamber',sanctuary:'The quiet law'};
+function sweBuildWorldMap(){sweWorldGrid.innerHTML=MODE_ORDER.map(key=>{const m=MODES[key];return `<button class="swe-world-card" data-swe-world="${key}" style="--wc:${m.color}"><b>${m.title}</b><small>${sweWorldDescriptions[key]}</small><span>WORLD ${m.index}</span></button>`}).join('');sweWorldGrid.querySelectorAll('[data-swe-world]').forEach(b=>b.onclick=()=>{setMode(b.dataset.sweWorld);sweWorldMap.classList.remove('open');sweWorldMap.setAttribute('aria-hidden','true')})}
+sweWorldChip.onclick=()=>{sweWorldMap.classList.add('open');sweWorldMap.setAttribute('aria-hidden','false')};
+sweWorldMapClose.onclick=()=>{sweWorldMap.classList.remove('open');sweWorldMap.setAttribute('aria-hidden','true')};
+const sweTitleObserver=new MutationObserver(()=>sweUpdateWorldUI());sweTitleObserver.observe(modeTitle,{childList:true,characterData:true,subtree:true});
+addEventListener('resize',sweFitTitle,{passive:true});
+
+function sweRender(){const s=sweRead(),ledger=readJSON('northstar_black_crown_ledger',[]);document.getElementById('sweProjectCount').textContent=s.projects.length;document.getElementById('sweCareCount').textContent=s.care.length;document.getElementById('sweIdeaCount').textContent=s.ideas.length;document.getElementById('sweLedgerCount').textContent=ledger.length;document.getElementById('sweProjectList').innerHTML=s.projects.map(x=>`<div class="swe-row"><b>${sweEscape(x.title)}</b><small>${sweEscape(x.detail)}</small></div>`).join('')||'<div class="swe-card"><p>No projects yet.</p></div>';document.getElementById('sweCareList').innerHTML=s.care.map(x=>`<div class="swe-row"><b>${sweEscape(x.title)}</b><small>${sweEscape(x.detail)}</small></div>`).join('')||'<div class="swe-card"><p>No care records yet.</p></div>';document.getElementById('sweIdeaList').innerHTML=s.ideas.map(x=>`<div class="swe-row"><b>${sweEscape(x.title)}</b><small>${sweEscape(x.detail)}</small></div>`).join('')||'<div class="swe-card"><p>No ideas yet.</p></div>';sweRenderAudit()}
+function sweAdd(group,title,detail){if(frozen){toast('Emergency Freeze is active.');return}const s=sweRead(),item={id:sweId(),title,detail,createdAt:new Date().toISOString()};s[group].unshift(item);s.activity.unshift({type:group.toUpperCase()+'_CREATED',title,at:item.createdAt});sweWrite(s);appendLedger(group.toUpperCase()+'_CREATED',title,{detail});sweRender()}
+document.getElementById('sweProjectAdd').onclick=()=>{const t=document.getElementById('sweProjectTitle'),d=document.getElementById('sweProjectPurpose');if(!t.value.trim())return toast('Project name required.');sweAdd('projects',t.value.trim(),d.value.trim());t.value='';d.value=''};
+document.getElementById('sweCareAdd').onclick=()=>{const t=document.getElementById('sweCareTitle'),d=document.getElementById('sweCareDetail');if(!t.value.trim())return toast('Care item required.');sweAdd('care',t.value.trim(),d.value.trim());t.value='';d.value=''};
+document.getElementById('sweIdeaAdd').onclick=()=>{const t=document.getElementById('sweIdeaTitle'),d=document.getElementById('sweIdeaDetail');if(!t.value.trim())return toast('Idea required.');sweAdd('ideas',t.value.trim(),d.value.trim());t.value='';d.value=''};
+
+document.querySelectorAll('.swe-command-tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.swe-command-tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.swe-view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.sweView))});
+function sweOpenCommand(){sweRender();sweCommand.classList.add('open');sweCommand.setAttribute('aria-hidden','false')}
+function sweCloseCommand(){sweCommand.classList.remove('open');sweCommand.setAttribute('aria-hidden','true')}
+sanctuaryButton.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();sweOpenCommand()},true);
+sweCommandClose.onclick=sweCloseCommand;
+function sweOpenSanctuary(view){sweCloseCommand();sanctuaryPanel.classList.add('open');sanctuaryPanel.setAttribute('aria-hidden','false');const tab=[...document.querySelectorAll('.sanctuary-tab')].find(x=>x.dataset.view===view);if(tab)tab.click()}
+document.getElementById('sweOpenVault').onclick=()=>sweOpenSanctuary('vaultView');
+document.getElementById('sweOpenLedger').onclick=()=>sweOpenSanctuary('ledgerView');
+document.getElementById('sweOpenExit').onclick=()=>sweOpenSanctuary('exitView');
+
+function sweCanvasSample(){const w=72,h=120,off=document.createElement('canvas');off.width=w;off.height=h;const ox=off.getContext('2d',{willReadFrequently:true});ox.drawImage(canvas,0,0,w,h);return ox.getImageData(0,0,w,h).data}
+function sweDelta(a,b){let d=0,n=Math.min(a.length,b.length);for(let i=0;i<n;i+=4)d+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);return d/(n/4*255*3)}
+function sweWaitFrames(n){return new Promise(r=>{let i=0;function f(){if(++i>=n)r();else requestAnimationFrame(f)}requestAnimationFrame(f)})}
+async function sweFPS(){let frames=0,start=performance.now();await new Promise(r=>{function f(t){frames++;if(t-start<800)requestAnimationFrame(f);else r()}requestAnimationFrame(f)});return frames/((performance.now()-start)/1000)}
+async function sweRunAudit(silent=true){
+  const original=mode,worlds={},failures=[];if(!silent){sweCalibration.classList.remove('hide');sweCalibrationText.textContent='Running exact-device validation…'}
+  let storageOK=false,cryptoOK=false;try{storage.setItem('__swe_probe','1');storageOK=storage.getItem('__swe_probe')==='1';storage.removeItem('__swe_probe')}catch{}try{cryptoOK=(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('webster'))).byteLength===32}catch{}
+  for(let i=0;i<MODE_ORDER.length;i++){const w=MODE_ORDER[i];if(!silent)sweCalibrationText.textContent=`Calibrating ${i+1} of 9 · ${w.toUpperCase()}`;setMode(w);await sweWaitFrames(5);sweFitTitle();const before=sweCanvasSample();await sweWaitFrames(8);const after=sweCanvasSample(),delta=sweDelta(before,after),rect=modeTitle.getBoundingClientRect(),clipped=rect.left<-2||rect.right>innerWidth+2;worlds[w]={motionDelta:delta,titleClipped:clipped,pass:delta>.0007&&!clipped};if(!worlds[w].pass)failures.push(w)}
+  setMode(original);await sweWaitFrames(4);const fps=await sweFPS(),overflow=document.documentElement.scrollWidth>innerWidth+1;const report={schema:'webster.swe.device-audit.v1',at:new Date().toISOString(),viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},services:{storageOK,cryptoOK,indexedDB:!!window.indexedDB},fps,overflow,worlds,failures,status:storageOK&&cryptoOK&&fps>=38&&!overflow&&failures.length===0?'PASS_FOR_SARA_REVIEW':'ATTENTION_REQUIRED'};sweAuditReport=report;storage.setItem('webster_swe_audit_pc1',JSON.stringify(report));sweRenderAudit();if(!silent){sweCalibration.classList.add('hide');toast(report.status==='PASS_FOR_SARA_REVIEW'?'Device audit passed.':'Device audit logged attention items.')}return report
+}
+function sweRenderAudit(){if(!sweAuditReport){try{sweAuditReport=JSON.parse(storage.getItem('webster_swe_audit_pc1'))}catch{}}const r=sweAuditReport,d1=document.getElementById('sweAuditDot'),d2=document.getElementById('sweAuditDot2'),status=document.getElementById('sweAuditStatus'),summary=document.getElementById('sweAuditSummary'),out=document.getElementById('sweAuditOutput');if(!r){status.textContent='NOT RUN';summary.textContent='Calibration has not completed.';return}const pass=r.status==='PASS_FOR_SARA_REVIEW';d1.classList.toggle('attention',!pass);d2.classList.toggle('attention',!pass);status.textContent=r.status;summary.textContent=`${r.fps.toFixed(1)} FPS · ${Object.values(r.worlds).filter(x=>x.pass).length}/9 worlds · ${r.overflow?'overflow detected':'layout contained'}`;out.textContent=JSON.stringify(r,null,2)}
+function sweDownload(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.getElementById('sweRunAudit').onclick=()=>sweRunAudit(false);
+document.getElementById('sweExportAudit').onclick=()=>{if(!sweAuditReport)return toast('Run the audit first.');sweDownload('WEBSTER_SOVEREIGN_WORLD_ENGINE_DEVICE_AUDIT.json',sweAuditReport)};
+document.getElementById('sweExportOS').onclick=async()=>{const body={schema:'webster.swe.owner-export.v1',createdAt:new Date().toISOString(),world:mode,os:sweRead(),ledger:readJSON('northstar_black_crown_ledger',[]),audit:sweAuditReport};body.packageHash=await sha(canonical(body));sweDownload('WEBSTER_SOVEREIGN_WORLD_ENGINE_OWNER_EXPORT.json',body)};
+
+sweBuildWorldMap();sweUpdateWorldUI();sweRender();
+setTimeout(async()=>{try{await sweRunAudit(true)}finally{sweCalibration.classList.add('hide')}},700);
+
+})();
+</script>
+</body>
+</html>

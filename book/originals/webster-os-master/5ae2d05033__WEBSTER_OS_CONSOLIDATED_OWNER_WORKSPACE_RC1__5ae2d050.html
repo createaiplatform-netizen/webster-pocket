@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050403">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Webster OS · Owner Workspace</title>
+<style>
+:root {
+  --bg:#050403; --ink:#fffaf0; --muted:#b9ad9b; --panel:rgba(17,15,11,.80);
+  --glass:rgba(255,255,255,.065); --line:rgba(232,201,121,.20); --gold:#e8c979;
+  --gold2:#fff0b8; --cyan:#72e7ff; --green:#7df2ad; --red:#ff8a91; --violet:#a78bfa;
+  --orange:#ffbe72; --shadow:0 28px 90px rgba(0,0,0,.55);
+  --safeTop:env(safe-area-inset-top,0px); --safeBottom:env(safe-area-inset-bottom,0px);
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+html, body { margin:0; height:100%; overflow:hidden; background:#000; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif }
+button,input,textarea,select { font:inherit }
+button { color:inherit; cursor:pointer; user-select:none }
+#app { position:fixed; inset:0; overflow:hidden; background:
+ radial-gradient(circle at 70% 0%,rgba(232,201,121,.18),transparent 28rem),
+ radial-gradient(circle at 10% 30%,rgba(114,231,255,.10),transparent 24rem),
+ linear-gradient(145deg,#050403,#020202 58%,#0b0804); }
+#bg { position:absolute; inset:0; width:100%; height:100%; z-index:0; touch-action:none }
+.vignette { position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(circle at 50% 42%,transparent 24%,rgba(0,0,0,.42) 70%,rgba(0,0,0,.96)); }
+.grain { position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.14; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E"); }
+.shell { position:absolute; z-index:5; inset:0; padding:calc(12px + var(--safeTop)) 12px calc(92px + var(--safeBottom)); overflow:auto; overscroll-behavior:contain; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; z-index:20; padding-bottom:8px; pointer-events:none }
+.brand, .top-actions { pointer-events:auto }
+.brand { display:flex; align-items:center; gap:11px }
+.seal { width:48px; height:48px; border-radius:18px; border:1px solid var(--line); display:grid; place-items:center; background:rgba(255,255,255,.04); box-shadow:0 0 46px rgba(232,201,121,.16), inset 0 0 24px rgba(232,201,121,.05); animation:pulse 4.5s ease-in-out infinite }
+.seal:before { content:"W"; color:var(--gold2); font-family:Georgia,serif; font-size:25px }
+@keyframes pulse { 50% { transform:scale(1.035); box-shadow:0 0 64px rgba(232,201,121,.24), inset 0 0 34px rgba(232,201,121,.07); } }
+.brand b { display:block; letter-spacing:.15em; font-size:12px; color:var(--gold2) }
+.brand small { display:block; margin-top:3px; color:rgba(255,255,255,.48); font-size:8px; letter-spacing:.10em }
+.round { width:44px; height:44px; border-radius:17px; border:1px solid var(--line); background:rgba(0,0,0,.55); backdrop-filter:blur(16px); color:var(--ink); font-size:17px }
+.gate { display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid rgba(255,190,114,.32); background:rgba(8,6,4,.72); backdrop-filter:blur(16px); border-radius:999px; padding:10px 12px; color:rgba(255,255,255,.78); font-size:9px; font-weight:900; letter-spacing:.11em; text-align:center; margin:7px 0 12px }
+.gate i { width:8px; height:8px; border-radius:50%; background:var(--orange); box-shadow:0 0 18px var(--orange); flex:0 0 auto }
+.workspace { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; align-items:start }
+.panel { border:1px solid var(--line); background:linear-gradient(145deg,var(--panel),rgba(255,255,255,.03)); border-radius:28px; padding:15px; box-shadow:var(--shadow); backdrop-filter:blur(22px); }
+.panel h1, .panel h2 { margin:0 0 8px; letter-spacing:-.055em }
+.panel h1 { font-size:clamp(34px,9vw,68px); line-height:.88 }
+.panel h2 { font-size:25px }
+.panel p { margin:0; color:var(--muted); line-height:1.5; font-size:13px }
+.status-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px }
+.metric { border:1px solid rgba(255,255,255,.09); background:rgba(0,0,0,.25); border-radius:18px; padding:11px; min-height:72px }
+.metric small { color:rgba(255,255,255,.45); font-size:7px; font-weight:900; letter-spacing:.12em; text-transform:uppercase }
+.metric strong { display:block; margin-top:6px; font-size:15px; color:var(--gold2) }
+.module-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px }
+.card { position:relative; overflow:hidden; border:1px solid rgba(232,201,121,.16); background:rgba(255,255,255,.045); border-radius:24px; padding:14px; min-height:132px; transition:.18s; touch-action:manipulation }
+.card:before { content:""; position:absolute; right:-48px; top:-48px; width:108px; height:108px; border-radius:50%; background:radial-gradient(circle,var(--glow,var(--gold)) 0%,transparent 68%); opacity:.17 }
+.card:active { transform:scale(.972) translateY(1px); border-color:rgba(232,201,121,.52) }
+.card .glyph { font-size:25px; color:var(--gold2); margin-bottom:10px }
+.card b { display:block; font-size:14px; position:relative }
+.card span { display:block; color:var(--muted); font-size:11px; line-height:1.42; margin-top:5px; position:relative }
+.tag { display:inline-flex!important; width:auto!important; border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:5px 8px; margin-top:9px!important; font-size:7px!important; font-weight:950!important; letter-spacing:.08em; text-transform:uppercase }
+.ok { color:var(--green)!important } .hold { color:var(--orange)!important } .bad { color:var(--red)!important } .cyan { color:var(--cyan)!important }
+.view { display:none; animation:rise .23s ease both }
+.view.active { display:block }
+@keyframes rise { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
+.actionbar { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px }
+.btn { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); border-radius:16px; padding:12px 13px; font-size:11px; font-weight:900 }
+.btn.gold { border:0; color:#150d02; background:linear-gradient(135deg,#b9892d,#fff0b8); box-shadow:0 12px 30px rgba(232,201,121,.18) }
+.btn.danger { border-color:rgba(255,138,145,.28); background:rgba(255,138,145,.09) }
+input,textarea,select { width:100%; margin-top:8px; border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:12px 13px; background:rgba(0,0,0,.28); color:var(--ink); outline:none }
+textarea { min-height:100px; resize:vertical }
+label { display:block; color:rgba(255,255,255,.48); font-size:8px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; margin-top:10px }
+.records { display:grid; gap:8px; margin-top:10px }
+.record { border:1px solid rgba(255,255,255,.09); border-radius:16px; background:rgba(0,0,0,.25); padding:11px }
+.record b { display:block; font-size:12px }
+.record span,.record small { display:block; color:rgba(255,255,255,.48); font-size:9px; line-height:1.45; margin-top:4px }
+.mono, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace }
+.mono { color:var(--cyan); word-break:break-all; font-size:8px }
+pre { white-space:pre-wrap; word-break:break-word; max-height:340px; overflow:auto; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:rgba(0,0,0,.35); padding:12px; color:rgba(255,255,255,.72); font-size:9px; line-height:1.55 }
+.dock { position:fixed; z-index:80; left:12px; right:12px; bottom:calc(10px + var(--safeBottom)); display:flex; justify-content:space-around; gap:4px; border:1px solid var(--line); background:rgba(5,4,3,.78); backdrop-filter:blur(22px); box-shadow:var(--shadow); border-radius:26px; padding:8px }
+.dock button { border:0; background:transparent; color:rgba(255,255,255,.52); border-radius:16px; padding:8px 8px; font-size:10px; font-weight:900 }
+.dock button.active { background:rgba(232,201,121,.14); color:var(--gold2) }
+.drawer { position:fixed; z-index:70; inset:0; display:none; background:rgba(0,0,0,.58); backdrop-filter:blur(9px); align-items:flex-end }
+.drawer.open { display:flex }
+.drawer-body { width:100%; max-height:84svh; overflow:auto; border-radius:30px 30px 0 0; border:1px solid var(--line); border-bottom:0; background:linear-gradient(160deg,#100d07,#020202); padding:16px 14px calc(24px + var(--safeBottom)); box-shadow:0 -30px 100px rgba(0,0,0,.75) }
+.toast { position:fixed; z-index:100; left:50%; bottom:calc(92px + var(--safeBottom)); transform:translate(-50%,14px); opacity:0; width:min(92vw,440px); border:1px solid var(--line); border-radius:18px; background:rgba(5,4,3,.92); padding:12px; text-align:center; font-size:10px; color:var(--ink); transition:.25s; pointer-events:none }
+.toast.show { opacity:1; transform:translate(-50%,0) }
+@media(max-width:760px) {
+  .workspace { grid-template-columns:1fr }
+  .status-row { grid-template-columns:repeat(2,1fr) }
+  .module-grid { grid-template-columns:1fr 1fr }
+}
+@media(max-width:430px) {
+  .module-grid { grid-template-columns:1fr }
+  .panel { border-radius:24px }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="bg"></canvas><div class="vignette"></div><div class="grain"></div>
+  <div class="shell">
+    <div class="top">
+      <div class="brand"><div class="seal"></div><div><b>WEBSTER OS</b><small>OWNER WORKSPACE · CONSOLIDATED</small></div></div>
+      <div class="top-actions"><button class="round" onclick="openDrawer('system')">☰</button></div>
+    </div>
+    <div class="gate"><i></i><span>ONE PLATFORM · CREATOR HUB MASTER · THIRD-PARTY ADAPTERS ONLY · PUBLIC RELEASE BLOCKED</span></div>
+
+    <section id="dashboard" class="view active">
+      <div class="workspace">
+        <div class="panel">
+          <h1>Owner Workspace</h1>
+          <p>Consolidated from the Webster OS authority rules: no generic dashboard, no public release, no third-party authority, Creator Hub as the master workspace, and all Replit/GitHub/Vercel work treated as recoverable assets or adapters.</p>
+          <div class="status-row">
+            <div class="metric"><small>Mode</small><strong>Local-first</strong></div>
+            <div class="metric"><small>Release</small><strong class="hold">Blocked</strong></div>
+            <div class="metric"><small>Modules</small><strong>14</strong></div>
+            <div class="metric"><small>Adapters</small><strong>12</strong></div>
+          </div>
+          <div class="actionbar">
+            <button class="btn gold" onclick="setTab('creator')">Create inside OS</button>
+            <button class="btn" onclick="setTab('recovery')">Recovery sweep</button>
+            <button class="btn" onclick="runSelfTest()">Run self-test</button>
+            <button class="btn danger" onclick="attemptPublish()">Try publish gate</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Active recovery focus</h2>
+          <div id="focusList" class="records"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h2>Webster OS modules</h2>
+        <div id="moduleGrid" class="module-grid"></div>
+      </div>
+    </section>
+
+    <section id="creator" class="view">
+      <div class="panel">
+        <h2>Creator Hub</h2>
+        <p>Project Rooms, app generation, campaign/media records, portal drafting, and owner-gated publication all stay inside Webster OS.</p>
+        <label>Project / app / module</label><input id="projectName" placeholder="Name">
+        <label>What it does</label><textarea id="projectBody" placeholder="Describe the thing you already built or want consolidated."></textarea>
+        <label>Surface</label><select id="projectSurface"></select>
+        <div class="actionbar"><button class="btn gold" onclick="createProject()">Create Project Room</button><button class="btn" onclick="createGeneratedAppRecord()">Record generated app</button></div>
+        <div id="projectList" class="records"></div>
+      </div>
+    </section>
+
+    <section id="ledger" class="view">
+      <div class="panel">
+        <h2>Evidence Ledger</h2>
+        <p>Hash-linked local evidence. This does not overclaim external runtime, deployment, or clinical truth.</p>
+        <label>Evidence title</label><input id="evTitle" placeholder="Evidence title">
+        <label>Evidence body</label><textarea id="evBody" placeholder="Paste evidence, receipt, file note, or finding."></textarea>
+        <div class="actionbar"><button class="btn gold" onclick="appendEvidence()">Hash + append</button><button class="btn" onclick="verifyChain()">Verify chain</button><button class="btn" onclick="exportJSON('webster-os-ledger.json', state.ledger)">Export</button></div>
+        <pre id="ledgerReport"></pre>
+        <div id="ledgerList" class="records"></div>
+      </div>
+    </section>
+
+    <section id="recovery" class="view">
+      <div class="panel">
+        <h2>Digital Mirror + Replit recovery</h2>
+        <p>Recovered Replit estate is now inside Webster OS as a consolidation map. No new Replit work is required for this local runtime.</p>
+        <div class="actionbar"><button class="btn gold" onclick="snapshot()">Create snapshot</button><button class="btn" onclick="exportAll()">Export full OS</button><button class="btn" onclick="openDrawer('replit')">View Replit estate</button></div>
+        <div id="snapshotList" class="records"></div>
+      </div>
+    </section>
+
+    <section id="adapters" class="view">
+      <div class="panel">
+        <h2>Adapter Registry</h2>
+        <p>These services are replaceable connectors only. They are not Webster OS authority.</p>
+        <div id="adapterList" class="module-grid"></div>
+      </div>
+    </section>
+
+    <section id="system" class="view">
+      <div class="panel">
+        <h2>System + Authority</h2>
+        <div class="actionbar"><button class="btn gold" onclick="runSelfTest()">Run self-test</button><button class="btn" onclick="exportJSON('webster-os-report.json', state.report || {})">Export report</button><button class="btn danger" onclick="lockRelease()">Lock release</button></div>
+        <pre id="systemReport"></pre>
+        <pre id="authorityBox"></pre>
+      </div>
+    </section>
+  </div>
+
+  <div id="drawer" class="drawer" onclick="if(event.target.id==='drawer')closeDrawer()">
+    <div class="drawer-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <h2 id="drawerTitle" style="margin:0">Details</h2>
+        <button class="round" onclick="closeDrawer()">×</button>
+      </div>
+      <div id="drawerContent" class="records"></div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <button data-tab="dashboard" class="active" onclick="setTab('dashboard')">Home</button>
+    <button data-tab="creator" onclick="setTab('creator')">Create</button>
+    <button data-tab="ledger" onclick="setTab('ledger')">Ledger</button>
+    <button data-tab="recovery" onclick="setTab('recovery')">Mirror</button>
+    <button data-tab="adapters" onclick="setTab('adapters')">Adapters</button>
+  </div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<script>
+const BUILD_ID="WEBSTER_OS_CONSOLIDATED_OWNER_WORKSPACE_RC1";
+const CREATED_AT="2026-06-29T22:14:12.769157+00:00";
+const STORAGE="webster_os_consolidated_owner_workspace_state_v1";
+const AUTHORITY={
+  rule:"ONE WEBSTER OS PLATFORM. Creator Hub is the master operating workspace. Webster OS is the control plane. GMF is the governance kernel. SSI is the release and recovery pipeline. External services are adapters only. Public release is blocked.",
+  canonicalSourceOrder:[
+    "webster-os-master-control-onefile.app.html",
+    "webster-os-unified-platform.app.html",
+    "webster-os-phone.app.html",
+    "webster-os-private-review-v3-1-edge-fix.html",
+    "WEBSTER_OS_V20_CREATOR_HUB_MASTER_MERGE.html",
+    "WEBSTER_OS_14_MODULES_WORKING_LOCAL.html",
+    "WEBSTER_OS_RC13_PHONE_ONEFILE.html",
+    "VERIFICATION_REPORT_RC4.json",
+    "webster_os_asset_registry.json"
+  ],
+  release:"BLOCKED",
+  thirdPartyAuthority:false
+};
+const MODULES=[
+  ["creator","Creator Hub","Master operating workspace, Project Rooms, app factory","ACTIVE","✦","--glow:#e8c979"],
+  ["platform","Platform Builder / Foundry","First-party app generator and build rooms","ACTIVE","⌘","--glow:#72e7ff"],
+  ["ai","AI Workspace","Advisor roles, proposals, truth-boundary assistance","ADVISORY","◈","--glow:#a78bfa"],
+  ["files","Files / Knowledge","Source vault, registry, authority lineage","ACTIVE","▤","--glow:#72e7ff"],
+  ["gmf","Governance / GMF","Safety > statutory > facility > administrative","ACTIVE","◆","--glow:#e8c979"],
+  ["evidence","Evidence Vault","Artifacts, receipts, hashes, claims","ACTIVE","◎","--glow:#7df2ad"],
+  ["ledger","Sovereign Ledger","Hash-linked event chain and exports","ACTIVE","▣","--glow:#7df2ad"],
+  ["mirror","Digital Mirror / Recovery","Snapshots, restore, continuity","ACTIVE","☉","--glow:#72e7ff"],
+  ["care","Care Operations","Documentation support, not clinical truth","PRIVATE","☤","--glow:#7df2ad"],
+  ["business","Business Operations","Finance, vendors, admin, risk","PRIVATE","▧","--glow:#e8c979"],
+  ["market","Marketplace","Listings, portals, owner-gated publication","LOCKED","◐","--glow:#ffbe72"],
+  ["identity","Identity / Communications","Email, phone, SIP, contacts, future bridge","STAGED","◌","--glow:#a78bfa"],
+  ["export","Export Vault","ZIP, HTML, JSON, reports, backup path","ACTIVE","⇩","--glow:#72e7ff"],
+  ["launch","Public Release Control","Fail-closed owner gate","BLOCKED","⛔","--glow:#ff8a91"]
+];
+const REPLIT=[
+  ["@SIVH","Attached Assets / CreateAI Brain","AI project operating system","Contains Projects, ProjectOS, team management, internal registry bootstrap work.","PRIMARY_RECOVERY_TARGET"],
+  ["@SIVH","Care Facility Hub","Care operations dashboard","Persistent facilities, residents, alerts, PostgreSQL-backed care ops behavior.","PRIMARY_RECOVERY_TARGET"],
+  ["@SIVH","AI Agent You","Application scaffold","Marked placeholder scaffold, not final OS authority.","ARCHIVE_REFERENCE"],
+  ["@SIVH","Agent Deployer","Persistent chat app","Conversation persistence and resume capability, not deployment registry authority.","MERGE_IF_USEFUL"],
+  ["@SIVH","Asset Manager","Persistent chat interface","Chat history behavior; not complete asset management authority.","MERGE_IF_USEFUL"],
+  ["@lakesidetrinity","Global Health AI","Health AI private","Observed private Replit project.","DISCOVERED"],
+  ["@lakesidetrinity","QTruthIntel (done)","AI prototype private","Observed private Replit project.","DISCOVERED"],
+  ["@lakesidetrinity","Source Exporter","Source export tool","Potential recovery/export utility.","RECOVERY_CANDIDATE"],
+  ["@lakesidetrinity","CareFlow Nexus","Care system private","Observed private care-system project.","DISCOVERED"],
+  ["@kapeslakeside","AI Agent Master","AI project","Observed private project.","DISCOVERED"],
+  ["@kapeslakeside","Agent Master Plan","AI plan/project","Observed private project.","DISCOVERED"]
+];
+const ADAPTERS=["GitHub","Replit","Vercel","Google Drive","Gmail","Calendar","Contacts","Base44","Lovable","Canva","OpenAI","Gemini"];
+function baseState(){return {buildId:BUILD_ID,createdAt:CREATED_AT,publicRelease:"BLOCKED",ownerApproved:false,projects:[],ledger:[],snapshots:[],audit:[],report:null}}
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(STORAGE))||baseState()}catch{return baseState()}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(state))}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+function id(p){return p+"-"+Date.now()+"-"+Math.random().toString(16).slice(2)}
+function now(){return new Date().toISOString()}
+async function sha256(x){const text=typeof x==="string"?x:JSON.stringify(x);const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function log(type,detail,status="RECORDED"){const prev=state.ledger[0]?.hash||"GENESIS";const e={id:id("evt"),time:now(),type,detail,status,prev};e.hash=await sha256(e);state.ledger.unshift(e);state.audit.unshift({time:e.time,type,detail,status,hash:e.hash});save();render();return e}
+function show(msg){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200); if(navigator.vibrate)navigator.vibrate(12)}
+function setTab(t){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(t).classList.add("active");document.querySelectorAll(".dock button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));render()}
+function render(){
+  projectSurface.innerHTML=MODULES.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join("");
+  focusList.innerHTML=REPLIT.slice(0,5).map(r=>`<div class="record"><b>${esc(r[1])}</b><span>${esc(r[0])} · ${esc(r[2])}</span><small>${esc(r[4])} · ${esc(r[3])}</small></div>`).join("");
+  moduleGrid.innerHTML=MODULES.map(m=>`<div class="card" style="${m[5]}" onclick="moduleOpen('${m[0]}')"><div class="glyph">${m[4]}</div><b>${m[1]}</b><span>${m[2]}</span><span class="tag ${m[3]==='BLOCKED'?'bad':m[3]==='LOCKED'||m[3]==='STAGED'||m[3]==='ADVISORY'?'hold':'ok'}">${m[3]}</span></div>`).join("");
+  adapterList.innerHTML=ADAPTERS.map(a=>`<div class="card"><div class="glyph">⌁</div><b>${a}</b><span>OPTIONAL ADAPTER ONLY</span><span class="tag hold">NOT AUTHORITY</span></div>`).join("");
+  projectList.innerHTML=state.projects.map(p=>`<div class="record"><b>${esc(p.name)}</b><span>${esc(p.surface)} · ${esc(p.time)}</span><small>${esc(p.body)}</small></div>`).join("")||"<p>No project rooms yet.</p>";
+  ledgerList.innerHTML=state.ledger.map(e=>`<div class="record"><b>${esc(e.type)} · ${esc(e.status)}</b><span>${esc(e.time)}</span><small>${esc(e.detail)}</small><div class="mono">${e.hash}</div></div>`).join("")||"<p>No ledger events yet.</p>";
+  snapshotList.innerHTML=state.snapshots.map(s=>`<div class="record"><b>${esc(s.id)}</b><span>${esc(s.time)}</span><div class="mono">${s.hash}</div></div>`).join("")||"<p>No snapshots yet.</p>";
+  authorityBox.textContent=JSON.stringify(AUTHORITY,null,2);
+  if(state.report) systemReport.textContent=JSON.stringify(state.report,null,2);
+  save();
+}
+function moduleOpen(k){ if(["creator","platform","ai"].includes(k))setTab("creator"); else if(["evidence","ledger","gmf","files"].includes(k))setTab("ledger"); else if(["mirror","export"].includes(k))setTab("recovery"); else if(k==="launch")attemptPublish(); else setTab("adapters"); log("MODULE_OPENED",k); }
+async function createProject(){const name=projectName.value.trim()||"Private Project Room";const body=projectBody.value.trim();const surface=projectSurface.options[projectSurface.selectedIndex]?.text||"Creator Hub";state.projects.unshift({id:id("project"),name,body,surface,time:now(),status:"OWNER_PRIVATE"});projectName.value="";projectBody.value="";await log("PROJECT_ROOM_CREATED",name,"OWNER_PRIVATE");show("Project room created inside Webster OS")}
+async function createGeneratedAppRecord(){const name=projectName.value.trim()||"Generated App Record";state.projects.unshift({id:id("app"),name,body:"Generated-app record retained locally. Actual generated app code stays first-party/local.",surface:"Platform Builder / Foundry",time:now(),status:"LOCAL_RECORD"});await log("GENERATED_APP_RECORDED",name,"LOCAL_RECORD");show("Generated app recorded")}
+async function appendEvidence(){const title=evTitle.value.trim()||"Evidence";const body=evBody.value.trim();const h=await sha256({title,body});evTitle.value="";evBody.value="";await log("EVIDENCE_APPENDED",title+" · "+h,"APPENDED");show("Evidence hashed")}
+async function verifyChain(){let ok=true;for(let i=0;i<state.ledger.length;i++){if(i<state.ledger.length-1 && state.ledger[i].prev!==state.ledger[i+1].hash) ok=false;}const r={checkedAt:now(),events:state.ledger.length,valid:ok,publicRelease:state.publicRelease};ledgerReport.textContent=JSON.stringify(r,null,2);await log(ok?"LEDGER_CHAIN_VERIFIED":"LEDGER_CHAIN_FAILED",ok?"Valid":"Mismatch",ok?"PASS":"FAIL")}
+async function snapshot(){const copy=JSON.parse(JSON.stringify(state));copy.snapshots=[];const h=await sha256(copy);state.snapshots.unshift({id:id("snapshot"),time:now(),hash:h,state:copy});await log("DIGITAL_MIRROR_SNAPSHOT_CREATED",h,"SNAPSHOT");show("Snapshot created")}
+function exportJSON(name,obj){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportAll(){exportJSON("WEBSTER_OS_CONSOLIDATED_OWNER_WORKSPACE_STATE.json",{authority:AUTHORITY,replit:REPLIT,modules:MODULES,adapters:ADAPTERS,state})}
+async function runSelfTest(){let key="__wos_test";localStorage.setItem(key,"1");let storage=localStorage.getItem(key)==="1";localStorage.removeItem(key);state.report={buildId:BUILD_ID,checkedAt:now(),defaultScreen:"OWNER_WORKSPACE",noLandingHero:true,modules:MODULES.length,adapters:ADAPTERS.length,replitAssets:REPLIT.length,localStorage:storage,webCrypto:!!crypto.subtle,publicRelease:state.publicRelease,thirdPartyAuthority:false,networkRequired:false,pass:storage&&!!crypto.subtle&&MODULES.length===14&&ADAPTERS.length===12&&state.publicRelease==="BLOCKED"};await log(state.report.pass?"SELF_TEST_PASS":"SELF_TEST_FAIL","Consolidated owner workspace self-test complete",state.report.pass?"PASS":"FAIL");systemReport.textContent=JSON.stringify(state.report,null,2);show(state.report.pass?"Self-test passed":"Self-test failed")}
+async function attemptPublish(){await log("PUBLIC_RELEASE_BLOCKED","Owner verified deployment receipts missing. Release remains blocked.","REJECTED");show("Blocked: public release requires owner approval + verified deployment receipts")}
+async function lockRelease(){state.publicRelease="BLOCKED";state.ownerApproved=false;await log("PUBLIC_RELEASE_RELOCKED","Release gate locked","LOCKED");show("Release locked")}
+function openDrawer(mode){drawer.classList.add("open"); if(mode==="replit"){drawerTitle.textContent="Recovered Replit estate"; drawerContent.innerHTML=REPLIT.map(r=>`<div class="record"><b>${esc(r[1])}</b><span>${esc(r[0])} · ${esc(r[2])}</span><small>${esc(r[4])} · ${esc(r[3])}</small></div>`).join("");} else {drawerTitle.textContent="Authority + audit"; drawerContent.innerHTML=`<pre>${esc(JSON.stringify({authority:AUTHORITY,audit:state.audit.slice(0,80)},null,2))}</pre>`;} }
+function closeDrawer(){drawer.classList.remove("open")}
+let canvas,ctx,w=0,h=0,particles=[],touch={x:.5,y:.5,down:false};
+function initCanvas(){canvas=bg;ctx=canvas.getContext("2d");resize();particles=Array.from({length:88},(_,i)=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,a:Math.random()*6.28,s:Math.random()*0.4+0.15}));draw();}
+function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);}
+function draw(){ctx.clearRect(0,0,w,h);let grad=ctx.createRadialGradient(w*touch.x,h*touch.y,10,w*touch.x,h*touch.y,Math.max(w,h)*.7);grad.addColorStop(0,"rgba(232,201,121,.20)");grad.addColorStop(.38,"rgba(114,231,255,.065)");grad.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);ctx.strokeStyle="rgba(232,201,121,.11)";ctx.lineWidth=1;for(let j=0;j<7;j++){ctx.beginPath();for(let i=0;i<140;i++){let a=i/140*Math.PI*2+Date.now()/9000+j;let rr=42+j*28+Math.sin(a*3+Date.now()/1300)*9;let x=w*touch.x+Math.cos(a)*rr*(1+j*.06);let y=h*touch.y+Math.sin(a)*rr*.55;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}particles.forEach(p=>{p.a+=0.004*p.s;p.x+=(Math.cos(p.a)*0.0007);p.y+=(Math.sin(p.a)*0.0005);if(p.x<0)p.x=1;if(p.x>1)p.x=0;if(p.y<0)p.y=1;if(p.y>1)p.y=0;ctx.beginPath();ctx.arc(p.x*w,p.y*h,p.r,0,Math.PI*2);ctx.fillStyle="rgba(255,240,184,.45)";ctx.fill();});requestAnimationFrame(draw)}
+addEventListener("resize",resize);
+addEventListener("pointermove",e=>{touch.x=e.clientX/innerWidth;touch.y=e.clientY/innerHeight});
+addEventListener("pointerdown",e=>{touch.down=true;touch.x=e.clientX/innerWidth;touch.y=e.clientY/innerHeight;if(navigator.vibrate)navigator.vibrate(8)});
+addEventListener("pointerup",()=>touch.down=false);
+render();initCanvas();log("CONSOLIDATED_WORKSPACE_LOADED","Default screen is owner workspace; third-party authority blocked.","BOOT");
+</script>
+</body>
+</html>

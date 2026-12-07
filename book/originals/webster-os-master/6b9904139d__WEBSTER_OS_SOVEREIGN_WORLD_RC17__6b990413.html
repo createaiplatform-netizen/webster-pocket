@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="theme-color" content="#03070d"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>WEBSTER OS — SOVEREIGN WORLD RC17</title>
+<style>
+:root{
+  --black:#03070d;--navy:#07111f;--deep:#0a1628;--gold:#d7ad45;--gold2:#f2d77a;--cream:#f7eddc;--blue:#4fa3ff;
+  --glass:rgba(7,17,31,.62);--line:rgba(215,173,69,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--black);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 72%,#10213b 0%,#07111f 44%,#02050a 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.04) 34%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.top{
+  position:absolute;top:calc(18px + env(safe-area-inset-top));left:18px;right:18px;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;gap:16px
+}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{width:56px;height:56px;border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;background:rgba(0,0,0,.28);box-shadow:0 0 38px rgba(215,173,69,.12)}
+.mark span{font-family:Georgia,serif;color:var(--gold);font-size:34px}
+.name{font-family:Georgia,serif;font-size:38px;line-height:.82;letter-spacing:.18em;text-shadow:0 0 26px rgba(255,255,255,.07)}
+.sub{margin-top:10px;color:rgba(247,237,220,.38);font-weight:900;letter-spacing:.34em;font-size:12px}
+.badge{min-width:135px;text-align:center;border:1px solid var(--line);border-radius:26px;padding:14px 18px;background:rgba(0,0,0,.42);color:var(--gold2);font-weight:900;letter-spacing:.22em;box-shadow:inset 0 0 26px rgba(215,173,69,.05)}
+.hero{position:absolute;left:18px;right:18px;top:23%;z-index:4}
+.kicker{font-size:15px;color:var(--gold);font-weight:900;letter-spacing:.28em;margin-bottom:12px;text-shadow:0 0 18px rgba(215,173,69,.22)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(54px,14vw,92px);line-height:.89;letter-spacing:-.055em;text-shadow:0 0 36px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:var(--gold)}
+.copy{margin-top:16px;max-width:720px;font-size:21px;line-height:1.28;color:rgba(247,237,220,.72);font-weight:800;text-shadow:0 0 18px rgba(0,0,0,.45)}
+.worlds{position:absolute;left:0;right:0;top:48%;z-index:6;display:flex;gap:14px;overflow-x:auto;padding:10px 28px 26px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.worlds::-webkit-scrollbar{display:none}
+.card{
+  min-width:178px;height:142px;border:1px solid var(--line);border-radius:34px;background:linear-gradient(180deg,rgba(11,23,40,.82),rgba(2,5,10,.86));
+  box-shadow:inset 0 0 30px rgba(255,255,255,.025),0 18px 45px rgba(0,0,0,.38);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;scroll-snap-align:center;
+  transition:.28s transform,.28s border-color,.28s box-shadow
+}
+.card.active{border-color:rgba(242,215,122,.72);box-shadow:0 0 34px rgba(215,173,69,.18),inset 0 0 40px rgba(215,173,69,.055);transform:translateY(-7px)}
+.ico{font-size:31px;margin-bottom:10px;filter:drop-shadow(0 0 16px rgba(215,173,69,.3))}
+.ct{font-weight:1000;letter-spacing:.16em;font-size:16px}
+.cd{font-size:14px;line-height:1.12;color:rgba(247,237,220,.46);margin-top:7px}
+.stats{
+  position:absolute;left:18px;right:18px;bottom:calc(196px + env(safe-area-inset-bottom));z-index:8;border:1px solid var(--line);border-radius:32px;background:rgba(0,0,0,.62);backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden
+}
+.stat{padding:18px 6px;text-align:center;border-right:1px solid rgba(215,173,69,.16)}.stat:last-child{border-right:0}
+.num{font-family:Georgia,serif;font-size:38px;color:var(--gold2)}.lab{font-size:12px;letter-spacing:.22em;font-weight:1000;color:rgba(247,237,220,.45)}
+.actions{position:absolute;left:18px;right:18px;bottom:calc(38px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{height:70px;border-radius:34px;border:1px solid var(--line);background:rgba(2,5,10,.76);color:var(--cream);font-weight:1000;letter-spacing:.16em;font-size:17px;box-shadow:inset 0 0 20px rgba(255,255,255,.02)}
+button.primary{background:linear-gradient(135deg,#ffe488,#b98312);color:#05070b;border-color:#f2d77a;box-shadow:0 0 42px rgba(215,173,69,.24)}
+.panel{
+ position:absolute;inset:calc(92px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)) 16px;z-index:20;border:1px solid var(--line);border-radius:34px;background:rgba(2,5,10,.92);backdrop-filter:blur(16px);padding:28px;overflow:auto;display:none
+}
+.panel.show{display:block}.panel h2{font-family:Georgia,serif;font-size:54px;font-weight:400;color:var(--gold);margin-bottom:20px}.panel pre{white-space:pre-wrap;color:#9eeeff;font:800 15px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.close{position:sticky;top:0;float:right;width:54px;height:54px;border-radius:50%;font-size:28px;background:rgba(255,255,255,.08)}
+.hint{position:absolute;left:22px;right:22px;bottom:calc(342px + env(safe-area-inset-bottom));z-index:7;color:rgba(247,237,220,.30);font-size:13px;letter-spacing:.18em;text-align:center;font-weight:900}
+@media(max-height:740px){.hero{top:19%}h1{font-size:48px}.copy{font-size:17px}.worlds{top:43%}.card{height:120px;min-width:156px}.stats{bottom:170px}.actions button{height:58px}.hint{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="fx"></canvas><div id="shade"></div>
+<div class="top"><div class="brand"><div class="mark"><span>W</span></div><div><div class="name">WEBSTER<br>OS</div><div class="sub">SOVEREIGN WORLD</div></div></div><div class="badge">RC17<br>WORLD</div></div>
+<section class="hero">
+ <div class="kicker">◆ ONE OS · ALL WORLDS · TOUCH TO PROVE</div>
+ <h1 id="headline">The whole system becomes <em>one living place.</em></h1>
+ <div class="copy" id="copy">Move through Webster OS as a world: gardens grow, vault coins fall, governance packets flow, mirrors ripple, and evidence stays local.</div>
+</section>
+<div class="worlds" id="worlds"></div>
+<div class="hint" id="hint">TAP · DRAG · FLICK · SHAKE · HOLD</div>
+<div class="stats"><div class="stat"><div class="num" id="coins">18</div><div class="lab">COINS</div></div><div class="stat"><div class="num" id="records">0</div><div class="lab">RECORDS</div></div><div class="stat"><div class="num" id="mode">DOME</div><div class="lab">WORLD</div></div><div class="stat"><div class="num">0</div><div class="lab">WRITES</div></div></div>
+<div class="actions">
+ <button class="primary" id="exportBtn">EXPORT EVIDENCE</button><button id="auditBtn">AUDIT GLASS</button>
+ <button id="clearBtn">CLEAR LOCAL</button><button id="surpriseBtn">SURPRISE ME</button>
+</div>
+<div class="panel" id="panel"><button class="close" id="closeBtn">×</button><h2>Audit Glass</h2><pre id="auditText"></pre></div>
+</div>
+<script>
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',size);size();
+const worlds=[
+ {id:'dome',icon:'◆',title:'GOLDEN DOME',desc:'orbiting control plane',head:'The whole system becomes ',gold:'one living place.',copy:'Touch the dome. Every world opens as a place, not a card: evidence, care, gardens, governance, marketplace, sanctuary, and recovery.'},
+ {id:'vault',icon:'🪙',title:'EVIDENCE VAULT',desc:'drag, flick, drop coins',head:'Evidence should ',gold:'feel verifiable.',copy:'Tap to mint evidence coins. Drag, flick, shake, and export a local proof receipt.'},
+ {id:'trust',icon:'◇',title:'TRUST MACHINE',desc:'crystal faces, hash streams',head:'Trust becomes a ',gold:'machine surface.',copy:'Tap faces to rotate the crystal. Hash streams move around the control plane.'},
+ {id:'governance',icon:'⚖',title:'GOVERNANCE / GMF',desc:'packets flow, blocks quarantine',head:'Authority should ',gold:'move visibly.',copy:'Approval packets travel through Evidence → Classify → Commit → Audit. Red packets quarantine.'},
+ {id:'garden',icon:'🌱',title:"CHILDREN'S GARDENS",desc:'tap to grow protected worlds',head:'Children need a ',gold:'garden in the OS.',copy:'Touch to grow protected learning nodes: curiosity, animals, music, family, safety, and care.'},
+ {id:'sanctuary',icon:'🏡',title:'SANCTUARY',desc:'animals, peace, home',head:'Sanctuary is ',gold:'part of infrastructure.',copy:'Soft protected home space: animals, family, calm, recovery, and human continuity.'},
+ {id:'care',icon:'♡',title:'CARE CIRCLE',desc:'human-centered workflows',head:'Care operations need ',gold:'dignity built in.',copy:'Human care pathways orbit the person, not the paperwork.'},
+ {id:'mirror',icon:'∞',title:'DIGITAL MIRROR',desc:'ripple recovery timeline',head:'Recovery should ',gold:'ripple backward.',copy:'Touch the mirror to reveal continuity rings, snapshots, and restore paths.'},
+ {id:'creator',icon:'✦',title:'CREATOR HUB',desc:'build new worlds',head:'Creation becomes ',gold:'a controlled surface.',copy:'Projects, files, AI team, and assets sit inside the same world boundary.'},
+ {id:'market',icon:'◈',title:'MARKETPLACE',desc:'products, services, proofs',head:'Commerce needs ',gold:'proof before promotion.',copy:'Offerings can exist only with clear status, boundaries, and evidence receipts.'},
+ {id:'ai',icon:'✶',title:'AI WORKSPACE',desc:'team constellation',head:'AI should be ',gold:'an inspectable team.',copy:'Agents orbit as roles, each with limits, receipts, and challenge paths.'},
+ {id:'source',icon:'⚜',title:'AETHEL / SOURCE',desc:'protocol and source layer',head:'The source layer stays ',gold:'clearly labeled.',copy:'Personal protocol layer remains local, symbolic, and clearly separated from public proof.'}
+];
+const worldsEl=document.getElementById('worlds');
+worlds.forEach((w,i)=>{let el=document.createElement('div');el.className='card'+(i==0?' active':'');el.innerHTML=`<div class="ico">${w.icon}</div><div class="ct">${w.title}</div><div class="cd">${w.desc}</div>`;el.onclick=()=>setWorld(i);worldsEl.appendChild(el)})
+let current=0,coins=[],particles=[],ripples=[],packets=[],flowers=[],crystals=[],records=Number(localStorage.webster_rc17_records||0);
+document.getElementById('records').textContent=records;
+for(let i=0;i<180;i++)particles.push({x:Math.random()*W,y:Math.random()*H,z:Math.random(),vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,s:Math.random()*1.8+.4,c:Math.random()<.25?'#4fa3ff':'#d7ad45'});
+function seedCoins(n=18){coins=[];for(let i=0;i<n;i++)coins.push({x:W*(.25+Math.random()*.5),y:H*(.15+Math.random()*.45),vx:(Math.random()-.5)*4,vy:Math.random()*-3,r:15+Math.random()*13,a:Math.random()*7})}
+seedCoins();
+function setWorld(i){current=i;let w=worlds[i];document.querySelectorAll('.card').forEach((c,k)=>c.classList.toggle('active',k==i));document.getElementById('headline').innerHTML=w.head+`<em>${w.gold}</em>`;document.getElementById('copy').textContent=w.copy;document.getElementById('mode').textContent=w.id.slice(0,5).toUpperCase();bump();record('WORLD_SELECTED_'+w.id.toUpperCase());}
+function bump(){if(navigator.vibrate)navigator.vibrate(12)}
+function record(e){records++;localStorage.webster_rc17_records=records;document.getElementById('records').textContent=records;localStorage.webster_rc17_last=JSON.stringify({event:e,world:worlds[current].id,time:new Date().toISOString()})}
+let drag=null,last={x:0,y:0};
+function pos(e){let t=e.touches?e.touches[0]:e;return{x:t.clientX,y:t.clientY}}
+function touch(x,y,move=false){ripples.push({x,y,r:2,l:1,color:worlds[current].id==='garden'?'#69e6a0':worlds[current].id==='governance'?'#ffcf59':'#d7ad45'});let id=worlds[current].id;
+ if(id==='vault'||id==='dome'){coins.push({x,y,vx:(Math.random()-.5)*5,vy:-5-Math.random()*5,r:15+Math.random()*12,a:0});document.getElementById('coins').textContent=coins.length}
+ if(id==='garden'){flowers.push({x,y,r:3,l:1,pet:4+Math.floor(Math.random()*4)});}
+ if(id==='governance'){packets.push({x:40,y,vx:2.5+Math.random()*2,good:Math.random()>.22});}
+ if(id==='mirror'||id==='sanctuary')for(let i=0;i<3;i++)ripples.push({x,y,r:10+i*18,l:1,color:id==='mirror'?'#4fa3ff':'#d7ad45'});
+ if(id==='trust'||id==='ai'||id==='creator')crystals.push({x,y,r:16+Math.random()*28,a:0,v:Math.random()*.05+.02});
+ if(!move){bump();record('TOUCH_'+id.toUpperCase())}
+}
+canvas.addEventListener('touchstart',e=>{e.preventDefault();let p=pos(e);last=p;for(let i=coins.length-1;i>=0;i--){let c=coins[i],dx=p.x-c.x,dy=p.y-c.y;if(dx*dx+dy*dy<c.r*c.r){drag=c;break}}touch(p.x,p.y)}, {passive:false});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();let p=pos(e);if(drag){drag.vx=(p.x-last.x)*.65;drag.vy=(p.y-last.y)*.65;drag.x=p.x;drag.y=p.y}else touch(p.x,p.y,true);last=p},{passive:false});
+canvas.addEventListener('touchend',()=>drag=null,{passive:false});
+canvas.addEventListener('mousedown',e=>touch(e.clientX,e.clientY));
+if(DeviceMotionEvent){let lastShake=0;addEventListener('devicemotion',e=>{let a=e.accelerationIncludingGravity;if(!a)return;let m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);if(m>18&&Date.now()-lastShake>600){lastShake=Date.now();coins.forEach(c=>{c.vx+=(Math.random()-.5)*12;c.vy-=Math.random()*10});for(let i=0;i<8;i++)touch(Math.random()*W,Math.random()*H,true);bump();record('SHAKE_SCATTER')}})}
+function drawCoin(c){let g=ctx.createRadialGradient(c.x-c.r*.35,c.y-c.r*.35,1,c.x,c.y,c.r);g.addColorStop(0,'#fff3b0');g.addColorStop(.25,'#f2d77a');g.addColorStop(.7,'#c79524');g.addColorStop(1,'#5b3908');ctx.shadowColor='rgba(215,173,69,.3)';ctx.shadowBlur=22;ctx.fillStyle=g;ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,244,190,.45)';ctx.stroke();ctx.fillStyle='rgba(3,7,13,.46)';ctx.font=`${c.r*.8}px Georgia`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('W',c.x,c.y+1)}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ let bg=ctx.createRadialGradient(W*.62,H*.40,0,W*.5,H*.65,Math.max(W,H)*.72);bg.addColorStop(0,'rgba(215,173,69,.10)');bg.addColorStop(.34,'rgba(79,163,255,.08)');bg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.globalAlpha=.12+p.z*.38;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)});ctx.globalAlpha=1;
+ let cx=W*.58,cy=H*.39,R=Math.min(W,H)*.30,t=performance.now()/1000;
+ for(let k=0;k<9;k++){ctx.beginPath();ctx.ellipse(cx,cy,R*(.82+k*.04),R*(.38+k*.035),t*.08+k*.35,0,7);ctx.strokeStyle=k%2?'rgba(79,163,255,.13)':'rgba(215,173,69,.15)';ctx.lineWidth=1;ctx.stroke()}
+ let id=worlds[current].id;
+ if(id==='governance'){['EVIDENCE','APPROVAL','COMMIT','AUDIT'].forEach((n,i)=>{let x=W*(.14+i*.24),y=H*.43;ctx.fillStyle='rgba(215,173,69,.85)';ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.fillStyle='rgba(247,237,220,.85)';ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillText(n,x,y+32)});packets.forEach(p=>{p.x+=p.vx;ctx.fillStyle=p.good?'#d7ad45':'#ff4d4d';ctx.beginPath();ctx.arc(p.x,p.y,10,0,7);ctx.fill()});packets=packets.filter(p=>p.x<W+20)}
+ if(id==='garden'){flowers.forEach(f=>{f.r+=.18;f.l*=.992;ctx.globalAlpha=f.l;ctx.fillStyle='rgba(84,230,160,.18)';ctx.beginPath();ctx.arc(f.x,f.y,f.r*5,0,7);ctx.fill();ctx.fillStyle='#69e6a0';for(let i=0;i<f.pet;i++){ctx.beginPath();ctx.arc(f.x+Math.cos(i*7/f.pet)*f.r,f.y+Math.sin(i*7/f.pet)*f.r,f.r*.55,0,7);ctx.fill()}ctx.fillStyle='#f2d77a';ctx.beginPath();ctx.arc(f.x,f.y,f.r*.45,0,7);ctx.fill();ctx.globalAlpha=1});flowers=flowers.filter(f=>f.l>.08)}
+ if(id==='trust'||id==='ai'||id==='creator'){crystals.forEach(c=>{c.a+=c.v;ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a);ctx.strokeStyle=id==='trust'?'#4fa3ff':'#d7ad45';ctx.lineWidth=2;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=18;ctx.beginPath();for(let i=0;i<6;i++){let a=i*Math.PI/3;let x=Math.cos(a)*c.r,y=Math.sin(a)*c.r;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}ctx.closePath();ctx.stroke();ctx.restore()})}
+ if(id==='mirror'||id==='sanctuary'){ctx.strokeStyle=id==='mirror'?'rgba(79,163,255,.2)':'rgba(215,173,69,.18)';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(W/2,H*.45,60+i*35+Math.sin(t+i)*8,0,7);ctx.stroke()}}
+ coins.forEach(c=>{if(c!==drag){c.vy+=.28;c.vx*=.985;c.vy*=.985;c.x+=c.vx;c.y+=c.vy;if(c.y+c.r>H-235){c.y=H-235-c.r;c.vy*=-.55;c.vx*=.92}if(c.x<c.r||c.x>W-c.r)c.vx*=-.8;c.x=Math.max(c.r,Math.min(W-c.r,c.x))}c.a+=.05;drawCoin(c)});
+ ripples.forEach(r=>{r.r+=3.2;r.l*=.94;ctx.strokeStyle=r.color.replace(')',`,${r.l})`).replace('rgb','rgba');ctx.globalAlpha=r.l;ctx.lineWidth=2;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,7);ctx.stroke();ctx.globalAlpha=1});ripples=ripples.filter(r=>r.l>.04);
+ requestAnimationFrame(draw)
+}
+draw();
+document.getElementById('auditBtn').onclick=()=>{let data={build:'WEBSTER_OS_SOVEREIGN_WORLD_RC17',status:'LOCAL_PHONE_TOUCH_TEST',current_world:worlds[current].title,worlds:worlds.map(w=>w.title),records,coins:coins.length,truth_boundary:{public_url:false,external_writes:false,clinical_data:false,local_storage:true,canvas_touch:true},last:localStorage.webster_rc17_last||null};document.getElementById('auditText').textContent=JSON.stringify(data,null,2);document.getElementById('panel').classList.add('show')};
+document.getElementById('closeBtn').onclick=()=>document.getElementById('panel').classList.remove('show');
+document.getElementById('clearBtn').onclick=()=>{localStorage.removeItem('webster_rc17_records');records=0;document.getElementById('records').textContent=0;seedCoins(10);document.getElementById('coins').textContent=coins.length;record('CLEAR_LOCAL')};
+document.getElementById('surpriseBtn').onclick=()=>setWorld(Math.floor(Math.random()*worlds.length));
+document.getElementById('exportBtn').onclick=()=>{let data={build:'WEBSTER_OS_SOVEREIGN_WORLD_RC17',exported_at:new Date().toISOString(),records,coins:coins.length,current_world:worlds[current].title,worlds:worlds.map(w=>w.title),truth_boundary:{local_only:true,no_external_write_back:true,synthetic_demo:true}};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='webster-os-rc17-evidence.json';a.click();record('EXPORT_EVIDENCE')};
+</script>
+</body>
+</html>

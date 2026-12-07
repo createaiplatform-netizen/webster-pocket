@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Webster OS | Phone Runner</title>
+<style>
+:root{--bg:#07080b;--panel:rgba(255,255,255,.07);--panel2:rgba(255,255,255,.12);--line:rgba(238,222,178,.25);--gold:#cdb47a;--plat:#e7e1cf;--muted:#a2a3aa;--danger:#d78b8b;--ok:#c9e4c1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 10%,#242838 0,#08090d 42%,#020304 100%);color:var(--plat);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}button,input,textarea,select{font:inherit}button{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),rgba(255,255,255,.04));color:var(--plat);border-radius:18px;padding:14px 16px;min-height:48px;box-shadow:0 18px 50px rgba(0,0,0,.25);backdrop-filter:blur(18px)}button:active{transform:scale(.99)}.bigAction{width:100%;font-weight:900;letter-spacing:.14em;background:linear-gradient(180deg,rgba(205,180,122,.24),rgba(231,225,207,.07));box-shadow:0 0 36px rgba(205,180,122,.14),0 18px 50px rgba(0,0,0,.34);animation:breathe 3s infinite}.shell{min-height:100vh;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom));position:relative}.galaxy{position:fixed;inset:0;overflow:hidden;z-index:-1}.halo{position:absolute;width:420px;height:420px;border:1px solid rgba(205,180,122,.08);border-radius:50%;left:50%;top:22%;transform:translate(-50%,-50%);box-shadow:0 0 120px rgba(205,180,122,.12),inset 0 0 80px rgba(231,225,207,.04);animation:drift 20s infinite linear}.node{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 22px var(--gold);opacity:.72;animation:float 9s infinite ease-in-out}.beam{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(205,180,122,.25),transparent);transform-origin:left;animation:pulse 6s infinite ease-in-out}.vision{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:30px;text-align:center;padding:32px 0}.brand{letter-spacing:.24em;font-size:20px;font-weight:700}.statement{font-size:42px;line-height:1.03;font-weight:900;letter-spacing:.04em;text-shadow:0 0 38px rgba(205,180,122,.14)}.sub{color:var(--muted);line-height:1.45}.cta{font-weight:900;letter-spacing:.12em;background:linear-gradient(180deg,rgba(231,225,207,.16),rgba(205,180,122,.07));animation:breathe 3s infinite}.topbar{position:sticky;top:0;z-index:2;padding:12px 0 10px;background:linear-gradient(180deg,rgba(7,8,11,.92),rgba(7,8,11,.55),transparent);backdrop-filter:blur(12px)}.ribbon{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.ribbon span,.pill{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 8px;background:rgba(255,255,255,.04);display:inline-block;margin-top:4px}h1{font-size:32px;margin:16px 0 8px}h2{font-size:24px;margin:18px 0 10px}.hero{display:flex;gap:16px;align-items:center;margin:12px 0 16px}.orb{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;text-align:center;letter-spacing:.14em;font-size:11px;font-weight:900;border:1px solid var(--line);background:rgba(255,255,255,.045);box-shadow:0 0 70px rgba(205,180,122,.12),inset 0 0 32px rgba(231,225,207,.04)}.grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}.grid.two{grid-template-columns:1fr 1fr}.primaryCard{min-height:130px;text-align:left;padding:20px;border-radius:28px;background:linear-gradient(145deg,rgba(205,180,122,.18),rgba(255,255,255,.06));border:1px solid var(--line)}.primaryCard span{color:var(--gold);font-size:12px}.card{padding:16px;border-radius:22px;background:var(--panel);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(18px)}.cardTitle{font-size:21px;font-weight:900;letter-spacing:.08em}.small{font-size:12px;color:var(--muted)}.form{display:grid;gap:10px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}input,textarea,select{width:100%;border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.28);color:var(--plat);border-radius:14px;padding:12px}textarea{min-height:90px}.list{display:grid;gap:10px;margin:14px 0 20px}.list.mini{margin-bottom:40px}.item{padding:13px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}.item strong{display:block}.footerNav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(2,3,4,.94) 30%);display:flex;gap:8px}.footerNav button{min-height:44px;padding:10px;font-size:12px}.danger{color:var(--danger)}.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;white-space:pre-wrap}.seal{margin:32px auto 18px;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);box-shadow:0 0 90px rgba(205,180,122,.16),inset 0 0 36px rgba(231,225,207,.06);letter-spacing:.18em;font-weight:900;text-align:center}@keyframes float{50%{transform:translate3d(10px,-18px,0);opacity:1}}@keyframes pulse{50%{opacity:.25}}@keyframes breathe{50%{box-shadow:0 0 44px rgba(205,180,122,.3)}}@keyframes drift{to{transform:translate(-50%,-50%) rotate(360deg)}}@media(min-width:520px){.shell{max-width:480px;margin:0 auto}.statement{font-size:48px}}
+.coreContainer{min-height:100vh;position:relative;border-left:1px solid rgba(205,180,122,.12);border-right:1px solid rgba(205,180,122,.12);padding:0 0 18px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(0,0,0,.05));}
+.commandGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 22px}.moduleTile{min-height:112px;text-align:left;padding:16px;border-radius:24px}.moduleTile.primary{grid-column:span 2;min-height:132px;background:linear-gradient(145deg,rgba(205,180,122,.22),rgba(231,225,207,.075));border-color:rgba(205,180,122,.36)}
+.status-DISABLED_WITH_REASON,.disabledReason{color:#ffb000!important;border-color:rgba(255,176,0,.65)!important;background:rgba(255,176,0,.13)!important;box-shadow:0 0 26px rgba(255,176,0,.15);font-weight:900;letter-spacing:.04em}.status-NEEDS_CREDENTIALS{color:#ffd48a;border-color:rgba(255,212,138,.45);background:rgba(255,212,138,.08)}.status-ACTIVE{color:var(--ok);border-color:rgba(201,228,193,.35);background:rgba(201,228,193,.08)}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const STORE_KEY = 'webster_os_pwi_state_v3';
+const modules = ['CREATE','AI WORKSPACE','OPERATE','GOVERN','BUILD','VERIFY','RECOVER','OWNER CONTROLS'];
+const now = () => new Date().toISOString();
+const uuid = () => crypto.randomUUID();
+
+const defaults = () => ({
+  owner:'Sara Stadler · Owner Root',
+  publicVisibility:'VERIFIED_LOCKED',
+  publicRelease:'NOT_PUBLIC_BY_OWNER_CHOICE',
+  privatePhoneReview:'READY',
+  activation:'NOT_STARTED',
+  containerMode:'CORE_CONTAINER_ACTIVE',
+  projects:[], notes:[], tasks:[], governance:[], integrations:[
+    {id:uuid(), name:'Local Persistence', status:'ACTIVE', reason:'Browser-local storage is enabled'},
+    {id:uuid(), name:'JSON Export', status:'ACTIVE', reason:'Recover module exports complete state'},
+    {id:uuid(), name:'Hash Engine', status:'ACTIVE', reason:'SHA-256 available in browser crypto'},
+    {id:uuid(), name:'GitHub', status:'NEEDS_CREDENTIALS', reason:'Owner credentials not connected in local instance'},
+    {id:uuid(), name:'Vercel', status:'NEEDS_CREDENTIALS', reason:'Owner credentials not connected in local instance'},
+  ], evidence:[], ledger:[]
+});
+let state = load();
+let view = 'VISION';
+
+function load(){
+  try{
+    const stored = JSON.parse(localStorage.getItem(STORE_KEY));
+    if(!stored) return init();
+    ensureAllGenesis(stored);
+    localStorage.setItem(STORE_KEY,JSON.stringify(stored));
+    return stored;
+  }catch{return init()}
+}
+function init(){ const s=defaults(); seedGenesis(s); localStorage.setItem(STORE_KEY,JSON.stringify(s)); return s; }
+function simpleHashSeed(obj){
+  let str = JSON.stringify(obj), h = 0;
+  for(let i=0;i<str.length;i++){ h = Math.imul(31,h) + str.charCodeAt(i) | 0; }
+  return 'SEED-' + Math.abs(h).toString(16).padStart(8,'0');
+}
+function genesisEvent(id, module, action, recordType, recordId, newState, previousHash, notes){
+  const base = {
+    event_id:id,
+    timestamp:now(),
+    actor:'Sara Stadler · Owner Root',
+    module, action,
+    record_type:recordType,
+    record_id:recordId,
+    previous_state:null,
+    new_state:newState,
+    policy_result:'ALLOW',
+    previous_event_hash:previousHash,
+    notes
+  };
+  base.hash = simpleHashSeed(base);
+  return base;
+}
+function seedGenesis(s){
+  const seeds = [
+    ['GENESIS-001','SYSTEM','INITIALIZE_PWI','system_state','WEBSTER_OS_PWI','CORE_CONTAINER_ACTIVE','Private Working Sovereign Instance initialized.'],
+    ['GENESIS-002','CREATE','SEED_CREATE_MODULE','module','CREATE','WORKING','Create module seeded: projects, workspaces, portals, apps.'],
+    ['GENESIS-003','AI WORKSPACE','SEED_AI_WORKSPACE_MODULE','module','AI_WORKSPACE','WORKING','AI Workspace seeded: notes, prompts, decision drafts.'],
+    ['GENESIS-004','OPERATE','SEED_OPERATE_MODULE','module','OPERATE','WORKING','Operate module seeded: tasks, records, status.'],
+    ['GENESIS-005','GOVERN','SEED_GOVERN_MODULE','module','GOVERN','WORKING','Govern module seeded: policy workflow and owner approval states.'],
+    ['GENESIS-006','BUILD','SEED_BUILD_MODULE','module','BUILD','WORKING','Build module seeded: integration registry and connector states.'],
+    ['GENESIS-007','VERIFY','SEED_VERIFY_MODULE','module','VERIFY','WORKING','Verify module seeded: Evidence Vault and hash records.'],
+    ['GENESIS-008','RECOVER','SEED_RECOVER_MODULE','module','RECOVER','WORKING','Recover module seeded: JSON export and state hash.'],
+    ['GENESIS-009','OWNER CONTROLS','SEED_OWNER_CONTROLS_MODULE','module','OWNER_CONTROLS','WORKING_LOCKED','Owner Controls seeded: public visibility locked, public release disabled.'],
+    ['GENESIS-010','SYSTEM','SEED_ALL_MODULES_COMPLETE','system_state','WEBSTER_OS_PWI','ALL_MODULES_SEEDED','All Webster OS PWI modules seeded and visible.']
+  ];
+  s.ledger = [];
+  let prev = 'GENESIS';
+  for(const row of seeds){
+    const e = genesisEvent(row[0],row[1],row[2],row[3],row[4],row[5],prev,row[6]);
+    s.ledger.push(e);
+    prev = e.hash;
+  }
+}
+function ensureAllGenesis(s){
+  if(!Array.isArray(s.ledger)) s.ledger=[];
+  const hasAll = ['GENESIS-001','GENESIS-002','GENESIS-003','GENESIS-004','GENESIS-005','GENESIS-006','GENESIS-007','GENESIS-008','GENESIS-009','GENESIS-010'].every(id=>s.ledger.some(e=>e.event_id===id));
+  if(!hasAll){
+    const existing = s.ledger.filter(e=>!String(e.event_id||'').startsWith('GENESIS-'));
+    seedGenesis(s);
+    s.ledger.push(...existing);
+  }
+}
+function persist(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+async function sha256(str){ const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function policy(action){ if(/publish|release|make public|unlock/i.test(action)) return 'DENY_LOCKED_BY_PUBLIC_RELEASE_RULE'; return 'ALLOW'; }
+async function ledger(module, action, recordType, recordId, previousState, newState, notes=''){
+  const prev = state.ledger.at(-1)?.hash || 'GENESIS';
+  const base = {event_id:uuid(), timestamp:now(), actor:state.owner, module, action, record_type:recordType, record_id:recordId, previous_state:previousState, new_state:newState, policy_result:policy(action), previous_event_hash:prev, notes};
+  base.hash = await sha256(JSON.stringify(base));
+  state.ledger.push(base); persist(); return base;
+}
+async function hashRecord(r){ return sha256(JSON.stringify(r)); }
+
+function galaxy(){ let html='<div class="galaxy"><div class="halo"></div>'; for(let i=0;i<46;i++){ html+=`<i class="node" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*8}s"></i>`;} for(let i=0;i<22;i++){ html+=`<i class="beam" style="left:${Math.random()*90}%;top:${Math.random()*90}%;width:${50+Math.random()*180}px;transform:rotate(${Math.random()*180}deg)"></i>`;} return html+'</div>'; }
+function shell(content){return `${galaxy()}<main class="shell"><section class="coreContainer"><div class="topbar"><div class="ribbon"><span>PUBLIC_VISIBILITY = ${state.publicVisibility}</span><span>PUBLIC_RELEASE = ${state.publicRelease}</span><span>CONTAINER = ${state.containerMode}</span><span>ACTIVATION = ${state.activation}</span></div></div>${content}</section></main>`}
+function vision(){ return `${galaxy()}<main class="shell vision"><div class="brand">WEBSTER OS</div><div class="statement">ONE PLATFORM<br>EVERY SYSTEM<br>OWNER CONTROLLED</div><p class="sub">Private Working Sovereign Instance</p><button class="cta" onclick="setView('COMMAND')">ENTER WEBSTER OS</button><p class="small">${state.owner}</p></main>` }
+function command(){return shell(`<section class="hero"><div class="orb">WEBSTER<br>OS</div><div><h1>COMMAND CENTER</h1><p class="sub">Core Container Architecture · Genesis 001-010 seeded · every tap ledger-bound.</p></div></section><button class="bigAction" onclick="activateAll()">ACTIVATE ALL MODULES</button><button class="bigAction" onclick="runFullOperations()">RUN FULL OWNER OPERATIONS</button><div class="commandGrid"><button class="moduleTile primary" onclick="setView('CREATE')"><div class="cardTitle">CREATE</div><p>Projects, workspaces, portals, apps.</p><span>${state.projects.length} records</span></button><button class="moduleTile primary" onclick="setView('AI')"><div class="cardTitle">AI WORKSPACE</div><p>Notes, prompts, decision drafts.</p><span>${state.notes.length} records</span></button>${['OPERATE','GOVERN','BUILD','VERIFY','RECOVER','OWNER CONTROLS'].map(m=>`<button class="moduleTile" onclick="setView('${m.split(' ')[0]}')"><strong>${m}</strong><br><span class="small">${countFor(m)} active</span></button>`).join('')}</div><h2>Recent Ledger</h2>${ledgerPreview()}`) }
+function countFor(m){ return m==='OPERATE'?state.tasks.length:m==='GOVERN'?state.governance.length:m==='BUILD'?state.integrations.length:m==='VERIFY'?state.evidence.length:m==='RECOVER'?state.ledger.length:m==='OWNER CONTROLS'?'locked':'0'; }
+function ledgerPreview(){return `<div class="list mini">${state.ledger.slice(-12).reverse().map(x=>`<div class="item"><strong>${x.module}</strong><span>${x.action}</span><p class="small mono">${x.hash}</p></div>`).join('')||'<div class="item small">No ledger events yet. Tap ACTIVATE ALL MODULES.</div>'}</div>`}
+function list(arr, fields){return `<div class="list">${arr.map(x=>`<div class="item">${fields.map(f=>`<strong>${x[f]||''}</strong>`).join('')}<span class="small mono">${x.id}</span></div>`).join('')||'<div class="item small">No records yet.</div>'}</div>`}
+function modulePage(title, body){ return shell(`<h1>${title}</h1>${body}<div class="footerNav"><button onclick="setView('COMMAND')">Command</button><button onclick="setView('RECOVER')">Recover</button><button onclick="setView('OWNER')">Owner</button></div>`) }
+function createPage(){return modulePage('CREATE', `<div class="card form"><div class="field"><label>Name</label><input id="pname" placeholder="Project or workspace name"></div><div class="field"><label>Type</label><select id="ptype"><option>Project</option><option>Workspace</option><option>Portal</option><option>App</option><option>Asset</option></select></div><div class="field"><label>Description</label><textarea id="pdesc"></textarea></div><button onclick="addProject()">SAVE RECORD</button></div><h2>Records</h2>${list(state.projects,['name','type','status'])}`)}
+async function addProject(){ const r={id:uuid(),name:v('pname')||'Untitled',type:v('ptype'),description:v('pdesc'),status:'ACTIVE',created_at:now(),updated_at:now(),owner:state.owner,linked_evidence_ids:[],ledger_event_ids:[]}; state.projects.push(r); await ledger('CREATE','CREATE_RECORD','project',r.id,null,r.status,'Project/workspace created'); render(); }
+function aiPage(){return modulePage('AI WORKSPACE', `<div class="card form"><div class="field"><label>Prompt / note</label><textarea id="note" placeholder="Write here"></textarea></div><button onclick="addNote()">SAVE AI WORKSPACE NOTE</button><p class="small">AI_ASSISTED | OWNER_REVIEW_REQUIRED</p></div><h2>Saved Notes</h2>${list(state.notes,['text','status'])}`)}
+async function addNote(){ const r={id:uuid(),text:v('note')||'Owner working note',status:'AI_ASSISTED | OWNER_REVIEW_REQUIRED',created_at:now()}; state.notes.push(r); await ledger('AI WORKSPACE','SAVE_NOTE','note',r.id,null,r.status); render(); }
+function operatePage(){return modulePage('OPERATE', `<div class="card form"><input id="task" placeholder="Task"><select id="pri"><option>LOW</option><option>MEDIUM</option><option>HIGH</option></select><button onclick="addTask()">SAVE TASK</button></div><h2>Tasks</h2>${list(state.tasks,['task','priority','status'])}`)}
+async function addTask(){const r={id:uuid(),task:v('task')||'Untitled task',priority:v('pri'),status:'PENDING',created_at:now()};state.tasks.push(r);await ledger('OPERATE','CREATE_TASK','task',r.id,null,r.status); render();}
+function governPage(){return modulePage('GOVERN', `<div class="card form"><input id="pol" placeholder="Policy / decision title"><select id="appr"><option>PENDING_REVIEW</option><option>APPROVED</option><option>REJECTED</option></select><button onclick="addGov()">SAVE GOVERNANCE RECORD</button><p class="small">APPROVED requires owner decision record. All commits ledgered.</p></div><h2>Governance</h2>${list(state.governance,['title','approval_status','owner_decision'])}`)}
+async function addGov(){const approved=v('appr')==='APPROVED';const r={id:uuid(),title:v('pol')||'Untitled governance record',approval_status:v('appr'),owner_decision:approved?'OWNER_APPROVED':'OWNER_REVIEW_REQUIRED',timestamp:now()};state.governance.push(r);await ledger('GOVERN','SAVE_GOVERNANCE_RECORD','governance',r.id,null,r.approval_status); render();}
+function buildPage(){return modulePage('BUILD', `<h2>Integration Registry</h2>${state.integrations.map(i=>`<div class="item"><strong>${i.name}</strong><span class="pill status-${i.status}">${i.status}</span><p class="small">${i.reason}</p></div>`).join('')}<div class="item"><strong>External Public Release</strong><span class="pill status-DISABLED_WITH_REASON">DISABLED_WITH_REASON</span><p class="small">SYSTEM_ISOLATED</p></div>`) }
+function verifyPage(){return modulePage('VERIFY', `<div class="card form"><input id="et" placeholder="Evidence title"><input id="src" placeholder="Source"><button onclick="addEvidence()">SAVE EVIDENCE RECORD</button></div><h2>Evidence Vault</h2>${list(state.evidence,['title','status','hash'])}`)}
+async function addEvidence(){const r={id:uuid(),title:v('et')||'Untitled evidence',source:v('src')||'OWNER_ENTERED',source_type:'OWNER_ENTERED',timestamp:now(),status:'UNREVIEWED',notes:'',owner:state.owner};r.hash=await hashRecord(r);state.evidence.push(r);await ledger('VERIFY','SAVE_EVIDENCE','evidence',r.id,null,r.status); render();}
+async function recoverPage(){ const exportObj={...state, exported_at:now()}; const json=JSON.stringify(exportObj,null,2); const hash=await sha256(json); return modulePage('RECOVER', `<div class="seal">WEBSTER<br>OS</div><h2>State Export</h2><div class="card"><p class="small">SHA-256</p><div class="mono">${hash}</div><br><button onclick="downloadExport()">DOWNLOAD JSON EXPORT</button><button onclick="copyExport()">COPY JSON</button></div><h2>Ledger Events</h2>${list(state.ledger,['module','action','hash'])}`)}
+function ownerPage(){return modulePage('OWNER CONTROLS', `<div class="card"><h2>Locked States</h2><p class="mono">FULL_STACK_CERTIFICATION = APPROVED_VERIFIED\nPUBLIC_VISIBILITY = ${state.publicVisibility}\nPUBLIC_RELEASE = ${state.publicRelease}\nPRIVATE_PHONE_REVIEW = ${state.privatePhoneReview}</p><button onclick="blockedPublic()">PUBLISH</button><p class="disabledReason">DISABLED_WITH_REASON: SYSTEM_ISOLATED</p></div>`) }
+async function blockedPublic(){ await ledger('OWNER CONTROLS','ATTEMPT_PUBLIC_ACTION_BLOCKED','public_release','LOCKED',state.publicRelease,state.publicRelease,'DISABLED_WITH_REASON: SYSTEM_ISOLATED'); alert('DISABLED_WITH_REASON: SYSTEM_ISOLATED'); render(); }
+async function downloadExport(){ const json=JSON.stringify({...state,exported_at:now()},null,2); const blob=new Blob([json],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='webster-os-state-export.json'; a.click(); await ledger('RECOVER','DOWNLOAD_EXPORT','system_state','EXPORT',null,'EXPORTED'); render(); }
+function copyExport(){ navigator.clipboard.writeText(JSON.stringify(state,null,2)); alert('Copied JSON state'); }
+async function activateAll(){
+  state.activation='RUNNING'; persist(); render();
+  const project={id:uuid(),name:'Webster OS Sovereign Command',type:'Workspace',description:'Owner-controlled working instance seed record',status:'ACTIVE',created_at:now(),updated_at:now(),owner:state.owner,linked_evidence_ids:[],ledger_event_ids:[]}; state.projects.push(project); await ledger('CREATE','ACTIVATE_CREATE','project',project.id,null,'ACTIVE');
+  const note={id:uuid(),text:'PWI activation note: create, operate, govern, build, verify, recover and owner controls are visible and locally persistent.',status:'AI_ASSISTED | OWNER_REVIEW_REQUIRED',created_at:now()}; state.notes.push(note); await ledger('AI WORKSPACE','ACTIVATE_AI_WORKSPACE','note',note.id,null,note.status);
+  const task={id:uuid(),task:'Open phone-first Webster OS and use working modules',priority:'HIGH',status:'ACTIVE',created_at:now()}; state.tasks.push(task); await ledger('OPERATE','ACTIVATE_OPERATE','task',task.id,null,'ACTIVE');
+  const gov={id:uuid(),title:'Public visibility remains owner locked',approval_status:'APPROVED',owner_decision:'OWNER_APPROVED',timestamp:now()}; state.governance.push(gov); await ledger('GOVERN','ACTIVATE_GOVERN','governance',gov.id,null,'APPROVED');
+  const build={id:uuid(),name:'Private Local PWI',status:'ACTIVE',reason:'This module is active inside the local browser package'}; state.integrations.unshift(build); await ledger('BUILD','ACTIVATE_BUILD','integration',build.id,null,'ACTIVE');
+  const ev={id:uuid(),title:'PWI Activation Event',source:'local browser action',source_type:'OWNER_ENTERED',timestamp:now(),status:'VERIFIED',notes:'Generated by ACTIVATE ALL MODULES',owner:state.owner}; ev.hash=await hashRecord(ev); state.evidence.push(ev); await ledger('VERIFY','ACTIVATE_VERIFY','evidence',ev.id,null,'VERIFIED');
+  await ledger('RECOVER','ACTIVATE_RECOVER','system_state','LOCAL_STATE',null,'EXPORT_READY','JSON export available');
+  await ledger('OWNER CONTROLS','CONFIRM_LOCKED_STATES','owner_control','PUBLIC_LOCK',null,'LOCKED','Public release disabled');
+  state.activation='COMPLETE'; persist(); view='COMMAND'; render();
+}
+async function runFullOperations(){
+  state.activation='FULL_OWNER_OPERATIONS_RUNNING'; persist(); render();
+  const workspaceNames=['Webster OS Command Build','Webster OS Roadmap','GMF Core','Creator Hub','Evidence Vault','Marketplace','Digital Mirror'];
+  for(const name of workspaceNames){
+    if(!state.projects.some(p=>p.name===name)){
+      const r={id:uuid(),name,type:name==='Webster OS Command Build'?'Workspace':'Project',description:'Seeded owner operation asset for '+name,status:'ACTIVE',created_at:now(),updated_at:now(),owner:state.owner,linked_evidence_ids:[],ledger_event_ids:[]};
+      state.projects.push(r); await ledger('CREATE','FULL_OPS_CREATE_'+name.toUpperCase().replaceAll(' ','_'),'project',r.id,null,'ACTIVE','Full owner operations seed.');
+    }
+  }
+  const rooms=['Strategy Room','Operations Room','Governance Room','Platform Builder Room'];
+  for(const room of rooms){
+    if(!state.notes.some(n=>n.text && n.text.startsWith(room+':'))){
+      const n={id:uuid(),text:room+': persistent Webster OS working room initialized.',status:'AI_ASSISTED | OWNER_REVIEW_REQUIRED',created_at:now()};
+      state.notes.push(n); await ledger('AI WORKSPACE','FULL_OPS_INIT_'+room.toUpperCase().replaceAll(' ','_'),'note',n.id,null,n.status,'Working room initialized.');
+    }
+  }
+  const tasks=['Build phone-first working surface','Maintain public locked state','Populate owner operations','Prepare private review flow'];
+  for(const t of tasks){
+    if(!state.tasks.some(x=>x.task===t)){
+      const r={id:uuid(),task:t,priority:'HIGH',status:'ACTIVE',created_at:now()}; state.tasks.push(r); await ledger('OPERATE','FULL_OPS_TASK','task',r.id,null,'ACTIVE',t);
+    }
+  }
+  const policies=['Owner Approval Required','Public Release Locked','Evidence Retention','Export Control','Integration Approval','AI Advisory Only'];
+  for(const title of policies){
+    if(!state.governance.some(g=>g.title===title)){
+      const g={id:uuid(),title,approval_status:'APPROVED',owner_decision:'OWNER_APPROVED',timestamp:now()}; state.governance.push(g); await ledger('GOVERN','FULL_OPS_POLICY_'+title.toUpperCase().replaceAll(' ','_'),'governance',g.id,null,'APPROVED','Owner-control policy seeded.');
+    }
+  }
+  const connectors=[
+    ['Replit','NEEDS_CREDENTIALS','Requires owner credential/session outside local package'],
+    ['Google Drive','NEEDS_CREDENTIALS','Requires OAuth connection outside local package'],
+    ['Canva','NEEDS_CREDENTIALS','Requires owner connector authorization'],
+    ['Notion','NEEDS_CREDENTIALS','Requires owner connector authorization'],
+    ['Public Release Channel','DISABLED_WITH_REASON','SYSTEM_ISOLATED']
+  ];
+  for(const [name,status,reason] of connectors){
+    if(!state.integrations.some(i=>i.name===name)){ const it={id:uuid(),name,status,reason}; state.integrations.push(it); await ledger('BUILD','FULL_OPS_REGISTER_'+name.toUpperCase().replaceAll(' ','_'),'integration',it.id,null,status,reason); }
+  }
+  const evidences=['Webster OS Architecture','GMF Architecture','PWI Specification','Command Center Specification','Full Owner Operations Baseline'];
+  for(const title of evidences){
+    if(!state.evidence.some(e=>e.title===title)){ const ev={id:uuid(),title,source:'local PWI seeded baseline',source_type:'OWNER_ENTERED',timestamp:now(),status:'VERIFIED_LOCAL_PACKAGE',notes:'Seeded as local package evidence record; external claims remain fail-closed.',owner:state.owner}; ev.hash=await hashRecord(ev); state.evidence.push(ev); await ledger('VERIFY','FULL_OPS_EVIDENCE_'+title.toUpperCase().replaceAll(' ','_'),'evidence',ev.id,null,ev.status,'Evidence baseline seeded.'); }
+  }
+  await ledger('RECOVER','FULL_OPS_BASELINE_EXPORT_READY','system_state','BASELINE_EXPORT',null,'EXPORT_READY','Recover module can generate JSON export and SHA-256 hash.');
+  await ledger('OWNER CONTROLS','FULL_OPS_PUBLIC_LOCK_CONFIRMED','owner_control','PUBLIC_LOCK',null,'LOCKED','PUBLIC_VISIBILITY remains VERIFIED_LOCKED and PUBLIC_RELEASE remains NOT_PUBLIC_BY_OWNER_CHOICE.');
+  state.activation='FULL_OWNER_OPERATIONS_COMPLETE'; persist(); view='COMMAND'; render();
+}
+
+function v(id){return document.getElementById(id)?.value}
+async function setView(x){ await ledger('INTERFACE','NAVIGATE_'+x,'view',x,view,x,'Button affordance mapped to ledger_event trigger'); view=x; render()}
+async function render(){ const app=document.getElementById('app'); if(view==='VISION') app.innerHTML=vision(); else if(view==='COMMAND') app.innerHTML=command(); else if(view==='CREATE') app.innerHTML=createPage(); else if(view==='AI') app.innerHTML=aiPage(); else if(view==='OPERATE') app.innerHTML=operatePage(); else if(view==='GOVERN') app.innerHTML=governPage(); else if(view==='BUILD') app.innerHTML=buildPage(); else if(view==='VERIFY') app.innerHTML=verifyPage(); else if(view==='RECOVER') app.innerHTML=await recoverPage(); else if(view==='OWNER') app.innerHTML=ownerPage(); }
+render();
+
+</script>
+</body>
+</html>

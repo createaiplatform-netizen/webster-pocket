@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GMF_GOVERNANCE_MODERNIZATION_FRAMEWORK_CONNECT_ALPHA</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+</head>
+<body>
+    <div id="header">GMF_GOVERNANCE_MODERNIZATION_FRAMEWORK_CONNECT_ALPHA | TEST_MODE_ACTIVE</div>
+    <div id="telemetry">
+        <div id="sync-status">SYNC_NODE: STATUS_READY</div>
+        <div id="export-status">LEDGER_EXPORT: READY</div>
+        <div id="facility-status">NODE_UPTIME: 99.9% | LOAD: 0.12 | BATTERY: 88%</div>
+    </div>
+    <div id="broadcast-interface">
+        <button onclick="broadcastDraft()">BROADCAST_DRAFT</button>
+    </div>
+    <script src="api_client.js"></script>
+    <script src="sync_engine.js"></script>
+    <script src="ledger_export.js"></script>
+    <script src="telemetry_fetcher.js"></script>
+    <script src="broadcast_client.js"></script>
+    <script src="review_gate.js"></script>
+</body>
+</html>

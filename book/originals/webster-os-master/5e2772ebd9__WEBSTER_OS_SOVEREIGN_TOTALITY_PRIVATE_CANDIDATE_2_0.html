@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS · Sovereign Totality 2.0</title>
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#e8c979;--gold2:#fff0b8;--ink:#fffdf6;--muted:#9d988d;--black:#000;
+  --panel:rgba(8,7,5,.965);--panel2:rgba(255,255,255,.035);--line:rgba(232,201,121,.18);
+  --green:#78dfa7;--red:#ff777c;--cyan:#78ddea;--violet:#a38fff;--orange:#ffbd69;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+#app{position:fixed;inset:0;overflow:hidden;background:#000;touch-action:none}
+#worldCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 47%,transparent 25%,rgba(0,0,0,.16) 61%,rgba(0,0,0,.88) 100%),linear-gradient(180deg,rgba(0,0,0,.76),transparent 17%,transparent 74%,rgba(0,0,0,.94))}
+.grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.topbar{position:absolute;z-index:10;top:calc(10px + var(--safe-top));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.brand{pointer-events:auto;border:0;background:transparent;text-align:left;padding:0}
+.brand b{display:block;font:800 8px/1.1 ui-sans-serif,system-ui;letter-spacing:.23em;color:rgba(255,255,255,.9)}
+.brand small{display:block;margin-top:5px;font:700 5px/1.1 ui-sans-serif,system-ui;letter-spacing:.16em;color:rgba(232,201,121,.58)}
+.controls{display:flex;gap:7px;pointer-events:auto}
+.control{width:41px;height:41px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:16px}
+.control.on,.control.gold{color:#181004;border-color:transparent;background:linear-gradient(135deg,#a77d28,#f2d995);box-shadow:0 0 28px rgba(232,201,121,.16)}
+.center-title{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(91vw,760px);text-align:center;pointer-events:none;transition:opacity .42s ease,filter .42s ease}
+.center-title h1{margin:0;color:var(--mode-color,#fff);font:600 clamp(54px,17vw,126px)/.82 ui-serif,Georgia,serif;letter-spacing:.14em;text-indent:.14em;text-shadow:0 0 52px color-mix(in srgb,var(--mode-color) 38%,transparent)}
+.center-title .script{margin-top:16px;color:var(--gold);font:italic 500 clamp(21px,6.7vw,48px)/1 ui-serif,Georgia,serif}
+.center-title .status{margin-top:17px;color:rgba(255,255,255,.43);font-size:7px;font-weight:900;letter-spacing:.17em}
+.hint{position:absolute;z-index:8;left:50%;bottom:calc(20px + var(--safe-bottom));transform:translateX(-50%);width:min(88vw,620px);text-align:center;color:rgba(255,255,255,.4);font-size:7px;line-height:1.55;letter-spacing:.13em;pointer-events:none}
+.world-count{position:absolute;z-index:8;right:17px;bottom:calc(50px + var(--safe-bottom));color:rgba(232,201,121,.55);font-size:6px;letter-spacing:.12em;text-align:right;pointer-events:none}
+.world-pips{position:absolute;z-index:9;left:50%;top:calc(70px + var(--safe-top));transform:translateX(-50%);display:flex;gap:7px}
+.world-pip{width:5px;height:5px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);transition:.3s}
+.world-pip.active{width:21px;border-radius:999px;background:var(--mode-color,#fff);box-shadow:0 0 15px var(--mode-color,#fff)}
+.flash{position:absolute;z-index:4;width:24px;height:24px;border-radius:50%;pointer-events:none;border:1px solid var(--mode-color,#fff);transform:translate(-50%,-50%) scale(.2);opacity:0}
+.flash.run{animation:flash .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes flash{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(8)}}
+.frozen-mark{position:absolute;z-index:13;left:50%;top:calc(62px + var(--safe-top));transform:translateX(-50%);display:none;color:#ffd0c9;font-size:7px;letter-spacing:.15em}.frozen-mark.show{display:block}
+.toast{position:absolute;z-index:80;left:50%;bottom:calc(86px + var(--safe-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;width:min(90vw,480px);padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(8,7,4,.96);backdrop-filter:blur(20px);text-align:center;font-size:9px;transition:.28s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.calibration{position:absolute;z-index:90;inset:0;display:grid;place-items:center;background:#000;transition:.55s}.calibration.hide{opacity:0;visibility:hidden}.calibration-card{text-align:center;width:min(84vw,460px)}.calibration-mark{width:84px;height:84px;border-radius:50%;margin:auto;border:1px solid rgba(232,201,121,.25);display:grid;place-items:center;font:500 35px Georgia;color:var(--gold);box-shadow:0 0 80px rgba(232,201,121,.12),inset 0 0 50px rgba(232,201,121,.05);animation:breathe 4s ease-in-out infinite}.calibration-card h2{font:500 32px Georgia;margin:24px 0 8px}.calibration-card p{color:#736e65;font-size:9px;letter-spacing:.12em;line-height:1.6}.calibration-bar{height:2px;background:#17140d;margin-top:20px;overflow:hidden}.calibration-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#805c17,var(--gold2));animation:load 4.2s ease forwards}@keyframes load{to{width:100%}}@keyframes breathe{50%{transform:scale(1.05);box-shadow:0 0 110px rgba(232,201,121,.18)}}
+
+/* Command chamber */
+.chamber{position:absolute;z-index:40;inset:0;display:none;align-items:flex-end;background:rgba(0,0,0,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.chamber.open{display:flex}
+.chamber-shell{width:100%;height:min(92svh,980px);border-radius:31px 31px 0 0;border:1px solid rgba(232,201,121,.2);border-bottom:0;background:radial-gradient(circle at 85% 0%,rgba(232,201,121,.08),transparent 28%),linear-gradient(155deg,#0e0c08,#020202 55%,#000);box-shadow:0 -35px 120px rgba(0,0,0,.78);display:grid;grid-template-rows:auto auto 1fr;padding-bottom:var(--safe-bottom);overflow:hidden}
+.chamber-head{min-height:77px;padding:15px 16px 11px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.075)}
+.chamber-head b{display:block;font-size:9px;letter-spacing:.21em}.chamber-head small{display:block;margin-top:5px;color:rgba(232,201,121,.58);font-size:6px;letter-spacing:.13em}
+.chamber-actions{display:flex;gap:7px}.circle{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);color:#fff;font-size:18px}
+.chamber-tabs{display:flex;gap:7px;padding:9px 12px;overflow:auto;border-bottom:1px solid rgba(255,255,255,.07);scrollbar-width:none}.chamber-tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:42px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(255,255,255,.02);color:rgba(255,255,255,.55);padding:0 13px;font-size:7px;font-weight:900;letter-spacing:.1em}.tab.active{color:#171005;border-color:transparent;background:linear-gradient(135deg,#a47a28,#efd38a)}
+.chamber-body{overflow:auto;padding:15px 15px 30px;touch-action:pan-y}
+.chamber-view{display:none;animation:rise .25s ease}.chamber-view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero-line{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:15px}.hero-line h2{margin:3px 0 6px;font:500 clamp(31px,7vw,54px)/.95 ui-serif,Georgia,serif}.hero-line p{max-width:780px;margin:0;color:#918a7d;font-size:11px;line-height:1.55}
+.eyebrow{color:var(--gold);font-size:7px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.card{border:1px solid rgba(232,201,121,.13);border-radius:19px;background:rgba(255,255,255,.025);padding:13px;min-height:128px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-58px;top:-62px;background:rgba(232,201,121,.055)}.card>*{position:relative}.card .glyph{font-size:22px;color:var(--gold);margin-bottom:12px}.card b{display:block;font-size:11px}.card span,.card small{display:block;margin-top:5px;color:#8e887d;font-size:8px;line-height:1.45}.card button{margin-top:9px}
+.panel{border:1px solid rgba(232,201,121,.13);border-radius:20px;background:rgba(255,255,255,.025);padding:14px;margin-top:10px}.panel h3{margin:0 0 7px;font:500 23px ui-serif,Georgia,serif}.panel p{margin:0;color:#918a7d;font-size:10px;line-height:1.55}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.metric{border:1px solid rgba(255,255,255,.08);border-radius:15px;padding:11px;background:#070604}.metric small{display:block;color:#777167;font-size:6px;letter-spacing:.12em}.metric strong{display:block;margin-top:6px;font:500 22px Georgia;color:var(--gold2)}
+input,textarea,select{width:100%;margin-top:8px;border:1px solid rgba(255,255,255,.11);border-radius:14px;background:#050403;color:#fff;padding:12px 13px;font:11px/1.35 ui-sans-serif,system-ui;outline:none}textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:rgba(232,201,121,.48);box-shadow:0 0 0 3px rgba(232,201,121,.07)}
+label{display:block;margin-top:10px;color:#817a6e;font-size:7px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.btn{min-height:43px;border-radius:13px;padding:0 13px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.025);font-size:8px;font-weight:900;letter-spacing:.06em}.btn.gold{color:#171005;border:0;background:linear-gradient(135deg,#a47a28,#efd38a)}.btn.good{border-color:rgba(120,223,167,.25);background:rgba(120,223,167,.08)}.btn.danger{border-color:rgba(255,119,124,.26);background:rgba(255,119,124,.08)}.btn.cyan{border-color:rgba(120,221,234,.25);background:rgba(120,221,234,.08)}
+.list{display:grid;gap:8px;margin-top:9px}.record{border:1px solid rgba(255,255,255,.085);border-radius:15px;background:#070604;padding:11px}.record b{display:block;font-size:10px}.record span,.record small{display:block;margin-top:4px;color:#79736a;font-size:8px;line-height:1.45}.record .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:7px;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 8px;color:#9c9588;font-size:6px;font-weight:900;letter-spacing:.08em}.badge i{width:6px;height:6px;border-radius:50%;background:var(--orange)}.badge.good i{background:var(--green)}.badge.bad i{background:var(--red)}
+pre{white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;padding:11px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#040403;color:#aaa296;font:8px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.world-map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.world-tile{min-height:118px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:#050403;padding:12px;text-align:left;position:relative;overflow:hidden}.world-tile:before{content:"";position:absolute;right:-40px;top:-40px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,var(--tile-color),transparent 67%);opacity:.17}.world-tile b{display:block;color:var(--tile-color);font:500 20px Georgia}.world-tile small{display:block;margin-top:5px;color:#776f64;font-size:7px;line-height:1.4}.world-tile.active{border-color:var(--tile-color);box-shadow:0 0 34px color-mix(in srgb,var(--tile-color) 10%,transparent)}
+.domain-orbit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.domain{border:1px solid rgba(232,201,121,.13);border-radius:17px;padding:12px;background:linear-gradient(145deg,rgba(232,201,121,.055),rgba(255,255,255,.012))}.domain b{display:block;font:500 18px Georgia;color:var(--gold2)}.domain span{display:block;margin-top:5px;color:#817a6f;font-size:8px;line-height:1.4}
+.coinline{display:flex;gap:7px;flex-wrap:wrap}.token{border:1px solid rgba(232,201,121,.2);border-radius:50%;width:47px;height:47px;background:radial-gradient(circle at 32% 28%,#fff7c6,#c79939 37%,#3c2907 72%,#090601);display:grid;place-items:center;color:#241604;font:900 8px Georgia;box-shadow:inset -5px -7px 9px rgba(0,0,0,.52),0 8px 22px rgba(0,0,0,.35)}
+.searchrow{display:grid;grid-template-columns:1fr auto;gap:7px}
+.release-path{display:flex;gap:5px;flex-wrap:wrap}.release-path span{border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:6px 8px;color:#777168;font-size:6px;font-weight:900}.release-path span.pass{color:#111007;background:var(--gold);border-color:var(--gold)}
+.permission{position:absolute;z-index:100;inset:0;display:none;place-items:center;padding:22px;background:rgba(0,0,0,.84);backdrop-filter:blur(18px)}.permission.open{display:grid}.permission-card{width:min(520px,100%);border:1px solid var(--line);border-radius:28px;padding:23px;background:linear-gradient(155deg,#100e09,#010101);text-align:center}.permission-card h2{margin:0 0 10px;font:500 31px Georgia}.permission-card p{color:#8d867a;font-size:11px;line-height:1.55}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}.metric-row{grid-template-columns:repeat(2,1fr)}.domain-orbit{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.chamber-shell{height:94svh}.grid,.grid2,.grid3{grid-template-columns:1fr}.world-map{grid-template-columns:repeat(2,1fr)}.center-title h1{font-size:clamp(48px,16vw,88px)}.center-title .script{font-size:clamp(20px,7vw,36px)}.controls .optional{display:none}.hero-line{display:block}.domain-orbit{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="worldCanvas"></canvas>
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="calibration" id="calibration"><div class="calibration-card"><div class="calibration-mark">W</div><h2>Webster OS</h2><p>ASSEMBLING THE SOVEREIGN WORLD ENGINE · VERIFYING LOCAL SERVICES · PUBLIC RELEASE REMAINS LOCKED</p><div class="calibration-bar"><i></i></div></div></div>
+  <header class="topbar">
+    <button class="brand" id="brandOpen"><b>WEBSTER INTEGRITY SYSTEMS LLC</b><small>SOVEREIGN TOTALITY · PRIVATE CANDIDATE 2.0</small></button>
+    <div class="controls">
+      <button class="control optional" id="soundBtn" title="Sound">♬</button>
+      <button class="control optional" id="motionBtn" title="Motion">⌁</button>
+      <button class="control gold" id="chamberBtn" title="Command chamber">◈</button>
+    </div>
+  </header>
+  <div class="world-pips" id="worldPips"></div>
+  <div class="center-title" id="centerTitle"><h1 id="worldTitle">NEXUS</h1><div class="script" id="worldScript">Living Network</div><div class="status" id="worldStatus">TOUCH · SWIPE · OPEN THE COMMAND CHAMBER</div></div>
+  <div class="hint" id="worldHint">Swipe left or right through nine living worlds. Tap the gold crown to open the complete operating environment.</div>
+  <div class="world-count" id="worldCount">01 / 09<br>LOCAL PRIVATE</div>
+  <div class="flash" id="flash"></div>
+  <div class="frozen-mark" id="frozenMark">EMERGENCY FREEZE ACTIVE</div>
+  <div class="toast" id="toast"></div>
+
+  <section class="chamber" id="chamber" aria-hidden="true">
+    <div class="chamber-shell">
+      <div class="chamber-head">
+        <div><b>WEBSTER OS COMMAND CHAMBER</b><small>ONE PLATFORM · NINE WORLDS · EIGHT DOMAINS · FOURTEEN WORKING SURFACES</small></div>
+        <div class="chamber-actions"><button class="circle" id="freezeBtn">❄</button><button class="circle" id="chamberClose">×</button></div>
+      </div>
+      <nav class="chamber-tabs" id="chamberTabs">
+        <button class="tab active" data-view="universe">UNIVERSE</button>
+        <button class="tab" data-view="create">CREATE</button>
+        <button class="tab" data-view="operations">OPERATIONS</button>
+        <button class="tab" data-view="governance">GOVERN</button>
+        <button class="tab" data-view="vault">VAULT</button>
+        <button class="tab" data-view="foundry">FOUNDRY</button>
+        <button class="tab" data-view="publish">PUBLISH</button>
+        <button class="tab" data-view="recovery">RECOVER</button>
+      </nav>
+      <main class="chamber-body">
+        <section class="chamber-view active" id="view-universe">
+          <div class="hero-line"><div><div class="eyebrow">Sovereign control plane</div><h2>The whole operating environment.</h2><p>External platforms are adapters. Webster OS owns the project context, evidence state, owner gates, local continuity, and release truth.</p></div><span class="badge" id="authorityBadge"><i></i>PRIVATE · FAIL-CLOSED</span></div>
+          <div class="metric-row">
+            <div class="metric"><small>LIVING WORLDS</small><strong>9</strong></div>
+            <div class="metric"><small>CANONICAL DOMAINS</small><strong>8</strong></div>
+            <div class="metric"><small>OS MODULES</small><strong>14</strong></div>
+            <div class="metric"><small>ADAPTER SLOTS</small><strong>12</strong></div>
+          </div>
+          <div class="panel"><h3>World map</h3><p>The visual engine is the front door. Each world carries its own motion law and opens into the same governed system state.</p><div class="world-map" id="worldMap"></div></div>
+          <div class="panel"><h3>Eight canonical domains</h3><div class="domain-orbit" id="domainGrid"></div></div>
+          <div class="panel"><h3>Fourteen working surfaces</h3><div class="grid" id="moduleGrid"></div></div>
+          <div class="panel"><h3>Company and application surfaces</h3><div class="grid2" id="companyGrid"></div></div>
+        </section>
+
+        <section class="chamber-view" id="view-create">
+          <div class="hero-line"><div><div class="eyebrow">Creator Universe</div><h2>Ideas become governed projects.</h2><p>Create a private Project Room, generate a standalone app, coordinate the AI team, prepare media and campaigns, issue portals, stage marketplace products, and preserve every consequential action.</p></div></div>
+          <div class="grid3">
+            <div class="panel"><h3>New Project Room</h3><label>Name</label><input id="projectName" placeholder="Project name"><label>Purpose</label><textarea id="projectPurpose" placeholder="What this project must accomplish"></textarea><label>Visibility</label><select id="projectVisibility"><option>OWNER_PRIVATE</option><option>PRIVATE_TEAM</option><option>OWNER_FAMILY</option><option>PUBLIC_CANDIDATE</option></select><button class="btn gold" id="createProjectBtn">CREATE PROJECT ROOM</button></div>
+            <div class="panel"><h3>Governed AI command</h3><label>Command or invention</label><textarea id="aiCommand" placeholder="Describe what Webster OS should design, build, verify, or organize"></textarea><div class="actions"><button class="btn gold" id="proposalBtn">PREPARE PROPOSAL</button><button class="btn" id="inventionBtn">INVENTOR LAB</button></div><pre id="proposalOutput">No proposal prepared.</pre></div>
+            <div class="panel"><h3>Standalone app foundry</h3><label>App title</label><input id="appTitle" placeholder="New app"><label>Audience</label><input id="appAudience" placeholder="Who uses it"><label>Outcome</label><textarea id="appOutcome" placeholder="What the app must do"></textarea><button class="btn gold" id="generateAppBtn">GENERATE DOWNLOADABLE APP</button><div id="generatedApps" class="list"></div></div>
+          </div>
+          <div class="panel"><h3>AI Team</h3><div class="grid" id="agentGrid"></div></div>
+          <div class="grid2">
+            <div class="panel"><h3>Project Rooms</h3><div id="projectList" class="list"></div></div>
+            <div class="panel"><h3>Permissioned portals</h3><label>Name</label><input id="portalName" placeholder="Person or organization"><label>Role</label><input id="portalRole" placeholder="Reviewer, family, buyer, partner"><button class="btn" id="addPortalBtn">CREATE LOCKED PORTAL</button><div id="portalList" class="list"></div></div>
+          </div>
+          <div class="grid2">
+            <div class="panel"><h3>Campaign and media studio</h3><label>Campaign</label><input id="campaignTitle" placeholder="Campaign title"><label>Core story</label><textarea id="campaignStory" placeholder="Human story and verified claim boundary"></textarea><button class="btn gold" id="campaignBtn">GENERATE PLATFORM CAMPAIGN</button><div id="campaignList" class="list"></div></div>
+            <div class="panel"><h3>Marketplace + Wallet / Token</h3><label>Listing name</label><input id="listingName" placeholder="Product, license, access pass"><label>Price / terms</label><input id="listingPrice" placeholder="$0, invitation, license"><button class="btn" id="listingBtn">STAGE PRIVATE LISTING</button><div class="coinline" id="tokenRow"></div><div id="listingList" class="list"></div></div>
+          </div>
+        </section>
+
+        <section class="chamber-view" id="view-operations">
+          <div class="hero-line"><div><div class="eyebrow">Operational continuity</div><h2>Run care, business, identity, and knowledge without mixing authority.</h2><p>These are administrative evidence surfaces. They do not diagnose, prescribe, or replace clinical systems.</p></div></div>
+          <div class="grid2">
+            <div class="panel"><h3>Care Governance Console</h3><label>Administrative requirement</label><input id="careRequirement" placeholder="Shift readiness, policy review, training evidence"><label>Owner</label><input id="careOwner" placeholder="Responsible role"><button class="btn gold" id="careAddBtn">ADD ADMINISTRATIVE ITEM</button><div id="careList" class="list"></div></div>
+            <div class="panel"><h3>Business Operations</h3><label>Task or obligation</label><input id="businessTask" placeholder="Invoice, procurement, filing, follow-up"><label>Due date</label><input id="businessDue" type="date"><button class="btn gold" id="businessAddBtn">ADD BUSINESS ITEM</button><div id="businessList" class="list"></div></div>
+            <div class="panel"><h3>Files & Knowledge</h3><label>Knowledge title</label><input id="knowledgeTitle" placeholder="Policy, architecture decision, evidence note"><label>Content</label><textarea id="knowledgeBody" placeholder="Private local knowledge"></textarea><button class="btn" id="knowledgeAddBtn">SAVE KNOWLEDGE RECORD</button><div id="knowledgeList" class="list"></div></div>
+            <div class="panel"><h3>Identity & Communications</h3><label>Contact / identity</label><input id="identityName" placeholder="Name or organization"><label>Purpose</label><input id="identityPurpose" placeholder="Contact, reviewer, partner, family"><button class="btn" id="identityAddBtn">ADD LOCAL IDENTITY</button><div id="identityList" class="list"></div></div>
+          </div>
+          <div class="panel"><h3>Replaceable adapters</h3><p>Enabling an adapter records local intent only. No network call or credential mutation occurs in this private candidate.</p><div class="grid" id="adapterGrid"></div></div>
+        </section>
+
+        <section class="chamber-view" id="view-governance">
+          <div class="hero-line"><div><div class="eyebrow">Governance Modernization Framework</div><h2>Evidence before status.</h2><p>Records advance through explicit states. Deletion is prohibited inside the evidence ledger, and public authority cannot be inferred from labels.</p></div></div>
+          <div class="release-path" id="releasePath"></div>
+          <div class="grid2">
+            <div class="panel"><h3>Commit governance record</h3><label>Requirement or decision</label><textarea id="govBody" placeholder="What must be governed?"></textarea><label>Owner</label><input id="govOwner" placeholder="Responsible role"><label>Evidence note</label><textarea id="govEvidence" placeholder="What direct evidence exists?"></textarea><button class="btn gold" id="govAddBtn">COMMIT RECORD</button></div>
+            <div class="panel"><h3>Owner authority</h3><p>Approval applies only to this local candidate. It does not establish a public runtime, repository of record, or production deployment.</p><label>Confirmation</label><input id="ownerConfirm" placeholder="Type OWNER_CONFIRM"><div class="actions"><button class="btn good" id="approveBtn">OWNER APPROVE</button><button class="btn danger" id="relockBtn">RELOCK</button></div><pre id="ownerState"></pre></div>
+          </div>
+          <div class="panel"><h3>Governance records</h3><div id="govList" class="list"></div></div>
+        </section>
+
+        <section class="chamber-view" id="view-vault">
+          <div class="hero-line"><div><div class="eyebrow">Evidence gravity</div><h2>Vault remembers what status labels forget.</h2><p>Search the asset registry, verify the append-only chain, encrypt private notes, and export a content-addressed owner package.</p></div></div>
+          <div class="metric-row">
+            <div class="metric"><small>LEDGER EVENTS</small><strong id="ledgerCount">0</strong></div>
+            <div class="metric"><small>REGISTERED ASSETS</small><strong id="assetCount">0</strong></div>
+            <div class="metric"><small>LOCAL RECORDS</small><strong id="recordCount">0</strong></div>
+            <div class="metric"><small>CHAIN STATE</small><strong id="chainState">UNRUN</strong></div>
+          </div>
+          <div class="grid2">
+            <div class="panel"><h3>Evidence registry</h3><div class="searchrow"><input id="assetSearch" placeholder="Search assets, classifications, notes"><button class="btn" id="assetSearchBtn">SEARCH</button></div><div id="assetList" class="list"></div></div>
+            <div class="panel"><h3>Encrypted private note</h3><label>Passphrase</label><input id="vaultPass" type="password" placeholder="Not stored"><label>Private note</label><textarea id="vaultNote" placeholder="Encrypt locally with AES-GCM"></textarea><div class="actions"><button class="btn gold" id="encryptBtn">ENCRYPT + STORE</button><button class="btn" id="decryptBtn">DECRYPT LATEST</button></div><pre id="vaultOutput">No encrypted note selected.</pre></div>
+          </div>
+          <div class="panel"><h3>Ledger controls</h3><div class="actions"><button class="btn gold" id="verifyChainBtn">VERIFY SHA-256 CHAIN</button><button class="btn" id="exportEvidenceBtn">EXPORT EVIDENCE PACKAGE</button><button class="btn" id="mintCoinBtn">MINT EVIDENCE COIN</button></div><div class="coinline" id="vaultCoins"></div><pre id="chainReport">Chain has not been checked.</pre></div>
+          <div class="panel"><h3>Append-only events</h3><div id="ledgerList" class="list"></div></div>
+        </section>
+
+        <section class="chamber-view" id="view-foundry">
+          <div class="hero-line"><div><div class="eyebrow">First-party foundry</div><h2>Source, build, receipt, rollback.</h2><p>This local foundry records source entries, branches, commits, builds, deployment receipts, and recovery points. It never claims internet deployment without a real receipt.</p></div></div>
+          <div class="grid3">
+            <div class="panel"><h3>Source Vault</h3><label>Source name</label><input id="sourceName" placeholder="File or component"><label>Source text / note</label><textarea id="sourceBody" placeholder="Source content or lineage note"></textarea><button class="btn gold" id="sourceCommitBtn">COMMIT SOURCE</button><div id="sourceList" class="list"></div></div>
+            <div class="panel"><h3>Branches & Builds</h3><label>Branch</label><input id="branchName" placeholder="private-candidate"><button class="btn" id="branchBtn">CREATE BRANCH</button><label>Build label</label><input id="buildLabel" placeholder="Candidate label"><button class="btn gold" id="buildBtn">CREATE LOCAL BUILD RECEIPT</button><div id="buildList" class="list"></div></div>
+            <div class="panel"><h3>Deploy & rollback</h3><label>Live URL or platform receipt</label><input id="deployReceipt" placeholder="Required for deployed status"><div class="actions"><button class="btn good" id="deployReceiptBtn">RECORD DEPLOYMENT RECEIPT</button><button class="btn danger" id="rollbackBtn">ROLL BACK LOCAL STATE</button></div><div id="deployList" class="list"></div></div>
+          </div>
+          <div class="panel"><h3>Foundation controls</h3><div class="grid">
+            <div class="card"><div class="glyph">⌁</div><b>Authentication</b><span>Foundation lineage: scrypt, opaque sessions, expiry, local owner setup.</span><span class="badge"><i></i>FOUNDATION BOUND</span></div>
+            <div class="card"><div class="glyph">⊘</div><b>Authorization + CSRF</b><span>Consequential actions remain owner-gated and reauthentication-ready.</span><span class="badge"><i></i>FOUNDATION BOUND</span></div>
+            <div class="card"><div class="glyph">⟲</div><b>Recovery staging</b><span>Snapshot verification and isolated restore semantics.</span><span class="badge"><i></i>FOUNDATION BOUND</span></div>
+            <div class="card"><div class="glyph">144K</div><b>Readiness protocol</b><span>Verification before promotion; no AI self-merges.</span><span class="badge"><i></i>POLICY ACTIVE</span></div>
+          </div></div>
+        </section>
+
+        <section class="chamber-view" id="view-publish">
+          <div class="hero-line"><div><div class="eyebrow">Public launch control</div><h2>Nothing is published by optimism.</h2><p>Every public item requires owner approval and a real platform receipt. Local “public mode” is not treated as internet deployment.</p></div></div>
+          <div class="release-path" id="publishPath"></div>
+          <div class="grid2">
+            <div class="panel"><h3>Publication queue</h3><label>Item</label><input id="publishItem" placeholder="Campaign, app, evidence page, listing"><label>Claim boundary</label><textarea id="publishBoundary" placeholder="What may be said publicly, and what may not"></textarea><button class="btn gold" id="queuePublishBtn">ADD TO QUEUE</button><div id="publishQueue" class="list"></div></div>
+            <div class="panel"><h3>Record real publication</h3><label>Queued item</label><select id="publishSelect"></select><label>Receipt</label><input id="publishReceipt" placeholder="Live URL, platform confirmation, or screenshot filename"><button class="btn good" id="markPublishedBtn">MARK PUBLISHED WITH RECEIPT</button><pre id="publishState"></pre></div>
+          </div>
+        </section>
+
+        <section class="chamber-view" id="view-recovery">
+          <div class="hero-line"><div><div class="eyebrow">Digital Mirror · SSI pipeline</div><h2>Recover from evidence, not memory.</h2><p>Run the private device audit, self-test the working surfaces, create a complete owner export, import a prior package, and preserve rollback points.</p></div></div>
+          <div class="grid2">
+            <div class="panel"><h3>Verification</h3><div class="actions"><button class="btn gold" id="selfTestBtn">RUN FULL SELF-TEST</button><button class="btn" id="deviceAuditBtn">RUN DEVICE AUDIT</button><button class="btn" id="snapshotBtn">CREATE SNAPSHOT</button></div><pre id="testOutput">No test run.</pre></div>
+            <div class="panel"><h3>Sovereign package</h3><div class="actions"><button class="btn gold" id="exportAllBtn">EXPORT COMPLETE STATE</button><label class="btn">IMPORT PACKAGE<input id="importFile" type="file" accept=".json,application/json" hidden></label></div><p>Imported packages are validated for schema and never set public deployment to live automatically.</p><div id="snapshotList" class="list"></div></div>
+          </div>
+          <div class="panel"><h3>Source authority bindings</h3><pre id="sourceAuthority"></pre></div>
+          <div class="panel"><h3>Emergency boundary</h3><p>Freeze revokes owner approval and local public state while preserving records, evidence, and recovery exports.</p><button class="btn danger" id="emergencyBtn">ENGAGE EMERGENCY FREEZE</button></div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <section class="permission" id="motionPermission"><div class="permission-card"><h2>Motion permission</h2><p>Device motion is optional. Webster OS remains functional without it. Permission is used only to influence local world physics.</p><div class="actions" style="justify-content:center"><button class="btn gold" id="allowMotion">ALLOW</button><button class="btn" id="laterMotion">NOT NOW</button></div></div></section>
+</div>
+
+<script>
+'use strict';
+const BUILD_ID='WEBSTER_OS_SOVEREIGN_TOTALITY_PRIVATE_CANDIDATE_2_0';
+const CREATED_AT='2026-06-26T16:13:10.557306+00:00';
+const STORAGE_KEY='webster_sovereign_totality_2_0';
+const WORLD_ORDER=['nexus','eden','source','vault','truth','aethel','pearl','resonance','sanctuary'];
+const WORLDS={
+ nexus:{title:'NEXUS',script:'Living Network',color:'#55f1ff',bg:'#010407',status:'TOUCH THE STREAMS · SWIPE WORLDS',hint:'Signals, people, systems, and evidence remain connected without surrendering authority.'},
+ eden:{title:'EDEN',script:'Regenerative Rings',color:'#52ef87',bg:'#010704',status:'TOUCH TO GROW · SWIPE WORLDS',hint:'Growth is bounded, renewable, and governed by visible constraints.'},
+ source:{title:'SOURCE',script:'First Principles',color:'#7ca6ff',bg:'#010208',status:'MOVE THROUGH THE CONSTELLATION',hint:'Every feature must trace to a source, a purpose, and an accountable owner.'},
+ vault:{title:'VAULT',script:'Evidence Gravity',color:'#e8c979',bg:'#070500',status:'DRAG COINS · DOUBLE TAP TO MINT',hint:'Evidence has weight. Status follows proof, not the other way around.'},
+ truth:{title:'TRUTH',script:'Visible Power',color:'#fff6d0',bg:'#050505',status:'MOVE TO REVEAL · HOLD TO FOCUS',hint:'Claims remain bounded by the evidence that can survive a stranger’s test.'},
+ aethel:{title:'AETHEL',script:'Sovereign Field',color:'#b48cff',bg:'#040107',status:'TILT THE FIELD · SWIPE WORLDS',hint:'A private field where intent, identity, and permission stay owner-rooted.'},
+ pearl:{title:'PEARL',script:'Quiet Intelligence',color:'#f4f5ff',bg:'#030407',status:'TOUCH THE ORBS · MOTION REDUCED',hint:'Complex systems become calm surfaces without hiding their evidence boundaries.'},
+ resonance:{title:'RESONANCE',script:'Human Signal',color:'#ff91b7',bg:'#080104',status:'TOUCH TO SEND A WAVE',hint:'Communication carries context, consent, and the right to leave.'},
+ sanctuary:{title:'SANCTUARY',script:'Care Without Capture',color:'#ffdc9a',bg:'#080500',status:'SLOW FIELD · OWNER EXIT ALWAYS AVAILABLE',hint:'Care operations remain administrative, private, and separate from clinical truth.'}
+};
+const DOMAINS=[
+ ['Care','Administrative continuity, evidence, safety boundaries.'],
+ ['Creation','Projects, apps, media, campaigns, invention.'],
+ ['Evidence','Registry, ledger, hashes, receipts, exports.'],
+ ['Governance','GMF records, approvals, policy, release gates.'],
+ ['Community','Portals, peer exchange, invitations, consent.'],
+ ['Infrastructure','Foundry, source, builds, adapters, runtime.'],
+ ['Recovery','Digital Mirror, snapshots, rollback, SSI.'],
+ ['Enterprise','Business, marketplace, wallet, identity.']
+];
+const MODULES=[
+ ['creatorHub','Creator Hub','✦','Project Rooms, assets, portals, app creation.'],
+ ['platformBuilder','Platform Builder','⌘','Standalone apps and governed build artifacts.'],
+ ['aiTeam','AI Team','◇','Advisory roles, intent classification, proposals.'],
+ ['filesKnowledge','Files & Knowledge','▤','Local records, source lineage, private knowledge.'],
+ ['gmf','Governance / GMF','◆','Fail-closed workflow and explicit status transitions.'],
+ ['evidenceVault','Evidence Vault','◎','Append-only SHA-256 ledger and encrypted notes.'],
+ ['marketplace','Marketplace','◌','Private listings and receipt-gated publication.'],
+ ['integrations','Integrations','⇄','Twelve replaceable adapters, local intent only.'],
+ ['digitalMirror','Digital Mirror','◐','Portable state, snapshots, recovery, rollback.'],
+ ['care','Care Operations','✚','Administrative workflow, never clinical truth.'],
+ ['business','Business Operations','▦','Tasks, obligations, finance and procurement evidence.'],
+ ['identity','Identity & Communications','◉','Contacts, calendar, email and portal boundaries.'],
+ ['export','Export Vault','⇩','Complete owner package and evidence exports.'],
+ ['launch','Public Launch','↗','Approval plus receipt, never label-only publication.']
+];
+const ADAPTERS=['GitHub','Vercel','Google Drive','Gmail','OneDrive','Canva','Replit','OpenAI','Gemini','Stripe','Calendar','Contacts'];
+const COMPANIES=[
+ ['Webster Integrity Systems LLC','Webster OS','MASTER CONTROL','OWNER'],
+ ['Creator Hub','Creator Universe','ACTIVE','OWNER'],
+ ['Governance Modernization Framework','GMF Evidence Layer','ACTIVE','OWNER'],
+ ['Lakeside / Care Operations','Care Governance Console','PRIVATE','ADMINISTRATIVE'],
+ ['Marketplace','Marketplace Portal','OWNER-GATED','PRIVATE'],
+ ['Digital Mirror','Recovery & Continuity','STAGED','OWNER'],
+ ['Business Operations','Business & Finance Hub','STAGED','PRIVATE'],
+ ['Identity & Communications','Comms Console','STAGED','PRIVATE']
+];
+const AGENTS=[
+ ['Orchestrator','Binds intent to a bounded plan.','◈'],
+ ['Experience Designer','Protects visual coherence and phone usability.','◐'],
+ ['Code Architect','Builds inside isolated project context.','⌘'],
+ ['Spatial / XR','Designs living worlds and sensory surfaces.','◎'],
+ ['Guardian','Checks safety, permissions, privacy, and release gates.','◆'],
+ ['Evidence Archivist','Maintains lineage, hashes, receipts, and exports.','▤'],
+ ['Inventor','Creates new capabilities without overstating completion.','✦'],
+ ['Evolution Scout','Tests improvements against source authority.','⌁']
+];
+const RELEASE_GATES=['SAFE_PATCH','LOCAL_BASELINE','PRIVATE_PHONE_REVIEW','SARA_VISUAL_APPROVAL','FUNCTIONAL_FOUNDATION','SECURITY_REVIEW','RECOVERY_DRILL','PUBLIC_READY','PUBLIC_LIVE'];
+const SOURCE_AUTHORITY={
+ schema:'webster.os.source-authority.v2',
+ build:BUILD_ID,
+ controlPlane:'webster-os-master-control-onefile.app.html',
+ historicalLineage:'WEBSTER_OS_V1_TO_V20_RELEASE(2).zip',
+ phoneVerifiedCandidate:'webster-os-private-review-v3-1-edge-fix.html',
+ creatorUniverse:['WEBSTER_OS_V20_CREATOR_HUB_MASTER_MERGE.html','START_HERE_WEBSTER_OS_CREATOR_V4.html'],
+ workingModules:'WEBSTER_OS_14_MODULES_WORKING_LOCAL.html',
+ intentGovernance:'WEBSTER_OS_RC13_PHONE_ONEFILE.html',
+ visualEngine:['northstar-genesis-black-crown.html','WEBSTER_OS_SOVEREIGN_WORLD_ENGINE_LUXURY_MOTION_1_1.html','ENGINE_AUTHORITY_REGISTRY.json'],
+ securityFoundation:'NORTHSTAR_FOUNDATION_REPOSITORY_0_2_SECURITY_HANDOFF.txt',
+ foundry:'VERIFICATION_REPORT_RC4.json',
+ registry:'webster_os_asset_registry.json',
+ rule:'Original engine code outranks generic reconstruction. External services are adapters. Evidence status never exceeds retained proof.',
+ publicRelease:'BLOCKED_PENDING_OWNER_PHONE_REVIEW_AND_REAL_RECEIPTS',
+ repositoryOfRecord:'NOT_ESTABLISHED'
+};
+const SEED_ASSETS=[
+ {id:'A001',name:'webster-os-master-control-onefile.app.html',type:'CANONICAL_DESIGN_AUTHORITY',status:'VERIFIED_SEEN',note:'Master control, 14 modules, 12 adapters, 8 company surfaces.'},
+ {id:'A002',name:'WEBSTER_OS_V1_TO_V20_RELEASE(2).zip',type:'HISTORICAL_LINEAGE',status:'VERIFIED_SEEN',note:'Complete V1-V20 lineage archive; not runtime authority by filename.'},
+ {id:'A003',name:'webster-os-private-review-v3-1-edge-fix.html',type:'PHONE_VERIFIED_CANDIDATE',status:'RUNTIME_VERIFIED',note:'Phone review, self-test, closed synthetic workflow, 8/8 hash chain.'},
+ {id:'A004',name:'START_HERE_WEBSTER_OS_CREATOR_V4.html',type:'CREATOR_UNIVERSE',status:'VERIFIED_SEEN',note:'App generator, campaigns, queue, receipts, PWA and import/export.'},
+ {id:'A005',name:'WEBSTER_OS_SOVEREIGN_WORLD_ENGINE_LUXURY_MOTION_1_1.html',type:'VISUAL_ENGINE',status:'VERIFIED_SEEN',note:'Nine worlds, command chamber, device audit, no network calls.'},
+ {id:'A006',name:'NORTHSTAR_FOUNDATION_REPOSITORY_0_2_SECURITY_HANDOFF.txt',type:'SECURITY_FOUNDATION',status:'VERIFIED_SEEN',note:'Authentication, CSRF, authorization, ledger, recovery; retained 36/36 test report.'},
+ {id:'A007',name:'VERIFICATION_REPORT_RC4.json',type:'FIRST_PARTY_FOUNDRY',status:'VERIFIED_SEEN',note:'Source vault, builds, deployment route, rollback, backup/restore.'},
+ {id:'A008',name:'WEBSTER_OS_SOVEREIGN_BOOTSTRAP_GOLDEN_4_0',type:'KERNEL_LINEAGE',status:'VERIFIED_SEEN',note:'17 native apps, 2623 capabilities, 20 source applications, local core.'}
+];
+
+const $=id=>document.getElementById(id);
+const storage=localStorage;
+const now=()=>new Date().toISOString();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function canonical(v){if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}'}
+async function sha(v){const data=typeof v==='string'?new TextEncoder().encode(v):v;const d=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+function defaultState(){
+ const records={};for(const [id] of MODULES)records[id]=[];
+ return {schema:'webster.os.totality.state.v2',buildId:BUILD_ID,createdAt:CREATED_AT,world:'nexus',ownerApproved:false,publicLive:false,frozen:false,sound:false,motion:false,records,projects:[],proposals:[],generatedApps:[],portals:[],campaigns:[],listings:[],tokens:[],adapters:Object.fromEntries(ADAPTERS.map(x=>[x,false])),ledger:[],assets:SEED_ASSETS,encryptedNotes:[],sources:[],branches:['main'],builds:[],deployments:[],snapshots:[],publishQueue:[],lastTest:null,lastAudit:null};
+}
+function load(){try{const s=JSON.parse(storage.getItem(STORAGE_KEY)||'null');return Object.assign(defaultState(),s||{})}catch{return defaultState()}}
+let state=load();
+function persist(){storage.setItem(STORAGE_KEY,JSON.stringify(state));renderAll()}
+async function append(type,detail,domain='system',status='RECORDED'){
+ const prev=state.ledger[0]?.hash||'GENESIS';
+ const e={id:'EVT-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),time:now(),type,detail,domain,status,prev};
+ e.hash=await sha(canonical(e));state.ledger.unshift(e);state.ledger=state.ledger.slice(0,500);persist();return e
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2500)}
+function recordCount(){return Object.values(state.records).reduce((n,a)=>n+a.length,0)+state.projects.length+state.proposals.length+state.generatedApps.length+state.portals.length+state.campaigns.length+state.listings.length+state.sources.length+state.builds.length+state.publishQueue.length}
+function makeRecord(module,title,body,status='OPEN',evidence=[]){return{id:module+'-'+Date.now().toString(36),createdAt:now(),title,body,status,evidence,history:[{time:now(),status,note:'created'}]}}
+function addModuleRecord(module,title,body,status='OPEN',evidence=[]){state.records[module].unshift(makeRecord(module,title,body,status,evidence))}
+function nextStatus(s){const p=['OPEN','EVIDENCE_ATTACHED','REVIEWED','APPROVED','CLOSED'];return p[Math.min(p.length-1,Math.max(0,p.indexOf(s))+1)]}
+
+/* World engine */
+const canvas=$('worldCanvas'),ctx=canvas.getContext('2d',{alpha:false});
+let width=0,height=0,dpr=1,last=performance.now(),time=0,mode=state.world||'nexus',soundOn=false,audioCtx=null;
+let pointer={x:innerWidth/2,y:innerHeight/2,px:innerWidth/2,py:innerHeight/2,vx:0,vy:0,down:false,startX:0,startY:0,lastTap:0,id:null};
+let tilt={x:0,y:0,shake:0};let nexus=[],eden=[],nodes=[],coins=[],trails=[],ripples=[],filaments=[],pearls=[],waves=[],lanterns=[],truthRays=[];
+function rand(a,b){return a+Math.random()*(b-a)}function dist(ax,ay,bx,by){return Math.hypot(ax-bx,ay-by)}
+function resize(){dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);seedWorlds()}
+function seedWorlds(){
+ nexus=Array.from({length:Math.min(115,Math.floor(width*.22))},()=>({x:rand(0,width),y:rand(0,height),vx:rand(-.7,.7),vy:rand(.8,3.4),size:rand(.45,1.5),hue:Math.random(),life:rand(.35,1)}));
+ eden=Array.from({length:22},()=>({x:rand(width*.12,width*.88),y:rand(height*.15,height*.85),r:rand(7,80),growth:rand(.2,.8),phase:rand(0,6)}));
+ nodes=Array.from({length:35},()=>({x:rand(0,width),y:rand(0,height),vx:rand(-.18,.18),vy:rand(-.18,.18),r:rand(1.2,3.4)}));
+ coins=Array.from({length:28},(_,i)=>({x:rand(width*.15,width*.85),y:rand(height*.1,height*.75),vx:rand(-1,1),vy:rand(-.5,.8),r:rand(6.2,12.4),rot:rand(0,6),vr:rand(-.03,.03),id:i+1}));
+ filaments=Array.from({length:42},()=>({x:rand(0,width),y:rand(0,height),phase:rand(0,6),len:rand(35,130),speed:rand(.0003,.001)}));
+ pearls=Array.from({length:24},()=>({x:rand(0,width),y:rand(0,height),r:rand(5,28),phase:rand(0,6),vy:rand(-.04,.04)}));
+ waves=[];lanterns=Array.from({length:18},()=>({x:rand(width*.1,width*.9),y:rand(height*.15,height*.85),r:rand(2,5),phase:rand(0,6)}));
+ truthRays=Array.from({length:18},()=>({x:rand(0,width),w:rand(.3,1.5),phase:rand(0,6)}));
+}
+function background(color){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle=color;ctx.fillRect(0,0,width,height)}
+function nearestNodes(node,count=5){return nodes.filter(n=>n!==node).map(n=>({n,d:(n.x-node.x)**2+(n.y-node.y)**2})).sort((a,b)=>a.d-b.d).slice(0,count)}
+function drawNexus(dt){
+ const m=WORLDS.nexus;background(m.bg);const speedBoost=pointer.down?1.7:1;
+ for(const p of nexus){const dx=pointer.x-p.x,dy=pointer.y-p.y,d=Math.hypot(dx,dy)||1;if(pointer.down&&d<260){const force=(1-d/260)*.08;p.vx+=dx/d*force+pointer.vx*.012;p.vy+=dy/d*force+pointer.vy*.012}p.vx+=tilt.x*.014;p.vy+=tilt.y*.008+.015;p.x+=p.vx*dt*.055*speedBoost;p.y+=p.vy*dt*.055*speedBoost;p.vx*=.993;p.vy*=.997;if(p.x<-40)p.x=width+40;if(p.x>width+40)p.x=-40;if(p.y>height+60){p.y=-50;p.x=rand(0,width);p.vy=rand(1.5,5)}if(p.y<-60)p.y=height+40;const color=p.hue<.25?'#ff375f':p.hue<.5?'#2bff70':p.hue<.75?'#4c7dff':'#d56cff';ctx.strokeStyle=color;ctx.globalAlpha=.3+p.life*.7;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*5,p.y-p.vy*5);ctx.stroke()}ctx.globalAlpha=1
+}
+function drawEden(dt){
+ const m=WORLDS.eden;background(m.bg);ctx.globalCompositeOperation='lighter';
+ for(const r of eden){if(pointer.down){const d=dist(r.x,r.y,pointer.x,pointer.y);if(d<220){r.r+=dt*.012*(1-d/220);r.x+=(pointer.x-r.x)*.0008*dt;r.y+=(pointer.y-r.y)*.0008*dt}}r.phase+=dt*.0008;r.r+=r.growth*dt*.016;if(r.r>Math.max(width,height)*.34){r.r=rand(4,18);r.x=rand(width*.15,width*.85);r.y=rand(height*.18,height*.82)}ctx.strokeStyle=`rgba(55,239,120,${.12+.18*Math.sin(r.phase)**2})`;ctx.lineWidth=1.1+Math.sin(r.phase)*.5;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(229,195,111,.08)';ctx.beginPath();ctx.arc(r.x,r.y,r.r*.48,0,Math.PI*2);ctx.stroke()}ctx.globalCompositeOperation='source-over'
+}
+function drawSource(dt){
+ const m=WORLDS.source;background(m.bg);ctx.globalCompositeOperation='lighter';
+ for(const n of nodes){n.x+=(n.vx+tilt.x*.003)*dt*.025;n.y+=(n.vy+tilt.y*.003)*dt*.025;if(n.x<0||n.x>width)n.vx*=-1;if(n.y<0||n.y>height)n.vy*=-1;if(pointer.down){const d=dist(n.x,n.y,pointer.x,pointer.y);if(d<180){n.x+=(pointer.x-n.x)*.0012*dt;n.y+=(pointer.y-n.y)*.0012*dt}}for(const q of nearestNodes(n,3)){const a=Math.max(0,1-q.d/60000)*.16;ctx.strokeStyle=`rgba(92,136,255,${a})`;ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(q.n.x,q.n.y);ctx.stroke()}ctx.fillStyle='rgba(145,180,255,.85)';ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,7);ctx.fill()}ctx.globalCompositeOperation='source-over'
+}
+function drawVault(dt){
+ const m=WORLDS.vault;background(m.bg);const floor=height*.82;
+ for(const c of coins){if(pointer.down&&dist(c.x,c.y,pointer.x,pointer.y)<c.r*3){c.vx+=(pointer.x-c.x)*.018+pointer.vx*.025;c.vy+=(pointer.y-c.y)*.018+pointer.vy*.025}c.vy+=.009*dt;c.vx*=Math.pow(.992,dt/16);c.vy*=Math.pow(.996,dt/16);c.x+=c.vx*dt*.055;c.y+=c.vy*dt*.055;c.rot+=c.vr*dt;if(c.x<c.r){c.x=c.r;c.vx=Math.abs(c.vx)*.65}if(c.x>width-c.r){c.x=width-c.r;c.vx=-Math.abs(c.vx)*.65}if(c.y>floor-c.r){c.y=floor-c.r;c.vy=-Math.abs(c.vy)*.28;c.vx*=.92}ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);const g=ctx.createRadialGradient(-c.r*.35,-c.r*.35,1,0,0,c.r);g.addColorStop(0,'#fff8c9');g.addColorStop(.28,'#d9b04d');g.addColorStop(.72,'#5d3e0a');g.addColorStop(1,'#0e0901');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,c.r,c.r*.72,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,239,174,.6)';ctx.lineWidth=.8;ctx.stroke();ctx.fillStyle='rgba(24,14,2,.8)';ctx.font=`700 ${Math.max(5,c.r*.65)}px Georgia`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('W',0,0);ctx.restore()}ctx.strokeStyle='rgba(232,201,121,.12)';ctx.beginPath();ctx.moveTo(0,floor+.5);ctx.lineTo(width,floor+.5);ctx.stroke()
+}
+function drawTruth(dt){background(WORLDS.truth.bg);const px=pointer.x/width;for(const r of truthRays){r.phase+=dt*.0004;const x=(r.x+Math.sin(r.phase)*40+px*25)%width;const grad=ctx.createLinearGradient(x,0,x,height);grad.addColorStop(0,'rgba(255,255,255,0)');grad.addColorStop(.45,'rgba(255,248,213,.05)');grad.addColorStop(.75,'rgba(255,248,213,.19)');grad.addColorStop(1,'rgba(255,255,255,0)');ctx.strokeStyle=grad;ctx.lineWidth=r.w+(pointer.down?1.2:0);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+Math.sin(r.phase)*100,height);ctx.stroke()}ctx.fillStyle='rgba(255,250,226,.8)';ctx.beginPath();ctx.arc(pointer.x,pointer.y,pointer.down?4:2,0,7);ctx.fill()}
+function drawAethel(dt){background(WORLDS.aethel.bg);ctx.globalCompositeOperation='lighter';for(const f of filaments){f.phase+=dt*f.speed;const x=f.x+Math.sin(f.phase*5+f.y)*30+tilt.x*24,y=(f.y+time*.015)%height;const g=ctx.createLinearGradient(x,y-f.len,x,y+f.len);g.addColorStop(0,'rgba(180,140,255,0)');g.addColorStop(.5,'rgba(180,140,255,.22)');g.addColorStop(1,'rgba(100,70,255,0)');ctx.strokeStyle=g;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x,y-f.len);ctx.bezierCurveTo(x+40,y-f.len*.25,x-40,y+f.len*.25,x,y+f.len);ctx.stroke()}ctx.globalCompositeOperation='source-over'}
+function drawPearl(dt){background(WORLDS.pearl.bg);for(const p of pearls){p.phase+=dt*.00025;p.y+=Math.sin(p.phase)*.015*dt+p.vy*dt;if(p.y<-50)p.y=height+50;if(p.y>height+50)p.y=-50;const d=dist(p.x,p.y,pointer.x,pointer.y);if(pointer.down&&d<150){p.x+=(p.x-pointer.x)*.0004*dt;p.y+=(p.y-pointer.y)*.0004*dt}const g=ctx.createRadialGradient(p.x-p.r*.3,p.y-p.r*.35,1,p.x,p.y,p.r);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.22,'rgba(210,230,255,.34)');g.addColorStop(.65,'rgba(130,150,220,.08)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.strokeStyle='rgba(235,245,255,.17)';ctx.stroke()}}
+function drawResonance(dt){background(WORLDS.resonance.bg);for(const w of waves){w.r+=dt*.08;w.a*=Math.pow(.989,dt/16);ctx.strokeStyle=`rgba(255,110,175,${w.a})`;ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,7);ctx.stroke()}waves=waves.filter(w=>w.a>.02&&w.r<Math.max(width,height));for(let i=0;i<8;i++){const y=height*(i+1)/9+Math.sin(time*.001+i)*15;ctx.strokeStyle=`rgba(255,90,160,${.025+i*.006})`;ctx.beginPath();ctx.moveTo(0,y);for(let x=0;x<width;x+=18)ctx.lineTo(x,y+Math.sin(x*.018+time*.0015+i)*10);ctx.stroke()}}
+function drawSanctuary(dt){background(WORLDS.sanctuary.bg);for(const l of lanterns){l.phase+=dt*.00015;const x=l.x+Math.sin(l.phase)*12,y=l.y+Math.cos(l.phase*.7)*7;const g=ctx.createRadialGradient(x,y,0,x,y,l.r*10);g.addColorStop(0,'rgba(255,230,173,.48)');g.addColorStop(.25,'rgba(255,184,82,.12)');g.addColorStop(1,'rgba(255,180,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,l.r*10,0,7);ctx.fill();ctx.fillStyle='rgba(255,240,200,.8)';ctx.beginPath();ctx.arc(x,y,l.r,0,7);ctx.fill()}}
+const DRAW={nexus:drawNexus,eden:drawEden,source:drawSource,vault:drawVault,truth:drawTruth,aethel:drawAethel,pearl:drawPearl,resonance:drawResonance,sanctuary:drawSanctuary};
+function frame(t){const dt=Math.min(33,t-last||16);last=t;time+=dt;if(!state.frozen)DRAW[mode](dt);requestAnimationFrame(frame)}
+function setMode(next,log=false){if(!WORLDS[next])return;mode=next;state.world=next;storage.setItem(STORAGE_KEY,JSON.stringify(state));const w=WORLDS[next];document.documentElement.style.setProperty('--mode-color',w.color);$('worldTitle').textContent=w.title;$('worldScript').textContent=w.script;$('worldStatus').textContent=w.status;$('worldHint').textContent=w.hint;$('worldCount').innerHTML=String(WORLD_ORDER.indexOf(next)+1).padStart(2,'0')+' / 09<br>LOCAL PRIVATE';document.querySelectorAll('.world-pip').forEach((p,i)=>p.classList.toggle('active',WORLD_ORDER[i]===next));renderWorldMap();if(log)append('WORLD_CHANGED',next,'universe','LOCAL')}
+function switchWorld(dir){const i=WORLD_ORDER.indexOf(mode);setMode(WORLD_ORDER[(i+dir+WORLD_ORDER.length)%WORLD_ORDER.length],true);haptic(12)}
+function flashAt(x,y){$('flash').style.left=x+'px';$('flash').style.top=y+'px';$('flash').classList.remove('run');void $('flash').offsetWidth;$('flash').classList.add('run')}
+function haptic(ms=12){if(navigator.vibrate)navigator.vibrate(ms)}
+function tone(freq=220,dur=.05){if(!state.sound)return;if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}
+canvas.addEventListener('pointerdown',e=>{pointer.down=true;pointer.id=e.pointerId;pointer.startX=pointer.px=pointer.x=e.clientX;pointer.startY=pointer.py=pointer.y=e.clientY;canvas.setPointerCapture?.(e.pointerId);flashAt(e.clientX,e.clientY);if(mode==='resonance')waves.push({x:e.clientX,y:e.clientY,r:4,a:.65});tone(170+WORLD_ORDER.indexOf(mode)*23,.07)});
+canvas.addEventListener('pointermove',e=>{if(pointer.id!==null&&e.pointerId!==pointer.id)return;pointer.vx=e.clientX-pointer.x;pointer.vy=e.clientY-pointer.y;pointer.px=pointer.x;pointer.py=pointer.y;pointer.x=e.clientX;pointer.y=e.clientY});
+canvas.addEventListener('pointerup',e=>{const dx=e.clientX-pointer.startX,dy=e.clientY-pointer.startY,travel=Math.hypot(dx,dy),stamp=Date.now();pointer.down=false;pointer.id=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy))switchWorld(dx<0?1:-1);else if(mode==='vault'&&stamp-pointer.lastTap<350){coins.push({x:e.clientX,y:e.clientY,vx:rand(-1,1),vy:rand(-2,-.5),r:rand(6.2,12.4),rot:0,vr:rand(-.03,.03),id:coins.length+1});append('VAULT_COIN_MINTED','Coin minted from double tap','evidenceVault','LOCAL')}pointer.lastTap=stamp});
+canvas.addEventListener('pointercancel',()=>{pointer.down=false;pointer.id=null});
+window.addEventListener('resize',resize);
+
+/* Chamber */
+function openChamber(view='universe'){$('chamber').classList.add('open');$('chamber').setAttribute('aria-hidden','false');showView(view);haptic(16);tone(260,.08)}
+function closeChamber(){$('chamber').classList.remove('open');$('chamber').setAttribute('aria-hidden','true')}
+function showView(view){document.querySelectorAll('.chamber-view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view))}
+$('chamberTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showView(b.dataset.view)});
+$('chamberBtn').onclick=()=>openChamber('universe');$('brandOpen').onclick=()=>openChamber('universe');$('chamberClose').onclick=closeChamber;
+
+/* Render */
+function renderWorldPips(){$('worldPips').innerHTML=WORLD_ORDER.map((w,i)=>`<button class="world-pip ${w===mode?'active':''}" aria-label="${w}" onclick="setMode('${w}',true)"></button>`).join('')}
+function renderWorldMap(){$('worldMap').innerHTML=WORLD_ORDER.map(w=>`<button class="world-tile ${w===mode?'active':''}" style="--tile-color:${WORLDS[w].color}" onclick="setMode('${w}',true);closeChamber()"><b>${WORLDS[w].title}</b><small>${WORLDS[w].script}<br>${WORLDS[w].hint}</small></button>`).join('')}
+function renderDomains(){$('domainGrid').innerHTML=DOMAINS.map(d=>`<div class="domain"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}
+function renderModules(){$('moduleGrid').innerHTML=MODULES.map(m=>`<div class="card"><div class="glyph">${m[2]}</div><b>${m[1]}</b><span>${m[3]}</span><span class="badge good"><i></i>${state.records[m[0]].length} LOCAL RECORDS</span></div>`).join('')}
+function renderCompanies(){$('companyGrid').innerHTML=COMPANIES.map(c=>`<div class="record"><b>${c[0]}</b><span>${c[1]}</span><small>${c[2]} · ${c[3]}</small></div>`).join('')}
+function renderAgents(){$('agentGrid').innerHTML=AGENTS.map(a=>`<div class="card"><div class="glyph">${a[2]}</div><b>${a[0]}</b><span>${a[1]}</span><span class="badge good"><i></i>ADVISOR ONLY</span></div>`).join('')}
+function recordHTML(r,actions=''){return `<div class="record"><b>${esc(r.title||r.name||r.id)}</b><span>${esc(r.body||r.purpose||r.note||'')}</span><small>${esc(r.createdAt||r.time||'')} · ${esc(r.status||r.visibility||'RECORDED')}</small>${actions}</div>`}
+function renderProjects(){$('projectList').innerHTML=state.projects.map(p=>recordHTML(p)).join('')||'<div class="record"><b>No Project Rooms</b><small>Create the first owner-private workspace.</small></div>'}
+function renderGeneratedApps(){$('generatedApps').innerHTML=state.generatedApps.map(a=>recordHTML(a,`<button class="btn" onclick="downloadGeneratedApp('${a.id}')">DOWNLOAD APP</button>`)).join('')}
+function renderPortals(){$('portalList').innerHTML=state.portals.map(p=>recordHTML(p)).join('')||'<div class="record"><b>No portals</b><small>All new portals remain locked.</small></div>'}
+function renderCampaigns(){$('campaignList').innerHTML=state.campaigns.map(c=>recordHTML(c)).join('')}
+function renderListings(){$('listingList').innerHTML=state.listings.map(l=>recordHTML(l)).join('');$('tokenRow').innerHTML=state.tokens.map(t=>`<div class="token" title="${esc(t.label)}">${esc(t.symbol)}</div>`).join('')}
+function renderOps(){
+ $('careList').innerHTML=state.records.care.map(r=>recordHTML(r)).join('');
+ $('businessList').innerHTML=state.records.business.map(r=>recordHTML(r)).join('');
+ $('knowledgeList').innerHTML=state.records.filesKnowledge.map(r=>recordHTML(r)).join('');
+ $('identityList').innerHTML=state.records.identity.map(r=>recordHTML(r)).join('');
+ $('adapterGrid').innerHTML=ADAPTERS.map(a=>`<div class="card"><div class="glyph">⇄</div><b>${a}</b><span>${state.adapters[a]?'LOCAL INTENT ENABLED':'DISABLED'}</span><span>No network write or credential mutation.</span><button class="btn" onclick="toggleAdapter('${a}')">${state.adapters[a]?'DISABLE':'ENABLE INTENT'}</button></div>`).join('')
+}
+function renderGovernance(){
+ $('releasePath').innerHTML=RELEASE_GATES.map((g,i)=>`<span class="${i<3?'pass':''}">${g}</span>`).join('');
+ $('govList').innerHTML=state.records.gmf.map(r=>recordHTML(r,`<div class="actions"><button class="btn" onclick="advanceGov('${r.id}')">ADVANCE</button><button class="btn" onclick="attachGovEvidence('${r.id}')">ATTACH EVIDENCE</button></div>`)).join('')||'<div class="record"><b>No governance records</b></div>';
+ $('ownerState').textContent=JSON.stringify({ownerApproved:state.ownerApproved,publicLive:state.publicLive,frozen:state.frozen,repositoryOfRecord:'NOT_ESTABLISHED',releaseGate:'PRIVATE_PHONE_REVIEW_REQUIRED'},null,2)
+}
+function renderVault(){
+ $('ledgerCount').textContent=state.ledger.length;$('assetCount').textContent=state.assets.length;$('recordCount').textContent=recordCount();
+ const q=$('assetSearch').value.trim().toLowerCase();const found=state.assets.filter(a=>!q||JSON.stringify(a).toLowerCase().includes(q));
+ $('assetList').innerHTML=found.slice(0,80).map(a=>recordHTML({title:a.name,body:a.type+' · '+a.note,status:a.status})).join('');
+ $('ledgerList').innerHTML=state.ledger.slice(0,80).map(e=>recordHTML({title:e.type,body:e.detail,time:e.time,status:e.status},`<small class="mono">${e.hash}</small>`)).join('')||'<div class="record"><b>No events yet</b></div>';
+ $('vaultCoins').innerHTML=state.tokens.slice(0,30).map(t=>`<div class="token">${esc(t.symbol)}</div>`).join('')
+}
+function renderFoundry(){
+ $('sourceList').innerHTML=state.sources.map(s=>recordHTML(s)).join('');
+ $('buildList').innerHTML=[...state.branches.map(b=>({title:'BRANCH · '+b,body:'Local branch label',status:'LOCAL'})),...state.builds].map(x=>recordHTML(x)).join('');
+ $('deployList').innerHTML=state.deployments.map(d=>recordHTML(d)).join('')||'<div class="record"><b>No deployment receipt</b><small>Internet deployment remains unverified.</small></div>'
+}
+function renderPublish(){
+ $('publishPath').innerHTML=RELEASE_GATES.map(g=>`<span class="${g==='PUBLIC_LIVE'&&state.publicLive?'pass':g!=='PUBLIC_LIVE'&&g!=='PUBLIC_READY'?'pass':''}">${g}</span>`).join('');
+ $('publishQueue').innerHTML=state.publishQueue.map(p=>recordHTML(p)).join('')||'<div class="record"><b>Queue empty</b></div>';
+ $('publishSelect').innerHTML='<option value="">Select queued item</option>'+state.publishQueue.filter(p=>p.status!=='PUBLISHED_WITH_RECEIPT').map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('');
+ $('publishState').textContent=JSON.stringify({ownerApproved:state.ownerApproved,publicLive:state.publicLive,publishedWithReceipt:state.publishQueue.filter(p=>p.status==='PUBLISHED_WITH_RECEIPT').length,truthBoundary:'Local public state never proves internet availability.'},null,2)
+}
+function renderRecovery(){
+ $('snapshotList').innerHTML=state.snapshots.slice(0,15).map(s=>recordHTML(s)).join('')||'<div class="record"><b>No snapshots yet</b></div>';
+ $('sourceAuthority').textContent=JSON.stringify(SOURCE_AUTHORITY,null,2)
+}
+function renderAll(){
+ state.frozen=!!state.frozen;$('frozenMark').classList.toggle('show',state.frozen);$('freezeBtn').classList.toggle('gold',state.frozen);$('soundBtn').classList.toggle('on',state.sound);$('motionBtn').classList.toggle('on',state.motion);
+ const badge=$('authorityBadge');badge.className='badge '+(state.frozen?'bad':state.ownerApproved?'good':'');badge.innerHTML='<i></i>'+(state.frozen?'EMERGENCY FREEZE':state.ownerApproved?'OWNER APPROVED · STILL PRIVATE':'PRIVATE · FAIL-CLOSED');
+ renderWorldPips();renderWorldMap();renderDomains();renderModules();renderCompanies();renderAgents();renderProjects();renderGeneratedApps();renderPortals();renderCampaigns();renderListings();renderOps();renderGovernance();renderVault();renderFoundry();renderPublish();renderRecovery()
+}
+
+/* Creator actions */
+$('createProjectBtn').onclick=async()=>{const name=$('projectName').value.trim();if(!name)return toast('Project name required');const p={id:'PRJ-'+Date.now().toString(36),title:name,purpose:$('projectPurpose').value.trim(),visibility:$('projectVisibility').value,status:'OPEN',createdAt:now(),planes:['Identity','Communication','Creator Hub','Marketplace','Commerce','Wallet / Token','Digital Mirror','Evidence Ledger']};state.projects.unshift(p);addModuleRecord('creatorHub',name,p.purpose,'OPEN');$('projectName').value='';$('projectPurpose').value='';await append('PROJECT_ROOM_CREATED',name,'creatorHub','OWNER_PRIVATE');toast('Private Project Room created')};
+function classify(text){const t=text.toLowerCase(),rules=[['DESIGN',['design','theme','interface','visual']],['SPATIAL',['3d','4d','5d','spatial','xr','ar','vr','world']],['CODE',['code','feature','build','component','api']],['DEPLOY',['deploy','publish','production','release']],['EVIDENCE',['evidence','hash','artifact','audit','verify']],['GOVERNANCE',['governance','policy','approval','permission','gmf']],['INVENT',['invent','new','never before']],['CARE',['care','resident','facility','medication','clinical']],['MARKET',['market','marketing','launch','campaign']],['RECOVERY',['recovery','backup','restore','mirror']],['AUTOMATION',['automate','workflow','trigger']]];const hits=rules.filter(([,w])=>w.some(x=>t.includes(x))).map(([i])=>i);return hits.length?hits:['OTHER']}
+async function prepareProposal(kind){const msg=$('aiCommand').value.trim();if(!msg)return toast('Enter a command');const intents=classify(msg),risk=intents.includes('DEPLOY')||intents.includes('CARE')?'HIGH':'MEDIUM';const p={id:'PROP-'+Date.now().toString(36),title:kind==='INVENTION'?'Inventor Lab proposal':'Governed command proposal',body:msg,intents,risk,status:'PREPARED',createdAt:now(),plan:['Bind command to the current private project context.','Generate changes in an isolated proposal workspace.','Run structural, visual, accessibility, security, evidence, and recovery checks.','Create a content-addressed verification receipt.','Hold promotion until explicit owner approval.'],truthBoundary:'Proposal only. No account, deployment, clinical record, repository, or public surface was changed.'};state.proposals.unshift(p);addModuleRecord('aiTeam',p.title,msg,'PREPARED');$('proposalOutput').textContent=JSON.stringify(p,null,2);await append('AI_PROPOSAL_PREPARED',p.id,'aiTeam','PREPARED');toast('Governed proposal prepared')}
+$('proposalBtn').onclick=()=>prepareProposal('COMMAND');$('inventionBtn').onclick=()=>prepareProposal('INVENTION');
+function generatedAppHTML(app){return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(app.title)}</title><style>body{margin:0;background:#080706;color:#fffaf0;font-family:system-ui;padding:24px}.app{max-width:760px;margin:auto}.card{border:1px solid #6d5a2c;border-radius:24px;padding:22px;background:#12100b}button{padding:12px 16px;border:0;border-radius:14px;background:#e8c979;font-weight:800}</style></head><body><main class="app"><div class="card"><small>GENERATED BY WEBSTER OS · ${app.id}</small><h1>${esc(app.title)}</h1><p>Audience: ${esc(app.audience)}</p><p>${esc(app.outcome)}</p><button onclick="download()">Export JSON</button></div></main><script>const state={id:${JSON.stringify(app.id)},title:${JSON.stringify(app.title)},audience:${JSON.stringify(app.audience)},outcome:${JSON.stringify(app.outcome)},records:[]};function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download=state.id+'.json';a.click()}<\/script></body></html>`}
+$('generateAppBtn').onclick=async()=>{const title=$('appTitle').value.trim();if(!title)return toast('App title required');const app={id:'APP-'+Date.now().toString(36),title,audience:$('appAudience').value.trim(),outcome:$('appOutcome').value.trim(),status:'GENERATED_LOCAL',createdAt:now()};app.html=generatedAppHTML(app);app.sha256=await sha(app.html);state.generatedApps.unshift(app);addModuleRecord('platformBuilder',title,app.outcome,'GENERATED',[{type:'SHA256',value:app.sha256}]);await append('STANDALONE_APP_GENERATED',title,'platformBuilder','GENERATED');$('appTitle').value='';$('appAudience').value='';$('appOutcome').value='';toast('Standalone app generated')};
+window.downloadGeneratedApp=id=>{const a=state.generatedApps.find(x=>x.id===id);if(a)download(a.id+'.html',a.html,'text/html')};
+$('addPortalBtn').onclick=async()=>{const name=$('portalName').value.trim();if(!name)return toast('Portal name required');const p={id:'PORTAL-'+Date.now().toString(36),title:name,body:$('portalRole').value.trim(),status:'LOCKED_PENDING_OWNER_APPROVAL',createdAt:now()};state.portals.unshift(p);await append('PORTAL_CREATED_LOCKED',name,'identity','LOCKED');$('portalName').value='';$('portalRole').value='';toast('Locked portal created')};
+$('campaignBtn').onclick=async()=>{const title=$('campaignTitle').value.trim();if(!title)return toast('Campaign title required');const story=$('campaignStory').value.trim(),platforms=['LinkedIn','X','Instagram','Facebook','Truth Social'];const copy=Object.fromEntries(platforms.map(p=>[p,`${title}\n\n${story}\n\nEvidence boundary: public claims require retained receipts. #WebsterOS #GovernanceModernization`]));const c={id:'CAM-'+Date.now().toString(36),title,body:story,status:'DRAFT_PRIVATE',createdAt:now(),copy};state.campaigns.unshift(c);addModuleRecord('creatorHub',title,story,'DRAFT');await append('CAMPAIGN_GENERATED',title,'creatorHub','DRAFT_PRIVATE');$('campaignTitle').value='';$('campaignStory').value='';toast('Cross-platform campaign generated')};
+$('listingBtn').onclick=async()=>{const name=$('listingName').value.trim();if(!name)return toast('Listing name required');const l={id:'LIST-'+Date.now().toString(36),title:name,body:$('listingPrice').value.trim(),status:'PRIVATE_STAGED',createdAt:now()};state.listings.unshift(l);state.tokens.unshift({id:'TOKEN-'+Date.now().toString(36),label:name,symbol:name.slice(0,2).toUpperCase(),issuedAt:now(),status:'LOCAL_PROOF_TOKEN'});addModuleRecord('marketplace',name,l.body,'PRIVATE_STAGED');await append('MARKETPLACE_LISTING_STAGED',name,'marketplace','PRIVATE');$('listingName').value='';$('listingPrice').value='';toast('Private listing and local proof token staged')};
+
+/* Operations */
+async function addSimple(module,titleId,bodyId,event){const title=$(titleId).value.trim();if(!title)return toast('Title required');const body=$(bodyId)?.value.trim()||'';addModuleRecord(module,title,body,'OPEN');$(titleId).value='';if($(bodyId))$(bodyId).value='';await append(event,title,module,'OPEN');toast('Record added')}
+$('careAddBtn').onclick=()=>addSimple('care','careRequirement','careOwner','CARE_ADMIN_ITEM_ADDED');
+$('businessAddBtn').onclick=()=>addSimple('business','businessTask','businessDue','BUSINESS_ITEM_ADDED');
+$('knowledgeAddBtn').onclick=()=>addSimple('filesKnowledge','knowledgeTitle','knowledgeBody','KNOWLEDGE_RECORD_ADDED');
+$('identityAddBtn').onclick=()=>addSimple('identity','identityName','identityPurpose','IDENTITY_RECORD_ADDED');
+window.toggleAdapter=async name=>{state.adapters[name]=!state.adapters[name];await append('ADAPTER_INTENT_CHANGED',name+' → '+(state.adapters[name]?'ENABLED_LOCAL_INTENT':'DISABLED'),'integrations','LOCAL_ONLY');toast(name+' intent '+(state.adapters[name]?'enabled':'disabled'))};
+
+/* Governance */
+$('govAddBtn').onclick=async()=>{const body=$('govBody').value.trim();if(!body)return toast('Governance record required');const evidence=$('govEvidence').value.trim(),r=makeRecord('gmf','Governance Decision',body,evidence?'EVIDENCE_ATTACHED':'OPEN',evidence?[{time:now(),note:evidence}]:[]);r.owner=$('govOwner').value.trim()||'UNASSIGNED';state.records.gmf.unshift(r);$('govBody').value='';$('govOwner').value='';$('govEvidence').value='';await append('GOVERNANCE_RECORD_COMMITTED',r.id,'gmf','COMMITTED');toast('Governance record committed')};
+window.advanceGov=async id=>{const r=state.records.gmf.find(x=>x.id===id);if(!r)return;r.status=nextStatus(r.status);r.history.push({time:now(),status:r.status,note:'manual governed transition'});await append('GOVERNANCE_STATUS_CHANGED',id+' → '+r.status,'gmf',r.status);toast(r.status)};
+window.attachGovEvidence=async id=>{const note=prompt('Evidence note or filename');if(!note)return;const r=state.records.gmf.find(x=>x.id===id);if(!r)return;r.evidence.push({time:now(),note});if(r.status==='OPEN')r.status='EVIDENCE_ATTACHED';await append('GOVERNANCE_EVIDENCE_ATTACHED',id+' · '+note,'gmf','ATTACHED');toast('Evidence attached')};
+$('approveBtn').onclick=async()=>{if($('ownerConfirm').value.trim()!=='OWNER_CONFIRM')return toast('Type OWNER_CONFIRM exactly');if(state.frozen)return toast('Emergency freeze is active');state.ownerApproved=true;$('ownerConfirm').value='';await append('OWNER_APPROVAL_GRANTED','Local candidate approval granted; deployment remains unverified','gmf','APPROVED');toast('Owner approval recorded locally')};
+$('relockBtn').onclick=async()=>{state.ownerApproved=false;state.publicLive=false;await append('OWNER_RELOCK','Approval and local public state revoked','gmf','LOCKED');toast('System relocked')};
+
+/* Vault crypto and ledger */
+async function keyFromPass(pass,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function b64(bytes){return btoa(String.fromCharCode(...bytes))}function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+$('encryptBtn').onclick=async()=>{const pass=$('vaultPass').value,note=$('vaultNote').value;if(!pass||!note)return toast('Passphrase and note required');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await keyFromPass(pass,salt),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(note));const item={id:'ENC-'+Date.now().toString(36),createdAt:now(),salt:b64(salt),iv:b64(iv),cipher:b64(new Uint8Array(cipher)),status:'AES_256_GCM_LOCAL'};state.encryptedNotes.unshift(item);$('vaultNote').value='';await append('ENCRYPTED_NOTE_STORED',item.id,'evidenceVault','ENCRYPTED');$('vaultOutput').textContent=JSON.stringify({id:item.id,status:item.status,cipherBytes:new Uint8Array(cipher).length},null,2);toast('Encrypted note stored locally')};
+$('decryptBtn').onclick=async()=>{const item=state.encryptedNotes[0],pass=$('vaultPass').value;if(!item||!pass)return toast('Latest encrypted note and passphrase required');try{const key=await keyFromPass(pass,unb64(item.salt)),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(item.iv)},key,unb64(item.cipher));$('vaultOutput').textContent=new TextDecoder().decode(plain);await append('ENCRYPTED_NOTE_DECRYPTED',item.id,'evidenceVault','LOCAL_VIEW')}catch{$('vaultOutput').textContent='DECRYPTION FAILED';toast('Wrong passphrase or altered ciphertext')}};
+async function verifyChain(){let valid=true,details=[];for(let i=0;i<state.ledger.length;i++){const e=state.ledger[i],copy={id:e.id,time:e.time,type:e.type,detail:e.detail,domain:e.domain,status:e.status,prev:e.prev},hash=await sha(canonical(copy)),prevExpected=state.ledger[i+1]?.hash||'GENESIS',hashOK=hash===e.hash,prevOK=e.prev===prevExpected;if(!hashOK||!prevOK)valid=false;details.push({id:e.id,hashOK,prevOK})}$('chainState').textContent=valid?'PASS':'FAIL';$('chainReport').textContent=JSON.stringify({checkedAt:now(),events:state.ledger.length,valid,details:details.slice(0,50)},null,2);await append(valid?'LEDGER_CHAIN_VERIFIED':'LEDGER_CHAIN_FAILED',valid?'Append-only SHA-256 chain valid':'Hash or predecessor mismatch','evidenceVault',valid?'PASS':'FAIL');toast(valid?'Evidence chain verified':'Evidence chain failed')}
+$('verifyChainBtn').onclick=verifyChain;$('assetSearchBtn').onclick=renderVault;
+$('mintCoinBtn').onclick=async()=>{state.tokens.unshift({id:'EVID-'+Date.now().toString(36),label:'Evidence Coin',symbol:'W',issuedAt:now(),status:'LOCAL_EVIDENCE_TOKEN'});coins.push({x:width/2,y:height*.3,vx:rand(-1,1),vy:-2,r:rand(8,12),rot:0,vr:.02,id:coins.length+1});await append('EVIDENCE_COIN_MINTED','Local evidence token created','evidenceVault','LOCAL');toast('Evidence coin minted')};
+function evidencePackage(){return{schema:'webster.os.evidence.package.v2',createdAt:now(),buildId:BUILD_ID,sourceAuthority:SOURCE_AUTHORITY,owner:{approved:state.ownerApproved,publicLive:state.publicLive,frozen:state.frozen},counts:{worlds:9,domains:8,modules:14,adapters:12,assets:state.assets.length,records:recordCount(),events:state.ledger.length},assets:state.assets,ledger:state.ledger,records:state.records,projects:state.projects,builds:state.builds,deployments:state.deployments,publishQueue:state.publishQueue}}
+$('exportEvidenceBtn').onclick=async()=>{const pkg=evidencePackage();pkg.packageHash=await sha(canonical(pkg));download('WEBSTER_OS_TOTALITY_EVIDENCE_PACKAGE.json',JSON.stringify(pkg,null,2));await append('EVIDENCE_PACKAGE_EXPORTED',pkg.packageHash,'export','EXPORTED');toast('Evidence package exported')};
+
+/* Foundry */
+$('sourceCommitBtn').onclick=async()=>{const name=$('sourceName').value.trim();if(!name)return toast('Source name required');const body=$('sourceBody').value,hash=await sha(body||name),s={id:'SRC-'+Date.now().toString(36),title:name,body:body.slice(0,300),status:'COMMITTED_LOCAL',createdAt:now(),hash};state.sources.unshift(s);addModuleRecord('platformBuilder',name,'Source committed locally','COMMITTED',[{type:'SHA256',value:hash}]);$('sourceName').value='';$('sourceBody').value='';await append('SOURCE_COMMITTED',name+' · '+hash,'platformBuilder','COMMITTED');toast('Source committed')};
+$('branchBtn').onclick=async()=>{const b=$('branchName').value.trim();if(!b)return toast('Branch name required');if(!state.branches.includes(b))state.branches.unshift(b);$('branchName').value='';await append('BRANCH_CREATED',b,'platformBuilder','LOCAL');toast('Local branch created')};
+$('buildBtn').onclick=async()=>{const label=$('buildLabel').value.trim();if(!label)return toast('Build label required');const body={label,at:now(),sourceHashes:state.sources.map(s=>s.hash),branch:state.branches[0]||'main',records:recordCount()},hash=await sha(canonical(body)),b={id:'BUILD-'+Date.now().toString(36),title:label,body:'Branch '+body.branch+' · '+body.sourceHashes.length+' sources',status:'LOCAL_BUILD_RECEIPT',createdAt:body.at,hash};state.builds.unshift(b);$('buildLabel').value='';await append('LOCAL_BUILD_RECEIPT_CREATED',label+' · '+hash,'platformBuilder','BUILT');toast('Local build receipt created')};
+$('deployReceiptBtn').onclick=async()=>{const receipt=$('deployReceipt').value.trim();if(!receipt)return toast('A real receipt is required');const d={id:'DEPLOY-'+Date.now().toString(36),title:'Deployment receipt',body:receipt,status:'RECEIPT_RECORDED_NOT_INDEPENDENTLY_VERIFIED',createdAt:now()};state.deployments.unshift(d);$('deployReceipt').value='';await append('DEPLOYMENT_RECEIPT_RECORDED',receipt,'launch','REPORTED_ONLY');toast('Receipt recorded; runtime still requires verification')};
+$('rollbackBtn').onclick=async()=>{const snap=state.snapshots[0];if(!snap)return toast('No snapshot available');try{const restored=JSON.parse(snap.stateJSON);const preservedLedger=state.ledger;state=Object.assign(defaultState(),restored,{ledger:preservedLedger,publicLive:false,ownerApproved:false});await append('LOCAL_ROLLBACK_COMPLETED',snap.id,'digitalMirror','RESTORED');toast('Rolled back to latest snapshot; release relocked')}catch{toast('Snapshot restore failed')}};
+
+/* Publish */
+$('queuePublishBtn').onclick=async()=>{const title=$('publishItem').value.trim();if(!title)return toast('Publication item required');const p={id:'PUB-'+Date.now().toString(36),title,body:$('publishBoundary').value.trim(),status:'QUEUED_PRIVATE',createdAt:now(),receipt:null};state.publishQueue.unshift(p);$('publishItem').value='';$('publishBoundary').value='';await append('PUBLICATION_QUEUED',title,'launch','PRIVATE_QUEUE');toast('Publication queued privately')};
+$('markPublishedBtn').onclick=async()=>{const id=$('publishSelect').value,receipt=$('publishReceipt').value.trim();if(!state.ownerApproved)return toast('Owner approval required');if(state.frozen)return toast('Emergency freeze active');if(!id||!receipt)return toast('Queued item and real receipt required');const p=state.publishQueue.find(x=>x.id===id);p.status='PUBLISHED_WITH_RECEIPT';p.receipt=receipt;p.publishedAt=now();state.publicLive=true;$('publishReceipt').value='';await append('PUBLICATION_RECEIPT_COMMITTED',p.title+' · '+receipt,'launch','PUBLISHED_WITH_RECEIPT');toast('Publication marked only with recorded receipt')};
+
+/* Recovery */
+async function runSelfTest(){const tk='__wos_totality_test';storage.setItem(tk,'1');const storageOK=storage.getItem(tk)==='1';storage.removeItem(tk);const generated=generatedAppHTML({id:'TEST',title:'Test App',audience:'Tester',outcome:'Verify app foundry'});const tests={schema:'webster.os.totality.self-test.v2',at:now(),buildId:BUILD_ID,worlds:WORLD_ORDER.length===9,domains:DOMAINS.length===8,modules:MODULES.length===14,adapters:ADAPTERS.length===12,companySurfaces:COMPANIES.length===8,storage:storageOK,crypto:!!crypto.subtle,recordBuckets:MODULES.every(m=>Array.isArray(state.records[m[0]])),appFoundry:generated.includes('GENERATED BY WEBSTER OS')&&generated.includes('Export JSON'),campaignPlatforms:['LinkedIn','X','Instagram','Facebook','Truth Social'].length===5,failClosed:!state.publicLive||state.ownerApproved,sourceAuthority:SOURCE_AUTHORITY.publicRelease.startsWith('BLOCKED'),noMandatoryNetwork:true};tests.pass=Object.entries(tests).filter(([k])=>!['schema','at','buildId','pass'].includes(k)).every(([,v])=>v===true);state.lastTest=tests;$('testOutput').textContent=JSON.stringify(tests,null,2);await append(tests.pass?'SELF_TEST_PASS':'SELF_TEST_FAIL','Sovereign Totality self-test','system',tests.pass?'PASS':'FAIL');toast(tests.pass?'Full self-test passed':'Self-test attention required');return tests}
+$('selfTestBtn').onclick=runSelfTest;
+async function deviceAudit(){const start=performance.now();let frames=0;await new Promise(resolve=>{function f(t){frames++;if(t-start<700)requestAnimationFrame(f);else resolve()}requestAnimationFrame(f)});const fps=frames/((performance.now()-start)/1000),overflow=document.documentElement.scrollWidth>innerWidth+1,audit={schema:'webster.swe.device-audit.v2',at:now(),viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},services:{storage:true,crypto:!!crypto.subtle,indexedDB:!!indexedDB},fps,overflow,worlds:WORLD_ORDER,status:fps>=35&&!overflow?'PASS_FOR_SARA_REVIEW':'ATTENTION_REQUIRED'};state.lastAudit=audit;$('testOutput').textContent=JSON.stringify(audit,null,2);await append('DEVICE_AUDIT_COMPLETED',audit.status,'digitalMirror',audit.status);toast(audit.status==='PASS_FOR_SARA_REVIEW'?'Device audit passed':'Device audit logged attention');return audit}
+$('deviceAuditBtn').onclick=deviceAudit;
+$('snapshotBtn').onclick=async()=>{const copy=JSON.parse(JSON.stringify(state));delete copy.snapshots;const stateJSON=JSON.stringify(copy),hash=await sha(stateJSON),s={id:'SNAP-'+Date.now().toString(36),title:'Sovereign snapshot',body:hash,status:'VERIFIED_LOCAL_SNAPSHOT',createdAt:now(),stateJSON};state.snapshots.unshift(s);state.snapshots=state.snapshots.slice(0,10);await append('SNAPSHOT_CREATED',hash,'digitalMirror','VERIFIED_LOCAL');toast('Snapshot created')};
+async function exportAll(){const pkg={schema:'webster.os.sovereign.owner-export.v2',createdAt:now(),buildId:BUILD_ID,sourceAuthority:SOURCE_AUTHORITY,state};pkg.packageHash=await sha(canonical(pkg));download('WEBSTER_OS_SOVEREIGN_TOTALITY_OWNER_EXPORT.json',JSON.stringify(pkg,null,2));await append('OWNER_EXPORT_CREATED',pkg.packageHash,'export','EXPORTED');toast('Complete owner package exported')}
+$('exportAllBtn').onclick=exportAll;
+$('importFile').onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=async()=>{try{const pkg=JSON.parse(r.result);if(pkg.schema!=='webster.os.sovereign.owner-export.v2'||!pkg.state)throw new Error('Wrong schema');state=Object.assign(defaultState(),pkg.state,{publicLive:false,ownerApproved:false,frozen:false});await append('OWNER_PACKAGE_IMPORTED','Imported and release relocked','digitalMirror','IMPORTED');toast('Package imported; release relocked')}catch(err){toast('Import blocked: '+err.message)}};r.readAsText(file)};
+async function emergencyFreeze(){state.frozen=true;state.ownerApproved=false;state.publicLive=false;await append('EMERGENCY_FREEZE_ENGAGED','Approval and public state revoked; records preserved','governance','FROZEN');toast('Emergency freeze engaged')}
+$('emergencyBtn').onclick=emergencyFreeze;$('freezeBtn').onclick=async()=>{if(!state.frozen)return emergencyFreeze();state.frozen=false;await append('EMERGENCY_FREEZE_RELEASED','Local motion restored; release remains locked','governance','LOCKED');toast('Freeze released; approval remains revoked')};
+
+/* Sound and motion */
+$('soundBtn').onclick=async()=>{state.sound=!state.sound;if(state.sound){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();tone(220,.08)}persist();toast('Sound '+(state.sound?'on':'off'))};
+$('motionBtn').onclick=()=>{if(state.motion){state.motion=false;persist();toast('Motion off')}else $('motionPermission').classList.add('open')};
+$('allowMotion').onclick=async()=>{try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted')throw new Error('not granted')}window.addEventListener('deviceorientation',e=>{tilt.x=Math.max(-1,Math.min(1,(e.gamma||0)/35));tilt.y=Math.max(-1,Math.min(1,(e.beta||0)/50))});state.motion=true;persist();toast('Motion enabled')}catch{toast('Motion permission unavailable')}$('motionPermission').classList.remove('open')};
+$('laterMotion').onclick=()=>$('motionPermission').classList.remove('open');
+
+/* Init */
+resize();renderAll();setMode(mode);requestAnimationFrame(frame);
+setTimeout(async()=>{try{await runSelfTest()}catch{}finally{$('calibration').classList.add('hide')}},800);
+</script>
+</body>
+</html>

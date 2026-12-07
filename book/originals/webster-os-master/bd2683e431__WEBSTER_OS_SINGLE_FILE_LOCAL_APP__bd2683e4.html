@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WEBSTER_OS_SINGLE_FILE_LOCAL_APP</title>
+<style>
+:root{
+  --bg:#f7f3ea;--card:#fff;--ink:#102033;--muted:#667085;--line:#e3dbcc;
+  --navy:#102a43;--gold:#bf8f2f;--green:#146c43;--red:#a12525;--blue:#245c8f;
+  --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#faf7f0,#eef3f8);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 16px 12px;position:sticky;top:0;z-index:10}
+h1{font-size:22px;margin:0} h2{margin:0 0 8px;font-size:25px} h3{margin:8px 0}
+main{padding:14px 14px 92px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px rgba(16,42,67,.06)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff;min-height:92px}
+.tile b{display:block;font-size:14px}.tile span{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--navy);font-weight:700;font-size:11px;margin:2px}
+.gold{background:var(--gold);color:#111}.green{background:var(--green);color:white}.red{background:var(--red);color:white}
+button{border:0;border-radius:12px;padding:11px 12px;background:var(--navy);color:white;font-weight:800;margin:3px 2px;cursor:pointer}
+button.secondary{background:#e8edf2;color:#111} button.goldbtn{background:var(--gold);color:#111} button.redbtn{background:var(--red)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;margin:5px 0;background:white;font-size:15px}
+textarea{min-height:90px;font-family:ui-monospace,monospace;font-size:12px}
+.small{font-size:12px;color:var(--muted);line-height:1.35}.warn{font-size:12px;color:var(--red);line-height:1.35}
+.screen{display:none}.screen.active{display:block}
+.item{border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:#fff}
+.ledger{background:#061220;color:#dbeafe;border-radius:14px;padding:10px;max-height:240px;overflow:auto;font-size:12px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:white;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20}
+.tab{background:transparent;color:var(--muted);font-size:11px;padding:8px 2px}.tab.active{background:var(--soft);color:var(--navy)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Webster OS</h1>
+  <div class="small" style="color:#dbeafe">LOCAL_SINGLE_FILE_APPLICATION</div>
+</header>
+
+<main>
+<section id="home" class="screen active">
+  <div class="card">
+    <span class="pill gold" id="appStatus">STATUS: LOCAL_SINGLE_FILE_APPLICATION</span>
+    <span class="pill" id="modePill">MODE: VISITOR</span>
+    <span class="pill" id="netPill">NETWORK: CHECKING</span>
+    <h2>Home Dashboard</h2>
+    <p class="small">One local app: governance, evidence, projects, files, operations, AI workspace, export vault, and recovery console.</p>
+    <p class="warn">Boundary: administrative prototype. Not clinical truth, not legal record, not an EHR, not a production medical device.</p>
+    <button onclick="go('tenant')">Start / Open Tenant</button>
+    <button class="secondary" onclick="selfTest()">Run Self-Test</button>
+    <pre id="selftest" class="small"></pre>
+  </div>
+  <div class="grid" id="moduleGrid"></div>
+</section>
+
+<section id="tenant" class="screen">
+  <div class="card">
+    <h2>Tenant Onboarding</h2>
+    <input id="tenantName" placeholder="Name">
+    <input id="tenantOrg" placeholder="Organization">
+    <input id="tenantRole" placeholder="Role">
+    <input id="tenantUse" placeholder="Use case">
+    <button onclick="startTenant()">Start Demo Trial</button>
+    <hr>
+    <input id="liveConfirm" placeholder="Type I UNDERSTAND">
+    <button class="goldbtn" onclick="upgradeTenant()">Upgrade to Live Tenant Candidate</button>
+    <p class="small">Live Tenant Candidate means local active workspace only. It does not grant legal, clinical, production, billing, or compliance authority.</p>
+  </div>
+</section>
+
+<section id="creator" class="screen"><div class="card"><h2>Creator Hub</h2><input id="assetTitle" placeholder="Asset title"><textarea id="assetBody" placeholder="Asset details"></textarea><button onclick="add('assets','assetTitle','assetBody','ASSET_CREATED')">Save Asset</button><div id="assetsList"></div></div></section>
+<section id="projects" class="screen"><div class="card"><h2>Projects</h2><input id="projectTitle" placeholder="Project name"><textarea id="projectBody" placeholder="Objective / status"></textarea><button onclick="add('projects','projectTitle','projectBody','PROJECT_CREATED')">Save Project</button><div id="projectsList"></div></div></section>
+<section id="files" class="screen"><div class="card"><h2>Files / Knowledge</h2><input id="fileTitle" placeholder="Note/file title"><textarea id="fileBody" placeholder="Local note text"></textarea><button onclick="add('files','fileTitle','fileBody','FILE_NOTE_CREATED')">Save Local Note</button><div id="filesList"></div></div></section>
+<section id="ops" class="screen"><div class="card"><h2>Operations</h2><input id="taskTitle" placeholder="Task"><select id="taskBody"><option>OPEN</option><option>BLOCKED</option><option>DONE</option></select><button onclick="add('tasks','taskTitle','taskBody','TASK_CREATED')">Save Task</button><div id="tasksList"></div></div></section>
+
+<section id="governance" class="screen">
+  <div class="card">
+    <h2>Governance</h2><span class="pill">Fail-Closed</span><span class="pill">Evidence-First</span><span class="pill">Owner-Gated</span>
+    <input id="ownerConfirm" placeholder="Type OWNER_CONFIRM">
+    <button onclick="unlockOwner()">Unlock Owner Governance</button>
+    <div id="ownerPanel" style="display:none">
+      <textarea id="decisionText" placeholder="Decision / rule / boundary"></textarea>
+      <button onclick="saveDecision()">Commit Decision</button>
+    </div>
+    <div id="decisionsList"></div>
+  </div>
+</section>
+
+<section id="evidence" class="screen">
+  <div class="card">
+    <h2>Evidence Ledger</h2>
+    <textarea id="evidenceText" placeholder="Append evidence note"></textarea>
+    <button onclick="appendLedger('MANUAL_EVIDENCE',val('evidenceText'));clearVal('evidenceText')">Append Evidence</button>
+    <div class="ledger" id="ledgerBox"></div>
+  </div>
+</section>
+
+<section id="ai" class="screen"><div class="card"><h2>AI Workspace</h2><p class="small">Local prompt and handoff workspace. This file does not call external AI.</p><input id="promptTitle" placeholder="Prompt title"><textarea id="promptBody" placeholder="Prompt / handoff text"></textarea><button onclick="add('prompts','promptTitle','promptBody','PROMPT_SAVED')">Save Prompt</button><div id="promptsList"></div></div></section>
+
+<section id="recovery" class="screen">
+  <div class="card">
+    <h2>Recovery Console</h2>
+    <p class="small">Track real public URLs and local files. You mark observed results only.</p>
+    <input id="targetName" placeholder="Target name"><input id="targetUrl" placeholder="URL or file name">
+    <select id="targetType"><option>domain</option><option>Vercel deployment</option><option>local file</option><option>unknown</option></select>
+    <button onclick="addTarget()">Add Target</button>
+    <div id="targetsList"></div>
+  </div>
+</section>
+
+<section id="vault" class="screen">
+  <div class="card">
+    <h2>Export Vault</h2>
+    <button onclick="exportState()">Generate Export JSON</button><button class="secondary" onclick="copyExport()">Copy Export</button>
+    <textarea id="exportBox" readonly></textarea>
+    <hr>
+    <input id="importConfirm" placeholder="Type IMPORT CONFIRM">
+    <textarea id="importBox" placeholder="Paste Webster OS export JSON"></textarea>
+    <button onclick="importState()">Import Workspace</button>
+  </div>
+</section>
+</main>
+
+<nav class="tabs">
+  <button class="tab active" onclick="go('home')">Home</button>
+  <button class="tab" onclick="go('creator')">Create</button>
+  <button class="tab" onclick="go('projects')">Projects</button>
+  <button class="tab" onclick="go('evidence')">Ledger</button>
+  <button class="tab" onclick="go('vault')">Vault</button>
+</nav>
+
+<script>
+const KEY='WEBSTER_OS_SINGLE_FILE_LOCAL_APP_V1';
+const modules=[
+ ['creator','Creator Hub','Create and save assets'],['projects','Projects','Track work'],['files','Files / Knowledge','Local notes'],['governance','Governance','Owner decisions'],
+ ['evidence','Evidence Ledger','Append-only records'],['ops','Operations','Tasks and status'],['ai','AI Workspace','Prompt handoffs'],['recovery','Recovery Console','Find live targets'],
+ ['vault','Export Vault','Backup/import'],['tenant','Tenant System','Demo/live candidate']
+];
+let state=load()||{
+ tenant:{id:null,status:'VISITOR',name:'',org:'',role:'',use:''},
+ assets:[],projects:[],files:[],tasks:[],prompts:[],decisions:[],
+ targets:[
+  {name:'os.websterintegrity.com',url:'https://os.websterintegrity.com',type:'domain',result:'UNKNOWN'},
+  {name:'websterintegrity.com',url:'https://websterintegrity.com',type:'domain',result:'UNKNOWN'},
+  {name:'webster-class-infrastructure',url:'https://webster-class-infrastructure.vercel.app',type:'Vercel deployment',result:'UNKNOWN'},
+  {name:'os-webster',url:'https://os-webster.vercel.app',type:'Vercel deployment',result:'UNKNOWN'},
+  {name:'webster-os-framework-phi',url:'https://webster-os-framework-phi.vercel.app',type:'Vercel deployment',result:'UNKNOWN'}
+ ],
+ ledger:[]
+};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function now(){return new Date().toISOString()}
+function val(id){return document.getElementById(id).value.trim()}
+function clearVal(id){document.getElementById(id).value=''}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function appendLedger(type,msg){ if(!msg && type==='MANUAL_EVIDENCE')return; state.ledger.push({ts:now(),type,msg:String(msg||'')}); save() }
+function requireTenant(){ if(!state.tenant.id){appendLedger('ACTION_BLOCKED_TENANT_REQUIRED','No tenant');alert('Start a tenant first.');return false} return true}
+function startTenant(){let name=val('tenantName'),org=val('tenantOrg'),role=val('tenantRole'),use=val('tenantUse'); if(!name||!org||!role){alert('Name, organization, and role required.');return} state.tenant={id:'T-'+Math.random().toString(36).slice(2,10),status:'DEMO_TRIAL',name,org,role,use}; appendLedger('TENANT_STARTED',org); save();go('home')}
+function upgradeTenant(){ if(!requireTenant())return; if(val('liveConfirm')!=='I UNDERSTAND'){appendLedger('ACTION_BLOCKED_CONFIRMATION_REQUIRED','Upgrade blocked');return} state.tenant.status='LIVE_TENANT_CANDIDATE'; appendLedger('TENANT_UPGRADED','LIVE_TENANT_CANDIDATE'); save();go('home')}
+function add(bucket,titleId,bodyId,type){ if(!requireTenant())return; let title=val(titleId),body=val(bodyId); if(!title){alert('Title required.');return} state[bucket].push({ts:now(),title,body}); clearVal(titleId); clearVal(bodyId); appendLedger(type,title)}
+function unlockOwner(){ if(val('ownerConfirm')==='OWNER_CONFIRM'){document.getElementById('ownerPanel').style.display='block'; appendLedger('OWNER_GOVERNANCE_UNLOCKED','Owner panel opened')} else appendLedger('ACTION_BLOCKED_OWNER_CONFIRMATION_FAILURE','Bad owner confirmation')}
+function saveDecision(){ if(!requireTenant())return; let text=val('decisionText'); if(!text)return; state.decisions.push({ts:now(),title:'Decision',body:text}); clearVal('decisionText'); appendLedger('GOVERNANCE_DECISION_COMMITTED',text)}
+function addTarget(){let name=val('targetName'),url=val('targetUrl'),type=val('targetType'); if(!name||!url){alert('Name and URL required.');return} state.targets.push({name,url,type,result:'UNKNOWN'}); clearVal('targetName'); clearVal('targetUrl'); appendLedger('TARGET_ADDED',url)}
+function openTarget(i){let t=state.targets[i]; appendLedger('URL_TESTED',t.url); if(t.url.startsWith('http')) window.open(t.url,'_blank'); else alert('Open local file manually: '+t.url)}
+function markTarget(i,result){state.targets[i].result=result;state.targets[i].testedAt=now(); appendLedger(result==='LOADS'?'URL_LOADS':result==='FAILS'?'URL_FAILS':'URL_UNKNOWN',state.targets[i].url)}
+function exportState(){document.getElementById('exportBox').value=JSON.stringify({exportedAt:now(),app:'WEBSTER_OS_SINGLE_FILE_LOCAL_APP',state},null,2); appendLedger('EXPORT_GENERATED','Full local app export')}
+function copyExport(){let e=document.getElementById('exportBox');e.select();document.execCommand('copy')}
+function importState(){if(val('importConfirm')!=='IMPORT CONFIRM'){appendLedger('ACTION_BLOCKED_IMPORT_CONFIRMATION_REQUIRED','Import blocked');return}try{let p=JSON.parse(val('importBox')); if(!p.state||!p.state.tenant||!Array.isArray(p.state.ledger))throw new Error(); state=p.state; appendLedger('IMPORT_COMPLETED','Workspace imported'); save();go('home')}catch(e){appendLedger('ACTION_BLOCKED_IMPORT_INVALID_JSON','Bad import');alert('Invalid import JSON')}}
+function selfTest(){let k='__wos_test';localStorage.setItem(k,'1');let storage=localStorage.getItem(k)==='1';localStorage.removeItem(k);let tests=[
+ ['status label',document.getElementById('appStatus').innerText.includes('LOCAL_SINGLE_FILE_APPLICATION')],
+ ['modules present',modules.length>=10],
+ ['localStorage',storage],
+ ['tenant object',!!state.tenant],
+ ['ledger array',Array.isArray(state.ledger)],
+ ['export vault',!!document.getElementById('exportBox')],
+ ['recovery targets',state.targets.length>=5],
+ ['boundary text',document.body.innerText.includes('Not clinical truth')]
+]; document.getElementById('selftest').innerText=tests.map(t=>t[0]+': '+(t[1]?'PASS':'FAIL')).join('\\n'); appendLedger('SELF_TEST_RUN','Local app self-test')}
+function renderList(bucket){let el=document.getElementById(bucket+'List'); if(!el)return; el.innerHTML=state[bucket].slice().reverse().map(x=>'<div class="item"><b>'+esc(x.title)+'</b><div class="small">'+esc(x.body)+'</div><div class="small">'+esc(x.ts)+'</div></div>').join('')}
+function render(){document.getElementById('modePill').innerText='MODE: '+state.tenant.status;document.getElementById('netPill').innerText='NETWORK: '+(navigator.onLine?'ONLINE':'OFFLINE');
+document.getElementById('moduleGrid').innerHTML=modules.map(m=>'<div class="tile" onclick="go(\\''+m[0]+'\\')"><b>'+m[1]+'</b><span>'+m[2]+'</span></div>').join('');
+['assets','projects','files','tasks','prompts','decisions'].forEach(renderList);
+document.getElementById('ledgerBox').innerHTML=state.ledger.slice().reverse().map(e=>'<div><b>'+esc(e.type)+'</b><br>'+esc(e.ts)+'<br>'+esc(e.msg)+'</div><hr>').join('');
+document.getElementById('targetsList').innerHTML=state.targets.map((t,i)=>'<div class="item"><b>'+esc(t.name)+'</b><br><span class="small">'+esc(t.url)+'</span><br><span class="pill">'+esc(t.type)+'</span><span class="pill">'+esc(t.result)+'</span><br><button onclick="openTarget('+i+')">Open</button><button class="green" onclick="markTarget('+i+',\\'LOADS\\')">LOADS</button><button class="red" onclick="markTarget('+i+',\\'FAILS\\')">FAILS</button><button class="secondary" onclick="markTarget('+i+',\\'UNKNOWN\\')">UNKNOWN</button></div>').join('')}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));let map={home:0,creator:1,projects:2,evidence:3,vault:4};if(map[id]!==undefined)document.querySelectorAll('.tab')[map[id]].classList.add('active');render()}
+window.addEventListener('online',render);window.addEventListener('offline',render);render();
+</script>
+</body>
+</html>

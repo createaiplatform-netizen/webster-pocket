@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05070c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS Unified Platform RC14</title>
+<style>
+:root{
+  --bg:#05070c;--bg2:#0a0e17;--panel:rgba(13,17,28,.74);--panel2:rgba(255,255,255,.045);
+  --ink:#f7f4ec;--muted:#9da5b5;--line:rgba(232,194,103,.20);--line2:rgba(255,255,255,.08);
+  --gold:#e7bd62;--gold2:#ffe3a1;--aqua:#75e3d5;--blue:#6bb4ff;--violet:#aa94ff;
+  --green:#67dfa9;--orange:#ffbc68;--red:#ff7276;--shadow:0 35px 120px rgba(0,0,0,.48);
+  --accent:var(--gold);--accent-soft:rgba(231,189,98,.14);--radius:28px;
+}
+html[data-theme="luminous"]{
+  --bg:#edf1f6;--bg2:#f7f8fb;--panel:rgba(255,255,255,.72);--panel2:rgba(15,30,55,.05);
+  --ink:#102038;--muted:#667287;--line:rgba(16,42,72,.14);--line2:rgba(16,42,72,.07);
+  --gold:#b97d24;--gold2:#e1ae55;--accent:#315fa4;--accent-soft:rgba(49,95,164,.10);
+  --shadow:0 30px 90px rgba(20,42,70,.12);
+}
+html[data-theme="nature"]{
+  --bg:#06100a;--bg2:#0d1d13;--panel:rgba(10,29,18,.75);--panel2:rgba(255,255,255,.045);
+  --ink:#f3fff6;--muted:#9bb3a4;--line:rgba(103,223,169,.19);--gold:#d9b45d;
+  --accent:#67dfa9;--accent-soft:rgba(103,223,169,.12);
+}
+html[data-theme="violet"]{
+  --bg:#080610;--bg2:#160f27;--panel:rgba(24,16,41,.75);--panel2:rgba(255,255,255,.04);
+  --ink:#fcf9ff;--muted:#aea6bf;--line:rgba(170,148,255,.21);--gold:#dfba64;
+  --accent:#aa94ff;--accent-soft:rgba(170,148,255,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100svh;overflow-x:hidden;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%,rgba(231,189,98,.12),transparent 34rem),
+    radial-gradient(circle at 10% 60%,rgba(117,227,213,.08),transparent 32rem),
+    linear-gradient(155deg,var(--bg),var(--bg2));
+  transition:.35s background,.35s color;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-4;opacity:.23;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:62px 62px;mask-image:linear-gradient(to bottom,#000,transparent 88%);
+}
+button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}
+input,textarea,select{
+  width:100%;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);
+  color:var(--ink);padding:13px 14px;outline:none;
+}
+textarea{min-height:108px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+label{display:block;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 5px}
+.hidden{display:none!important}
+.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:var(--shadow)}
+.eyebrow{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.btn{
+  min-height:50px;border-radius:17px;border:1px solid var(--line);padding:0 17px;
+  background:var(--panel2);font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  transition:.18s transform,.18s border-color,.18s box-shadow;
+}
+.btn:active{transform:scale(.965)}.btn.primary{
+  color:#160f04;border-color:transparent;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  box-shadow:0 18px 48px rgba(231,189,98,.18)
+}
+.btn.good{background:rgba(103,223,169,.1);border-color:rgba(103,223,169,.25)}
+.btn.danger{background:rgba(255,114,118,.08);border-color:rgba(255,114,118,.26)}
+.btn.small{min-height:38px;border-radius:13px;padding:0 12px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
+  padding:7px 10px;background:var(--panel2);font-size:9px;font-weight:900;letter-spacing:.07em
+}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 14px var(--orange)}
+.pill.good i{background:var(--green);box-shadow:0 0 14px var(--green)}
+.pill.bad i{background:var(--red);box-shadow:0 0 14px var(--red)}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;opacity:.72}
+#touchLayer{position:fixed;inset:0;z-index:600;pointer-events:none}
+.touch{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 24px var(--accent);transform:translate(-50%,-50%);animation:touchfade .72s ease-out forwards}
+@keyframes touchfade{to{opacity:0;transform:translate(-50%,-50%) scale(5)}}
+
+/* Boot */
+.boot{position:fixed;inset:0;z-index:2000;background:#020306;color:#fff;overflow:hidden;transition:.8s opacity,.8s visibility}
+.boot.done{opacity:0;visibility:hidden}
+.boot-grid{position:absolute;inset:0;opacity:.28;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:74px 74px;mask-image:radial-gradient(circle at center,#000,transparent 80%)}
+.boot-head{position:absolute;left:0;right:0;top:0;padding:max(20px,env(safe-area-inset-top)) 22px;display:flex;justify-content:space-between;gap:18px;font-size:9px;letter-spacing:.14em}
+.boot-head span{display:block;margin-top:5px;color:rgba(255,255,255,.42);font-size:8px}
+.boot-copy{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 34px));text-align:center}
+.boot-copy h1{font:500 clamp(54px,12vw,110px)/.86 Georgia,serif;letter-spacing:-.06em;margin:18px 0}
+.boot-copy h1 span{background:linear-gradient(90deg,#b47b1e,#ffe5a4 44%,#ae7a28 74%,#f8d980);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220%;animation:goldflow 7s linear infinite}
+.boot-copy p{color:rgba(255,255,255,.62);font-size:12px;letter-spacing:.08em}
+.boot-actions{margin-top:24px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.boot-foot{position:absolute;left:22px;right:22px;bottom:max(20px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;color:rgba(255,255,255,.44);font-size:8px;letter-spacing:.1em}
+.boot-foot div{height:2px;background:rgba(255,255,255,.1);overflow:hidden}.boot-foot div i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff);animation:bootbar 4.8s linear forwards}
+@keyframes bootbar{to{width:100%}}@keyframes goldflow{to{background-position:220% 0}}
+
+/* Frame */
+.topbar{
+  position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  z-index:300;width:min(1240px,calc(100% - 22px));height:70px;border-radius:24px;padding:9px 11px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.brand{border:0;background:transparent;display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+.mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font:700 27px Georgia;color:#fff;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 22%),linear-gradient(145deg,#07101a,#173c5b 58%,#8f6f32);box-shadow:0 16px 36px rgba(0,0,0,.27)}
+.brand b,.brand small{display:block}.brand b{font-size:12px;letter-spacing:.12em}.brand small{color:var(--muted);font-size:8px;letter-spacing:.11em;margin-top:4px}
+.top-actions{display:flex;gap:7px;align-items:center}.icon{width:44px;height:44px;border-radius:15px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;font-size:18px}
+.app{width:min(1280px,100%);margin:auto;padding:98px 17px 112px}
+.view{display:none}.view.active{display:block;animation:viewIn .35s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bottom-nav{
+  position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:320;width:min(620px,calc(100% - 20px));height:76px;border-radius:25px;padding:8px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:5px
+}
+.nav{border:0;border-radius:17px;background:transparent;color:var(--muted);display:grid;place-items:center;gap:2px;font-size:8px;font-weight:850}
+.nav i{font-style:normal;font-size:18px}.nav.active{background:var(--accent-soft);color:var(--ink)}
+.hero{min-height:calc(100svh - 112px);display:grid;grid-template-columns:1.06fr .94fr;gap:34px;align-items:center;padding:32px 0}
+.hero h1{font-size:clamp(58px,9.5vw,116px);line-height:.82;letter-spacing:-.085em;margin:22px 0 20px}
+.hero h1 span{background:linear-gradient(100deg,var(--gold2),var(--violet),var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:goldflow 9s linear infinite}
+.hero p{max-width:720px;color:var(--muted);font-size:clamp(17px,2vw,22px);line-height:1.56}
+.hero-actions{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap}
+.truth{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.orb-zone{min-height:520px;position:relative;display:grid;place-items:center;perspective:900px}
+.orb{position:relative;z-index:3;width:160px;height:160px;border-radius:48% 52% 57% 43%/48% 42% 58% 52%;border:1px solid rgba(255,255,255,.18);background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95),rgba(255,255,255,.22) 8%,var(--accent) 22%,#19202a 57%,#020304 78%);box-shadow:0 0 90px var(--accent-soft),inset -28px -24px 44px rgba(0,0,0,.72),inset 18px 15px 28px rgba(255,255,255,.16);display:grid;place-items:center;animation:orbMorph 8s ease-in-out infinite,orbBreathe 4.3s ease-in-out infinite}
+.orb span{font-size:43px;color:#fff;filter:drop-shadow(0 0 18px rgba(255,255,255,.8))}
+.halo{position:absolute;border:1px solid var(--line);border-radius:50%;animation:spin 18s linear infinite}.h1{width:300px;height:300px;transform:rotateX(66deg)}.h2{width:402px;height:402px;border-color:rgba(117,227,213,.18);animation-direction:reverse;animation-duration:28s}.h3{width:495px;height:495px;border-color:rgba(170,148,255,.12);animation-duration:38s}
+.orb-label{position:absolute;bottom:36px;text-align:center}.orb-label b{display:block;font:600 21px Georgia;color:var(--accent)}.orb-label span{display:block;margin-top:6px;color:var(--muted);font-size:9px;letter-spacing:.1em}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes orbMorph{0%,100%{border-radius:48% 52% 57% 43%/48% 42% 58% 52%}33%{border-radius:57% 43% 45% 55%/42% 58% 42% 58%}66%{border-radius:43% 57% 52% 48%/58% 44% 56% 42%}}@keyframes orbBreathe{50%{scale:1.055;filter:saturate(1.18)}}
+.metric-rail{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:25px;overflow:hidden;background:var(--panel);margin-top:8px}
+.metric{padding:18px;text-align:center;border-right:1px solid var(--line)}.metric:last-child{border-right:0}.metric strong{display:block;font:600 34px Georgia;color:var(--accent)}.metric span{display:block;margin-top:5px;color:var(--muted);font-size:8px;letter-spacing:.11em;font-weight:900}
+.section{margin-top:28px}.section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:12px}.section-head h2{margin:5px 0 0;font-size:31px;letter-spacing:-.04em}.section-head span{color:var(--accent);font-size:9px;letter-spacing:.14em;font-weight:900}
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:17px;box-shadow:0 18px 60px rgba(0,0,0,.17);position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;right:-90px;top:-100px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--accent-soft),transparent 68%);pointer-events:none}
+.card>*{position:relative;z-index:1}.card h3{margin:0;font-size:19px}.card p{color:var(--muted);font-size:12px;line-height:1.5}.glyph{font-size:25px;color:var(--accent);margin-bottom:14px}
+.record-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.record{border:1px solid var(--line);border-radius:18px;background:var(--panel2);padding:13px}.record b{display:block}.record span,.record small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:5px}
+.list{display:grid;gap:8px}.list-item{border:1px solid var(--line);border-radius:17px;background:var(--panel2);padding:12px}.list-item b{display:block}.list-item small{display:block;margin-top:4px;color:var(--muted)}
+.module-hero{border-radius:30px;min-height:270px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.module-hero h1{font-size:clamp(44px,7vw,76px);line-height:.9;letter-spacing:-.06em;margin:13px 0}.module-hero p{max-width:720px;color:var(--muted);font-size:16px;line-height:1.5}.module-orb{width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 30% 25%,#fff,var(--accent) 18%,#071019 60%,#010203 80%);display:grid;place-items:center;font-size:34px;box-shadow:0 0 70px var(--accent-soft);animation:orbBreathe 4s ease-in-out infinite}
+.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.panel{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:18px;box-shadow:0 16px 50px rgba(0,0,0,.16)}.panel.wide{grid-column:1/-1}.panel h2{margin:0 0 8px}.panel p{color:var(--muted);font-size:13px;line-height:1.5}
+.status-path{display:flex;gap:7px;flex-wrap:wrap}.status-path span{border:1px solid var(--line);border-radius:999px;padding:7px 9px;color:var(--muted);font-size:8px;font-weight:900}.status-path span.active{background:var(--accent);border-color:var(--accent);color:#07090d}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.2);padding:12px;color:var(--muted);font-size:10px;max-height:340px;overflow:auto}
+
+/* Sheet + modal */
+.sheet,.modal{position:fixed;inset:0;z-index:900;display:none}.sheet.open,.modal.open{display:block}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(9px)}
+.sheet-card{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(820px,100%);max-height:88svh;overflow:auto;border-radius:32px 32px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));animation:sheetUp .3s ease-out}
+.handle{width:46px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+.context-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.context{min-height:132px;border:1px solid var(--line);border-radius:21px;background:var(--panel2);padding:13px 8px;display:grid;place-items:center;text-align:center}.context i{font-style:normal;font-size:27px}.context b{font-size:11px}.context small{color:var(--muted);font-size:8px}
+@keyframes sheetUp{from{transform:translate(-50%,50px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.modal-card{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));max-height:88svh;overflow:auto;border-radius:29px;padding:20px;animation:sheetUp .28s ease-out}
+.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.modal-head h2{margin:5px 0 8px;font-size:31px}
+.toast{position:fixed;left:50%;bottom:102px;z-index:1200;transform:translate(-50%,18px);opacity:0;pointer-events:none;border:1px solid var(--line);border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);padding:12px 15px;max-width:calc(100% - 28px);font-size:11px;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:950px){
+  .hero{grid-template-columns:1fr}.orb-zone{min-height:470px}.module-grid,.panel-grid{grid-template-columns:1fr 1fr}.context-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:620px){
+  .app{padding-left:12px;padding-right:12px}.brand small,.top-actions .pill{display:none}.hero{padding-top:12px}.hero h1{font-size:clamp(58px,18vw,90px)}.orb-zone{min-height:420px}.orb{width:138px;height:138px}.h1{width:250px;height:250px}.h2{width:330px;height:330px}.h3{width:405px;height:405px}.metric-rail{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.module-grid,.panel-grid,.record-grid{grid-template-columns:1fr}.context-grid{grid-template-columns:repeat(2,1fr)}.module-hero{display:block}.module-orb{margin-top:18px}.topbar{height:66px}.bottom-nav{height:72px}
+}
+</style>
+</head>
+<body>
+<canvas id="universe"></canvas>
+<div id="touchLayer"></div>
+
+<section class="boot" id="boot">
+  <div class="boot-grid"></div>
+  <div class="boot-head">
+    <div><b>WEBSTER INTEGRITY SYSTEMS LLC</b><span>UNIFIED SOVEREIGN OPERATING ENVIRONMENT</span></div>
+    <div><b>RC14</b><span>LOCAL-FIRST · OWNER-GATED</span></div>
+  </div>
+  <div class="boot-copy">
+    <div class="eyebrow">Governance Modernization Framework · Sovereign System Image</div>
+    <h1>WEBSTER <span>OS</span></h1>
+    <p>One operating environment for creation, evidence, governance, recovery, business, care, and public release.</p>
+    <div class="boot-actions">
+      <button class="btn primary" onclick="enterOS()">ENTER PLATFORM</button>
+      <button class="btn" onclick="enterOS('registry')">OPEN REGISTRY</button>
+    </div>
+  </div>
+  <div class="boot-foot"><span>FAIL-CLOSED</span><div><i></i></div><span>OWNER AUTHORITY</span></div>
+</section>
+
+<header class="topbar glass">
+  <button class="brand" onclick="showView('home')">
+    <div class="mark">W</div>
+    <div><b>WEBSTER OS</b><small>UNIFIED PLATFORM RC14</small></div>
+  </button>
+  <div class="top-actions">
+    <div class="pill" id="topState"><i></i><span>PRIVATE MODE</span></div>
+    <button class="icon" onclick="openContext()">◈</button>
+    <button class="icon" onclick="toggleTheme()">◐</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Universal Global OS · Webster Control Plane</div>
+        <h1>BUILD.<br><span>GOVERN.</span><br>PROVE.</h1>
+        <p>A single private operating environment for turning ideas into governed systems, preserving evidence, maintaining operational continuity, and publishing only what passes owner-controlled release gates.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="openContext()">OPEN UNIVERSE</button>
+          <button class="btn" onclick="showView('workspace')">ENTER CREATOR HUB</button>
+          <button class="btn" onclick="showView('registry')">VIEW REGISTRY</button>
+        </div>
+        <div class="truth">
+          <span class="pill good"><i></i>LOCAL RUNTIME</span>
+          <span class="pill"><i></i>PUBLIC RELEASE LOCKED</span>
+          <span class="pill good"><i></i>NO CLINICAL TRUTH CLAIMS</span>
+        </div>
+      </div>
+      <div class="orb-zone">
+        <div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div>
+        <button class="orb" onclick="openContext()"><span>◈</span></button>
+        <div class="orb-label"><b>Owner Core</b><span>TAP TO OPEN THE SYSTEM</span></div>
+      </div>
+    </div>
+
+    <div class="metric-rail">
+      <div class="metric"><strong>14</strong><span>CORE MODULES</span></div>
+      <div class="metric"><strong>12</strong><span>ADAPTERS</span></div>
+      <div class="metric"><strong id="metricRecords">0</strong><span>LOCAL RECORDS</span></div>
+      <div class="metric"><strong id="metricEvents">0</strong><span>CHAINED EVENTS</span></div>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><div><span>OPERATING DOMAINS</span><h2>The whole platform</h2></div><button class="btn small" onclick="openContext()">VIEW ALL</button></div>
+      <div class="module-grid" id="moduleCards"></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-workspace">
+    <div class="module-hero glass">
+      <div><div class="eyebrow">Creation Workspace</div><h1>Creator Hub</h1><p>Projects, app builds, agents, assets, releases, and evidence move through one owner-controlled workspace instead of scattering across disconnected tools.</p><div class="actions"><button class="btn primary" onclick="openProjectModal()">NEW PROJECT</button><button class="btn" onclick="addDemoProject()">ADD SAFE DEMO</button></div></div>
+      <div class="module-orb">✦</div>
+    </div>
+    <div class="panel-grid">
+      <section class="panel"><h2>Projects</h2><p>Bounded workspaces with explicit owners, stage, visibility, and evidence state.</p><div class="list" id="projectList"></div></section>
+      <section class="panel"><h2>AI Team</h2><p>Advisory agents never upgrade evidence or publish without owner authorization.</p><div class="list" id="agentList"></div></section>
+      <section class="panel"><h2>Build Queue</h2><p>Local app concepts and release candidates move through controlled states.</p><div class="list" id="buildList"></div></section>
+      <section class="panel wide"><h2>Project notes</h2><textarea id="projectNotes" placeholder="Private project notes remain on this device."></textarea><div class="actions" style="margin-top:10px"><button class="btn primary" onclick="saveNotes()">SAVE NOTES</button><button class="btn" onclick="exportPackage()">EXPORT WORKSPACE</button></div></section>
+    </div>
+  </section>
+
+  <section class="view" id="view-governance">
+    <div class="module-hero glass">
+      <div><div class="eyebrow">Governance Modernization Framework</div><h1>Evidence before status.</h1><p>Administrative records progress through explicit states. Unverified claims remain blocked, provenance is preserved, and deletion is prohibited inside the local evidence chain.</p></div>
+      <div class="module-orb">⬟</div>
+    </div>
+    <div class="panel-grid">
+      <section class="panel wide"><h2>Controlled status path</h2><div class="status-path" id="statusPath"></div></section>
+      <section class="panel"><h2>Create record</h2><label>Requirement</label><input id="govRequirement" placeholder="Example: Annual policy review"><label>Owner</label><input id="govOwner" placeholder="Responsible role"><label>Evidence note</label><textarea id="govEvidence" placeholder="What evidence exists?"></textarea><button class="btn primary" style="margin-top:10px" onclick="createGovernanceRecord()">COMMIT RECORD</button></section>
+      <section class="panel"><h2>Active records</h2><div class="list" id="governanceList"></div></section>
+      <section class="panel"><h2>Safety controls</h2><p>Clinical truth, credentials, private family data, and live infrastructure changes are blocked from public release.</p><div class="actions"><button class="btn danger" onclick="emergencyLock()">EMERGENCY LOCK</button><button class="btn" onclick="verifyChain()">VERIFY CHAIN</button></div><pre id="chainResult">CHAIN NOT CHECKED</pre></section>
+    </div>
+  </section>
+
+  <section class="view" id="view-registry">
+    <div class="module-hero glass">
+      <div><div class="eyebrow">Evidence Registry</div><h1>Know what exists.</h1><p>Every build, repository, deployment, file, and runtime is classified by evidence state. Labels never outrun proof.</p><div class="actions"><button class="btn primary" onclick="openAssetModal()">ADD ASSET</button><button class="btn" onclick="exportPackage()">EXPORT REGISTRY</button></div></div>
+      <div class="module-orb">◎</div>
+    </div>
+    <div class="panel-grid">
+      <section class="panel wide"><h2>Asset inventory</h2><div class="record-grid" id="assetList"></div></section>
+      <section class="panel"><h2>Evidence boundary</h2><p><b>Verified Seen</b> means a direct artifact exists. <b>Runtime Verified</b> requires an independently openable runtime and supporting receipt. <b>Reported Only</b> remains unverified.</p></section>
+      <section class="panel"><h2>Authority</h2><p>Webster OS remains the control plane. External services are adapters, not owners of the canonical system.</p></section>
+      <section class="panel"><h2>Repository gate</h2><p>Canonical bytes, commit SHA, file hash, verification receipt, deployment linkage, and owner approval are required before repository-of-record status.</p></section>
+    </div>
+  </section>
+
+  <section class="view" id="view-operations">
+    <div class="module-hero glass">
+      <div><div class="eyebrow">Operational Continuity</div><h1>Run the real world.</h1><p>Care operations, business administration, identity, communications, and integrations remain separated by permission while sharing a common evidence model.</p></div>
+      <div class="module-orb">◉</div>
+    </div>
+    <div class="panel-grid">
+      <section class="panel"><h2>Care Operations</h2><p>Administrative workflow only. No PHI or clinical truth is stored in this demonstration build.</p><div class="list"><div class="list-item"><b>Shift readiness</b><small>Administrative checklist · local only</small></div><div class="list-item"><b>Policy controls</b><small>Evidence-linked reviews</small></div><div class="list-item"><b>Incident boundary</b><small>Escalation without clinical diagnosis</small></div></div></section>
+      <section class="panel"><h2>Business Operations</h2><div class="list"><div class="list-item"><b>Tasks & obligations</b><small>Owner, due date, evidence state</small></div><div class="list-item"><b>Finance workspace</b><small>Placeholder only in RC14</small></div><div class="list-item"><b>Procurement packets</b><small>Exportable and reproducible</small></div></div></section>
+      <section class="panel"><h2>Identity & Communications</h2><div class="list"><div class="list-item"><b>Contacts adapter</b><small>Permissioned</small></div><div class="list-item"><b>Calendar adapter</b><small>Permissioned</small></div><div class="list-item"><b>Email adapter</b><small>Permissioned</small></div></div></section>
+      <section class="panel wide"><h2>Integrations</h2><p>Adapters remain off until explicitly enabled. RC14 records intent locally and performs no network writes.</p><div class="record-grid" id="integrationList"></div></section>
+    </div>
+  </section>
+
+  <section class="view" id="view-recovery">
+    <div class="module-hero glass">
+      <div><div class="eyebrow">Digital Mirror · SSI Pipeline</div><h1>Recover without guessing.</h1><p>Export state, preserve lineage, restore from known-good packages, and keep public release separate from private operational truth.</p><div class="actions"><button class="btn primary" onclick="exportPackage()">EXPORT SOVEREIGN PACKAGE</button><label class="btn" style="display:inline-flex">IMPORT PACKAGE<input type="file" accept=".json" onchange="importPackage(event)" hidden></label></div></div>
+      <div class="module-orb">⟲</div>
+    </div>
+    <div class="panel-grid">
+      <section class="panel"><h2>Digital Mirror</h2><p>Current local state is exportable as JSON with build identity, records, evidence events, assets, projects, and settings.</p><div class="pill good"><i></i><span>PORTABLE STATE</span></div></section>
+      <section class="panel"><h2>Export Vault</h2><p>Creates a human-readable and machine-readable package without private credentials.</p><button class="btn primary" onclick="exportPackage()">CREATE EXPORT</button></section>
+      <section class="panel"><h2>Launch Control</h2><p>Public mode remains blocked until owner approval is explicitly set. Approval does not create a live deployment.</p><div class="actions"><button class="btn good" onclick="setOwnerApproval(true)">APPROVE CANDIDATE</button><button class="btn danger" onclick="setOwnerApproval(false)">REVOKE</button></div><pre id="launchState"></pre></section>
+      <section class="panel wide"><h2>Append-only activity</h2><div class="list" id="eventList"></div></section>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav glass">
+  <button class="nav active" data-view="home" onclick="showView('home',this)"><i>◈</i><span>HOME</span></button>
+  <button class="nav" data-view="workspace" onclick="showView('workspace',this)"><i>✦</i><span>CREATE</span></button>
+  <button class="nav" data-view="governance" onclick="showView('governance',this)"><i>⬟</i><span>GOVERN</span></button>
+  <button class="nav" data-view="registry" onclick="showView('registry',this)"><i>◎</i><span>PROVE</span></button>
+  <button class="nav" data-view="recovery" onclick="showView('recovery',this)"><i>⟲</i><span>RECOVER</span></button>
+</nav>
+
+<section class="sheet" id="contextSheet">
+  <button class="backdrop" onclick="closeContext()"></button>
+  <div class="sheet-card glass">
+    <div class="handle"></div>
+    <div class="section-head"><div><span>UNIVERSAL CONTROL</span><h2>Open a domain</h2></div><button class="btn small" onclick="closeContext()">CLOSE</button></div>
+    <div class="context-grid" id="contextGrid"></div>
+  </div>
+</section>
+
+<section class="modal" id="projectModal">
+  <button class="backdrop" onclick="closeModal('projectModal')"></button>
+  <div class="modal-card glass">
+    <div class="modal-head"><div><div class="eyebrow">Creator Hub</div><h2>New project</h2></div><button class="icon" onclick="closeModal('projectModal')">×</button></div>
+    <label>Project name</label><input id="projectName" placeholder="Name">
+    <label>Purpose</label><textarea id="projectPurpose" placeholder="What this project is for"></textarea>
+    <label>Visibility</label><select id="projectVisibility"><option>OWNER</option><option>OWNER_FAMILY</option><option>PRIVATE_TEAM</option><option>PUBLIC_CANDIDATE</option></select>
+    <button class="btn primary" style="margin-top:12px" onclick="createProject()">CREATE PROJECT</button>
+  </div>
+</section>
+
+<section class="modal" id="assetModal">
+  <button class="backdrop" onclick="closeModal('assetModal')"></button>
+  <div class="modal-card glass">
+    <div class="modal-head"><div><div class="eyebrow">Registry</div><h2>Add asset</h2></div><button class="icon" onclick="closeModal('assetModal')">×</button></div>
+    <label>Name</label><input id="assetName" placeholder="Artifact or system name">
+    <label>Type</label><select id="assetType"><option>RELEASE_ARTIFACT</option><option>RUNTIME</option><option>REPOSITORY</option><option>DEPLOYMENT</option><option>EVIDENCE_PACKAGE</option><option>WORKSPACE</option></select>
+    <label>Status</label><select id="assetStatus"><option>VERIFIED_SEEN</option><option>REPORTED_ONLY</option><option>CONFIGURED</option><option>RUNTIME_VERIFIED</option><option>BLOCKED</option></select>
+    <label>Evidence note</label><textarea id="assetNote" placeholder="What supports this classification?"></textarea>
+    <button class="btn primary" style="margin-top:12px" onclick="createAsset()">COMMIT ASSET</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const BUILD_ID='WEBSTER-OS-UNIFIED-PLATFORM-RC14-2026-06-26';
+const STORAGE_KEY='websterOSUnifiedRC14';
+const STATUS_PATH=['OPEN','EVIDENCE_ATTACHED','REVIEWED','APPROVED','CLOSED'];
+const MODULES=[
+  ['Creator Hub','✦','Projects, releases, assets, and app creation.','workspace'],
+  ['Platform Builder','⌘','Compose local-first applications and governed packages.','workspace'],
+  ['AI Team','◇','Permissioned advisors with evidence boundaries.','workspace'],
+  ['Files & Knowledge','▤','Private knowledge, artifacts, and lineage.','registry'],
+  ['Governance / GMF','⬟','Fail-closed records and explicit status transitions.','governance'],
+  ['Evidence Vault','◎','Append-only evidence events and exports.','registry'],
+  ['Marketplace','◌','Owner-gated products, listings, and portals.','workspace'],
+  ['Integrations','⇄','Twelve adapters with explicit permission.','operations'],
+  ['Digital Mirror','◐','Portable state and continuity snapshots.','recovery'],
+  ['Care Operations','✚','Administrative workflows, not clinical truth.','operations'],
+  ['Business Operations','▦','Tasks, obligations, finance, and procurement.','operations'],
+  ['Identity & Communications','◉','Contacts, calendar, and email adapters.','operations'],
+  ['Export Vault','⇩','Portable evidence and recovery packages.','recovery'],
+  ['Public Launch','↗','Owner approval and release boundary.','recovery']
+];
+const ADAPTERS=['GitHub','Vercel','Google Drive','Gmail','OneDrive','Canva','Replit','OpenAI','Gemini','Stripe','Calendar','Contacts'];
+const AGENTS=[
+  ['Orchestrator','Turns intent into bounded plans.'],
+  ['Experience Designer','Maintains coherent interface quality.'],
+  ['Code Architect','Assembles working local applications.'],
+  ['Guardian','Checks permissions, privacy, and release gates.'],
+  ['Evidence Archivist','Maintains hashes, receipts, and lineage.'],
+  ['Inventor','Proposes new capabilities without upgrading claims.']
+];
+const DEFAULT_ASSETS=[
+  {id:'A-001',name:'Webster OS Master Control',type:'RELEASE_ARTIFACT',status:'VERIFIED_SEEN',note:'Canonical control-plane lineage candidate.'},
+  {id:'A-002',name:'Webster OS Phone Runtime',type:'RUNTIME',status:'VERIFIED_SEEN',note:'Local phone runtime lineage; public deployment separate.'},
+  {id:'A-003',name:'GMF Evidence Layer',type:'WORKSPACE',status:'VERIFIED_SEEN',note:'Local governance and evidence workflow.'},
+  {id:'A-004',name:'Creator Hub',type:'WORKSPACE',status:'VERIFIED_SEEN',note:'Private app creation and project workspace.'},
+  {id:'A-005',name:'Public Launch Surface',type:'RELEASE_ARTIFACT',status:'BLOCKED',note:'Owner approval does not create deployment.'}
+];
+const now=()=>new Date().toISOString();
+let state=loadState();
+
+function initialState(){
+  return {
+    buildId:BUILD_ID,createdAt:now(),theme:'obsidian',ownerApproved:false,publicLive:false,emergencyLocked:false,
+    notes:'',projects:[],governance:[],assets:DEFAULT_ASSETS,integrations:Object.fromEntries(ADAPTERS.map(a=>[a,false])),
+    events:[]
+  };
+}
+function loadState(){
+  try{
+    const parsed=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    return Object.assign(initialState(),parsed||{});
+  }catch{return initialState()}
+}
+function saveState(render=true){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  if(render) renderAll();
+}
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2600)
+}
+async function sha256(text){
+  if(crypto?.subtle){
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return ('00000000'+(h>>>0).toString(16)).slice(-8).repeat(8);
+}
+async function addEvent(type,detail){
+  const prev=state.events[0]?.hash||'GENESIS';
+  const evt={id:'EVT-'+Date.now().toString(36),time:now(),type,detail,prev};
+  evt.hash=await sha256(JSON.stringify(evt));
+  state.events.unshift(evt);state.events=state.events.slice(0,250);saveState();
+}
+function enterOS(target='home'){document.getElementById('boot').classList.add('done');showView(target);setTimeout(()=>addEvent('SESSION_OPEN','Unified platform entered'),250)}
+function showView(name,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=document.getElementById('view-'+name)||document.getElementById('view-home');el.classList.add('active');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===name));
+  closeContext();window.scrollTo({top:0,behavior:'smooth'});
+}
+function openContext(){document.getElementById('contextSheet').classList.add('open')}
+function closeContext(){document.getElementById('contextSheet').classList.remove('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openProjectModal(){document.getElementById('projectModal').classList.add('open')}
+function openAssetModal(){document.getElementById('assetModal').classList.add('open')}
+function toggleTheme(){
+  const themes=['obsidian','luminous','nature','violet'];const i=themes.indexOf(state.theme||'obsidian');
+  state.theme=themes[(i+1)%themes.length];document.documentElement.dataset.theme=state.theme;saveState(false);toast('Theme: '+state.theme.toUpperCase())
+}
+function openModule(view){showView(view)}
+async function createProject(){
+  const name=document.getElementById('projectName').value.trim();if(!name)return toast('Project name required');
+  const p={id:'PRJ-'+Date.now().toString(36),name,purpose:document.getElementById('projectPurpose').value.trim(),visibility:document.getElementById('projectVisibility').value,status:'OPEN',created:now()};
+  state.projects.unshift(p);closeModal('projectModal');document.getElementById('projectName').value='';document.getElementById('projectPurpose').value='';await addEvent('PROJECT_CREATE',p.name);toast('Project created')
+}
+async function addDemoProject(){
+  state.projects.unshift({id:'PRJ-DEMO-'+Date.now().toString(36),name:'Safe Demonstration Workspace',purpose:'Synthetic workflow demonstration only.',visibility:'OWNER',status:'OPEN',created:now()});
+  await addEvent('PROJECT_CREATE','Safe Demonstration Workspace');toast('Safe demo added')
+}
+async function createGovernanceRecord(){
+  const req=document.getElementById('govRequirement').value.trim();if(!req)return toast('Requirement required');
+  const r={id:'GMF-'+Date.now().toString(36),requirement:req,owner:document.getElementById('govOwner').value.trim()||'UNASSIGNED',evidence:document.getElementById('govEvidence').value.trim(),status:'OPEN',created:now()};
+  state.governance.unshift(r);document.getElementById('govRequirement').value='';document.getElementById('govOwner').value='';document.getElementById('govEvidence').value='';
+  await addEvent('GMF_RECORD_CREATE',r.id);toast('Governance record committed')
+}
+async function advanceRecord(id){
+  const r=state.governance.find(x=>x.id===id);if(!r)return;
+  const i=STATUS_PATH.indexOf(r.status);if(i<STATUS_PATH.length-1)r.status=STATUS_PATH[i+1];
+  await addEvent('GMF_STATUS_CHANGE',id+' → '+r.status);toast(r.status)
+}
+async function createAsset(){
+  const name=document.getElementById('assetName').value.trim();if(!name)return toast('Asset name required');
+  const a={id:'A-'+Date.now().toString(36),name,type:document.getElementById('assetType').value,status:document.getElementById('assetStatus').value,note:document.getElementById('assetNote').value.trim()};
+  state.assets.unshift(a);closeModal('assetModal');document.getElementById('assetName').value='';document.getElementById('assetNote').value='';
+  await addEvent('ASSET_REGISTER',name+' · '+a.status);toast('Asset registered')
+}
+async function toggleIntegration(name){
+  state.integrations[name]=!state.integrations[name];await addEvent('ADAPTER_INTENT',name+' → '+(state.integrations[name]?'ENABLED_LOCAL_INTENT':'DISABLED'));toast(name+' '+(state.integrations[name]?'enabled locally':'disabled'))
+}
+function saveNotes(){state.notes=document.getElementById('projectNotes').value;saveState(false);addEvent('NOTES_SAVE','Project notes updated');toast('Notes saved locally')}
+async function verifyChain(){
+  let ok=true;
+  for(let i=0;i<state.events.length;i++){
+    const evt=state.events[i];const copy={id:evt.id,time:evt.time,type:evt.type,detail:evt.detail,prev:evt.prev};
+    const hash=await sha256(JSON.stringify(copy));if(hash!==evt.hash){ok=false;break}
+    const expected=state.events[i+1]?.hash||'GENESIS';if(evt.prev!==expected){ok=false;break}
+  }
+  document.getElementById('chainResult').textContent=ok?'PASS · '+state.events.length+' chained events verified':'FAIL · chain mismatch detected';
+  toast(ok?'Evidence chain verified':'Evidence chain failed')
+}
+async function emergencyLock(){state.emergencyLocked=true;state.ownerApproved=false;await addEvent('EMERGENCY_LOCK','All release controls revoked');toast('Emergency lock engaged')}
+async function setOwnerApproval(v){
+  if(state.emergencyLocked&&v)return toast('Emergency lock must be cleared in imported recovery state');
+  state.ownerApproved=!!v;await addEvent(v?'OWNER_APPROVAL':'OWNER_REVOKE',v?'Release candidate approved locally':'Approval revoked');toast(v?'Candidate approved locally':'Approval revoked')
+}
+function exportPackage(){
+  const pkg={schema:'WEBSTER_OS_SOVEREIGN_EXPORT_V1',exportedAt:now(),buildId:BUILD_ID,state};
+  const blob=new Blob([JSON.stringify(pkg,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WEBSTER_OS_RC14_EXPORT_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href);
+  addEvent('EXPORT_CREATE','Sovereign JSON package created');toast('Export created')
+}
+function importPackage(e){
+  const file=e.target.files?.[0];if(!file)return;
+  const reader=new FileReader();reader.onload=async()=>{
+    try{
+      const pkg=JSON.parse(reader.result);if(pkg.schema!=='WEBSTER_OS_SOVEREIGN_EXPORT_V1'||!pkg.state)throw new Error('Invalid package');
+      state=Object.assign(initialState(),pkg.state,{publicLive:false});await addEvent('IMPORT_RESTORE','State restored from sovereign package');toast('Package restored')
+    }catch(err){toast('Import blocked: '+err.message)}
+  };reader.readAsText(file)
+}
+function renderAll(){
+  document.documentElement.dataset.theme=state.theme||'obsidian';
+  document.getElementById('metricRecords').textContent=state.projects.length+state.governance.length+state.assets.length;
+  document.getElementById('metricEvents').textContent=state.events.length;
+  const top=document.getElementById('topState');top.className='pill '+(state.emergencyLocked?'bad':state.ownerApproved?'good':'');top.innerHTML='<i></i><span>'+(state.emergencyLocked?'EMERGENCY LOCK':state.ownerApproved?'OWNER APPROVED':'PRIVATE MODE')+'</span>';
+  document.getElementById('projectNotes').value=state.notes||'';
+  document.getElementById('moduleCards').innerHTML=MODULES.map(m=>`<article class="card" onclick="openModule('${m[3]}')"><div class="glyph">${m[1]}</div><h3>${m[0]}</h3><p>${m[2]}</p><span class="pill"><i></i>OPEN MODULE</span></article>`).join('');
+  document.getElementById('contextGrid').innerHTML=MODULES.map(m=>`<button class="context" onclick="openModule('${m[3]}')"><i>${m[1]}</i><b>${m[0]}</b><small>${m[2]}</small></button>`).join('');
+  document.getElementById('projectList').innerHTML=state.projects.length?state.projects.map(p=>`<div class="list-item"><b>${esc(p.name)}</b><small>${esc(p.purpose||'No purpose recorded')} · ${p.visibility} · ${p.status}</small></div>`).join(''):'<div class="list-item"><b>No projects yet</b><small>Create a governed workspace.</small></div>';
+  document.getElementById('agentList').innerHTML=AGENTS.map(a=>`<div class="list-item"><b>${a[0]}</b><small>${a[1]}</small></div>`).join('');
+  document.getElementById('buildList').innerHTML=state.projects.slice(0,5).map(p=>`<div class="list-item"><b>${esc(p.name)}</b><small>BUILD STATE · ${p.status}</small></div>`).join('')||'<div class="list-item"><b>Queue empty</b><small>No release candidates recorded.</small></div>';
+  document.getElementById('statusPath').innerHTML=STATUS_PATH.map((s,i)=>`<span class="${i===0?'active':''}">${s}</span>`).join('');
+  document.getElementById('governanceList').innerHTML=state.governance.length?state.governance.map(r=>`<div class="list-item"><b>${esc(r.requirement)}</b><small>${r.id} · ${esc(r.owner)} · ${r.status}</small><div class="actions" style="margin-top:8px"><button class="btn small" onclick="advanceRecord('${r.id}')">ADVANCE</button></div></div>`).join(''):'<div class="list-item"><b>No records</b><small>Create an administrative governance record.</small></div>';
+  document.getElementById('assetList').innerHTML=state.assets.map(a=>`<div class="record"><b>${esc(a.name)}</b><span>${a.type}</span><small>${a.status}</small><small>${esc(a.note||'No evidence note')}</small></div>`).join('');
+  document.getElementById('integrationList').innerHTML=ADAPTERS.map(a=>`<div class="record"><b>${a}</b><span>${state.integrations[a]?'LOCAL INTENT ENABLED':'DISABLED'}</span><small>No network write is performed by RC14.</small><button class="btn small" style="margin-top:8px" onclick="toggleIntegration('${a}')">${state.integrations[a]?'DISABLE':'ENABLE'}</button></div>`).join('');
+  document.getElementById('launchState').textContent=JSON.stringify({build:BUILD_ID,ownerApproved:state.ownerApproved,publicLive:false,emergencyLocked:state.emergencyLocked,releaseBoundary:'Approval does not deploy'},null,2);
+  document.getElementById('eventList').innerHTML=state.events.length?state.events.map(e=>`<div class="list-item"><b>${e.type}</b><small>${e.time}</small><small>${esc(e.detail)}</small><small>${e.hash.slice(0,18)}…</small></div>`).join(''):'<div class="list-item"><b>No events yet</b><small>Actions will be chained locally.</small></div>';
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function renderUniverse(){
+  const c=document.getElementById('universe'),x=c.getContext('2d');let stars=[];
+  function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(110,Math.floor(innerWidth/8))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.25+.2,v:Math.random()*.18+.03,a:Math.random()*.55+.12}))}
+  function tick(){x.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.y+=s.v;if(s.y>innerHeight+4)s.y=-4;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fillStyle=`rgba(255,255,255,${s.a})`;x.fill()}requestAnimationFrame(tick)}
+  addEventListener('resize',resize);resize();tick()
+}
+document.addEventListener('pointerdown',e=>{const p=document.createElement('i');p.className='touch';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';document.getElementById('touchLayer').appendChild(p);setTimeout(()=>p.remove(),800)});
+renderUniverse();renderAll();
+setTimeout(()=>document.getElementById('boot').classList.add('done'),7600);
+</script>
+</body>
+</html>

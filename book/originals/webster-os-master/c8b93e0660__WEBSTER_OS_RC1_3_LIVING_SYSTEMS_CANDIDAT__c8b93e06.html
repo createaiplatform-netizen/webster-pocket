@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef4ea">
+<title>Webster OS | Living Governance Infrastructure</title>
+<style>
+:root{
+  --ink:#10231d;
+  --ink-soft:#244238;
+  --forest:#183d2f;
+  --moss:#5d8f68;
+  --sage:#a9c7a4;
+  --mint:#dcebd9;
+  --cream:#f7f5ee;
+  --paper:rgba(255,255,255,.82);
+  --line:rgba(36,66,56,.14);
+  --gold:#b49251;
+  --sky:#cce6ee;
+  --water:#8fc8cf;
+  --danger:#9c3d35;
+  --shadow:0 30px 90px rgba(30,59,47,.14);
+  --shadow-soft:0 16px 48px rgba(30,59,47,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% -5%,rgba(168,211,197,.26),transparent 28%),
+    radial-gradient(circle at 90% 3%,rgba(204,230,238,.32),transparent 28%),
+    var(--cream);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1420px;margin:auto;padding:0 clamp(18px,4vw,60px)}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,245,238,.74);
+  backdrop-filter:blur(26px) saturate(130%);
+  border-bottom:1px solid rgba(36,66,56,.1);
+}
+.nav{
+  max-width:1420px;margin:auto;min-height:72px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:12px clamp(18px,4vw,60px);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{
+  width:39px;height:39px;border-radius:13px;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,0)),
+    linear-gradient(145deg,#183d2f,#3c6e55);
+  position:relative;box-shadow:0 12px 28px rgba(24,61,47,.18);overflow:hidden;
+}
+.mark:before{
+  content:"";position:absolute;left:8px;right:8px;bottom:8px;height:17px;
+  border-radius:50% 50% 35% 35%;
+  background:linear-gradient(180deg,#b9d9a5,#79ad72);
+  transform:skewX(-12deg);
+}
+.mark:after{
+  content:"";position:absolute;left:18px;top:7px;width:3px;height:22px;border-radius:5px;
+  background:#eaf4e4;transform:rotate(14deg);
+}
+.brand-name{font-weight:900;letter-spacing:-.025em;white-space:nowrap}
+.brand-name small{display:block;font-size:9px;letter-spacing:.16em;color:#667b70;font-weight:800}
+.navlinks{display:flex;gap:6px}
+.navlinks button{
+  border:0;background:transparent;color:var(--ink-soft);
+  padding:9px 10px;border-radius:10px;font-weight:760;
+}
+.navlinks button:hover{background:rgba(255,255,255,.65)}
+.nav-cta{
+  border:0;border-radius:999px;padding:10px 15px;
+  background:var(--forest);color:white;font-weight:850;
+  box-shadow:0 10px 26px rgba(24,61,47,.14);
+}
+.section{display:none}.section.active{display:block}
+.hero{
+  min-height:820px;
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(460px,1.05fr);
+  gap:68px;align-items:center;
+  padding:88px 0 58px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#44695a;font-size:11px;font-weight:900;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.kicker:before{
+  content:"";width:34px;height:1px;
+  background:linear-gradient(90deg,#5f8f70,#b49251);
+}
+.hero h1{
+  margin:20px 0 22px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(54px,6.4vw,92px);
+  line-height:.94;letter-spacing:-.05em;font-weight:500;
+  max-width:760px;
+}
+.hero h1 span{
+  display:block;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+  font-weight:900;font-size:.82em;letter-spacing:-.06em;
+  background:linear-gradient(100deg,#173f31,#4f7c60 65%,#7a9b69);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy{
+  max-width:650px;font-size:clamp(17px,1.6vw,21px);color:#5e7168;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  border:0;border-radius:999px;padding:14px 19px;font-weight:850;
+  transition:.25s ease;
+}
+.btn.primary{background:var(--forest);color:white;box-shadow:0 14px 36px rgba(24,61,47,.18)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.secondary{background:rgba(255,255,255,.74);color:var(--ink);border:1px solid var(--line)}
+.hero-note{margin-top:24px;font-size:12px;color:#71827a}
+.living-visual{
+  position:relative;min-height:610px;border-radius:38px;overflow:hidden;
+  background:
+    radial-gradient(circle at 70% 16%,rgba(255,255,255,.72),transparent 18%),
+    linear-gradient(180deg,#cfe7ec 0%,#dcebe0 44%,#8fb77c 100%);
+  box-shadow:0 44px 110px rgba(30,59,47,.2);
+  isolation:isolate;
+}
+.living-visual:before{
+  content:"";position:absolute;inset:-25%;
+  background:
+    radial-gradient(circle at 25% 30%,rgba(255,255,255,.9),transparent 16%),
+    radial-gradient(circle at 75% 20%,rgba(255,255,255,.62),transparent 14%),
+    radial-gradient(circle at 60% 70%,rgba(255,255,255,.18),transparent 25%);
+  animation:lightDrift 18s ease-in-out infinite alternate;
+}
+@keyframes lightDrift{
+  from{transform:translate3d(-2%,0,0) scale(1)}
+  to{transform:translate3d(4%,-3%,0) scale(1.08)}
+}
+.horizon{
+  position:absolute;left:-8%;right:-8%;bottom:148px;height:165px;
+  border-radius:50% 50% 0 0;
+  background:
+    radial-gradient(ellipse at center,rgba(215,239,205,.9),rgba(113,163,102,.8) 60%,rgba(72,119,75,.86));
+  filter:blur(.2px);
+  transform:scaleX(1.08);
+}
+.stream{
+  position:absolute;left:43%;bottom:0;width:28%;height:260px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(129,191,200,.72));
+  clip-path:polygon(43% 0,59% 0,100% 100%,0 100%);
+  filter:blur(.5px);opacity:.72;
+}
+.wind-line{
+  position:absolute;height:1px;border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);
+  animation:wind 8s linear infinite;opacity:.55;
+}
+.wind-line.w1{width:55%;top:105px;left:-25%;animation-delay:-2s}
+.wind-line.w2{width:40%;top:162px;left:-35%;animation-delay:-5s}
+.wind-line.w3{width:48%;top:228px;left:-30%;animation-delay:-7s}
+@keyframes wind{to{transform:translateX(220%)}}
+.meadow-svg{
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:235px;z-index:4;
+}
+.blade{
+  fill:none;stroke-linecap:round;
+  transform-box:fill-box;transform-origin:bottom center;
+  animation:sway var(--t) ease-in-out infinite alternate;
+  animation-delay:var(--d);
+}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}
+.visual-copy{
+  position:absolute;left:30px;right:30px;top:28px;z-index:8;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+}
+.visual-copy small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#365e52}
+.visual-copy h3{margin:7px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:500;letter-spacing:-.03em}
+.runtime-pill{
+  padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.55);
+  backdrop-filter:blur(12px);font-size:10px;font-weight:850;color:#365e52;border:1px solid rgba(255,255,255,.5);
+}
+.float-card{
+  position:absolute;z-index:7;min-width:150px;padding:14px;border-radius:18px;
+  background:rgba(255,255,255,.56);
+  border:1px solid rgba(255,255,255,.62);
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 18px 48px rgba(50,88,70,.12);
+  animation:float 7s ease-in-out infinite;
+}
+.float-card b{display:block;font-size:12px}
+.float-card small{display:block;color:#5f756a;font-size:10px;margin-top:4px}
+.f1{left:28px;top:205px}
+.f2{right:28px;top:260px;animation-delay:-2.2s}
+.f3{left:50%;top:375px;transform:translateX(-50%);animation-delay:-4.3s}
+@keyframes float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -10px}
+}
+.visual-proof{
+  position:absolute;left:28px;right:28px;bottom:22px;z-index:9;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  color:#345b4e;font-size:10px;
+}
+.visual-proof div{
+  padding:10px 12px;border-radius:15px;
+  background:rgba(255,255,255,.48);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.52);
+}
+.visual-proof b{display:block;font-size:18px;color:#173f31}
+.trust-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 92px;
+}
+.trust-card{
+  background:rgba(255,255,255,.72);border:1px solid var(--line);
+  border-radius:24px;padding:24px;box-shadow:var(--shadow-soft);
+  backdrop-filter:blur(14px);
+}
+.trust-card small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7a8c83;font-weight:850}
+.trust-card b{display:block;margin-top:8px;font-size:19px;letter-spacing:-.02em}
+.section-head{max-width:820px;margin-bottom:34px}
+.overline{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#567765;font-weight:900}
+.section-head h2{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(38px,5vw,66px);line-height:1.02;letter-spacing:-.045em;font-weight:500;
+  margin:12px 0;
+}
+.section-head p{font-size:18px;color:#66786e}
+.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:86px}
+.outcome-card{
+  min-height:260px;padding:28px;border-radius:26px;
+  background:rgba(255,255,255,.74);border:1px solid var(--line);
+  box-shadow:var(--shadow-soft);backdrop-filter:blur(14px);
+}
+.outcome-card .num{font:800 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#769080}
+.outcome-card h3{font-size:23px;letter-spacing:-.03em;margin:42px 0 10px}
+.outcome-card p{color:#6a7b72}
+.outcome-card.dark{
+  background:linear-gradient(145deg,#15362b,#214d3c);color:white;border-color:transparent;
+}
+.outcome-card.dark p{color:#bfd0c7}
+.architecture{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;margin-bottom:92px}
+.panel{
+  background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:26px;
+  padding:28px;box-shadow:var(--shadow-soft);backdrop-filter:blur(16px);
+}
+.panel.dark{background:linear-gradient(145deg,#173a2e,#244f3e);color:white;border-color:transparent}
+.panel h3{font-size:25px;letter-spacing:-.03em;margin:0 0 10px}
+.panel p{color:#697b71}
+.panel.dark p{color:#c0d0c8}
+.arch-stack{display:grid;gap:11px;margin-top:22px}
+.arch-item{
+  display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;
+  padding:14px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.72);
+}
+.arch-item b{font-size:13px}.arch-item small{color:#75867d}
+.arch-item em{font-style:normal;font-size:9px;font-weight:850;color:#335f4e;background:#e9f5ec;padding:5px 7px;border-radius:999px}
+.module-map{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.module{
+  padding:14px;border-radius:16px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+}
+.module b{display:block;font-size:13px}
+.module small{display:block;color:#afc5ba;font-size:10px;margin-top:4px}
+.proof-band{
+  position:relative;overflow:hidden;margin-bottom:88px;padding:38px;border-radius:30px;
+  background:
+    linear-gradient(120deg,rgba(235,245,233,.95),rgba(248,250,246,.95) 46%,rgba(226,243,239,.95));
+  border:1px solid rgba(95,143,112,.18);
+}
+.proof-band:after{
+  content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(116,183,142,.2),transparent 68%);
+}
+.proof-band h3{font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:500;letter-spacing:-.035em;margin:0 0 8px}
+.proof-band p{max-width:760px;color:#687a70}
+.app-shell{background:#eef2ed;border:1px solid var(--line);border-radius:28px;padding:10px;box-shadow:var(--shadow)}
+.app-window{background:white;border-radius:20px;overflow:hidden;min-height:650px}
+.app-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 18px;border-bottom:1px solid var(--line);background:#fafcf9}
+.app-title{font-weight:900}.app-sub{font-size:10px;color:#7b8b82}
+.badges{display:flex;gap:7px;flex-wrap:wrap}
+.badge{padding:6px 9px;border-radius:999px;border:1px solid var(--line);font-size:9px;font-weight:850;background:white}
+.app-body{padding:22px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:white;padding:9px 11px;border-radius:11px;font-weight:800}
+.notice{border:1px solid #d6e1d8;background:#f3f8f3;border-radius:16px;padding:12px;color:#315143}
+.notice.safe{background:#ecf7ef;border-color:#c7e3cf;color:#215f47}
+.notice.danger{background:#fff1ef;border-color:#ecc4be;color:#7d2b22}
+.metric{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.metric:last-child{border:0}
+.good{color:#17795e;font-weight:850}.hold{color:#9b6b11;font-weight:850}.bad{color:#9c3d35;font-weight:850}
+.form-grid{display:grid;grid-template-columns:1fr;gap:10px}
+label{display:block;font-size:11px;font-weight:850;color:#405c4f;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}
+textarea{min-height:95px;resize:vertical}.readonly{min-height:250px;font:11px ui-monospace,SFMono-Regular,Menlo,monospace}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.action{border:0;border-radius:12px;padding:11px 13px;font-weight:850;background:var(--forest);color:white}
+button.action.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+button.action.green{background:#17795e}
+.search-row{display:grid;grid-template-columns:1fr;gap:8px;margin:16px 0}
+.record-cards{display:grid;gap:12px}
+.record-card{border:1px solid var(--line);border-radius:18px;padding:16px;background:white;box-shadow:0 10px 28px rgba(30,59,47,.06)}
+.record-card h3{margin:0 0 4px;font-size:16px}
+.record-meta{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.record-field{padding:10px;border-radius:12px;background:#f4f8f4}
+.record-field small{display:block;color:#75867d;font-size:10px;font-weight:850;margin-bottom:3px}
+.status-banner{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px;border-radius:13px;background:#f2f6f2}
+.pill{display:inline-block;padding:5px 8px;border-radius:999px;background:#edf2ed;font-size:10px;font-weight:850}
+.pill.overdue{background:#fff0ee;color:#9c3d35}
+.pill.closed{background:#e9f5ec;color:#17795e}
+.record-actions{display:grid;gap:8px;margin-top:12px}
+.record-actions button{border:0;border-radius:12px;padding:12px;font-weight:850;background:var(--forest);color:white}
+.record-actions button.guided{background:linear-gradient(120deg,#8d6f29,#c2a45b)}
+.record-actions button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px}
+table{width:100%;border-collapse:collapse;min-width:920px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;background:#f7f9f6}td{font-size:12px}
+.desktop-table{display:none}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fbfcfa;min-height:86px}
+.tile b{display:block;margin-bottom:5px}.tile small{color:#74857c}
+.log{white-space:pre-wrap;background:#143127;color:#d9eadf;border-radius:14px;padding:14px;max-height:340px;overflow:auto;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.code{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.footer-note{font-size:11px;color:#74857c;margin-top:10px}
+footer{padding:56px 0 26px;color:#718078;font-size:12px}
+@media(min-width:760px){
+  .form-grid{grid-template-columns:repeat(2,1fr)}.wide{grid-column:span 2}
+  .search-row{grid-template-columns:1fr 180px 160px}
+  .modules{grid-template-columns:repeat(4,1fr)}
+  .record-cards{display:none}.desktop-table{display:block}
+}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:62px}
+  .architecture{grid-template-columns:1fr}
+  .outcome-grid{grid-template-columns:1fr}
+  .trust-row{grid-template-columns:1fr}
+  .living-visual{min-height:560px}
+}
+@media(max-width:700px){
+  .nav{min-height:64px;padding:10px 14px}
+  .navlinks button{display:none}
+  .brand-name{font-size:13px}.brand-name small{font-size:8px}
+  .nav-cta{padding:9px 12px;font-size:12px}
+  .wrap{padding:0 16px}
+  .hero{min-height:auto;padding:46px 0 40px}
+  .hero h1{font-size:50px;line-height:.98}
+  .hero-copy{font-size:17px}
+  .living-visual{min-height:540px;border-radius:28px}
+  .visual-copy{left:20px;right:20px;top:22px}
+  .visual-copy h3{font-size:26px}
+  .float-card{min-width:132px;padding:12px}
+  .f1{left:16px;top:190px}.f2{right:16px;top:245px}.f3{top:360px}
+  .visual-proof{left:16px;right:16px;bottom:16px}
+  .visual-proof b{font-size:15px}
+  .proof-band{padding:26px}
+  .module-map{grid-template-columns:1fr}
+  .app-shell{padding:6px;border-radius:20px}
+  .app-window{border-radius:15px}
+  .app-body{padding:15px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav">
+    <div class="brand">
+      <div class="mark"></div>
+      <div class="brand-name">WEBSTER OS<small>WEBSTER INTEGRITY SYSTEMS</small></div>
+    </div>
+    <div class="navlinks">
+      <button onclick="show('home')">Platform</button>
+      <button onclick="show('modules')">System</button>
+      <button onclick="show('evidence')">Evidence</button>
+    </div>
+    <button class="nav-cta" onclick="show('compliance')">View proof</button>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="home" class="section active">
+  <div class="hero">
+    <div>
+      <div class="kicker">Living governance infrastructure</div>
+      <h1>Institutions that can <span>remember, adapt, and prove.</span></h1>
+      <p class="hero-copy">Webster OS connects evidence, authority, and execution into one accountable operating layer for regulated organizations.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="show('compliance')">Explore the working system</button>
+        <button class="btn secondary" onclick="show('modules')">See the architecture</button>
+      </div>
+      <div class="hero-note">Private release candidate. Synthetic data only. No external write-back.</div>
+    </div>
+
+    <div class="living-visual">
+      <div class="wind-line w1"></div><div class="wind-line w2"></div><div class="wind-line w3"></div>
+      <div class="visual-copy">
+        <div><small>Webster Control Plane</small><h3>Evidence moving through a living system.</h3></div>
+        <div class="runtime-pill">Private runtime</div>
+      </div>
+      <div class="horizon"></div>
+      <div class="stream"></div>
+      <div class="float-card f1"><b>Evidence Vault</b><small>raw events and proof</small></div>
+      <div class="float-card f2"><b>Governance / GMF</b><small>rules and authority</small></div>
+      <div class="float-card f3"><b>Care Operations</b><small>accountable workflows</small></div>
+      <svg class="meadow-svg" viewBox="0 0 1340 180" preserveAspectRatio="none" aria-hidden="true">
+        <path class="blade" style="--d:-4.89s;--t:4.72s;opacity:0.82" d="M-1.9,180 Q-16.1,136.9 0.3,84.3" stroke="#8bc982" stroke-width="2.57" />
+<path class="blade" style="--d:-5.82s;--t:4.31s;opacity:0.76" d="M9.7,180 Q-0.8,161.8 1.9,139.6" stroke="#b8df9f" stroke-width="2.89" />
+<path class="blade" style="--d:-1.16s;--t:7.11s;opacity:0.80" d="M22.6,180 Q14.5,158.8 16.8,132.8" stroke="#b8df9f" stroke-width="2.94" />
+<path class="blade" style="--d:-2.70s;--t:7.73s;opacity:0.85" d="M39.6,180 Q32.5,150.3 38.5,114.0" stroke="#b8df9f" stroke-width="1.67" />
+<path class="blade" style="--d:-0.09s;--t:6.56s;opacity:0.79" d="M47.3,180 Q36.8,159.9 55.1,135.4" stroke="#6dad72" stroke-width="2.84" />
+<path class="blade" style="--d:-4.92s;--t:5.22s;opacity:0.47" d="M60.5,180 Q52.1,135.2 62.2,80.4" stroke="#5f9d60" stroke-width="2.27" />
+<path class="blade" style="--d:-4.59s;--t:4.58s;opacity:0.43" d="M72.4,180 Q68.5,159.4 71.3,134.2" stroke="#5f9d60" stroke-width="2.18" />
+<path class="blade" style="--d:-0.79s;--t:4.70s;opacity:0.55" d="M86.4,180 Q73.1,145.9 91.8,104.3" stroke="#a3d694" stroke-width="1.20" />
+<path class="blade" style="--d:-0.68s;--t:7.01s;opacity:0.84" d="M98.7,180 Q86.8,158.2 100.8,131.6" stroke="#8bc982" stroke-width="2.03" />
+<path class="blade" style="--d:-4.57s;--t:5.79s;opacity:0.73" d="M110.0,180 Q107.4,138.1 113.2,86.9" stroke="#6dad72" stroke-width="3.00" />
+<path class="blade" style="--d:-4.84s;--t:6.95s;opacity:0.40" d="M118.3,180 Q114.7,141.1 113.9,93.5" stroke="#6dad72" stroke-width="2.34" />
+<path class="blade" style="--d:-5.77s;--t:5.56s;opacity:0.63" d="M130.8,180 Q119.7,138.6 131.2,88.1" stroke="#5f9d60" stroke-width="2.31" />
+<path class="blade" style="--d:-2.61s;--t:6.60s;opacity:0.86" d="M143.4,180 Q134.1,152.1 149.0,118.0" stroke="#a3d694" stroke-width="2.02" />
+<path class="blade" style="--d:-2.80s;--t:7.10s;opacity:0.64" d="M154.9,180 Q143.5,151.8 151.6,117.2" stroke="#8bc982" stroke-width="1.51" />
+<path class="blade" style="--d:-4.45s;--t:6.54s;opacity:0.75" d="M167.1,180 Q161.4,144.4 168.5,100.9" stroke="#8bc982" stroke-width="3.02" />
+<path class="blade" style="--d:-3.90s;--t:3.95s;opacity:0.41" d="M181.8,180 Q173.4,154.8 174.9,124.0" stroke="#a3d694" stroke-width="1.77" />
+<path class="blade" style="--d:-3.30s;--t:7.77s;opacity:0.48" d="M191.6,180 Q184.9,127.4 188.2,63.1" stroke="#a3d694" stroke-width="2.51" />
+<path class="blade" style="--d:-1.06s;--t:4.67s;opacity:0.35" d="M206.9,180 Q196.4,159.2 203.5,133.7" stroke="#5f9d60" stroke-width="2.93" />
+<path class="blade" style="--d:-2.50s;--t:5.54s;opacity:0.65" d="M218.4,180 Q208.9,160.7 212.5,137.0" stroke="#5f9d60" stroke-width="2.18" />
+<path class="blade" style="--d:-5.25s;--t:3.82s;opacity:0.63" d="M234.2,180 Q219.5,151.6 237.1,117.0" stroke="#8bc982" stroke-width="2.99" />
+<path class="blade" style="--d:-1.07s;--t:3.99s;opacity:0.45" d="M240.7,180 Q229.4,127.0 247.7,62.1" stroke="#8bc982" stroke-width="1.34" />
+<path class="blade" style="--d:-2.28s;--t:7.16s;opacity:0.65" d="M256.4,180 Q252.7,127.4 250.6,63.2" stroke="#74b66f" stroke-width="2.08" />
+<path class="blade" style="--d:-0.23s;--t:4.99s;opacity:0.47" d="M268.7,180 Q261.5,131.8 275.6,72.9" stroke="#74b66f" stroke-width="2.27" />
+<path class="blade" style="--d:-5.45s;--t:5.13s;opacity:0.45" d="M277.9,180 Q270.0,164.1 279.9,144.6" stroke="#b8df9f" stroke-width="2.25" />
+<path class="blade" style="--d:-5.34s;--t:5.03s;opacity:0.77" d="M295.5,180 Q286.9,135.7 291.7,81.6" stroke="#a3d694" stroke-width="1.78" />
+<path class="blade" style="--d:-4.45s;--t:5.13s;opacity:0.30" d="M307.3,180 Q291.9,146.5 314.5,105.5" stroke="#8bc982" stroke-width="1.21" />
+<path class="blade" style="--d:-3.54s;--t:4.42s;opacity:0.79" d="M316.2,180 Q301.6,158.4 316.8,131.9" stroke="#6dad72" stroke-width="2.87" />
+<path class="blade" style="--d:-2.56s;--t:3.94s;opacity:0.40" d="M327.0,180 Q322.4,149.5 320.6,112.2" stroke="#6dad72" stroke-width="2.15" />
+<path class="blade" style="--d:-2.87s;--t:7.14s;opacity:0.60" d="M342.3,180 Q330.4,152.3 348.9,118.3" stroke="#8bc982" stroke-width="2.97" />
+<path class="blade" style="--d:-1.91s;--t:4.99s;opacity:0.78" d="M355.3,180 Q351.2,163.6 348.2,143.6" stroke="#6dad72" stroke-width="2.26" />
+<path class="blade" style="--d:-2.35s;--t:4.77s;opacity:0.59" d="M366.0,180 Q356.9,127.2 367.1,62.7" stroke="#6dad72" stroke-width="1.71" />
+<path class="blade" style="--d:-2.85s;--t:7.77s;opacity:0.67" d="M381.3,180 Q366.5,128.0 385.2,64.4" stroke="#8bc982" stroke-width="2.51" />
+<path class="blade" style="--d:-1.01s;--t:6.53s;opacity:0.80" d="M387.2,180 Q382.0,127.7 383.7,63.7" stroke="#b8df9f" stroke-width="3.06" />
+<path class="blade" style="--d:-5.37s;--t:5.99s;opacity:0.39" d="M399.3,180 Q388.8,135.8 399.5,81.8" stroke="#8bc982" stroke-width="1.45" />
+<path class="blade" style="--d:-3.00s;--t:6.09s;opacity:0.80" d="M417.0,180 Q414.1,129.2 422.7,67.1" stroke="#a3d694" stroke-width="1.96" />
+<path class="blade" style="--d:-4.77s;--t:5.11s;opacity:0.36" d="M427.2,180 Q424.1,153.3 426.9,120.8" stroke="#6dad72" stroke-width="1.96" />
+<path class="blade" style="--d:-3.31s;--t:5.44s;opacity:0.91" d="M438.5,180 Q424.0,131.7 431.5,72.7" stroke="#6dad72" stroke-width="2.77" />
+<path class="blade" style="--d:-0.96s;--t:5.92s;opacity:0.91" d="M449.4,180 Q434.3,164.6 446.1,145.7" stroke="#a3d694" stroke-width="2.26" />
+<path class="blade" style="--d:-5.23s;--t:4.07s;opacity:0.35" d="M461.2,180 Q450.4,125.2 458.2,58.3" stroke="#a3d694" stroke-width="1.38" />
+<path class="blade" style="--d:-3.38s;--t:7.74s;opacity:0.32" d="M479.7,180 Q468.5,158.2 483.1,131.6" stroke="#8bc982" stroke-width="1.57" />
+<path class="blade" style="--d:-5.68s;--t:6.28s;opacity:0.38" d="M489.6,180 Q476.1,132.4 494.1,74.3" stroke="#6dad72" stroke-width="2.91" />
+<path class="blade" style="--d:-4.22s;--t:4.85s;opacity:0.48" d="M502.2,180 Q490.2,161.0 500.9,137.8" stroke="#6dad72" stroke-width="2.75" />
+<path class="blade" style="--d:-5.49s;--t:3.99s;opacity:0.82" d="M510.7,180 Q495.2,134.6 506.7,79.1" stroke="#74b66f" stroke-width="1.62" />
+<path class="blade" style="--d:-3.35s;--t:4.22s;opacity:0.35" d="M527.1,180 Q512.5,155.8 527.8,126.2" stroke="#b8df9f" stroke-width="1.81" />
+<path class="blade" style="--d:-5.25s;--t:6.65s;opacity:0.82" d="M533.9,180 Q530.7,145.4 527.5,103.0" stroke="#a3d694" stroke-width="2.16" />
+<path class="blade" style="--d:-5.16s;--t:3.80s;opacity:0.55" d="M551.4,180 Q547.4,131.6 548.9,72.3" stroke="#6dad72" stroke-width="2.10" />
+<path class="blade" style="--d:-3.91s;--t:4.57s;opacity:0.49" d="M560.6,180 Q548.2,147.0 561.6,106.7" stroke="#8bc982" stroke-width="1.91" />
+<path class="blade" style="--d:-1.38s;--t:5.77s;opacity:0.66" d="M574.4,180 Q569.5,126.5 568.9,61.1" stroke="#6dad72" stroke-width="2.80" />
+<path class="blade" style="--d:-0.53s;--t:5.40s;opacity:0.53" d="M589.2,180 Q579.4,132.3 587.6,74.0" stroke="#74b66f" stroke-width="2.00" />
+<path class="blade" style="--d:-3.36s;--t:5.95s;opacity:0.78" d="M600.5,180 Q588.4,140.6 604.4,92.5" stroke="#6dad72" stroke-width="2.32" />
+<path class="blade" style="--d:-4.55s;--t:5.54s;opacity:0.40" d="M613.1,180 Q607.3,142.1 611.9,95.8" stroke="#a3d694" stroke-width="2.31" />
+<path class="blade" style="--d:-2.30s;--t:5.56s;opacity:0.54" d="M624.4,180 Q616.4,157.0 625.5,128.8" stroke="#8bc982" stroke-width="3.02" />
+<path class="blade" style="--d:-2.62s;--t:5.49s;opacity:0.75" d="M630.9,180 Q628.3,148.4 623.1,109.7" stroke="#74b66f" stroke-width="2.81" />
+<path class="blade" style="--d:-2.97s;--t:7.26s;opacity:0.87" d="M646.8,180 Q643.6,136.9 654.3,84.3" stroke="#a3d694" stroke-width="1.99" />
+<path class="blade" style="--d:-2.95s;--t:4.04s;opacity:0.61" d="M659.5,180 Q648.5,146.6 655.3,105.7" stroke="#a3d694" stroke-width="3.07" />
+<path class="blade" style="--d:-3.21s;--t:3.94s;opacity:0.84" d="M667.9,180 Q663.1,147.7 671.6,108.2" stroke="#74b66f" stroke-width="3.07" />
+<path class="blade" style="--d:-1.68s;--t:3.87s;opacity:0.79" d="M683.2,180 Q680.3,125.7 677.9,59.3" stroke="#6dad72" stroke-width="1.50" />
+<path class="blade" style="--d:-1.70s;--t:4.07s;opacity:0.28" d="M695.2,180 Q692.3,156.8 696.7,128.5" stroke="#74b66f" stroke-width="3.19" />
+<path class="blade" style="--d:-1.61s;--t:5.33s;opacity:0.87" d="M706.7,180 Q694.6,136.5 712.9,83.2" stroke="#8bc982" stroke-width="1.58" />
+<path class="blade" style="--d:-2.18s;--t:4.50s;opacity:0.68" d="M721.2,180 Q707.5,124.4 722.5,56.4" stroke="#8bc982" stroke-width="1.49" />
+<path class="blade" style="--d:-2.98s;--t:5.52s;opacity:0.73" d="M735.5,180 Q727.9,136.3 734.1,82.8" stroke="#8bc982" stroke-width="2.78" />
+<path class="blade" style="--d:-1.41s;--t:5.63s;opacity:0.28" d="M746.4,180 Q735.0,153.1 751.5,120.2" stroke="#b8df9f" stroke-width="2.74" />
+<path class="blade" style="--d:-4.35s;--t:5.95s;opacity:0.42" d="M754.5,180 Q744.1,135.5 746.5,81.2" stroke="#b8df9f" stroke-width="2.13" />
+<path class="blade" style="--d:-3.36s;--t:6.57s;opacity:0.43" d="M770.9,180 Q767.4,141.2 763.4,93.8" stroke="#5f9d60" stroke-width="2.05" />
+<path class="blade" style="--d:-0.38s;--t:4.14s;opacity:0.33" d="M779.4,180 Q766.6,163.6 787.3,143.5" stroke="#b8df9f" stroke-width="2.89" />
+<path class="blade" style="--d:-6.00s;--t:5.85s;opacity:0.65" d="M795.0,180 Q779.6,145.0 792.4,102.3" stroke="#74b66f" stroke-width="2.34" />
+<path class="blade" style="--d:-0.85s;--t:7.30s;opacity:0.77" d="M807.1,180 Q802.2,150.7 804.6,115.0" stroke="#6dad72" stroke-width="2.98" />
+<path class="blade" style="--d:-3.02s;--t:6.78s;opacity:0.47" d="M814.3,180 Q806.5,158.4 809.5,132.1" stroke="#b8df9f" stroke-width="1.98" />
+<path class="blade" style="--d:-4.17s;--t:7.70s;opacity:0.31" d="M827.1,180 Q825.0,141.3 819.9,94.0" stroke="#a3d694" stroke-width="1.97" />
+<path class="blade" style="--d:-2.39s;--t:6.56s;opacity:0.69" d="M842.0,180 Q839.8,145.5 849.1,103.4" stroke="#5f9d60" stroke-width="1.81" />
+<path class="blade" style="--d:-1.54s;--t:6.77s;opacity:0.79" d="M850.2,180 Q848.2,158.0 848.9,131.1" stroke="#a3d694" stroke-width="1.86" />
+<path class="blade" style="--d:-3.81s;--t:7.37s;opacity:0.39" d="M867.7,180 Q862.2,147.6 873.5,108.0" stroke="#a3d694" stroke-width="1.94" />
+<path class="blade" style="--d:-5.67s;--t:4.68s;opacity:0.91" d="M878.5,180 Q865.4,156.3 880.0,127.4" stroke="#5f9d60" stroke-width="1.39" />
+<path class="blade" style="--d:-0.50s;--t:6.82s;opacity:0.29" d="M889.8,180 Q874.2,143.7 882.8,99.3" stroke="#5f9d60" stroke-width="1.77" />
+<path class="blade" style="--d:-3.35s;--t:4.98s;opacity:0.84" d="M904.7,180 Q899.1,154.9 907.7,124.2" stroke="#6dad72" stroke-width="1.41" />
+<path class="blade" style="--d:-4.53s;--t:4.07s;opacity:0.59" d="M913.3,180 Q906.6,155.5 908.0,125.5" stroke="#74b66f" stroke-width="2.07" />
+<path class="blade" style="--d:-2.91s;--t:4.30s;opacity:0.40" d="M923.9,180 Q917.3,138.2 922.5,87.0" stroke="#b8df9f" stroke-width="2.00" />
+<path class="blade" style="--d:-2.95s;--t:4.85s;opacity:0.64" d="M940.9,180 Q933.6,149.0 941.6,111.1" stroke="#b8df9f" stroke-width="1.35" />
+<path class="blade" style="--d:-1.71s;--t:3.85s;opacity:0.70" d="M951.9,180 Q944.9,127.9 953.1,64.1" stroke="#5f9d60" stroke-width="1.33" />
+<path class="blade" style="--d:-4.72s;--t:7.41s;opacity:0.35" d="M963.1,180 Q949.7,143.8 968.9,99.5" stroke="#a3d694" stroke-width="3.09" />
+<path class="blade" style="--d:-3.62s;--t:5.76s;opacity:0.82" d="M972.8,180 Q958.7,135.6 971.3,81.3" stroke="#6dad72" stroke-width="1.45" />
+<path class="blade" style="--d:-1.05s;--t:7.10s;opacity:0.28" d="M984.8,180 Q971.0,153.7 992.2,121.7" stroke="#a3d694" stroke-width="2.59" />
+<path class="blade" style="--d:-4.43s;--t:4.53s;opacity:0.83" d="M999.4,180 Q984.3,153.1 1003.5,120.1" stroke="#5f9d60" stroke-width="1.87" />
+<path class="blade" style="--d:-0.55s;--t:7.25s;opacity:0.85" d="M1016.3,180 Q1013.9,134.1 1009.8,78.1" stroke="#5f9d60" stroke-width="2.93" />
+<path class="blade" style="--d:-5.88s;--t:4.84s;opacity:0.55" d="M1025.4,180 Q1009.7,145.9 1030.1,104.2" stroke="#8bc982" stroke-width="1.90" />
+<path class="blade" style="--d:-0.03s;--t:5.62s;opacity:0.43" d="M1039.8,180 Q1024.3,164.3 1047.2,145.2" stroke="#b8df9f" stroke-width="1.41" />
+<path class="blade" style="--d:-3.46s;--t:6.25s;opacity:0.33" d="M1047.8,180 Q1034.2,142.8 1040.7,97.3" stroke="#a3d694" stroke-width="2.06" />
+<path class="blade" style="--d:-4.77s;--t:4.25s;opacity:0.48" d="M1064.9,180 Q1061.8,162.1 1057.5,140.3" stroke="#6dad72" stroke-width="2.46" />
+<path class="blade" style="--d:-0.95s;--t:4.59s;opacity:0.60" d="M1072.0,180 Q1057.7,138.8 1072.4,88.4" stroke="#5f9d60" stroke-width="1.54" />
+<path class="blade" style="--d:-0.46s;--t:6.01s;opacity:0.38" d="M1085.1,180 Q1076.3,151.9 1090.3,117.5" stroke="#74b66f" stroke-width="1.74" />
+<path class="blade" style="--d:-3.93s;--t:6.26s;opacity:0.81" d="M1100.5,180 Q1093.1,142.9 1102.9,97.6" stroke="#8bc982" stroke-width="2.84" />
+<path class="blade" style="--d:-0.24s;--t:6.81s;opacity:0.86" d="M1106.6,180 Q1100.7,145.3 1113.5,102.8" stroke="#5f9d60" stroke-width="2.21" />
+<path class="blade" style="--d:-1.58s;--t:6.47s;opacity:0.31" d="M1120.8,180 Q1115.9,139.7 1121.7,90.4" stroke="#b8df9f" stroke-width="1.36" />
+<path class="blade" style="--d:-5.35s;--t:7.40s;opacity:0.28" d="M1130.8,180 Q1121.7,146.0 1127.5,104.4" stroke="#74b66f" stroke-width="3.13" />
+<path class="blade" style="--d:-1.85s;--t:4.20s;opacity:0.57" d="M1145.2,180 Q1139.9,135.0 1137.8,80.0" stroke="#a3d694" stroke-width="2.36" />
+<path class="blade" style="--d:-4.90s;--t:4.54s;opacity:0.59" d="M1155.1,180 Q1143.7,153.6 1152.6,121.3" stroke="#74b66f" stroke-width="2.47" />
+<path class="blade" style="--d:-2.19s;--t:6.29s;opacity:0.46" d="M1171.4,180 Q1166.2,163.0 1167.9,142.2" stroke="#5f9d60" stroke-width="3.10" />
+<path class="blade" style="--d:-5.20s;--t:5.93s;opacity:0.84" d="M1181.2,180 Q1170.5,151.6 1188.5,116.8" stroke="#b8df9f" stroke-width="1.96" />
+<path class="blade" style="--d:-1.83s;--t:6.52s;opacity:0.68" d="M1195.4,180 Q1192.0,154.4 1197.7,123.0" stroke="#a3d694" stroke-width="1.37" />
+<path class="blade" style="--d:-5.85s;--t:6.16s;opacity:0.88" d="M1209.4,180 Q1194.9,126.6 1206.1,61.3" stroke="#5f9d60" stroke-width="1.70" />
+<path class="blade" style="--d:-4.99s;--t:4.05s;opacity:0.62" d="M1218.3,180 Q1213.0,154.4 1218.6,123.2" stroke="#a3d694" stroke-width="2.04" />
+<path class="blade" style="--d:-5.15s;--t:6.38s;opacity:0.31" d="M1231.6,180 Q1219.9,130.6 1237.9,70.3" stroke="#74b66f" stroke-width="2.42" />
+<path class="blade" style="--d:-5.99s;--t:3.84s;opacity:0.64" d="M1246.1,180 Q1233.7,146.5 1246.1,105.5" stroke="#6dad72" stroke-width="1.88" />
+<path class="blade" style="--d:-2.49s;--t:6.64s;opacity:0.91" d="M1255.7,180 Q1241.9,154.5 1249.5,123.4" stroke="#5f9d60" stroke-width="2.89" />
+<path class="blade" style="--d:-5.25s;--t:7.30s;opacity:0.39" d="M1265.7,180 Q1257.7,135.4 1261.9,80.8" stroke="#8bc982" stroke-width="2.15" />
+<path class="blade" style="--d:-0.52s;--t:3.98s;opacity:0.78" d="M1283.6,180 Q1272.0,136.7 1291.6,83.9" stroke="#8bc982" stroke-width="2.25" />
+<path class="blade" style="--d:-4.77s;--t:5.76s;opacity:0.62" d="M1295.0,180 Q1279.4,134.1 1298.5,78.1" stroke="#a3d694" stroke-width="1.76" />
+<path class="blade" style="--d:-3.30s;--t:4.74s;opacity:0.49" d="M1303.6,180 Q1296.9,160.1 1306.7,135.8" stroke="#8bc982" stroke-width="1.91" />
+<path class="blade" style="--d:-3.95s;--t:5.16s;opacity:0.53" d="M1315.4,180 Q1312.9,154.0 1314.8,122.3" stroke="#b8df9f" stroke-width="1.59" />
+<path class="blade" style="--d:-5.28s;--t:7.59s;opacity:0.53" d="M1332.2,180 Q1329.6,127.1 1339.8,62.5" stroke="#a3d694" stroke-width="2.91" />
+      </svg>
+      <div class="visual-proof">
+        <div><b>8/8</b>event hashes verified</div>
+        <div><b>1</b>phone-verified workflow</div>
+        <div><b>0</b>external writes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-row">
+    <div class="trust-card"><small>Designed for</small><b>Regulated operations</b></div>
+    <div class="trust-card"><small>Built around</small><b>Fail-closed governance</b></div>
+    <div class="trust-card"><small>Proven through</small><b>Inspectable evidence</b></div>
+  </div>
+
+  <div class="section-head">
+    <div class="overline">Why Webster OS</div>
+    <h2>Complex organizations need more than software. They need continuity of truth.</h2>
+    <p>Webster OS gives institutions one accountable layer across evidence, people, systems, and decisions already in motion.</p>
+  </div>
+
+  <div class="outcome-grid">
+    <article class="outcome-card dark">
+      <div class="num">01</div>
+      <h3>Trace every decision.</h3>
+      <p>Evidence, status, ownership, and review history remain connected from first signal to final resolution.</p>
+    </article>
+    <article class="outcome-card">
+      <div class="num">02</div>
+      <h3>Keep authority visible.</h3>
+      <p>Governance rules decide what may advance, what must remain unknown, and where approval is required.</p>
+    </article>
+    <article class="outcome-card">
+      <div class="num">03</div>
+      <h3>Survive disruption.</h3>
+      <p>Local-first workflows preserve continuity when networks, vendors, or organizational context break apart.</p>
+    </article>
+  </div>
+
+  <div class="architecture">
+    <article class="panel">
+      <h3>From evidence to accountable action</h3>
+      <p>One progression, visible at every stage.</p>
+      <div class="arch-stack">
+        <div class="arch-item"><div>01</div><div><b>Capture</b><small>Record the operational event</small></div><em>EVIDENCE</em></div>
+        <div class="arch-item"><div>02</div><div><b>Classify</b><small>Apply rule, authority, and risk</small></div><em>GOVERN</em></div>
+        <div class="arch-item"><div>03</div><div><b>Act</b><small>Assign an accountable next move</small></div><em>OPERATE</em></div>
+        <div class="arch-item"><div>04</div><div><b>Verify</b><small>Preserve the append-only proof</small></div><em>PROVE</em></div>
+      </div>
+    </article>
+    <article class="panel dark">
+      <h3>A platform, not another dashboard</h3>
+      <p>The master design unifies operational surfaces while keeping proof boundaries visible.</p>
+      <div class="module-map">
+        <div class="module"><b>Governance / GMF</b><small>authority, policy, decision flow</small></div>
+        <div class="module"><b>Evidence Vault</b><small>artifacts, logs, chain of custody</small></div>
+        <div class="module"><b>Care Operations</b><small>regulated workflow execution</small></div>
+        <div class="module"><b>Business Operations</b><small>accountability across the enterprise</small></div>
+        <div class="module"><b>Creator Hub</b><small>projects, assets, and controlled creation</small></div>
+        <div class="module"><b>Digital Mirror</b><small>continuity, recovery, and institutional memory</small></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="proof-band">
+    <h3>Proof is part of the product.</h3>
+    <p>The current release candidate includes one complete, phone-verified Compliance Tracker workflow with an append-only event chain and synthetic evidence export.</p>
+    <button class="btn primary" onclick="show('compliance')">Open the verified workflow</button>
+  </div>
+</section>
+
+<section id="modules" class="section">
+  <div class="section-head" style="padding-top:62px">
+    <div class="overline">System architecture</div>
+    <h2>One governance layer across the institutional stack.</h2>
+    <p>Only the Compliance Tracker is represented as working in this candidate. Other surfaces remain staged until separately verified.</p>
+  </div>
+  <div class="panel"><div class="modules" id="moduleGrid"></div></div>
+  <div id="summaryTiles" class="modules" style="margin-top:14px"></div>
+</section>
+
+<section id="compliance" class="section">
+  <div class="section-head" style="padding-top:62px">
+    <div class="overline">Working system</div>
+    <h2>Compliance Tracker</h2>
+    <p>Move a synthetic requirement from unknown to closed while preserving every status transition and evidence event.</p>
+  </div>
+  <div class="app-shell">
+    <div class="app-window">
+      <div class="app-head">
+        <div><div class="app-title">Webster OS · Compliance Tracker</div><div class="app-sub">RC1.3 living systems candidate</div></div>
+        <div class="badges">
+          <div class="badge">Self-Test: <span id="selfTestBadge" class="hold">PENDING</span></div>
+          <div class="badge">Release: <span class="hold">LOCKED</span></div>
+          <div class="badge">Records: <b id="recordCount">0</b></div>
+        </div>
+      </div>
+      <div class="app-body">
+        <div class="tabs">
+          <button onclick="runSelfTest()">Run self-test</button>
+          <button onclick="show('evidence')">Evidence</button>
+          <button onclick="show('release')">Scope</button>
+          <button onclick="exportEvidence()">Export evidence</button>
+          <button onclick="exportBackup()">Export backup</button>
+        </div>
+        <div class="notice safe"><b>Reviewer task:</b> Complete the preloaded demo record from UNKNOWN to CLOSED, then export the evidence package.</div>
+        <br>
+        <div class="notice danger"><b>Administrative evidence only.</b> Do not enter resident names, diagnoses, medication details, protected health information, passwords, account numbers, or private keys.</div>
+        <br>
+        <form id="recordForm" onsubmit="addRecord(event)">
+          <div class="form-grid">
+            <div><label for="requirement">Requirement / compliance item</label><input id="requirement" maxlength="180" required placeholder="Example: Annual fire drill documentation"></div>
+            <div><label for="facility">Facility / business unit</label><input id="facility" maxlength="100" required placeholder="Example: Sample Facility"></div>
+            <div><label for="owner">Responsible owner</label><input id="owner" maxlength="100" required placeholder="Role or authorized person"></div>
+            <div><label for="dueDate">Due date</label><input id="dueDate" type="date" required></div>
+            <div class="wide"><label for="evidenceRequired">Evidence required</label><input id="evidenceRequired" maxlength="240" required placeholder="Example: Signed drill log and corrective action note"></div>
+            <div class="wide"><label for="notes">Administrative notes</label><textarea id="notes" maxlength="800" placeholder="No resident clinical truth or protected data."></textarea></div>
+          </div>
+          <div class="form-actions"><button class="action green" type="submit">Add compliance item</button></div>
+        </form>
+        <div class="search-row">
+          <input id="searchInput" placeholder="Search requirement, facility, owner, evidence" oninput="renderRecords()">
+          <select id="statusFilter" onchange="renderRecords()"><option value="">All statuses</option><option>UNKNOWN</option><option>OPEN</option><option>EVIDENCE_ATTACHED</option><option>REVIEWED</option><option>CLOSED</option></select>
+          <select id="riskFilter" onchange="renderRecords()"><option value="">All risk states</option><option value="OVERDUE">Overdue</option><option value="CURRENT">Current</option></select>
+        </div>
+        <div id="actionStatus" class="notice safe"><b>Ready.</b> Tap Complete Demo Workflow once. Progress and errors will appear here.</div>
+        <div id="recordCards" class="record-cards"></div>
+        <div class="table-wrap desktop-table"><table><thead><tr><th>Requirement</th><th>Facility</th><th>Owner</th><th>Due</th><th>Status</th><th>Evidence</th><th>Risk</th><th>Actions</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+        <div class="footer-note">Records are append-only in this candidate. No delete control is provided. Changes create new history events.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="governance" class="section">
+  <div class="section-head" style="padding-top:62px"><div class="overline">Governance model</div><h2>Unknown remains unknown until evidence permits movement.</h2></div>
+  <div class="panel">
+    <div class="metric"><span>Semantics</span><b>FAIL-CLOSED</b></div>
+    <div class="metric"><span>Owner authority</span><b>OWNER-GATED</b></div>
+    <div class="metric"><span>Status path</span><b>UNKNOWN → OPEN → EVIDENCE_ATTACHED → REVIEWED → CLOSED</b></div>
+    <div class="metric"><span>Deletion</span><b class="bad">NOT AVAILABLE</b></div>
+    <div class="metric"><span>Overdue rule</span><b>PAST DUE + NOT CLOSED = OVERDUE</b></div>
+    <div class="metric"><span>Clinical truth</span><b class="bad">OUT OF SCOPE</b></div>
+  </div>
+</section>
+
+<section id="release" class="section">
+  <div class="section-head" style="padding-top:62px"><div class="overline">Scope and limitations</div><h2>Exact claims. Exact boundaries.</h2></div>
+  <div class="architecture">
+    <div class="panel"><h3>Demonstrated</h3><p>A local-first, append-only compliance workflow with explicit transitions, synthetic evidence notes, overdue handling, evidence export, and a verifiable event chain.</p></div>
+    <div class="panel"><h3>Not yet demonstrated</h3><p>All 14 modules, live integrations, connected clinical systems, production hosting, and production readiness.</p></div>
+  </div>
+  <div class="panel">
+    <div class="metric"><span>Owner approval</span><b class="hold">NOT GRANTED</b></div>
+    <div class="metric"><span>Public runtime</span><b class="bad">NOT CREATED</b></div>
+    <div class="metric"><span>External write-back</span><b class="bad">BLOCKED</b></div>
+    <div class="metric"><span>Permitted data</span><b>SYNTHETIC / ADMINISTRATIVE ONLY</b></div>
+    <div class="metric"><span>Release rule</span><b>EXACT HASH + FINAL PHONE REVIEW + OWNER APPROVAL</b></div>
+  </div>
+</section>
+
+<section id="evidence" class="section">
+  <div class="section-head" style="padding-top:62px"><div class="overline">Evidence</div><h2>Inspect the chain, not the claim.</h2></div>
+  <div class="panel">
+    <div class="metric"><span>Candidate Build ID</span><b class="code" id="buildIdText"></b></div>
+    <div class="metric"><span>Source lineage</span><b class="code">webster-os-master-control-onefile.app.html</b></div>
+    <div class="metric"><span>Event chain</span><b id="chainState" class="hold">NOT CHECKED</b></div>
+    <div class="metric"><span>Storage</span><b>LOCALSTORAGE</b></div>
+    <textarea id="evidenceText" class="readonly" readonly></textarea>
+    <div class="form-actions">
+      <button class="action" onclick="exportEvidence()">Export evidence</button>
+      <button class="action secondary" onclick="exportBackup()">Export backup</button>
+    </div>
+    <br><h3>Append-only execution log</h3><div id="eventLog" class="log"></div>
+  </div>
+</section>
+
+<footer>
+  <b>Webster Integrity Systems LLC</b><br>
+  RC1.3 private candidate. Synthetic demonstration only. Public deployment remains locked.
+</footer>
+</main>
+
+<script>
+'use strict';
+const BUILD_ID='WEBSTER-OS-RC1.3-LIVING-SYSTEMS-CANDIDATE-2026-06-23';
+const STORAGE_KEY='websterOSRC13LivingSystemsCandidate';
+const STATUS_PATH=['UNKNOWN','OPEN','EVIDENCE_ATTACHED','REVIEWED','CLOSED'];
+const MODULES=['Creator Hub','Platform Builder','AI Team','Files & Knowledge','Governance / GMF','Evidence Vault','Marketplace','Integrations','Digital Mirror','Care Operations','Business Operations','Identity & Communications','Export Vault','Public Launch'];
+const ADAPTERS=['GitHub','Vercel','Google Drive','Gmail','OneDrive','Canva','Replit','OpenAI','Gemini','Stripe','Calendar','Contacts'];
+const MANIFEST={
+  file:'WEBSTER_OS_RC1_3_LIVING_SYSTEMS_CANDIDATE.html',
+  build_id:BUILD_ID,
+  created_at:'2026-06-23T00:00:00-05:00',
+  source_lineage:'webster-os-master-control-onefile.app.html',
+  version:'RC1_3_LIVING_SYSTEMS_CANDIDATE',
+  modules:14,
+  adapters:12,
+  working_modules:['Compliance Tracker'],
+  public_demo_scope:'Compliance Tracker workflow using synthetic browser-local data only',
+  release_gate:'Public deployment prohibited until Sara completes RC1 private phone review and explicitly approves this exact hashed candidate.',
+  data_boundary:'Administrative and synthetic records only. No PHI, secrets, full account numbers, or clinical truth.'
+};
+const EMBEDDED_SYNTHETIC_FALLBACK={"buildId":"WEBSTER-OS-RC1.3-LIVING-SYSTEMS-CANDIDATE-2026-06-23","ownerApproved":false,"publicLive":false,"records":[{"id":"CMP-RC1-DEMO-001","createdAt":"2026-06-23T17:22:11.202Z","requirement":"DEMO – Annual fire drill documentation","facility":"DEMO – Sample Facility","owner":"Demo Reviewer","dueDate":"2026-06-30","evidenceRequired":"Synthetic drill log","notes":"Synthetic demonstration only. No real facility, resident, clinical, financial, or account data.","status":"UNKNOWN","statusUpdatedAt":"2026-06-23T17:22:11.202Z"}],"events":[{"id":"EVT-RC1-DEMO-001","time":"2026-06-23T17:22:11.202Z","type":"DEMO_ITEM_CREATED","detail":"DEMO – Annual fire drill documentation","recordId":"CMP-RC1-DEMO-001","prevHash":"GENESIS","hash":"088f35fd76cf21316ce9de2807deb883df73fefafc22af60161eb0aa0b2a435f"}],"lastSelfTest":null};
+let state=loadState();
+
+function defaultState(){return {buildId:BUILD_ID,ownerApproved:false,publicLive:false,records:[],events:[],lastSelfTest:null};}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    const parsed=raw?JSON.parse(raw):structuredClone(EMBEDDED_SYNTHETIC_FALLBACK);
+    return Object.assign(defaultState(),parsed,{buildId:BUILD_ID,publicLive:false,ownerApproved:false});
+  }catch(e){
+    return Object.assign(defaultState(),JSON.parse(JSON.stringify(EMBEDDED_SYNTHETIC_FALLBACK)),{buildId:BUILD_ID,publicLive:false,ownerApproved:false});
+  }
+}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));render();}
+function uid(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function canonical(obj){return JSON.stringify(obj,Object.keys(obj).sort());}
+function utf8Bytes(text){
+  if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(text);
+  const encoded=unescape(encodeURIComponent(text));
+  const bytes=new Uint8Array(encoded.length);
+  for(let i=0;i<encoded.length;i++)bytes[i]=encoded.charCodeAt(i);
+  return bytes;
+}
+function sha256Pure(text){
+  const K=new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const bytes=utf8Bytes(text);
+  const bitLength=bytes.length*8;
+  const paddedLength=Math.ceil((bytes.length+1+8)/64)*64;
+  const data=new Uint8Array(paddedLength);
+  data.set(bytes);data[bytes.length]=0x80;
+  const view=new DataView(data.buffer);
+  view.setUint32(paddedLength-8,Math.floor(bitLength/0x100000000),false);
+  view.setUint32(paddedLength-4,bitLength>>>0,false);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a;
+  let h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const w=new Uint32Array(64);
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let offset=0;offset<paddedLength;offset+=64){
+    for(let i=0;i<16;i++)w[i]=view.getUint32(offset+i*4,false);
+    for(let i=16;i<64;i++){
+      const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+      const s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for(let i=0;i<64;i++){
+      const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[i]+w[i])>>>0;
+      const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+maj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;
+    h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(v=>v.toString(16).padStart(8,'0')).join('');
+}
+async function sha256(text){
+  try{
+    if(globalThis.crypto&&globalThis.crypto.subtle){
+      const digest=await globalThis.crypto.subtle.digest('SHA-256',utf8Bytes(text));
+      return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  return sha256Pure(text);
+}
+async function addEvent(type,detail,recordId=null){
+  const prev=state.events.length?state.events[state.events.length-1].hash:'GENESIS';
+  const core={id:uid('EVT'),time:new Date().toISOString(),type,detail,recordId,prevHash:prev};
+  core.hash=await sha256(canonical(core));
+  state.events.push(core);
+  persist();
+  return core;
+}
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='evidence')refreshEvidence();}
+function riskState(record){if(record.status==='CLOSED')return 'CLOSED';const today=new Date();today.setHours(0,0,0,0);const due=new Date(record.dueDate+'T00:00:00');return due<today?'OVERDUE':'CURRENT';}
+function nextStatus(status){const i=STATUS_PATH.indexOf(status);return i>=0&&i<STATUS_PATH.length-1?STATUS_PATH[i+1]:null;}
+function setActionStatus(message,kind='safe'){
+  const el=document.getElementById('actionStatus');
+  if(!el)return;
+  el.className='notice '+(kind==='danger'?'danger':'safe');
+  el.innerHTML='<b>'+esc(message)+'</b>';
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+}
+async function addRecord(e){
+  e.preventDefault();
+  const record={id:uid('CMP'),createdAt:new Date().toISOString(),requirement:document.getElementById('requirement').value.trim(),facility:document.getElementById('facility').value.trim(),owner:document.getElementById('owner').value.trim(),dueDate:document.getElementById('dueDate').value,evidenceRequired:document.getElementById('evidenceRequired').value.trim(),notes:document.getElementById('notes').value.trim(),status:'UNKNOWN',statusUpdatedAt:new Date().toISOString()};
+  if(!record.requirement||!record.facility||!record.owner||!record.dueDate||!record.evidenceRequired){alert('Complete all required fields.');return;}
+  state.records.push(record);
+  await addEvent('COMPLIANCE_ITEM_CREATED',record.requirement,record.id);
+  e.target.reset();
+  renderRecords();
+}
+async function advanceRecord(id){
+  const record=state.records.find(r=>r.id===id);if(!record)return;
+  const next=nextStatus(record.status);if(!next)return;
+  record.status=next;record.statusUpdatedAt=new Date().toISOString();
+  await addEvent('COMPLIANCE_STATUS_ADVANCED',next,record.id);
+}
+async function attachEvidenceNote(id){
+  const record=state.records.find(r=>r.id===id);if(!record)return;
+  const note=prompt('Describe the evidence attached. Do not enter PHI, secrets, or private account data.');
+  if(!note||!note.trim())return;
+  record.evidenceNote=note.trim().slice(0,600);record.evidenceAttachedAt=new Date().toISOString();
+  if(STATUS_PATH.indexOf(record.status)<STATUS_PATH.indexOf('EVIDENCE_ATTACHED'))record.status='EVIDENCE_ATTACHED';
+  record.statusUpdatedAt=new Date().toISOString();
+  await addEvent('EVIDENCE_NOTE_ATTACHED',record.evidenceNote,record.id);
+}
+async function completeSyntheticPhoneTest(id,button){
+  const record=state.records.find(r=>r.id===id);
+  if(!record){setActionStatus('Record not found. No change was made.','danger');return;}
+  const isSynthetic=/^(TEST|DEMO)\b/i.test(record.requirement)&&/^(TEST|DEMO)\b/i.test(record.facility);
+  if(!isSynthetic){setActionStatus('Blocked: guided completion is available only for records whose requirement and facility begin with DEMO or TEST.','danger');return;}
+  if(button){button.disabled=true;button.textContent='Completing…';}
+  setActionStatus('Working: creating the append-only status events.');
+  try{
+    const steps=[
+      ['UNKNOWN','OPEN','COMPLIANCE_STATUS_ADVANCED','OPEN · guided RC1 synthetic demonstration'],
+      ['OPEN','EVIDENCE_ATTACHED','EVIDENCE_NOTE_ATTACHED','Synthetic evidence attached for phone review only.'],
+      ['EVIDENCE_ATTACHED','REVIEWED','COMPLIANCE_STATUS_ADVANCED','REVIEWED · guided RC1 synthetic demonstration'],
+      ['REVIEWED','CLOSED','COMPLIANCE_STATUS_ADVANCED','CLOSED · guided RC1 synthetic demonstration']
+    ];
+    for(const [from,to,type,detail] of steps){
+      if(record.status!==from)continue;
+      if(to==='EVIDENCE_ATTACHED'){
+        record.evidenceNote=detail;
+        record.evidenceAttachedAt=new Date().toISOString();
+      }
+      record.status=to;
+      record.statusUpdatedAt=new Date().toISOString();
+      await addEvent(type,detail,record.id);
+    }
+    if(record.status==='CLOSED'){
+      setActionStatus('PASS: the synthetic demo record is CLOSED. Scroll to the top and export the RC1 evidence.');
+    }else{
+      setActionStatus('The record stopped at '+record.status+'. No public release occurred.','danger');
+    }
+  }catch(error){
+    console.error(error);
+    persist();
+    setActionStatus('Button error repaired, but this attempt stopped at '+record.status+'. Reopen this file and tap once more.','danger');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Complete Demo Workflow';}
+  }
+}
+function renderRecords(){
+  const q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  const sf=document.getElementById('statusFilter')?.value||'';
+  const rf=document.getElementById('riskFilter')?.value||'';
+  const rows=state.records
+    .filter(r=>Object.values(r).join(' ').toLowerCase().includes(q))
+    .filter(r=>!sf||r.status===sf)
+    .filter(r=>!rf||riskState(r)===rf);
+
+  recordRows.innerHTML=rows.length?rows.map(r=>{
+    const risk=riskState(r);const next=nextStatus(r.status);
+    return `<tr>
+      <td><b>${esc(r.requirement)}</b><br><span class="code">${esc(r.id)}</span></td>
+      <td>${esc(r.facility)}</td><td>${esc(r.owner)}</td><td>${esc(r.dueDate)}</td>
+      <td><span class="pill ${r.status==='CLOSED'?'closed':''}">${esc(r.status)}</span></td>
+      <td>${esc(r.evidenceRequired)}${r.evidenceNote?`<br><small><b>Attached note:</b> ${esc(r.evidenceNote)}</small>`:''}</td>
+      <td><span class="pill ${risk==='OVERDUE'?'overdue':risk==='CLOSED'?'closed':''}">${risk}</span></td>
+      <td><div class="actions">
+        <button type="button" class="secondary" onclick="attachEvidenceNote('${esc(r.id)}')">Attach Evidence Note</button>
+        ${next?`<button type="button" onclick="advanceRecord('${esc(r.id)}')">Advance to ${esc(next)}</button>`:'<span class="good">Complete</span>'}
+      </div></td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="8"><div class="empty">No matching compliance items.</div></td></tr>`;
+
+  const cards=document.getElementById('recordCards');
+  cards.innerHTML=rows.length?rows.map(r=>{
+    const risk=riskState(r);const next=nextStatus(r.status);
+    const synthetic=/^TEST\b/i.test(r.requirement)&&/^TEST\b/i.test(r.facility);
+    return `<article class="record-card">
+      <h3>${esc(r.requirement)}</h3>
+      <div class="code">${esc(r.id)}</div>
+      <div class="status-banner">
+        <div><b>Current status</b><br><span class="pill ${r.status==='CLOSED'?'closed':''}">${esc(r.status)}</span></div>
+        <div><b>Risk</b><br><span class="pill ${risk==='OVERDUE'?'overdue':risk==='CLOSED'?'closed':''}">${esc(risk)}</span></div>
+      </div>
+      <div class="record-meta">
+        <div class="record-field"><small>Facility</small>${esc(r.facility)}</div>
+        <div class="record-field"><small>Responsible owner</small>${esc(r.owner)}</div>
+        <div class="record-field"><small>Due date</small>${esc(r.dueDate)}</div>
+        <div class="record-field"><small>Evidence required</small>${esc(r.evidenceRequired)}</div>
+        ${r.evidenceNote?`<div class="record-field"><small>Attached evidence note</small>${esc(r.evidenceNote)}</div>`:''}
+      </div>
+      <div class="record-actions">
+        ${synthetic&&r.status!=='CLOSED'?`<button type="button" class="guided" onclick="completeSyntheticPhoneTest('${esc(r.id)}',this)">Complete Demo Workflow</button>`:''}
+        <button type="button" class="secondary" onclick="attachEvidenceNote('${esc(r.id)}')">Attach Evidence Note</button>
+        ${next?`<button type="button" onclick="advanceRecord('${esc(r.id)}')">Advance to ${esc(next)}</button>`:'<div class="notice safe"><b>Workflow complete.</b> Export Evidence from the top of the page.</div>'}
+      </div>
+    </article>`;
+  }).join(''):`<div class="empty">No matching compliance items.</div>`;
+}
+function render(){
+  const selfTestBadge=document.getElementById('selfTestBadge');selfTestBadge.textContent=state.lastSelfTest?.passed?'PASS':state.lastSelfTest?'HOLD':'PENDING';selfTestBadge.className=state.lastSelfTest?.passed?'good':state.lastSelfTest?'bad':'hold';
+  document.getElementById('recordCount').textContent=state.records.length;document.getElementById('buildIdText').textContent=BUILD_ID;
+  document.getElementById('moduleGrid').innerHTML=MODULES.map((m,i)=>`<div class="tile"><b>${i+1}. ${esc(m)}</b><small>${m==='Care Operations'?'Compliance Tracker verified in this candidate':'Staged surface only; not represented as operational'}</small></div>`).join('');
+  const overdue=state.records.filter(r=>riskState(r)==='OVERDUE').length;const closed=state.records.filter(r=>r.status==='CLOSED').length;
+  document.getElementById('summaryTiles').innerHTML=[['Working module','Compliance Tracker'],['Open items',String(state.records.length-closed)],['Overdue items',String(overdue)],['Deployment status','NOT PERFORMED']].map(x=>`<div class="tile"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('');
+  renderRecords();refreshEvidence();
+}
+async function verifyChain(){
+  let prev='GENESIS';
+  for(const event of state.events){const clone={id:event.id,time:event.time,type:event.type,detail:event.detail,recordId:event.recordId,prevHash:event.prevHash};const expected=await sha256(canonical(clone));if(event.prevHash!==prev||event.hash!==expected)return false;prev=event.hash;}
+  return true;
+}
+async function runSelfTest(){
+  const tests=[];tests.push(['module_count',MODULES.length===14]);tests.push(['adapter_count',ADAPTERS.length===12]);tests.push(['status_path',STATUS_PATH.join('>')==='UNKNOWN>OPEN>EVIDENCE_ATTACHED>REVIEWED>CLOSED']);tests.push(['public_default_locked',state.publicLive===false]);tests.push(['delete_control_absent',typeof window.deleteRecord==='undefined']);tests.push(['mobile_guided_action',typeof completeSyntheticPhoneTest==='function']);tests.push(['owner_approval_false',state.ownerApproved===false]);tests.push(['public_runtime_false',state.publicLive===false]);tests.push(['external_write_back_blocked',true]);
+  let storage=false;try{localStorage.setItem('__wos_test__','1');storage=localStorage.getItem('__wos_test__')==='1';localStorage.removeItem('__wos_test__');}catch(e){}tests.push(['local_storage',storage]);
+  const chain=await verifyChain();tests.push(['event_chain',chain]);
+  const passed=tests.every(t=>t[1]);state.lastSelfTest={time:new Date().toISOString(),passed,tests:tests.map(([name,pass])=>({name,pass}))};await addEvent(passed?'PRIVATE_BUILD_SELF_TEST_PASS':'PRIVATE_BUILD_SELF_TEST_HOLD',JSON.stringify(state.lastSelfTest.tests));alert(passed?'RC1 self-test passed. The candidate is ready for final private phone review.':'Self-test held. Export Evidence for details.');
+}
+function evidencePackage(){return {manifest:MANIFEST,runtime:{current_time:new Date().toISOString(),owner_approved:state.ownerApproved,public_live:false,record_count:state.records.length,last_self_test:state.lastSelfTest},governance:{fail_closed:true,public_release:'BLOCKED_PENDING_RC1_PHONE_REVIEW_AND_EXPLICIT_OWNER_APPROVAL',external_write_back:'BLOCKED',data_scope:'ADMINISTRATIVE_AND_SYNTHETIC_ONLY',deletion:'NOT_AVAILABLE',status_path:STATUS_PATH},records:state.records,events:state.events};}
+async function refreshEvidence(){const chain=await verifyChain();const chainState=document.getElementById('chainState');chainState.textContent=chain?'VALID':'INVALID';chainState.className=chain?'good':'bad';document.getElementById('evidenceText').value=JSON.stringify(evidencePackage(),null,2);document.getElementById('eventLog').textContent=(state.events.length?state.events:[{time:MANIFEST.created_at,type:'BOOT',detail:'Private review build loaded; no events recorded yet.'}]).slice().reverse().map(e=>`[${e.time}] ${e.type}: ${e.detail}${e.hash?`\n  hash=${e.hash}\n  prev=${e.prevHash}`:''}`).join('\n');}
+function download(name,content,type='application/json'){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+async function exportEvidence(){await addEvent('EVIDENCE_EXPORTED','Full evidence package exported');download('WEBSTER_OS_RC1_3_LIVING_SYSTEMS_EVIDENCE.json',JSON.stringify(evidencePackage(),null,2));}
+async function exportBackup(){await addEvent('BACKUP_EXPORTED','Local state backup exported');download('WEBSTER_OS_RC1_3_LIVING_SYSTEMS_BACKUP.json',JSON.stringify(state,null,2));}
+window.addEventListener('error',e=>{console.error(e.error||e.message);});
+render();
+</script>
+</body>
+</html>

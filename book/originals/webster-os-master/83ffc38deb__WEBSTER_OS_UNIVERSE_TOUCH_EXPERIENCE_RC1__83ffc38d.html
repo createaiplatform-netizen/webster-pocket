@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#020409">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>WEBSTER OS — Universe Touch Experience</title>
+<style>
+:root{--bg:#020409;--ink:#f7eddc;--muted:rgba(247,237,220,.58);--dim:rgba(247,237,220,.25);--gold:#d7ad45;--gold2:#fff0a8;--blue:#4fa3ff;--green:#57ce9e;--red:#ff5656;--glass:rgba(4,8,14,.58);--line:rgba(215,173,69,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 62% 35%,rgba(215,173,69,.14),transparent 28%),radial-gradient(circle at 24% 70%,rgba(79,163,255,.12),transparent 35%),linear-gradient(180deg,#010206,#06111d 58%,#020306)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#field{z-index:1}.safe{position:absolute;z-index:5;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 18px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}.seal{width:54px;height:54px;border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;background:rgba(215,173,69,.045);box-shadow:0 0 58px rgba(215,173,69,.16),inset 0 0 28px rgba(215,173,69,.06);color:var(--gold);font:500 34px Georgia,serif}
+h1{font:400 31px/.88 Georgia,serif;letter-spacing:.18em;text-shadow:0 0 48px rgba(215,173,69,.10)}.micro{font-size:9px;letter-spacing:.32em;color:rgba(247,237,220,.42);font-weight:950;margin-top:8px}.badge{border:1px solid rgba(215,173,69,.3);border-radius:24px;padding:12px 16px;background:rgba(3,7,13,.62);backdrop-filter:blur(20px);color:var(--gold);font-size:11px;font-weight:950;letter-spacing:.18em;box-shadow:0 0 45px rgba(0,0,0,.35)}
+.hero{position:absolute;top:108px;left:0;right:0;pointer-events:none}.kicker{font-size:11px;letter-spacing:.24em;font-weight:950;color:var(--gold);margin-bottom:10px}.title{font:400 clamp(44px,14vw,92px)/.84 Georgia,serif;letter-spacing:-.055em;text-shadow:0 22px 90px rgba(0,0,0,.8)}.title .gold{color:var(--gold)}.subtitle{margin-top:18px;max-width:520px;color:rgba(247,237,220,.72);font-size:16px;font-weight:700;line-height:1.42}
+.worldLabel{position:absolute;top:300px;left:0;right:0;text-align:center;pointer-events:none}.worldLabel b{display:block;font:400 38px Georgia,serif;color:var(--gold);text-shadow:0 0 42px rgba(215,173,69,.24)}.worldLabel span{font-size:12px;letter-spacing:.18em;color:rgba(247,237,220,.58);font-weight:950}
+.carousel{position:absolute;left:-2px;right:-2px;bottom:244px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:8px 2px;pointer-events:auto}.carousel::-webkit-scrollbar{display:none}
+.card{min-width:126px;height:122px;border:1px solid rgba(215,173,69,.25);border-radius:24px;background:linear-gradient(180deg,rgba(9,17,25,.72),rgba(2,4,8,.72));backdrop-filter:blur(22px);box-shadow:0 12px 50px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.04);padding:14px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.card.active{border-color:var(--gold);box-shadow:0 0 70px rgba(215,173,69,.22),inset 0 0 30px rgba(215,173,69,.06)}.ico{font-size:29px;color:var(--gold);filter:drop-shadow(0 0 18px rgba(215,173,69,.28))}.card b{font-size:11px;letter-spacing:.14em;font-weight:950}.card small{font-size:10px;color:rgba(247,237,220,.42);line-height:1.2}
+.panel{position:absolute;left:0;right:0;bottom:108px;border:1px solid rgba(215,173,69,.24);border-radius:24px;background:rgba(3,7,13,.68);backdrop-filter:blur(24px);overflow:hidden;box-shadow:0 18px 75px rgba(0,0,0,.48);pointer-events:auto}.metrics{display:grid;grid-template-columns:repeat(4,1fr)}.metric{padding:13px 6px;text-align:center;border-right:1px solid rgba(215,173,69,.13)}.metric:last-child{border:0}.metric strong{font:400 30px Georgia,serif;color:var(--gold)}.metric span{display:block;font-size:8.5px;letter-spacing:.15em;color:rgba(247,237,220,.42);font-weight:950}
+.actions{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:auto}.btn{border:1px solid rgba(215,173,69,.30);border-radius:23px;background:rgba(3,7,13,.62);backdrop-filter:blur(18px);padding:16px 12px;color:var(--ink);font-size:12px;font-weight:950;letter-spacing:.12em}.btn.gold{background:linear-gradient(135deg,#fff1a6,#d7ad45 52%,#8b5d12);color:#05070b;border-color:var(--gold);box-shadow:0 0 55px rgba(215,173,69,.22)}
+.audit{position:fixed;z-index:40;inset:18px;display:none;overflow:auto;border-radius:30px;border:1px solid rgba(215,173,69,.42);background:rgba(1,3,7,.96);backdrop-filter:blur(18px);padding:24px;box-shadow:0 0 140px rgba(0,0,0,.9)}.audit.show{display:block}.audit h2{font:400 42px Georgia,serif;color:var(--gold);margin-bottom:16px}.audit pre{white-space:pre-wrap;word-break:break-word;color:#9ee7ff;font:13px/1.6 ui-monospace,Menlo,monospace}.audit button{margin-top:18px;border:0;border-radius:999px;background:var(--gold);color:#05070b;font-weight:950;padding:13px 22px}
+.toast{position:fixed;z-index:50;left:24px;right:24px;top:50%;transform:translateY(-50%) scale(.95);opacity:0;transition:.22s;border:1px solid rgba(215,173,69,.38);border-radius:24px;background:rgba(3,7,13,.82);backdrop-filter:blur(22px);padding:18px;text-align:center;font-weight:950;letter-spacing:.15em;color:var(--ink);box-shadow:0 0 80px rgba(0,0,0,.66)}.toast.show{opacity:1;transform:translateY(-50%) scale(1)}
+@media(max-height:740px){.hero{top:92px}.title{font-size:42px}.subtitle{font-size:14px}.worldLabel{top:244px}.carousel{bottom:224px}.card{height:106px}.panel{bottom:96px}.btn{padding:13px 10px}.metric strong{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="field"></canvas>
+<div class="safe">
+  <div class="top">
+    <div class="brand"><div class="seal">W</div><div><h1>WEBSTER<br>OS</h1><div class="micro">UNIVERSE TOUCH PLATFORM</div></div></div>
+    <div class="badge">RC16 · UNIVERSE</div>
+  </div>
+  <section class="hero">
+    <div class="kicker">◆ ONE CONTROL PLANE · MANY WORLDS · LOCAL PROOF</div>
+    <div class="title" id="headline">A sovereign OS <span class="gold">you can touch.</span></div>
+    <div class="subtitle" id="subline">Tap any world. Each one opens a living interaction: coins, flows, ripples, gardens, vaults, mirrors, care circles, and proof.</div>
+  </section>
+  <div class="worldLabel"><b id="worldName">Golden Dome</b><span id="worldHint">tap, drag, flick, shake</span></div>
+  <div class="carousel" id="worlds"></div>
+  <div class="panel"><div class="metrics">
+    <div class="metric"><strong id="coinNum">16</strong><span>COINS</span></div>
+    <div class="metric"><strong id="recNum">0</strong><span>RECORDS</span></div>
+    <div class="metric"><strong id="modeNum">DOME</strong><span>WORLD</span></div>
+    <div class="metric"><strong>0</strong><span>WRITES</span></div>
+  </div></div>
+  <div class="actions">
+    <button class="btn gold" onclick="exportEvidence()">EXPORT EVIDENCE</button>
+    <button class="btn" onclick="showAudit()">AUDIT GLASS</button>
+    <button class="btn" onclick="clearLocal()">CLEAR LOCAL</button>
+    <button class="btn" onclick="randomWorld()">SURPRISE ME</button>
+  </div>
+</div>
+<div class="audit" id="audit"><h2>Audit Glass</h2><pre id="auditText"></pre><button onclick="audit.classList.remove('show')">EXIT AUDIT GLASS</button></div>
+<div class="toast" id="toast">RECORDED</div>
+</div>
+<script>
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');let W,H,D=1,t=0,drag=null,last={x:0,y:0},active='dome';
+const worldData=[
+{id:'dome',icon:'◉',name:'Golden Dome',hint:'control plane orbit field',headline:'A sovereign OS you can touch.',sub:'Tap any world. Each one opens a living interaction: coins, flows, ripples, gardens, vaults, mirrors, care circles, and proof.'},
+{id:'evidence',icon:'🪙',name:'Evidence Vault',hint:'drop, drag, flick gold proof coins',headline:'Evidence should feel verifiable.',sub:'Every coin is a local synthetic record. Tap to mint, drag to move, flick to throw, shake to scatter.'},
+{id:'trust',icon:'◇',name:'Trust Machine',hint:'tap crystal faces and hash streams',headline:'Trust becomes a machine surface.',sub:'Crystal faces rotate, hash streams move, and every touch records a local event.'},
+{id:'govern',icon:'⚖',name:'Governance / GMF',hint:'approval packets and quarantine branches',headline:'Authority stays visible.',sub:'Packets move through Evidence → Approval → Commitment → Audit. Red nodes mark quarantine.'},
+{id:'care',icon:'♡',name:'Care Circle',hint:'human-centered care pathways',headline:'Care operations stay accountable.',sub:'Care paths bloom from the center while boundaries stay local, synthetic, and non-clinical.'},
+{id:'garden',icon:'🌱',name:"Children’s Gardens",hint:'tap to grow learning gardens',headline:'Children need a garden in the OS.',sub:'Touch to grow protected learning nodes: curiosity, reading, music, nature, family, and safety.'},
+{id:'sanctuary',icon:'🕊',name:'Sanctuary',hint:'animals, land, rural continuity',headline:'The sanctuary belongs inside it.',sub:'Land, animals, home, and rural infrastructure live as protected continuity surfaces.'},
+{id:'mirror',icon:'◌',name:'Digital Mirror',hint:'recovery ripples and timelines',headline:'Continuity should ripple back.',sub:'Touch the mirror to reveal recovery rings and memory timelines.'},
+{id:'creator',icon:'✦',name:'Creator Hub',hint:'projects, assets, controlled creation',headline:'Creation needs governance too.',sub:'Projects and assets orbit the same evidence boundary instead of floating loose.'},
+{id:'market',icon:'◆',name:'Marketplace',hint:'sovereign exchange surface',headline:'The market stays accountable.',sub:'Exchange nodes appear without external write-back. Local demo only.'},
+{id:'wallet',icon:'▣',name:'Wallet / Vault',hint:'private vault and export receipts',headline:'The vault holds receipts, not claims.',sub:'Local-only vault chamber for exports, records, and receipts.'},
+{id:'aethel',icon:'∞',name:'Aethel / Source',hint:'protocol chamber and source field',headline:'Protocol chambers can exist as worlds.',sub:'Symbolic state maps live behind the truth boundary, labeled local and conceptual.'},
+{id:'integrations',icon:'⬡',name:'Integration Layer',hint:'living links and adapters',headline:'Connections should be visible.',sub:'Tap to create adapter links. No external writes occur from this local file.'},
+{id:'ai',icon:'✧',name:'AI Workspace',hint:'constellation assistant surface',headline:'AI advises, evidence governs.',sub:'AI workspace is framed as advisor-only, never authority of record.'},
+{id:'admin',icon:'▤',name:'Admin / Business Ops',hint:'enterprise accountability surface',headline:'Operations become inspectable.',sub:'Business and admin actions remain local synthetic events until real artifacts are attached.'}
+];
+let ledger=[];try{ledger=JSON.parse(localStorage.getItem('wos_universe_ledger')||'[]')}catch(e){}
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+function record(event,data={}){let r={id:'WOS-'+Date.now().toString(36).toUpperCase(),event,data,world:active,timestamp:new Date().toISOString(),hash:hash(JSON.stringify({event,data,active,time:Date.now()}))};ledger.push(r);localStorage.setItem('wos_universe_ledger',JSON.stringify(ledger));updateUI();return r}
+function toast(s){let el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),850)}function hap(v=18){if(navigator.vibrate)navigator.vibrate(v)}
+const wrap=document.getElementById('worlds');worldData.forEach(w=>{let b=document.createElement('button');b.className='card';b.id='card_'+w.id;b.innerHTML=`<div class="ico">${w.icon}</div><b>${w.name.toUpperCase()}</b><small>${w.hint}</small>`;b.onclick=()=>setWorld(w.id);wrap.appendChild(b)});
+function setWorld(id){active=id;let w=worldData.find(x=>x.id===id);document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));document.getElementById('card_'+id)?.classList.add('active');worldName.textContent=w.name;worldHint.textContent=w.hint;headline.innerHTML=w.headline.replace('touch','<span class="gold">touch</span>').replace('verifiable','<span class="gold">verifiable</span>').replace('machine','<span class="gold">machine</span>').replace('visible','<span class="gold">visible</span>').replace('garden','<span class="gold">garden</span>');subline.textContent=w.sub;record('WORLD_OPENED',{world:id});toast(w.name.toUpperCase());hap(22);updateUI()}
+function updateUI(){recNum.textContent=ledger.length;modeNum.textContent=active.toUpperCase().slice(0,5);coinNum.textContent=coins.length}
+function randomWorld(){setWorld(worldData[Math.floor(Math.random()*worldData.length)].id)}
+class Coin{constructor(x=W*.5,y=H*.28){this.x=x;this.y=y;this.vx=(Math.random()-.5)*8;this.vy=-Math.random()*9-2;this.r=15+Math.random()*9;this.kind=Math.random()>.5?'W':'◉'}hit(px,py){return(px-this.x)**2+(py-this.y)**2<this.r*this.r}update(){if(drag===this)return;this.vy+=.32;this.vx*=.988;this.vy*=.988;this.x+=this.vx;this.y+=this.vy;let floor=H-165;if(this.y+this.r>floor){this.y=floor-this.r;this.vy=-Math.abs(this.vy)*.52;this.vx*=.93}if(this.x<this.r){this.x=this.r;this.vx=Math.abs(this.vx)}if(this.x>W-this.r){this.x=W-this.r;this.vx=-Math.abs(this.vx)}}draw(){let g=ctx.createRadialGradient(this.x-this.r*.32,this.y-this.r*.35,2,this.x,this.y,this.r);g.addColorStop(0,'#fff8cc');g.addColorStop(.2,'#f5d973');g.addColorStop(.68,'#d7ad45');g.addColorStop(1,'#5a3a08');ctx.shadowColor='#d7ad45';ctx.shadowBlur=18;ctx.fillStyle=g;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,6.28);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='rgba(2,4,9,.55)';ctx.font=`800 ${this.r*.74}px Georgia`;ctx.textAlign='center';ctx.fillText(this.kind,this.x,this.y+this.r*.27)}}
+let coins=Array.from({length:16},()=>new Coin(Math.random()*W,80+Math.random()*180));let ripples=[],nodes=[];
+function bg(){let g=ctx.createRadialGradient(W*.6,H*.42,0,W*.6,H*.42,Math.max(W,H)*.78);g.addColorStop(0,'rgba(215,173,69,.14)');g.addColorStop(.32,'rgba(79,163,255,.08)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let i=0;i<360;i++){let x=Math.abs(Math.sin(i*91.7)*9999%1)*W,y=(Math.abs(Math.cos(i*47.3)*9999%1)*H+t*(.15+(i%5)*.04))%H;ctx.fillStyle=`rgba(215,173,69,${.12+(i%7)*.018})`;ctx.fillRect(x,y,1.5,1.5)}}
+function dome(){let cx=W*.56,cy=H*.39,R=Math.min(W,H)*.34;for(let i=0;i<36;i++){ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.08+i*.22);ctx.scale(1,.22+.018*(i%12));ctx.beginPath();ctx.ellipse(0,0,R*(.55+i*.015),R*(.55+i*.015),0,0,6.28);ctx.strokeStyle=i%3?'rgba(215,173,69,.24)':'rgba(79,163,255,.18)';ctx.shadowColor=i%3?'#d7ad45':'#4fa3ff';ctx.shadowBlur=16;ctx.stroke();ctx.restore()}let centerG=ctx.createRadialGradient(cx,cy,0,cx,cy,58);centerG.addColorStop(0,'rgba(215,173,69,.4)');centerG.addColorStop(1,'rgba(215,173,69,0)');ctx.fillStyle=centerG;ctx.beginPath();ctx.arc(cx,cy,62,0,6.28);ctx.fill();ctx.fillStyle='#d7ad45';ctx.font='500 54px Georgia';ctx.textAlign='center';ctx.fillText('W',cx,cy+18)}
+function drawWorld(){dome();let cx=W*.56,cy=H*.42;if(active==='evidence'||active==='wallet'){coins.forEach(c=>{c.update();c.draw()})}
+else if(active==='trust'){ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.7);let S=Math.min(W,H)*.21;for(let i=0;i<9;i++){ctx.rotate(.7);ctx.strokeStyle=i%2?'#4fa3ff':'#d7ad45';ctx.shadowBlur=26;ctx.shadowColor=ctx.strokeStyle;ctx.strokeRect(-S/2,-S/2,S,S)}ctx.fillStyle='#d7ad45';ctx.font='900 28px monospace';ctx.textAlign='center';ctx.fillText('HASH',0,8);ctx.restore()}
+else if(active==='govern'){let xs=[W*.15,W*.38,W*.61,W*.84],y=H*.43;['EVIDENCE','APPROVAL','COMMIT','AUDIT'].forEach((l,i)=>{ctx.beginPath();ctx.arc(xs[i],y,36,0,6.28);ctx.fillStyle='rgba(3,7,13,.76)';ctx.strokeStyle=i===1?'#d7ad45':'#4fa3ff';ctx.shadowBlur=18;ctx.shadowColor=ctx.strokeStyle;ctx.fill();ctx.stroke();ctx.fillStyle='#f7eddc';ctx.font='900 10px system-ui';ctx.textAlign='center';ctx.fillText(l,xs[i],y+58)});for(let i=0;i<3;i++){let u=(t*.35+i*.33)%1,a=xs[i]+44,b=xs[i+1]-44;ctx.beginPath();ctx.moveTo(a,y);ctx.lineTo(b,y);ctx.strokeStyle='rgba(215,173,69,.5)';ctx.stroke();ctx.beginPath();ctx.arc(a+(b-a)*u,y,6,0,6.28);ctx.fillStyle=u>.72?'#ff5656':'#d7ad45';ctx.fill()}}
+else if(active==='mirror'||active==='sanctuary'){ripples.forEach(r=>{r.life+=.012;ctx.beginPath();ctx.arc(r.x,r.y,r.r+r.life*160,0,6.28);ctx.strokeStyle=`rgba(${active==='sanctuary'?'87,206,158':'79,163,255'},${Math.max(0,.42-r.life)})`;ctx.lineWidth=2;ctx.stroke()});ripples=ripples.filter(r=>r.life<1)}
+else if(active==='garden'){nodes.forEach(n=>{n.g=Math.min(1,n.g+.015);ctx.beginPath();ctx.arc(n.x,n.y,8+n.g*28,0,6.28);ctx.fillStyle=`rgba(87,206,158,${.08+n.g*.13})`;ctx.fill();ctx.strokeStyle='rgba(215,173,69,.35)';ctx.stroke();ctx.fillStyle='#57ce9e';ctx.font='22px serif';ctx.textAlign='center';ctx.fillText('✿',n.x,n.y+8)})}
+else if(active==='care'){for(let i=0;i<8;i++){let a=i/8*6.28+t*.12,px=cx+Math.cos(a)*120,py=cy+Math.sin(a)*72;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(px,py);ctx.strokeStyle='rgba(215,173,69,.2)';ctx.stroke();ctx.beginPath();ctx.arc(px,py,20+Math.sin(t+i)*3,0,6.28);ctx.fillStyle='rgba(215,173,69,.12)';ctx.strokeStyle='#d7ad45';ctx.fill();ctx.stroke();ctx.fillStyle='#f7eddc';ctx.font='20px serif';ctx.textAlign='center';ctx.fillText('♡',px,py+7)}}
+else if(active==='integrations'||active==='market'||active==='creator'||active==='ai'||active==='admin'||active==='aethel'){let count=active==='aethel'?18:12;for(let i=0;i<count;i++){let a=i/count*6.28+t*(.05+i*.004),r=90+(i%4)*34,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r*.58;ctx.beginPath();ctx.arc(px,py,5+(i%3)*3,0,6.28);ctx.fillStyle=i%2?'#4fa3ff':'#d7ad45';ctx.shadowBlur=20;ctx.shadowColor=ctx.fillStyle;ctx.fill();ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(px,py);ctx.strokeStyle='rgba(79,163,255,.16)';ctx.stroke()}}}
+function loop(){ctx.clearRect(0,0,W,H);bg();drawWorld();t+=.016;requestAnimationFrame(loop)}loop();
+function p(e){let q=e.touches?e.touches[0]:e;return{x:q.clientX,y:q.clientY}}
+canvas.addEventListener('pointerdown',e=>{let q=p(e);last=q;if(active==='evidence'||active==='wallet'){for(let i=coins.length-1;i>=0;i--)if(coins[i].hit(q.x,q.y)){drag=coins[i];return}coins.push(new Coin(q.x,q.y));record('COIN_MINTED',{total:coins.length});toast('COIN MINTED')}else if(active==='mirror'||active==='sanctuary'){ripples.push({x:q.x,y:q.y,r:10,life:0});record('RIPPLE_CREATED',{world:active})}else if(active==='garden'){nodes.push({x:q.x,y:q.y,g:0});record('GARDEN_NODE_GROWN')}else{record('WORLD_TOUCH',{x:q.x,y:q.y});toast('TOUCH RECORDED')}hap()});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let q=p(e);drag.x=q.x;drag.y=q.y;drag.vx=(q.x-last.x)*.9;drag.vy=(q.y-last.y)*.9;last=q});canvas.addEventListener('pointerup',()=>drag=null);
+if(window.DeviceMotionEvent)addEventListener('devicemotion',e=>{let a=e.accelerationIncludingGravity;if(!a)return;let m=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);if(m>19){coins.forEach(c=>{c.vx+=(Math.random()-.5)*18;c.vy-=Math.random()*14});record('SHAKE_EVENT');hap([30,20,30])}});
+function showAudit(){let data={build:'WEBSTER_OS_UNIVERSE_TOUCH_EXPERIENCE_RC16',status:'LOCAL_PHONE_TEST',current_world:active,worlds:worldData.map(w=>w.name),records:ledger.length,truth_boundary:{public_url:false,external_writes:false,clinical_data:false,biometric_identity:false,local_storage:true,canvas_touch:true,synthetic_demo:true},recent:ledger.slice(-10)};auditText.textContent=JSON.stringify(data,null,2);audit.classList.add('show');record('AUDIT_OPENED')}
+function exportEvidence(){record('EVIDENCE_EXPORTED');let data={package_id:'EVP-'+Date.now().toString(36).toUpperCase(),build:'WEBSTER_OS_UNIVERSE_TOUCH_EXPERIENCE_RC16',generated_at:new Date().toISOString(),worlds:worldData,truth_boundary:{public_url:false,external_writes:false,clinical_data:false,local_storage:true},ledger};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='webster-os-universe-evidence.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('EVIDENCE EXPORTED')}
+function clearLocal(){localStorage.removeItem('wos_universe_ledger');ledger=[];coins=Array.from({length:16},()=>new Coin(Math.random()*W,80+Math.random()*180));nodes=[];ripples=[];updateUI();toast('LOCAL CLEARED')}
+setWorld('dome');updateUI();
+</script>
+</body>
+</html>

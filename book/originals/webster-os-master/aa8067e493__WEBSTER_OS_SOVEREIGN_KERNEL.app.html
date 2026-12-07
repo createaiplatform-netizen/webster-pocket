@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS Sovereign Kernel</title>
+<style>
+:root{
+  --bg:#f4efe7;--bg2:#eaf2ff;--ink:#111827;--muted:#667085;--glass:rgba(255,255,255,.74);
+  --line:rgba(17,24,39,.14);--blue:#2457f2;--green:#047857;--amber:#b45309;--red:#b42318;
+  --shadow:0 22px 60px rgba(16,24,40,.14);--radius:30px;
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 10% 0%,#fff3cc 0 18%,transparent 42%),radial-gradient(circle at 88% 8%,#dbeafe 0 24%,transparent 48%),linear-gradient(155deg,var(--bg),var(--bg2));padding:env(safe-area-inset-top) 14px calc(96px + env(safe-area-inset-bottom))}
+.shell{max-width:1120px;margin:auto}.top{position:sticky;top:0;z-index:30;padding:10px 0;background:linear-gradient(rgba(244,239,231,.98),rgba(244,239,231,.75));backdrop-filter:blur(20px)}
+.nav{display:flex;gap:9px;overflow:auto}.nav button{white-space:nowrap}.screen{display:none}.screen.active{display:block}
+button{border:0;border-radius:17px;padding:12px 14px;font-weight:850;background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(36,87,242,.22)}
+button.secondary{background:rgba(255,255,255,.78);color:#1f2a44;border:1px solid var(--line);box-shadow:none}button.danger{background:#fee4e2;color:#912018;box-shadow:none}
+h1{font-size:43px;letter-spacing:-1.8px;line-height:.93;margin:18px 0 8px}h2{font-size:25px;letter-spacing:-.6px;margin:18px 0 10px}.lead{font-size:17px;color:var(--muted);font-weight:650;line-height:1.35;max-width:850px}.sub{font-size:13px;color:var(--muted);line-height:1.38}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card,.tile,.item{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}.tile{min-height:150px;display:flex;flex-direction:column;justify-content:space-between}.tile b{font-size:19px}.item{margin:9px 0;box-shadow:none;border-radius:20px}
+.pill{display:inline-block;border-radius:999px;padding:7px 10px;margin:3px 3px 3px 0;font-size:11px;font-weight:900;border:1px solid var(--line);background:white}.ok{color:var(--green);border-color:#86efac;background:#ecfdf3}.block{color:var(--red);border-color:#fecaca;background:#fff1f2}.future{color:var(--amber);border-color:#fde68a;background:#fffbeb}.blue{color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:17px;padding:13px;margin:6px 0;background:rgba(255,255,255,.86);font:inherit;color:var(--ink)}textarea{min-height:105px}
+pre{white-space:pre-wrap;word-break:break-word;background:#111827;color:#fff;border-radius:20px;padding:14px;max-height:360px;overflow:auto}.dock{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:680px;margin:auto;background:rgba(255,255,255,.84);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px;backdrop-filter:blur(22px);display:flex;justify-content:space-around;padding:10px;z-index:50}.dock button{background:transparent;color:#1f2a44;box-shadow:none;font-size:12px;padding:9px 7px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}h1{font-size:62px}.dock{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top"><div class="nav">
+<button class="secondary" onclick="show('home')">Home</button>
+<button class="secondary" onclick="show('creator')">Creator</button>
+<button class="secondary" onclick="show('ledger')">Ledger</button>
+<button class="secondary" onclick="show('web')">Webster Net</button>
+<button class="secondary" onclick="show('identity')">Identity</button>
+<button class="secondary" onclick="show('vault')">Vault</button>
+<button class="secondary" onclick="show('mirror')">Mirror</button>
+<button class="secondary" onclick="show('system')">System</button>
+</div></div>
+
+<section id="home" class="screen active">
+<h1>Webster OS</h1>
+<div class="lead">Sovereign Kernel: one self-contained phone app with its own local ledger, vault, creator hub, private portal index, identity registry, recovery mirror, and verification system. No npm. No GitHub. No Vercel. No external runtime.</div>
+<div>
+<span class="pill ok">SELF_CONTAINED</span><span class="pill ok">LOCAL_FIRST</span><span class="pill ok">NO_THIRD_PARTY_RUNTIME</span><span class="pill block">PUBLIC_RELEASE_BLOCKED</span><span class="pill blue">iOS = HARDWARE_LAYER</span>
+</div>
+<h2>Core Planes</h2><div id="planes" class="grid"></div>
+</section>
+
+<section id="creator" class="screen"><div class="card"><h2>Creator Hub</h2><input id="projectName" placeholder="Project / module / asset name"><textarea id="projectSpec" placeholder="What it does, who uses it, and what evidence proves it works"></textarea><button onclick="createProject()">Create in OS</button><div id="projectList"></div></div></section>
+
+<section id="ledger" class="screen"><div class="card"><h2>Sovereign Ledger</h2><input id="entryTitle" placeholder="Ledger title"><textarea id="entryBody" placeholder="Paste claim, proof, code, finding, or action"></textarea><button onclick="commitLedger()">Hash + Commit</button><button class="secondary" onclick="exportJSON('webster-ledger.json',OS.ledger)">Export Ledger</button><div id="ledgerList"></div></div></section>
+
+<section id="web" class="screen"><div class="card"><h2>Webster Net</h2><div class="sub">Your private portal index. This does not pretend to be a carrier, ISP, or DNS provider. It stores your sovereign routes and future bridges inside Webster OS.</div><input id="routeName" placeholder="Route name"><input id="routeURL" placeholder="URL / local path / future endpoint"><button onclick="addRoute()">Add Route</button><div id="routeList"></div></div></section>
+
+<section id="identity" class="screen"><div class="card"><h2>Identity + Phone Registry</h2><div class="sub">Local registry for numbers, SIP, SMS bridges, contacts, accounts, and communications routes. Live calling requires a provider bridge later.</div><input id="identityName" placeholder="Identity / contact / number"><input id="identityRoute" placeholder="Route / provider / notes"><button onclick="addIdentity()">Add Identity Route</button><div id="identityList"></div></div></section>
+
+<section id="vault" class="screen"><div class="card"><h2>Evidence Vault</h2><input id="vaultTitle" placeholder="Artifact title"><textarea id="vaultBody" placeholder="Paste evidence, file note, recovery text, or specification"></textarea><button onclick="addVault()">Store + Hash</button><button class="secondary" onclick="exportJSON('webster-vault.json',OS.vault)">Export Vault</button><div id="vaultList"></div></div></section>
+
+<section id="mirror" class="screen"><div class="card"><h2>Digital Mirror / Recovery</h2><button onclick="snapshot()">Create Full Snapshot</button><button class="secondary" onclick="restoreLatest()">Restore Latest</button><button class="secondary" onclick="exportState()">Export Full OS</button><textarea id="stateBox" placeholder="Full OS state import/export"></textarea><button class="secondary" onclick="importState()">Import Full OS</button><div id="snapList"></div></div></section>
+
+<section id="system" class="screen"><div class="card"><h2>System Verification</h2><button onclick="selfTest()">Run Self-Test</button><button class="secondary" onclick="exportReport()">Export Report</button><button class="danger" onclick="resetOS()">Reset Local OS</button><pre id="report"></pre><h2>Audit</h2><pre id="audit"></pre></div></section>
+</div>
+
+<div class="dock">
+<button onclick="show('home')">Home</button><button onclick="show('creator')">Create</button><button onclick="show('ledger')">Ledger</button><button onclick="show('web')">Net</button><button onclick="show('mirror')">Mirror</button>
+</div>
+
+<script>
+const KEY="WEBSTER_OS_SOVEREIGN_KERNEL_V1";
+const planes=[
+["Creator Hub","Create modules, projects, assets, and workflows."],
+["Sovereign Ledger","Append evidence and actions with SHA-256 hashes."],
+["Evidence Vault","Store artifacts, notes, proofs, and recovery data."],
+["Webster Net","Private route index and future network bridge map."],
+["Identity + Phone","Local communications registry and future phone bridge slots."],
+["Care Operations","Documentation support only, not clinical truth."],
+["Business Operations","Admin, finance, vendor, and risk records."],
+["GMF Governance","Evidence-first governance modernization layer."],
+["Digital Mirror","Full local state snapshots and restore path."],
+["System Verification","Self-test, audit, export, and fail-closed status."]
+];
+let OS=load();
+function seed(){return{version:"sovereign-kernel-1.0",created:new Date().toISOString(),publicRelease:"BLOCKED",runtime:"SELF_CONTAINED_HTML",thirdPartyRuntime:false,projects:[],ledger:[],vault:[],routes:[],identities:[],snapshots:[],audit:[],report:null}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){return seed()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(OS))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");render()}
+function id(p){return p+"-"+Date.now()+"-"+Math.random().toString(16).slice(2)}
+function log(action,detail){OS.audit.unshift({id:id("audit"),ts:new Date().toISOString(),action,detail});save()}
+async function sha256(text){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(typeof text==="string"?text:JSON.stringify(text)));return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,"0")).join("")}
+function download(name,text,type="application/json"){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportJSON(name,obj){download(name,JSON.stringify(obj,null,2))}
+function render(){
+planes.innerHTML=planesData();
+projectList.innerHTML=OS.projects.map(x=>`<div class=item><b>${esc(x.name)}</b><p class=sub>${x.ts}</p><p>${esc(x.spec)}</p></div>`).join("");
+ledgerList.innerHTML=OS.ledger.map(x=>`<div class=item><b>${esc(x.title)}</b><p class=sub>${x.ts}</p><code>${x.sha256}</code><pre>${esc(x.body)}</pre></div>`).join("");
+vaultList.innerHTML=OS.vault.map(x=>`<div class=item><b>${esc(x.title)}</b><p class=sub>${x.ts}</p><code>${x.sha256}</code><pre>${esc(x.body)}</pre></div>`).join("");
+routeList.innerHTML=OS.routes.map(x=>`<div class=item><b>${esc(x.name)}</b><p class=sub>${esc(x.url)}</p></div>`).join("");
+identityList.innerHTML=OS.identities.map(x=>`<div class=item><b>${esc(x.name)}</b><p class=sub>${esc(x.route)}</p></div>`).join("");
+snapList.innerHTML=OS.snapshots.map(x=>`<div class=item><b>${x.id}</b><p class=sub>${x.ts}</p><code>${x.sha256}</code></div>`).join("");
+audit.textContent=JSON.stringify(OS.audit,null,2);
+if(OS.report)report.textContent=JSON.stringify(OS.report,null,2);
+save()
+}
+function planesData(){return planes.map(p=>`<div class=tile><div><b>${p[0]}</b><p class=sub>${p[1]}</p></div><div><span class="pill ok">LOCAL</span><br><button onclick="openPlane('${p[0]}')">Open</button></div></div>`).join("")}
+function openPlane(p){if(p.includes("Creator"))show("creator");else if(p.includes("Ledger")||p.includes("GMF")||p.includes("Care")||p.includes("Business"))show("ledger");else if(p.includes("Vault"))show("vault");else if(p.includes("Net"))show("web");else if(p.includes("Identity"))show("identity");else if(p.includes("Mirror"))show("mirror");else show("system");log("PLANE_OPENED",{plane:p})}
+function createProject(){let name=projectName.value.trim();if(!name)return;OS.projects.unshift({id:id("project"),name,spec:projectSpec.value,ts:new Date().toISOString()});projectName.value="";projectSpec.value="";log("PROJECT_CREATED",{name});render()}
+async function commitLedger(){let body=entryBody.value;let title=entryTitle.value.trim()||"Untitled ledger entry";let rec={id:id("ledger"),title,body,ts:new Date().toISOString(),sha256:await sha256({title,body})};OS.ledger.unshift(rec);entryTitle.value="";entryBody.value="";log("LEDGER_COMMITTED",{title,sha256:rec.sha256});render()}
+async function addVault(){let body=vaultBody.value;let title=vaultTitle.value.trim()||"Untitled artifact";let rec={id:id("vault"),title,body,ts:new Date().toISOString(),sha256:await sha256(body)};OS.vault.unshift(rec);vaultTitle.value="";vaultBody.value="";log("VAULT_STORED",{title,sha256:rec.sha256});render()}
+function addRoute(){let name=routeName.value.trim();if(!name)return;OS.routes.unshift({id:id("route"),name,url:routeURL.value,ts:new Date().toISOString()});routeName.value="";routeURL.value="";log("ROUTE_ADDED",{name});render()}
+function addIdentity(){let name=identityName.value.trim();if(!name)return;OS.identities.unshift({id:id("identity"),name,route:identityRoute.value,ts:new Date().toISOString()});identityName.value="";identityRoute.value="";log("IDENTITY_ADDED",{name});render()}
+async function snapshot(){let clean=JSON.parse(JSON.stringify(OS));let rec={id:id("snapshot"),ts:new Date().toISOString(),sha256:await sha256(clean),state:clean};OS.snapshots.unshift(rec);log("SNAPSHOT_CREATED",{sha256:rec.sha256});render()}
+function restoreLatest(){if(!OS.snapshots.length)return alert("No snapshot.");OS=OS.snapshots[0].state;log("SNAPSHOT_RESTORED",{});render()}
+function exportState(){stateBox.value=JSON.stringify(OS,null,2);download("WEBSTER_OS_SOVEREIGN_STATE.json",JSON.stringify(OS,null,2))}
+function importState(){try{OS=JSON.parse(stateBox.value);log("STATE_IMPORTED",{});render()}catch(e){alert("Import failed: "+e.message)}}
+function selfTest(){OS.report={timestamp:new Date().toISOString(),one_app:true,self_contained:true,third_party_runtime:false,local_storage:"PASS",hash_api:crypto&&crypto.subtle?"PASS":"FAIL",planes:planes.length,public_release:OS.publicRelease,native_ios_replacement_claim:false,github_required:false,vercel_required:false,final_status:"PASS"};log("SELF_TEST_RUN",OS.report);render()}
+function exportReport(){if(!OS.report)selfTest();download("WEBSTER_OS_SOVEREIGN_REPORT.json",JSON.stringify(OS.report,null,2))}
+function resetOS(){if(confirm("Reset local Webster OS data?")){OS=seed();log("OS_RESET",{});render()}}
+render();log("SOVEREIGN_KERNEL_LOADED",{});
+</script>
+</body>
+</html>

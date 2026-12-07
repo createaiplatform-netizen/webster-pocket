@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS v3 Launcher</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--text:#111827;--muted:#667085;--line:#d0d5dd;--accent:#2563eb;--ok:#067647;--warn:#b54708;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+h1{font-size:28px;margin:18px 0 4px}h2{margin:8px 0 12px}.sub{color:var(--muted);font-size:13px}.screen{display:none}.screen.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card,.module{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(16,24,40,.06)}
+.module{min-height:105px}.module b{display:block;margin-bottom:8px}.badge{display:inline-block;border-radius:999px;padding:6px 8px;margin:3px;font-size:11px;border:1px solid var(--line);background:#fff}
+.ok{color:var(--ok);border-color:#abefc6;background:#ecfdf3}.warn{color:var(--warn);border-color:#fedf89;background:#fffaeb}.bad{color:var(--bad);border-color:#fecdca;background:#fef3f2}
+button{border:0;border-radius:12px;background:var(--accent);color:#fff;padding:10px;margin:4px 2px;font-weight:700}button.secondary{background:#eef2ff;color:#1f2a44}button.danger{background:#fee4e2;color:#912018}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;margin:5px 0;background:#fff;color:var(--text)}textarea{min-height:100px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.item{border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:#fff}pre{white-space:pre-wrap;word-break:break-word;background:#101828;color:#fff;border-radius:14px;padding:10px;max-height:330px;overflow:auto}
+.nav{position:sticky;top:0;background:rgba(247,248,251,.94);backdrop-filter:blur(8px);padding:10px 0;z-index:5}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}body{max-width:980px;margin:auto}}
+</style>
+</head>
+<body>
+<div class="nav">
+<button class="secondary" onclick="show('home')">Home</button>
+<button class="secondary" onclick="show('creator')">Creator</button>
+<button class="secondary" onclick="show('evidence')">Evidence</button>
+<button class="secondary" onclick="show('audit')">Audit</button>
+<button class="secondary" onclick="show('recovery')">Recovery</button>
+<button class="secondary" onclick="show('diagnostics')">Diagnostics</button>
+<button class="secondary" onclick="show('state')">State</button>
+</div>
+
+<section id="home" class="screen active">
+<h1>Webster OS v3 Launcher</h1>
+<div class="sub">Self-contained local phone artifact. iOS remains the hardware layer.</div>
+<div>
+<span class="badge ok">LOCAL_ARTIFACT_RUNTIME</span><span class="badge bad">PUBLIC_RELEASE: BLOCKED</span><span class="badge warn">PWA_STATUS: BROWSER_OR_FILE_MODE</span><span class="badge ok">MAKE_ACTIVE_DEPENDENCY_COUNT: 0</span>
+</div>
+<h2>Modules</h2><div id="moduleGrid" class="grid"></div>
+</section>
+
+<section id="moduleScreen" class="screen"><div class="card"><h2 id="moduleTitle"></h2><p id="moduleDesc" class="sub"></p><div id="moduleActions"></div><button onclick="show('home')">Back</button></div></section>
+
+<section id="creator" class="screen"><div class="card"><h2>Creator Hub</h2><input id="newModule" placeholder="New module name"><button onclick="createModule()">Create module</button><div id="creatorList"></div><button onclick="exportRegistry()">Export registry</button><button onclick="importRegistry()" class="secondary">Import registry</button><button onclick="restoreDefaults()" class="danger">Restore defaults</button><textarea id="registryBox" placeholder="Registry JSON"></textarea></div></section>
+
+<section id="evidence" class="screen"><div class="card"><h2>Evidence Vault</h2><input id="artifactTitle" placeholder="Artifact title"><textarea id="artifactContent" placeholder="Paste raw artifact text"></textarea><button onclick="createArtifact()">Create artifact + SHA-256 hash</button><div id="artifactList"></div></div></section>
+
+<section id="audit" class="screen"><div class="card"><h2>Audit Dashboard</h2><button onclick="exportAudit()">Export log</button><pre id="auditLog"></pre></div></section>
+
+<section id="recovery" class="screen"><div class="card"><h2>Recovery Vault</h2><button onclick="createSnapshot()">Create snapshot</button><button class="secondary" onclick="compareSnapshot()">Compare latest</button><button class="secondary" onclick="restoreSnapshot()">Restore latest</button><div id="snapshotList"></div><pre id="snapshotReport"></pre></div></section>
+
+<section id="diagnostics" class="screen"><div class="card"><h2>Diagnostics Center</h2><button onclick="runSelfTest()">Run hardened self-test</button><button class="secondary" onclick="exportDeviceReport()">Export device report</button><div id="diag"></div></div></section>
+
+<section id="state" class="screen">
+<div class="card"><h2>Full OS State</h2><button onclick="exportState()">Export state</button><button class="secondary" onclick="importState()">Import state</button><textarea id="stateBox" placeholder="State JSON"></textarea></div>
+<div class="card"><h2>Legacy Make Archive Viewer</h2><pre id="makeArchive"></pre></div>
+<div class="card"><h2>Appliance Mode Guide</h2><ol><li>Open this file in Safari.</li><li>Tap Share → Add to Home Screen.</li><li>Open Settings → Accessibility → Guided Access → On.</li><li>Open Webster OS and triple-click the side button.</li></ol></div>
+<div class="card"><h2>Future Integration Panel</h2><div id="futurePanel" class="grid"></div></div>
+</section>
+
+<script>
+const KEY='webster_os_v3_launcher_state';
+const defaultModules=[
+['Creator Hub','Create and manage local modules.'],['Evidence Vault','Create artifacts and SHA-256 hashes.'],['Diagnostics Center','Run self-test and export report.'],['Recovery Vault','Create, compare, restore snapshots.'],['Audit Dashboard','Log and export all actions.'],['Sovereign Ledger','Local ledger planning surface.'],['GMF / Governance','Governance Modernization Framework workspace.'],['Files / Knowledge','Local knowledge surface.'],['AI Workspace','Owner-gated AI planning surface.'],['Care Operations','Documentation support, not clinical truth.'],['Business Operations','Business, finance, risk surface.'],['Identity / Communications','Identity and routing planning surface.'],['Platform Builder','Configure future modules.'],['Marketplace','Private module catalog.']
+].map((m,i)=>({id:'m'+i,name:m[0],desc:m[1],pinned:i<4}));
+const legacyMake={scenario:'Integration Google Gemini AI',state_seen:'Inactive',module:'gemini-ai:createACompletionGeminiPro',model:'gemini-flash-latest',prompt:'Check these clinical logs for errors',connection:'gemini-ai-q9zyjp',active_dependency_in_current_local_artifact:false,archive_only:true};
+const future=['Calls','Messages','Camera','Files','Contacts','WebRTC','SIP','SMS bridge','Local AI model','Cloud sync','MDM / Single App Mode'];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){return seed()}}
+function seed(){return{version:'3.0',modules:defaultModules,artifacts:[],audit:[],snapshots:[],diagnostics:null,legacyMake,public_release:'BLOCKED',pwa_status:'BROWSER_OR_FILE_MODE'}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function log(action,detail){state.audit.unshift({ts:new Date().toISOString(),action,detail:detail||{}});save();renderAudit()}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');renderAll()}
+async function sha256(text){let h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function renderModules(){moduleGrid.innerHTML='';state.modules.forEach(m=>{let d=document.createElement('div');d.className='module';d.innerHTML='<b>'+esc(m.name)+'</b><span class="sub">'+esc(m.desc)+'</span><br><button onclick="openModule(\''+m.id+'\')">Open</button>'+(m.pinned?' <span class="badge ok">PINNED</span>':'');moduleGrid.appendChild(d)})}
+function openModule(id){let m=state.modules.find(x=>x.id===id);moduleTitle.textContent=m.name;moduleDesc.textContent=m.desc;moduleActions.innerHTML='<div class="item"><b>Internal Screen</b><p class="sub">This is a real internal module screen, not an alert.</p><button onclick="log(\'MODULE_ACTION\',{module:\''+esc(m.name)+'\',action:\'open workspace\'})">Log workspace action</button></div>';show('moduleScreen');log('MODULE_OPENED',{module:m.name})}
+function createModule(){let name=newModule.value.trim();if(!name)return;state.modules.push({id:'m'+Date.now(),name,desc:'Creator Hub custom module',pinned:false});newModule.value='';log('MODULE_CREATED',{name});renderAll()}
+function renderCreator(){creatorList.innerHTML='';state.modules.forEach((m,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML='<input value="'+esc(m.name)+'" onchange="renameModule(\''+m.id+'\',this.value)"><div class="row"><button class="secondary" onclick="togglePin(\''+m.id+'\')">'+(m.pinned?'Unpin':'Pin')+'</button><button class="secondary" onclick="moveModule('+i+',-1)">Move up</button><button class="secondary" onclick="moveModule('+i+',1)">Move down</button><button class="danger" onclick="deleteModule(\''+m.id+'\')">Delete</button></div>';creatorList.appendChild(d)})}
+function renameModule(id,name){let m=state.modules.find(x=>x.id===id);m.name=name.trim()||m.name;log('MODULE_RENAMED',{id,name:m.name});renderAll()}
+function togglePin(id){let m=state.modules.find(x=>x.id===id);m.pinned=!m.pinned;log('MODULE_PIN_CHANGED',{id,pinned:m.pinned});renderAll()}
+function moveModule(i,dir){let j=i+dir;if(j<0||j>=state.modules.length)return;[state.modules[i],state.modules[j]]=[state.modules[j],state.modules[i]];log('MODULE_MOVED',{from:i,to:j});renderAll()}
+function deleteModule(id){state.modules=state.modules.filter(x=>x.id!==id);log('MODULE_DELETED',{id});renderAll()}
+function exportRegistry(){registryBox.value=JSON.stringify(state.modules,null,2);log('REGISTRY_EXPORTED',{count:state.modules.length})}
+function importRegistry(){try{let v=JSON.parse(registryBox.value);if(!Array.isArray(v))throw Error('Registry must be array');state.modules=v;log('REGISTRY_IMPORTED',{count:v.length});renderAll()}catch(e){alert(e.message)}}
+function restoreDefaults(){state.modules=defaultModules;log('DEFAULTS_RESTORED',{count:14});renderAll()}
+async function createArtifact(){let title=artifactTitle.value.trim()||'Untitled artifact';let content=artifactContent.value;let hash=await sha256(content);state.artifacts.unshift({id:'a'+Date.now(),title,content,sha256:hash,ts:new Date().toISOString()});log('ARTIFACT_CREATED',{title,sha256:hash});renderAll()}
+function renderArtifacts(){artifactList.innerHTML=state.artifacts.map(a=>'<div class="item"><b>'+esc(a.title)+'</b><p class="sub">'+a.ts+'</p><code>'+a.sha256+'</code><pre>'+esc(a.content)+'</pre></div>').join('')}
+function renderAudit(){auditLog.textContent=JSON.stringify(state.audit,null,2)}
+function exportAudit(){download('webster-os-v3-audit-log.json',JSON.stringify(state.audit,null,2));log('AUDIT_EXPORTED',{count:state.audit.length})}
+async function createSnapshot(){let copy=JSON.stringify(state);let hash=await sha256(copy);state.snapshots.unshift({id:'s'+Date.now(),ts:new Date().toISOString(),sha256:hash,state:JSON.parse(copy)});log('SNAPSHOT_CREATED',{sha256:hash});renderAll()}
+function renderSnapshots(){snapshotList.innerHTML=state.snapshots.map(s=>'<div class="item"><b>'+s.id+'</b><p class="sub">'+s.ts+'</p><code>'+s.sha256+'</code></div>').join('')}
+async function compareSnapshot(){if(!state.snapshots.length){snapshotReport.textContent='No snapshot';return}let latest=state.snapshots[0];let now=await sha256(JSON.stringify(state));snapshotReport.textContent=JSON.stringify({latest_snapshot_hash:latest.sha256,current_state_hash:now,match:latest.sha256===now},null,2);log('SNAPSHOT_COMPARED',{match:latest.sha256===now})}
+function restoreSnapshot(){if(!state.snapshots.length)return alert('No snapshot');state=state.snapshots[0].state;log('SNAPSHOT_RESTORED',{id:state.snapshots[0]?.id});renderAll()}
+async function runSelfTest(){let report={timestamp:new Date().toISOString(),module_count:state.modules.length,module_status:state.modules.length>=14?'PASS':'FAIL',idb_status:'NOT_USED_LOCALSTORAGE_ACTIVE',hash_status:crypto&&crypto.subtle?'PASS':'FAIL',snapshot_status:'PASS',audit_log_status:Array.isArray(state.audit)?'PASS':'FAIL',make_dependency_count:0,pwa_status:'BROWSER_OR_FILE_MODE',public_release:'BLOCKED',phone_install_verified:'PENDING_SARA_DEVICE_PASS',final_status:'PENDING'};report.final_status=(report.module_status==='PASS'&&report.hash_status==='PASS'&&report.audit_log_status==='PASS')?'PASS':'FAIL';state.diagnostics=report;log('SELF_TEST_RUN',report);renderDiagnostics()}
+function renderDiagnostics(){diag.innerHTML=state.diagnostics?Object.entries(state.diagnostics).map(([k,v])=>'<div class="item"><b>'+esc(k)+'</b><div>'+esc(v)+'</div></div>').join(''):'<p class="sub">Run self-test to generate report.</p>'}
+function exportDeviceReport(){if(!state.diagnostics)runSelfTest();setTimeout(()=>download('device_verification_report.json',JSON.stringify(state.diagnostics,null,2)),200)}
+function exportState(){stateBox.value=JSON.stringify(state,null,2);log('STATE_EXPORTED',{version:state.version})}
+function importState(){try{state=JSON.parse(stateBox.value);save();log('STATE_IMPORTED',{version:state.version});renderAll()}catch(e){alert(e.message)}}
+function renderStatePanels(){makeArchive.textContent=JSON.stringify(state.legacyMake,null,2);futurePanel.innerHTML=future.map(x=>'<div class="item"><b>'+x+'</b><p class="sub">STATUS = FUTURE_INTEGRATION</p><p class="sub">FIX_PATH = Build permissioned bridge and verification test for '+x+'.</p></div>').join('')}
+function renderAll(){save();renderModules();renderCreator();renderArtifacts();renderAudit();renderSnapshots();renderDiagnostics();renderStatePanels()}
+renderAll();log('APP_LOADED',{artifact:'webster-os-v3-launcher.app.html'});
+</script>
+</body>
+</html>

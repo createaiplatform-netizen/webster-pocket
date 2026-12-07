@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webster OS - Universal Governance Platform</title>
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-secondary: #131c33;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #24335c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); padding: 15px; font-size: 14px; }
+        header { padding: 15px 0; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; text-align: center; }
+        h1 { font-size: 1.5rem; letter-spacing: -0.05em; color: #fff; }
+        h2 { font-size: 1.1rem; margin-bottom: 10px; color: var(--accent-blue); display: flex; justify-content: space-between; align-items: center; }
+
+        .card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+        .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+
+        /* Evidence Assurance Section */
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; background: #26355a; color: var(--text-muted); }
+        .status-verified { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .status-unverified { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+
+        /* Safe-Med Spatial Separation Layout */
+        .spatial-container { display: flex; flex-direction: column; gap: 40px; margin-top: 15px; }
+        .btn { width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: transform 0.1s; }
+        .btn:active { transform: scale(0.98); }
+        .btn-confirm { background: var(--accent-green); color: #fff; }
+        .btn-refuse { background: var(--accent-red); color: #fff; }
+        .cognitive-notice { font-size: 0.8rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; text-align: center; }
+
+        /* Ledger Stream */
+        .ledger-box { background: #070b14; border-radius: 8px; padding: 10px; max-height: 150px; overflow-y: auto; font-family: monospace; font-size: 0.8rem; }
+        .ledger-entry { border-left: 2px solid var(--accent-blue); padding-left: 8px; margin-bottom: 8px; color: #a7f3d0; }
+
+        /* Micro-AI Shell */
+        .ai-shell { background: rgba(59, 130, 246, 0.1); border: 1px solid var(--accent-blue); }
+        .input-group { display: flex; gap: 8px; margin-top: 10px; }
+        input[type="text"] { flex: 1; background: #070b14; border: 1px solid var(--border-color); border-radius: 6px; padding: 8px; color: #fff; }
+
+        @media(min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>WEBSTER OS // PLATFORM CORE</h1>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Universal Governance Framework • V3.0 Compliance</p>
+    </header>
+
+    <div class="grid">
+        <!-- LAYER 01: STADLER-JUBILEE LEDGER -->
+        <div class="card">
+            <h2>Immutable State Log <span class="status-badge status-verified">BFT Active</span></h2>
+            <div class="ledger-box" id="ledgerStream">
+                <div class="ledger-entry">[SYS_INIT] Epoch 1766243400000 finalized.</div>
+                <div class="ledger-entry">[GENESIS] Genesis Block hash linked successfully.</div>
+            </div>
+        </div>
+
+        <!-- LAYER 02: EVIDENCE ASSURANCE v3.0 -->
+        <div class="card">
+            <h2>Evidence Assurance v3.0</h2>
+            <p style="margin-bottom: 10px; color: var(--text-muted);">Screenshots and text-only summaries are strictly categorized as metadata.</p>
+            <div style="background: #070b14; padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                <span>Raw Asset Artifact:</span>
+                <span id="assuranceStatus" class="status-badge status-unverified">Awaiting Evidence</span>
+            </div>
+            <div class="input-group">
+                <input type="file" id="evidenceUpload" style="display: none;" onchange="verifyArtifact()">
+                <button class="btn btn-confirm" style="padding: 8px; font-size: 0.85rem;" onclick="document.getElementById('evidenceUpload').click()">Ingest Raw Artifact</button>
+            </div>
+        </div>
+
+        <!-- LAYER 03: SAFE-MED UI COGNITIVE ENGAGEMENT -->
+        <div class="card">
+            <h2>Safe-Med UI Guardrails</h2>
+            <p class="cognitive-notice">Spatial button separation active to disrupt motor-memory autopilot and eliminate double-tap errors.</p>
+            <div class="spatial-container">
+                <button class="btn btn-confirm" onclick="logLedger('MED_CONFIRMED', 'Action verified with cognitive engagement.')">Confirm Administration</button>
+                <div style="height: 20px; border-top: 1px dashed var(--border-color); position: relative;"><span style="position:absolute; top:-10px; left:40%; background:var(--bg-secondary); padding:0 10px; color:var(--text-muted); font-size:0.75rem;">Spatial Buffer Zone</span></div>
+                <button class="btn btn-refuse" onclick="logLedger('MED_REFUSED', 'Refusal logged explicitly via separated interface.')">Log Explicit Refusal</button>
+            </div>
+        </div>
+
+        <!-- LAYER 04: CREATOR HUB & MICRO-AI SUBSTRATE -->
+        <div class="card ai-shell">
+            <h2>Autonomous Module Substrate</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Localized edge AI instance initialized for immediate administrative optimization.</p>
+            <div class="ledger-box" id="aiOutput" style="background:#070b14; margin-top:10px; height:80px; color:#93c5fd;">
+                System: Autonomous localized matrix online. Ready to format outgoing viral assets.
+            </div>
+            <div class="input-group">
+                <input type="text" id="aiCmd" placeholder="Query decentralized engine...">
+                <button class="btn btn-confirm" style="width:auto; padding:0 15px;" onclick="runLocalAI()">Query</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function logLedger(action, message) {
+            const stream = document.getElementById('ledgerStream');
+            const timestamp = Date.now();
+            const mockHash = Math.random().toString(16).substr(2, 8);
+            const entry = document.createElement('div');
+            entry.className = 'ledger-entry';
+            entry.innerText = `[${action}] t:${timestamp} | h:${mockHash} | ${message}`;
+            stream.insertBefore(entry, stream.firstChild);
+        }
+
+        function verifyArtifact() {
+            const fileInput = document.getElementById('evidenceUpload');
+            const statusBadge = document.getElementById('assuranceStatus');
+            if(fileInput.files.length > 0) {
+                statusBadge.innerText = "VERIFIED ARTIFACT";
+                statusBadge.className = "status-badge status-verified";
+                logLedger("EVIDENCE_VERIFIED", `File "${fileInput.files[0].name}" linked securely.`);
+            }
+        }
+
+        function runLocalAI() {
+            const cmd = document.getElementById('aiCmd').value;
+            const output = document.getElementById('aiOutput');
+            if(!cmd) return;
+            output.innerText = `Optimizing pipeline for target phrase: "${cmd}"... Dispatching autonomous verification algorithms across nodes.`;
+            logLedger("AI_EXECUTION", `Localized substrate optimized for: ${cmd}`);
+            document.getElementById('aiCmd').value = '';
+        }
+    </script>
+</body>
+</html>

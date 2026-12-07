@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#010203" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Webster OS" />
+<title>WEBSTER OS — Living Sovereignty Black Gold RC14</title>
+<style>
+:root{
+  --void:#010203; --black:#03070d; --navy:#07111f; --gold:#d7ad45; --gold2:#a87922;
+  --pale:#fff2bd; --cream:#f7eddc; --blue:#4fa3ff; --green:#57ce9e; --red:#ff6158;
+  --glass:rgba(3,7,13,.56); --line:rgba(215,173,69,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--void);color:var(--cream);
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;
+-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0;overflow:hidden;background:
+radial-gradient(circle at 50% 35%,rgba(215,173,69,.16),transparent 20%),
+radial-gradient(circle at 75% 62%,rgba(79,163,255,.12),transparent 28%),
+linear-gradient(180deg,#010203,#06101d 48%,#010203)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx{z-index:1}#main{z-index:2}
+.hud{position:absolute;inset:0;z-index:10;pointer-events:none}
+.topbar{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.seal{width:50px;height:50px;border:1px solid rgba(215,173,69,.36);border-radius:17px;display:grid;place-items:center;
+color:var(--gold);font:500 34px Georgia,serif;background:rgba(215,173,69,.045);
+box-shadow:0 0 52px rgba(215,173,69,.13),inset 0 0 30px rgba(215,173,69,.08)}
+.brand h1{font:400 28px/.9 Georgia,serif;letter-spacing:.17em;color:var(--cream);text-shadow:0 0 44px rgba(215,173,69,.22)}
+.brand p{font-size:9px;font-weight:900;letter-spacing:.32em;color:rgba(247,237,220,.45);margin-top:6px}
+.rc{padding:12px 16px;border:1px solid rgba(215,173,69,.32);border-radius:22px;background:rgba(3,7,13,.52);
+backdrop-filter:blur(20px);color:var(--gold);font-size:11px;font-weight:950;letter-spacing:.2em;box-shadow:0 0 42px rgba(215,173,69,.08)}
+.hero{position:absolute;left:22px;right:22px;top:calc(env(safe-area-inset-top,0px) + 104px);max-width:560px;transition:.45s ease}
+.hero.compact{opacity:.12;transform:translateY(-18px) scale(.92);filter:blur(1px)}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:.24em;font-weight:950;margin-bottom:14px;text-shadow:0 0 28px rgba(215,173,69,.2)}
+.hero h2{font:400 clamp(50px,15vw,92px)/.84 Georgia,serif;letter-spacing:-.06em;color:var(--cream);
+text-shadow:0 22px 80px rgba(0,0,0,.78),0 0 45px rgba(215,173,69,.16)}
+.hero h2 span{color:var(--gold);text-shadow:0 0 58px rgba(215,173,69,.34)}
+.hero p{max-width:430px;color:rgba(247,237,220,.70);font-size:16px;line-height:1.45;margin-top:18px;font-weight:650}
+.modeTitle{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 116px);display:none;text-align:center}
+.modeTitle.show{display:block;animation:rise .35s ease both}
+.modeTitle h2{font:400 45px/.9 Georgia,serif;color:var(--gold);text-shadow:0 0 60px rgba(215,173,69,.36)}
+.modeTitle p{margin-top:8px;color:rgba(247,237,220,.65);font-weight:800;letter-spacing:.08em;font-size:12px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dock{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;pointer-events:auto}
+.dock::-webkit-scrollbar{display:none}
+.mod{min-width:118px;border:1px solid rgba(215,173,69,.20);border-radius:22px;padding:12px 12px 13px;background:rgba(3,7,13,.52);
+backdrop-filter:blur(22px);color:var(--cream);box-shadow:0 20px 60px rgba(0,0,0,.28), inset 0 0 34px rgba(215,173,69,.025);
+transition:.18s;touch-action:manipulation}
+.mod:active{transform:scale(.97)}.mod.active{border-color:rgba(215,173,69,.78);box-shadow:0 0 54px rgba(215,173,69,.18),inset 0 0 36px rgba(215,173,69,.06)}
+.mod .i{font-size:25px;color:var(--gold);margin-bottom:8px;text-shadow:0 0 26px rgba(215,173,69,.34)}
+.mod h3{font-size:11px;letter-spacing:.14em;font-weight:950;margin-bottom:4px}
+.mod small{display:block;color:rgba(247,237,220,.46);font-size:10px;line-height:1.28;font-weight:650}
+.bottom{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;gap:12px;pointer-events:auto}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(215,173,69,.25);border-radius:24px;overflow:hidden;background:rgba(3,7,13,.64);backdrop-filter:blur(22px);box-shadow:0 22px 80px rgba(0,0,0,.36)}
+.metric{padding:14px 8px;text-align:center;border-right:1px solid rgba(215,173,69,.12)}.metric:last-child{border-right:0}
+.metric strong{display:block;font:400 28px Georgia,serif;color:var(--gold);text-shadow:0 0 30px rgba(215,173,69,.24)}
+.metric span{display:block;margin-top:3px;font-size:8.5px;font-weight:950;letter-spacing:.14em;color:rgba(247,237,220,.42)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:1px solid rgba(215,173,69,.28);border-radius:22px;padding:15px 12px;background:rgba(3,7,13,.60);backdrop-filter:blur(18px);color:var(--cream);
+font-weight:950;letter-spacing:.10em;font-size:12px;box-shadow:0 18px 60px rgba(0,0,0,.25);touch-action:manipulation}
+.btn.gold{background:linear-gradient(135deg,#fff0aa,#d7ad45 52%,#8e621a);color:#05070b;border-color:#f8de82;box-shadow:0 0 58px rgba(215,173,69,.25)}
+.btn:active{transform:scale(.97);filter:brightness(1.15)}
+.panel{position:absolute;inset:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;display:none;border:1px solid rgba(215,173,69,.38);border-radius:28px;background:rgba(2,4,8,.94);backdrop-filter:blur(26px);padding:20px;overflow:auto;box-shadow:0 0 140px rgba(0,0,0,.8)}
+.panel.show{display:block}.panel h2{font:400 30px Georgia,serif;color:var(--gold);margin-bottom:12px}.panel pre{white-space:pre-wrap;word-break:break-word;color:#9ee7ff;font:12px/1.62 ui-monospace,SFMono-Regular,Menlo,monospace}.close{margin-top:14px;border:0;border-radius:999px;background:var(--gold);color:#05070b;font-weight:950;padding:11px 20px}
+.toast{position:absolute;left:22px;right:22px;top:50%;z-index:50;transform:translateY(-50%) scale(.94);opacity:0;pointer-events:none;padding:16px;border:1px solid rgba(215,173,69,.38);border-radius:24px;background:rgba(3,7,13,.76);backdrop-filter:blur(24px);text-align:center;color:var(--cream);font-weight:950;letter-spacing:.12em;box-shadow:0 0 100px rgba(0,0,0,.5);transition:.22s}
+.toast.show{opacity:1;transform:translateY(-50%) scale(1)}
+.touchHint{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 78px);text-align:center;color:rgba(247,237,220,.16);font-size:10px;font-weight:950;letter-spacing:.18em;animation:hint 4.5s infinite}
+@keyframes hint{50%{color:rgba(247,237,220,.34)}}
+@media(min-width:760px){.hero{left:46px;top:136px}.dock{left:46px;right:46px;bottom:162px}.bottom{left:46px;right:46px}.actions{grid-template-columns:repeat(4,1fr)}.topbar{left:44px;right:44px}.modeTitle{top:134px}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="fx"></canvas>
+<canvas id="main"></canvas>
+<div class="hud">
+  <div class="topbar">
+    <div class="brand"><div class="seal">W</div><div><h1>WEBSTER OS</h1><p>LIVING SOVEREIGNTY</p></div></div>
+    <div class="rc">RC14 · TOUCH</div>
+  </div>
+  <div class="touchHint">TOUCH ANYWHERE · DRAG · FLICK · SHAKE · HOLD</div>
+  <section class="hero" id="hero">
+    <div class="kicker">◆ OBSIDIAN BLACK · SOFT GOLD · LIVING PHYSICS</div>
+    <h2>The system <span>responds</span> to touch.</h2>
+    <p>Golden Dome, coin vault, Trust Machine, governance channels, Digital Mirror, care bloom, integration lattice, and AI constellation.</p>
+  </section>
+  <section class="modeTitle" id="modeTitle"><h2 id="modeName">Golden Dome</h2><p id="modeDesc">Touch nodes to enter the subsystem.</p></section>
+  <div class="dock" id="dock"></div>
+  <div class="bottom">
+    <div class="metrics">
+      <div class="metric"><strong id="coinCount">12</strong><span>COINS</span></div>
+      <div class="metric"><strong id="recordCount">0</strong><span>RECORDS</span></div>
+      <div class="metric"><strong id="modeMetric">DOME</strong><span>MODE</span></div>
+      <div class="metric"><strong>0</strong><span>WRITES</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn gold" onclick="setMode('vault')">EVIDENCE VAULT</button>
+      <button class="btn" onclick="setMode('trust')">TRUST MACHINE</button>
+      <button class="btn" onclick="setMode('governance')">GOVERNANCE</button>
+      <button class="btn" onclick="showAudit()">AUDIT GLASS</button>
+    </div>
+  </div>
+</div>
+<div class="panel" id="panel"><h2 id="panelTitle">Audit Glass</h2><pre id="panelText"></pre><button class="close" onclick="hidePanel()">EXIT</button></div>
+<div class="toast" id="toast">RECORDED</div>
+</div>
+<script>
+const fx=document.getElementById('fx'),f=fx.getContext('2d');
+const canvas=document.getElementById('main'),ctx=canvas.getContext('2d');
+let W=0,H=0,DPR=1,t=0,mode='dome',drag=null,last={x:0,y:0},pressT=0,shakeReady=true,orbitKick=0,focusPulse=0;
+const gold='#d7ad45', pale='#fff2bd', blue='#4fa3ff', cream='#f7eddc', green='#57ce9e';
+const KEY='wos_rc14_living_ledger';
+let ledger=[];try{ledger=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){ledger=[]}
+const hero=document.getElementById('hero'), modeTitle=document.getElementById('modeTitle');
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;[fx,canvas].forEach(c=>{c.width=W*DPR;c.height=H*DPR;c.style.width=W+'px';c.style.height=H+'px'});f.setTransform(DPR,0,0,DPR,0,0);ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);resize();
+function haptic(v=20){if(navigator.vibrate) navigator.vibrate(v)}
+function toast(s){let el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),850)}
+function simpleHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+async function sha256(txt){if(crypto&&crypto.subtle){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}return 'FNV-'+simpleHash(txt)}
+async function record(event,data={}){let base={event,data,mode,timestamp:new Date().toISOString()};let hash=await sha256(JSON.stringify(base));ledger.push({id:'WOS-'+Date.now().toString(36).toUpperCase(),...base,hash});localStorage.setItem(KEY,JSON.stringify(ledger));document.getElementById('recordCount').textContent=ledger.length;return ledger.at(-1)}
+document.getElementById('recordCount').textContent=ledger.length;
+
+const modules=[
+ {id:'dome',icon:'◉',name:'Golden Dome',desc:'Touch nodes. Flick orbit. Hold for pulse.'},
+ {id:'vault',icon:'🪙',name:'Evidence Vault',desc:'Coins drop, bounce, drag, flick, scatter.'},
+ {id:'trust',icon:'◇',name:'Trust Machine',desc:'Crystal cube. Hash streams. Tap faces.'},
+ {id:'governance',icon:'⚖',name:'Governance',desc:'Packets flow. Quarantine branches.'},
+ {id:'mirror',icon:'◌',name:'Digital Mirror',desc:'Ripple recovery timeline.'},
+ {id:'care',icon:'♡',name:'Care Ops',desc:'Human-centered bloom paths.'},
+ {id:'integrations',icon:'✦',name:'Integration Layer',desc:'Connect systems with living links.'},
+ {id:'ai',icon:'✧',name:'AI Workspace',desc:'Thought constellation.'}
+];
+const dock=document.getElementById('dock');
+modules.forEach(m=>{let b=document.createElement('button');b.className='mod';b.id='m_'+m.id;b.innerHTML=`<div class="i">${m.icon}</div><h3>${m.name.toUpperCase()}</h3><small>${m.desc}</small>`;b.onclick=()=>setMode(m.id);dock.appendChild(b)});
+function setMode(m){mode=m;modules.forEach(x=>document.getElementById('m_'+x.id).classList.toggle('active',x.id===m));let meta=modules.find(x=>x.id===m);document.getElementById('modeMetric').textContent=m.toUpperCase().slice(0,5);document.getElementById('modeName').textContent=meta.name;document.getElementById('modeDesc').textContent=meta.desc;hero.classList.toggle('compact',m!=='dome');modeTitle.classList.toggle('show',m!=='dome');haptic(24);record('MODE_SELECTED',{mode:m});toast(meta.name.toUpperCase())}
+setMode('dome');
+
+// particles and ambience
+let dust=Array.from({length:500},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random(),vy:.12+Math.random()*.55,tw:Math.random()*6.28}));
+function drawFX(){
+ f.clearRect(0,0,W,H);
+ let bg=f.createRadialGradient(W*.57,H*.38,0,W*.57,H*.38,Math.max(W,H)*.75);
+ bg.addColorStop(0,'rgba(215,173,69,.11)');
+ bg.addColorStop(.35,'rgba(79,163,255,.055)');
+ bg.addColorStop(1,'rgba(0,0,0,0)');
+ f.fillStyle=bg; f.fillRect(0,0,W,H);
+ dust.forEach(d=>{d.y-=d.vy*(.55+d.z);d.x+=Math.sin(t*.4+d.tw)*.12;if(d.y<0){d.y=H+10;d.x=Math.random()*W}let a=.07+d.z*.22+Math.sin(t*1.5+d.tw)*.05;f.fillStyle=`rgba(215,173,69,${Math.max(.02,a)})`;f.shadowBlur=10*d.z;f.shadowColor=gold;f.fillRect(d.x,d.y,1+d.z*1.8,1+d.z*1.8)});
+ f.shadowBlur=0;
+ let sweep=((Date.now()%9000)/9000)*W*1.4-W*.2;
+ let sg=f.createLinearGradient(sweep,0,sweep+90,0);sg.addColorStop(0,'rgba(255,235,160,0)');sg.addColorStop(.5,'rgba(255,235,160,.055)');sg.addColorStop(1,'rgba(255,235,160,0)');f.fillStyle=sg;f.fillRect(0,0,W,H);
+ requestAnimationFrame(drawFX)
+}
+drawFX();
+
+// Home dome
+const nodeDefs=[
+ {id:'governance',label:'GOVERNANCE',icon:'⚖',a:-Math.PI/2,col:gold},
+ {id:'vault',label:'EVIDENCE',icon:'▣',a:Math.PI/2,col:gold},
+ {id:'trust',label:'TRUST',icon:'◇',a:Math.PI,col:blue},
+ {id:'operations',label:'OPS',icon:'⚙',a:0,col:gold},
+ {id:'mirror',label:'MIRROR',icon:'◌',a:Math.PI*.72,col:blue},
+ {id:'integrations',label:'LINKS',icon:'✦',a:Math.PI*.28,col:blue}
+];
+function domeCenter(){return {x:W*.58,y:H*.43,R:Math.min(W,H)*.32}}
+function nodes(){let c=domeCenter();return nodeDefs.map(n=>({...n,x:c.x+Math.cos(n.a+t*.06+orbitKick)*c.R,y:c.y+Math.sin(n.a+t*.06+orbitKick)*c.R*.72}))}
+let pulses=Array.from({length:28},(_,i)=>({u:i/28,track:i%nodeDefs.length,col:i%2?blue:gold}));
+function drawDome(){
+ let c=domeCenter(),cx=c.x,cy=c.y,R=c.R;
+ ctx.save(); ctx.translate(cx,cy);
+ for(let i=0;i<34;i++){ctx.save();ctx.rotate(t*.09+i*.23+orbitKick);ctx.scale(1,.20+.018*(i%11));ctx.beginPath();ctx.ellipse(0,0,R*(.55+i*.015),R*(.55+i*.015),0,0,Math.PI*2);ctx.strokeStyle=i<18?'rgba(215,173,69,.32)':'rgba(79,163,255,.22)';ctx.lineWidth=i%5===0?1.6:.75;ctx.shadowBlur=18;ctx.shadowColor=i<18?gold:blue;ctx.stroke();ctx.restore()}
+ ctx.restore();
+ let ns=nodes();
+ ns.forEach(n=>{ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.strokeStyle=n.col+'55';ctx.lineWidth=1.2;ctx.shadowBlur=18;ctx.shadowColor=n.col;ctx.stroke()});
+ pulses.forEach(p=>{let n=ns[p.track%ns.length];p.u=(p.u+.004+(mode==='dome'?0:.003))%1;let ease=p.u*p.u*(3-2*p.u);let x=cx+(n.x-cx)*ease,y=cy+(n.y-cy)*ease;ctx.beginPath();ctx.arc(x,y,2+5*(1-p.u),0,Math.PI*2);ctx.fillStyle=p.col+Math.floor((1-p.u)*145).toString(16).padStart(2,'0');ctx.shadowBlur=16;ctx.shadowColor=p.col;ctx.fill()});
+ ctx.save();ctx.translate(cx,cy);let breath=1+Math.sin(t*2.6)*.055+focusPulse*.08;let rg=ctx.createRadialGradient(0,0,0,0,0,76*breath);rg.addColorStop(0,'rgba(255,242,189,.95)');rg.addColorStop(.24,'rgba(215,173,69,.72)');rg.addColorStop(.7,'rgba(215,173,69,.16)');rg.addColorStop(1,'rgba(215,173,69,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,0,76*breath,0,Math.PI*2);ctx.fill();ctx.shadowBlur=38;ctx.shadowColor=gold;ctx.fillStyle='rgba(3,7,13,.92)';ctx.beginPath();ctx.arc(0,0,44*breath,0,Math.PI*2);ctx.fill();ctx.fillStyle=gold;ctx.font='500 52px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('W',0,3);ctx.restore();
+ ns.forEach(n=>{ctx.save();ctx.translate(n.x,n.y);let active=(mode===n.id || (n.id==='operations'&&mode==='care'));ctx.beginPath();ctx.arc(0,0,active?42:35,0,Math.PI*2);ctx.fillStyle='rgba(3,7,13,.74)';ctx.strokeStyle=n.col;ctx.lineWidth=active?2.2:1.3;ctx.shadowBlur=active?42:24;ctx.shadowColor=n.col;ctx.fill();ctx.stroke();ctx.fillStyle=n.col;ctx.font='24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.icon,0,-2);ctx.font='950 9px system-ui';ctx.fillStyle='rgba(247,237,220,.84)';ctx.fillText(n.label,0,52);ctx.restore()});
+ focusPulse*=.94;
+}
+class Coin{
+ constructor(x=W*.5,y=H*.22,vx=(Math.random()-.5)*8,vy=-Math.random()*8-2){this.x=x;this.y=y;this.vx=vx;this.vy=vy;this.r=18+Math.random()*9;this.spin=Math.random()*6.28;this.rs=(Math.random()-.5)*.22;this.glint=Math.random()*6.28}
+ update(){if(drag===this)return;this.vy+=.38;this.vx*=.987;this.vy*=.988;this.x+=this.vx;this.y+=this.vy;this.spin+=this.rs;let floor=H-175;if(this.y+this.r>floor){this.y=floor-this.r;this.vy=-Math.abs(this.vy)*.52;this.vx*=.93;if(Math.abs(this.vy)<.34)this.vy=0}if(this.x<this.r){this.x=this.r;this.vx=Math.abs(this.vx)*.82}if(this.x>W-this.r){this.x=W-this.r;this.vx=-Math.abs(this.vx)*.82}if(this.y<this.r){this.y=this.r;this.vy=Math.abs(this.vy)*.8}}
+ draw(){ctx.save();ctx.shadowColor='rgba(0,0,0,.48)';ctx.shadowBlur=20;ctx.shadowOffsetY=5;let g=ctx.createRadialGradient(this.x-this.r*.42,this.y-this.r*.42,2,this.x,this.y,this.r);g.addColorStop(0,'#fff7d1');g.addColorStop(.18,'#f8dc83');g.addColorStop(.58,'#d7ad45');g.addColorStop(1,'#60410b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,242,189,.42)';ctx.lineWidth=1.2;ctx.stroke();ctx.beginPath();ctx.arc(this.x,this.y,this.r*.66,0,Math.PI*2);ctx.strokeStyle='rgba(3,7,13,.34)';ctx.stroke();let gx=this.x+Math.cos(this.glint+t*2)*this.r*.35,gy=this.y+Math.sin(this.glint+t*2)*this.r*.35;let gg=ctx.createRadialGradient(gx,gy,0,gx,gy,this.r*.38);gg.addColorStop(0,'rgba(255,255,255,.42)');gg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(gx,gy,this.r*.38,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(3,7,13,.48)';ctx.font=`700 ${this.r*.74}px Georgia`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('W',this.x,this.y+1);ctx.restore()}
+ hit(x,y){return (x-this.x)**2+(y-this.y)**2<this.r*this.r}
+}
+let coins=Array.from({length:12},(_,i)=>new Coin(W*.3+Math.random()*W*.4,80+Math.random()*160));
+function addCoins(n=8){for(let i=0;i<n;i++)coins.push(new Coin(W*.25+Math.random()*W*.5,70+Math.random()*120,(Math.random()-.5)*9,-Math.random()*10-4));document.getElementById('coinCount').textContent=coins.length;record('COINS_ADDED',{count:n,total:coins.length});haptic(35)}
+function scatterCoins(){coins.forEach(c=>{c.vx+=(Math.random()-.5)*22;c.vy-=Math.random()*16+4});haptic([30,18,50]);record('COINS_SCATTERED',{total:coins.length});toast('VAULT SCATTER')}
+document.getElementById('coinCount').textContent=coins.length;
+let trustRot=0, trustKick=0, govPackets=Array.from({length:9},(_,i)=>({u:i/9,lane:i%4,ok:i%5!==0})), ripples=[], careBloom=0, linkSpark=0, thoughtStars=Array.from({length:90},()=>({a:Math.random()*6.28,r:Math.random(),s:Math.random()}));
+function drawVault(){coins.forEach(c=>{c.update();c.draw()});ctx.fillStyle='rgba(215,173,69,.055)';ctx.fillRect(0,H-175,W,2);ctx.fillStyle='rgba(247,237,220,.12)';ctx.font='950 12px system-ui';ctx.textAlign='center';ctx.fillText('TAP EMPTY SPACE TO MINT · DRAG AND FLICK COINS · SHAKE TO SCATTER',W/2,H-198)}
+function drawTrust(){let cx=W*.5,cy=H*.42,S=Math.min(W,H)*.22;trustRot+=.018+trustKick;trustKick*=.94;ctx.save();ctx.translate(cx,cy);ctx.rotate(trustRot);for(let i=0;i<8;i++){ctx.save();ctx.rotate(Math.PI/4*i);ctx.strokeStyle=i%2?'rgba(79,163,255,.72)':'rgba(215,173,69,.78)';ctx.shadowColor=i%2?blue:gold;ctx.shadowBlur=26;ctx.lineWidth=1.6;ctx.strokeRect(-S/2,-S/2,S,S);ctx.restore()}ctx.fillStyle='rgba(79,163,255,.055)';ctx.fillRect(-S/2,-S/2,S,S);ctx.fillStyle=gold;ctx.font='950 26px ui-monospace';ctx.textAlign='center';ctx.fillText('HASH',0,8);ctx.restore();for(let i=0;i<14;i++){let y=cy-S*1.45+i*18;ctx.beginPath();ctx.moveTo(cx-S*2,y);ctx.lineTo(cx+S*2,y+Math.sin(t+i)*10);ctx.strokeStyle=i%2?'rgba(79,163,255,.35)':'rgba(215,173,69,.34)';ctx.shadowBlur=12;ctx.shadowColor=i%2?blue:gold;ctx.stroke()}}
+function drawGov(){let xs=[W*.16,W*.38,W*.60,W*.82],y=H*.43,labels=['EVIDENCE','APPROVAL','COMMIT','AUDIT'];for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(xs[i],y,34,0,Math.PI*2);ctx.fillStyle='rgba(3,7,13,.78)';ctx.strokeStyle=i===1?gold:blue;ctx.shadowColor=i===1?gold:blue;ctx.shadowBlur=24;ctx.fill();ctx.stroke();ctx.fillStyle=cream;ctx.font='950 10px system-ui';ctx.textAlign='center';ctx.fillText(labels[i],xs[i],y+56)}for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(xs[i]+42,y);ctx.lineTo(xs[i+1]-42,y);ctx.strokeStyle='rgba(215,173,69,.45)';ctx.lineWidth=2;ctx.stroke()}govPackets.forEach(p=>{p.u=(p.u+.006)%1;let a=xs[p.lane%3]+42,b=xs[(p.lane%3)+1]-42,x=a+(b-a)*p.u;ctx.beginPath();ctx.arc(x,y+(p.ok?0:34),p.ok?5:7,0,Math.PI*2);ctx.fillStyle=p.ok?gold:'#ff6158';ctx.shadowBlur=18;ctx.shadowColor=p.ok?gold:'#ff6158';ctx.fill()})}
+function drawMirror(){let cx=W*.5,cy=H*.42;ripples.forEach(r=>{r.r+=2.2;r.a*=.975;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.strokeStyle=`rgba(79,163,255,${r.a})`;ctx.lineWidth=1.5;ctx.stroke()});ripples=ripples.filter(r=>r.a>.02);for(let i=0;i<16;i++){ctx.beginPath();ctx.arc(cx,cy,40+i*16+Math.sin(t*2+i)*8,0,Math.PI*2);ctx.strokeStyle=i%2?'rgba(79,163,255,.18)':'rgba(215,173,69,.14)';ctx.stroke()}ctx.fillStyle=cream;ctx.font='950 15px system-ui';ctx.textAlign='center';ctx.fillText('RECOVERY MIRROR',cx,cy)}
+function drawCare(){let cx=W*.5,cy=H*.42;careBloom+=.02;for(let i=0;i<12;i++){let a=i/12*6.28+Math.sin(careBloom)*.08,r=60+(i%4)*24+Math.sin(careBloom*2+i)*8,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.72;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle='rgba(215,173,69,.16)';ctx.stroke();ctx.beginPath();ctx.arc(x,y,10+Math.sin(careBloom*2+i)*3,0,Math.PI*2);ctx.fillStyle='rgba(215,173,69,.48)';ctx.shadowBlur=20;ctx.shadowColor=gold;ctx.fill()}ctx.fillStyle=cream;ctx.font='950 15px system-ui';ctx.textAlign='center';ctx.fillText('HUMAN OUTCOME PATHS',cx,cy)}
+function drawLinks(){let cx=W*.5,cy=H*.42;linkSpark+=.02;let pts=Array.from({length:24},(_,i)=>{let a=i/24*6.28+t*.12,r=50+(i%5)*28;return{x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.72}});pts.forEach((p,i)=>{pts.forEach((q,j)=>{if(j>i&&((i*j)%17===0)){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(79,163,255,.16)';ctx.stroke()}});ctx.beginPath();ctx.arc(p.x,p.y,4+(i%3),0,6.28);ctx.fillStyle=i%4?blue:gold;ctx.shadowBlur=18;ctx.shadowColor=i%4?blue:gold;ctx.fill()})}
+function drawAI(){let cx=W*.5,cy=H*.42;thoughtStars.forEach(s=>{let a=s.a+t*(.1+s.s*.2),r=30+s.r*Math.min(W,H)*.34,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.75;ctx.beginPath();ctx.arc(x,y,1+s.s*3,0,6.28);ctx.fillStyle=s.s>.55?'rgba(215,173,69,.55)':'rgba(79,163,255,.42)';ctx.fill();if(s.s>.82){ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle='rgba(79,163,255,.08)';ctx.stroke()}});ctx.fillStyle=cream;ctx.font='950 15px system-ui';ctx.textAlign='center';ctx.fillText('AI WORKSPACE CONSTELLATION',cx,cy)}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ drawDome();
+ if(mode==='vault')drawVault();
+ if(mode==='trust')drawTrust();
+ if(mode==='governance')drawGov();
+ if(mode==='mirror')drawMirror();
+ if(mode==='care')drawCare();
+ if(mode==='integrations')drawLinks();
+ if(mode==='ai')drawAI();
+ t+=.016;orbitKick*=.985;requestAnimationFrame(draw)
+}
+draw();
+
+function getPos(e){let p=e.touches?e.touches[0]:e;return{x:p.clientX,y:p.clientY}}
+function hitNode(x,y){return nodes().find(n=>(n.x-x)**2+(n.y-y)**2<48**2)}
+function onDown(e){e.preventDefault();let p=getPos(e);last=p;pressT=Date.now();drag=null;if(mode==='vault'){for(let i=coins.length-1;i>=0;i--){if(coins[i].hit(p.x,p.y)){drag=coins[i];coins.splice(i,1);coins.push(drag);break}}if(!drag){coins.push(new Coin(p.x,p.y,0,-6));drag=coins.at(-1);document.getElementById('coinCount').textContent=coins.length;record('COIN_MINTED',{total:coins.length});haptic(18)}}else if(mode==='mirror'){ripples.push({x:p.x,y:p.y,r:4,a:.72});record('MIRROR_RIPPLE',{x:p.x,y:p.y});haptic(18)}else{let h=hitNode(p.x,p.y);if(h){setMode(h.id==='operations'?'care':h.id)}else{orbitKick+=.16;focusPulse=1;record('DOME_TOUCHED',{x:p.x,y:p.y});haptic(18)}}}
+function onMove(e){if(!drag)return;let p=getPos(e),dx=p.x-last.x,dy=p.y-last.y;drag.x=p.x;drag.y=p.y;drag.vx=dx*.92;drag.vy=dy*.92;last=p}
+function onUp(){if(drag){drag.vx*=1.05;drag.vy*=1.05;drag=null}if(Date.now()-pressT>520){focusPulse=1;haptic(60);toast('DEEP PRESS')}}
+['pointerdown','touchstart'].forEach(ev=>canvas.addEventListener(ev,onDown,{passive:false}));
+['pointermove','touchmove'].forEach(ev=>canvas.addEventListener(ev,onMove,{passive:false}));
+['pointerup','touchend','touchcancel'].forEach(ev=>canvas.addEventListener(ev,onUp,{passive:false}));
+canvas.addEventListener('dblclick',e=>{if(mode==='vault'){coins.push(new Coin(e.clientX,e.clientY,(Math.random()-.5)*12,-12));document.getElementById('coinCount').textContent=coins.length;record('COIN_DOUBLE_TAP',{total:coins.length});haptic(30)}})
+if(window.DeviceMotionEvent){addEventListener('devicemotion',e=>{let a=e.accelerationIncludingGravity;if(!a||!shakeReady)return;let m=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);if(m>18){shakeReady=false;scatterCoins();setTimeout(()=>shakeReady=true,850)}})}
+function showAudit(){let data={build:'WEBSTER_OS_LIVING_SOVEREIGNTY_BLACK_GOLD_RC14',status:'LOCAL_PHONE_TOUCH_TEST',verified:['rich soft glow black/gold canvas','touch any dome node','evidence coin physics','drag/flick/double tap coins','shake scatter coins','trust machine crystal/hash streams','governance packet flow/quarantine color','digital mirror ripples','care bloom paths','integration lattice','AI constellation','local evidence ledger'],truth_boundary:{public_url:false,external_writes:false,clinical_data:false,biometric_identity:false,local_storage:true,canvas_touch:true,haptics_device_dependent:true},records:ledger.length,recent:ledger.slice(-10)};document.getElementById('panelTitle').textContent='Audit Glass';document.getElementById('panelText').textContent=JSON.stringify(data,null,2);document.getElementById('panel').classList.add('show');record('AUDIT_GLASS_OPENED',{})}
+function hidePanel(){document.getElementById('panel').classList.remove('show')}
+</script>
+</body>
+</html>

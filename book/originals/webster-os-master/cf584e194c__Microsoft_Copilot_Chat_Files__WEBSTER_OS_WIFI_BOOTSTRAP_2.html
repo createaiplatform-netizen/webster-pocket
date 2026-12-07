@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07100d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS</title>
+<style>
+:root{--bg:#07100d;--panel:#0d1915;--line:#1e342b;--text:#f6fbf8;--muted:#9fb5aa;--good:#70e5a0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+main{min-height:100vh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.card{width:min(560px,100%);border:1px solid var(--line);background:linear-gradient(180deg,#102019,#09130f);border-radius:28px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.logo{font-size:36px;margin-bottom:10px}.eyebrow{color:var(--good);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.05;margin:9px 0 10px}.lead{color:var(--muted);line-height:1.55;margin:0 0 22px}
+.status{border:1px solid var(--line);background:#09140f;border-radius:18px;padding:15px;margin:16px 0}.status b{display:block;margin-bottom:5px}.small{font-size:12px;color:var(--muted);line-height:1.5}
+button{width:100%;border:0;border-radius:16px;padding:15px 18px;font-weight:800;font-size:16px;background:#f3f8f5;color:#07100d;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="logo">⬡</div>
+    <div class="eyebrow">Webster OS · Owner Doorway</div>
+    <h1>Open Webster.</h1>
+    <p class="lead">This phone shell does not carry the Webster estate. It uses the permanent private Webster owner address. Your network resolves that address to the active owner-host underneath, so the phone does not need to know where Webster physically lives.</p>
+
+    <div class="pill"><span class="dot"></span><span>Owner route fixed</span></div>
+
+    <div class="status">
+      <b>Permanent Webster doorway</b>
+      <div class="small">One owner address. The network and Webster handle routing behind it. The phone does not discover hosts, choose IP addresses, or carry the Master payload during normal use.</div>
+    </div>
+
+    <button onclick="openWebster()">Open Webster OS</button>
+    <p class="small" style="margin-top:16px">Normal path: phone → permanent private Webster address → active owner-host → live Webster. Recovery remains separate from the everyday phone shell.</p>
+  </section>
+</main>
+<script>
+const WEBSTER_OWNER_URL = 'https://hub.createai.digital/creator-hub';
+
+function openWebster(){
+  location.replace(WEBSTER_OWNER_URL);
+}
+
+/* Webster's permanent owner address is authoritative.
+   DNS/network routing underneath it selects the active owner-host.
+   The phone never performs host discovery or route selection. */
+setTimeout(openWebster, 250);
+</script>
+</body>
+</html>

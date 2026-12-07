@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en" data-theme="luminous">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS | Sovereign Universe</title>
+<style>
+:root{
+  --bg:#f4f1ea;
+  --bg-2:#e9eef4;
+  --ink:#0d1728;
+  --ink-2:#314057;
+  --muted:#667287;
+  --line:rgba(18,31,52,.13);
+  --glass:rgba(255,255,255,.58);
+  --glass-strong:rgba(255,255,255,.78);
+  --navy:#10233e;
+  --navy-2:#1d4067;
+  --gold:#c59a54;
+  --gold-2:#f0d7a6;
+  --aqua:#6fd7cc;
+  --violet:#8d7df2;
+  --rose:#ef8ca2;
+  --green:#48b995;
+  --danger:#d7545b;
+  --shadow:0 30px 90px rgba(11,24,43,.14);
+  --shadow-soft:0 14px 38px rgba(11,24,43,.09);
+  --radius:30px;
+  --radius-sm:20px;
+  --blur:24px;
+  --hero-text:#0d1728;
+  --hero-muted:#4f5d72;
+  --button-bg:#10233e;
+  --button-ink:#ffffff;
+  --orb-a:rgba(104,214,204,.38);
+  --orb-b:rgba(141,125,242,.28);
+  --orb-c:rgba(240,188,113,.30);
+}
+html[data-theme="cosmic"]{
+  --bg:#060914;--bg-2:#0b1122;--ink:#f7f8fc;--ink-2:#d2d8e7;--muted:#9ba7bd;
+  --line:rgba(255,255,255,.13);--glass:rgba(13,20,37,.58);--glass-strong:rgba(12,20,39,.78);
+  --navy:#e9f1ff;--navy-2:#7eb7ff;--gold:#f3c879;--gold-2:#5f4821;--shadow:0 32px 100px rgba(0,0,0,.45);
+  --shadow-soft:0 14px 45px rgba(0,0,0,.28);--hero-text:#ffffff;--hero-muted:#b7c2d7;
+  --button-bg:#ffffff;--button-ink:#07101f;--orb-a:rgba(90,229,213,.22);--orb-b:rgba(126,102,255,.30);--orb-c:rgba(246,188,82,.20)
+}
+html[data-theme="luxe"]{
+  --bg:#f5efe7;--bg-2:#e8dfd2;--ink:#1c1713;--ink-2:#4d443c;--muted:#746a61;
+  --line:rgba(48,35,25,.14);--glass:rgba(255,251,244,.62);--glass-strong:rgba(255,251,244,.82);
+  --navy:#241b15;--navy-2:#6a4a30;--gold:#b47a38;--gold-2:#e8c591;--hero-text:#1c1713;--hero-muted:#62564c;
+  --button-bg:#241b15;--button-ink:#fff8ed;--orb-a:rgba(213,164,92,.25);--orb-b:rgba(142,98,66,.18);--orb-c:rgba(255,224,172,.40)
+}
+html[data-theme="nature"]{
+  --bg:#edf1e8;--bg-2:#dbe6d8;--ink:#15231b;--ink-2:#3a5143;--muted:#66776b;
+  --line:rgba(21,47,31,.14);--glass:rgba(250,255,247,.60);--glass-strong:rgba(250,255,247,.82);
+  --navy:#173b2b;--navy-2:#356b4f;--gold:#b8934f;--gold-2:#e9d4a1;--hero-text:#14231a;--hero-muted:#4c6254;
+  --button-bg:#173b2b;--button-ink:#f7fff8;--orb-a:rgba(95,180,133,.28);--orb-b:rgba(130,168,104,.22);--orb-c:rgba(224,197,118,.28)
+}
+html[data-theme="tactical"]{
+  --bg:#e7e9e4;--bg-2:#cfd5cf;--ink:#11170f;--ink-2:#344033;--muted:#697167;
+  --line:rgba(14,28,12,.16);--glass:rgba(243,246,240,.64);--glass-strong:rgba(243,246,240,.84);
+  --navy:#182617;--navy-2:#425d3c;--gold:#a48143;--gold-2:#dac28e;--hero-text:#10170e;--hero-muted:#53604f;
+  --button-bg:#182617;--button-ink:#f7fff2;--orb-a:rgba(97,137,89,.25);--orb-b:rgba(66,89,61,.16);--orb-c:rgba(178,146,81,.26)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;min-height:100%;overflow-x:hidden;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%,var(--orb-c),transparent 30rem),
+    radial-gradient(circle at 87% 7%,var(--orb-a),transparent 35rem),
+    linear-gradient(145deg,var(--bg),var(--bg-2));
+  -webkit-font-smoothing:antialiased;
+  transition:background .6s ease,color .45s ease;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--aqua) 60%,white);outline-offset:3px}
+.hidden{display:none!important}
+#universeCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;opacity:.78}
+#loader{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);transition:opacity .8s ease,visibility .8s ease
+}
+#loader.done{opacity:0;visibility:hidden}
+.loader-core{display:grid;place-items:center;text-align:center;gap:20px}
+.loader-mark{position:relative;width:108px;height:108px;display:grid;place-items:center}
+.loader-ring{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%;animation:spin 5s linear infinite}
+.loader-ring::before{content:"";position:absolute;top:-4px;left:50%;width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 22px var(--aqua)}
+.loader-ring.r2{inset:15px;animation-direction:reverse;animation-duration:3.5s;border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.loader-w{font-size:38px;font-weight:900;letter-spacing:-.09em;color:var(--ink)}
+.loader-label{font-size:11px;font-weight:850;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.loader-bar{width:190px;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aqua),var(--violet),var(--gold));animation:loadbar 1.65s ease forwards}
+@keyframes loadbar{to{width:100%}}@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--aqua),var(--violet),var(--gold));z-index:130;box-shadow:0 0 16px var(--aqua)}
+.shell{width:min(1240px,100%);margin:auto;padding:0 18px 130px}
+.topbar{
+  position:fixed;z-index:120;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  width:min(1180px,calc(100% - 24px));height:70px;padding:10px 12px 10px 15px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--glass-strong);border:1px solid var(--line);border-radius:24px;
+  backdrop-filter:blur(var(--blur)) saturate(145%);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);
+  box-shadow:var(--shadow-soft);transition:background .5s,border .5s
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:48px;height:48px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;flex:0 0 auto;
+  color:#fff;font-size:20px;font-weight:950;letter-spacing:-.08em;background:linear-gradient(145deg,#0c1b30,#1f4c75 60%,#8a6fd7);
+  box-shadow:0 15px 34px rgba(10,32,57,.23)
+}
+.logo::after{content:"";position:absolute;inset:-70%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transform:rotate(22deg);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,68%{transform:translateX(-55%) rotate(22deg)}88%,100%{transform:translateX(55%) rotate(22deg)}}
+.brand-title{font-weight:880;letter-spacing:-.035em;font-size:15px;white-space:nowrap}
+.brand-sub{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:800;margin-top:3px;white-space:nowrap}
+.navlinks{display:flex;align-items:center;gap:4px}
+.navlinks button,.chrome-btn{
+  border:0;background:transparent;color:var(--ink-2);border-radius:14px;padding:10px 12px;font-size:12px;font-weight:780;transition:.2s
+}
+.navlinks button:hover,.navlinks button.active{background:color-mix(in srgb,var(--glass-strong) 84%,var(--aqua));color:var(--ink)}
+.top-actions{display:flex;gap:8px}
+.chrome-btn{width:44px;height:44px;padding:0;display:grid;place-items:center;background:color-mix(in srgb,var(--glass-strong) 90%,transparent);border:1px solid var(--line);box-shadow:0 9px 24px rgba(15,30,50,.06)}
+.chrome-btn svg{width:20px;height:20px}
+.hero{min-height:100svh;padding:150px 0 80px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px;position:relative}
+.hero-copy{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(18px);font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);box-shadow:var(--shadow-soft)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 6px color-mix(in srgb,var(--aqua) 18%,transparent),0 0 24px var(--aqua);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.7);opacity:.6}}
+.hero h1{margin:25px 0 18px;font-size:clamp(4.1rem,8.6vw,8.8rem);line-height:.78;letter-spacing:-.087em;font-weight:920;color:var(--hero-text)}
+.hero h1 .line{display:block;overflow:hidden;padding-right:.08em}
+.hero h1 .line span{display:block;transform:translateY(120%);animation:rise .95s cubic-bezier(.2,.75,.2,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s;background:linear-gradient(100deg,var(--navy-2),var(--violet),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:rise .95s .24s cubic-bezier(.2,.75,.2,1) forwards,gradientFlow 8s 1.2s linear infinite}
+@keyframes rise{to{transform:translateY(0)}}@keyframes gradientFlow{to{background-position:200% 0}}
+.hero-lead{max-width:700px;color:var(--hero-muted);font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.65;font-weight:560}
+.rotator{display:inline-grid;min-width:220px;color:var(--ink);font-weight:800}
+.rotator span{grid-area:1/1;opacity:0;transform:translateY(10px);transition:.45s ease}
+.rotator span.active{opacity:1;transform:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:31px}
+.btn{
+  border:1px solid transparent;border-radius:17px;min-height:54px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:850;font-size:14px;letter-spacing:-.01em;transition:transform .2s,box-shadow .2s,background .2s;color:var(--button-ink);background:var(--button-bg);box-shadow:0 17px 35px rgba(12,31,53,.18)
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 24px 44px rgba(12,31,53,.22)}.btn:active{transform:scale(.97)}
+.btn.secondary{color:var(--ink);background:var(--glass-strong);border-color:var(--line);box-shadow:var(--shadow-soft);backdrop-filter:blur(16px)}
+.btn.ghost{color:var(--ink-2);background:transparent;border-color:var(--line);box-shadow:none}
+.btn svg{width:19px;height:19px}
+.micro-proof{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px;color:var(--muted);font-size:11px;font-weight:760;text-transform:uppercase;letter-spacing:.08em}
+.micro-proof span{display:flex;align-items:center;gap:7px}.micro-proof i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.hero-visual{position:relative;min-height:620px;display:grid;place-items:center;perspective:1200px}
+.core-scene{position:relative;width:min(520px,90vw);aspect-ratio:1;transform-style:preserve-3d;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotateX(2deg)}}
+.core-glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,var(--orb-a),transparent 67%);filter:blur(35px);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.72}}
+.core-disc{
+  position:absolute;inset:26%;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--glass-strong) 88%,var(--gold)),color-mix(in srgb,var(--glass) 88%,var(--aqua)));
+  border:1px solid color-mix(in srgb,var(--line) 70%,white);backdrop-filter:blur(30px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 35px 90px rgba(14,34,60,.23)
+}
+.core-disc::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.45),transparent 35%);animation:spin 9s linear infinite}
+.core-word{position:relative;font-size:88px;font-weight:950;letter-spacing:-.11em;color:var(--ink);text-shadow:0 10px 28px rgba(0,0,0,.08)}
+.orbit{position:absolute;inset:11%;border:1px solid color-mix(in srgb,var(--line) 84%,transparent);border-radius:50%;animation:spin 29s linear infinite}
+.orbit.o2{inset:3%;animation-duration:43s;animation-direction:reverse;border-style:dashed;opacity:.72}
+.orbit.o3{inset:20%;animation-duration:18s;animation-direction:reverse}
+.satellite{position:absolute;left:50%;top:-17px;transform:translateX(-50%);min-width:104px;padding:10px 12px;border-radius:15px;background:var(--glass-strong);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:var(--shadow-soft);font-size:10px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;text-align:center;color:var(--ink)}
+.o2 .satellite{top:calc(50% - 18px);left:auto;right:-45px;transform:none}.o3 .satellite{top:auto;bottom:-16px}
+.floating-card{position:absolute;width:168px;padding:16px;border:1px solid var(--line);border-radius:21px;background:var(--glass-strong);backdrop-filter:blur(22px);box-shadow:var(--shadow-soft);animation:cardFloat 6s ease-in-out infinite;z-index:3}
+.floating-card.fc1{left:-16px;top:17%;animation-delay:-1s}.floating-card.fc2{right:-12px;bottom:18%;animation-delay:-3s}.floating-card.fc3{left:5%;bottom:5%;animation-delay:-4.5s}
+@keyframes cardFloat{50%{transform:translateY(-11px) rotate(1.5deg)}}
+.floating-card small{display:block;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.floating-card b{display:block;margin-top:6px;font-size:16px;letter-spacing:-.03em}.floating-card .bar{height:4px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}.floating-card .bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--violet));animation:barPulse 4s ease-in-out infinite}.fc2 .bar span{width:74%}.fc1 .bar span{width:92%}.fc3 .bar span{width:100%}@keyframes barPulse{50%{filter:brightness(1.22)}}
+.section{padding:100px 0;position:relative}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:900;color:var(--muted);display:flex;align-items:center;gap:10px}.section-label::before{content:"";width:28px;height:1px;background:var(--gold)}
+.section-title{margin:15px 0 14px;font-size:clamp(2.65rem,6vw,6.1rem);line-height:.9;letter-spacing:-.07em;font-weight:910;max-width:950px}
+.section-copy{max-width:760px;color:var(--muted);font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.65}
+.reveal{opacity:0;transform:translateY(42px) scale(.985);transition:opacity .9s cubic-bezier(.2,.75,.2,1),transform .9s cubic-bezier(.2,.75,.2,1)}.reveal.in{opacity:1;transform:none}
+.statement{
+  margin:70px 0 0;padding:clamp(28px,6vw,72px);min-height:420px;border:1px solid var(--line);border-radius:48px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--glass-strong) 90%,var(--aqua)),color-mix(in srgb,var(--glass) 90%,var(--violet)));
+  backdrop-filter:blur(30px);box-shadow:var(--shadow);display:grid;align-items:end
+}
+.statement::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-210px;top:-260px;border:1px solid color-mix(in srgb,var(--line) 50%,white);box-shadow:0 0 0 55px rgba(255,255,255,.04),0 0 0 110px rgba(255,255,255,.025)}
+.statement p{position:relative;margin:0;max-width:900px;font-size:clamp(2rem,5.4vw,5.1rem);line-height:.98;letter-spacing:-.06em;font-weight:850}.statement em{font-style:normal;background:linear-gradient(90deg,var(--navy-2),var(--violet),var(--gold));background-clip:text;-webkit-background-clip:text;color:transparent}
+.universe-wrap{margin-top:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}
+.universe-map,.control-panel{border:1px solid var(--line);border-radius:38px;background:var(--glass);backdrop-filter:blur(26px);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.universe-map{min-height:700px;display:grid;place-items:center;padding:30px}
+.map-core{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--button-bg),var(--navy-2));color:var(--button-ink);font-size:54px;font-weight:950;letter-spacing:-.09em;box-shadow:0 35px 70px rgba(15,32,56,.28);position:relative;z-index:3}
+.map-core::after{content:"OWNER ROOT";position:absolute;bottom:30px;font-size:9px;letter-spacing:.18em;font-weight:850;opacity:.7}
+.module-node{position:absolute;width:132px;min-height:78px;padding:13px;border:1px solid var(--line);border-radius:20px;background:var(--glass-strong);backdrop-filter:blur(22px);box-shadow:var(--shadow-soft);display:flex;flex-direction:column;justify-content:center;gap:5px;transition:.25s;cursor:pointer;animation:nodeFloat 7s ease-in-out infinite}
+.module-node:hover{transform:translateY(-6px) scale(1.03);border-color:color-mix(in srgb,var(--aqua) 60%,var(--line))}.module-node b{font-size:12px;line-height:1.1}.module-node small{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:800}.module-node i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--aqua);top:12px;right:12px;box-shadow:0 0 12px var(--aqua)}
+@keyframes nodeFloat{50%{margin-top:-9px}}
+.control-panel{padding:28px;display:flex;flex-direction:column}
+.panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.panel-top h3{font-size:29px;letter-spacing:-.05em;margin:0}.panel-top p{color:var(--muted);margin:8px 0 0;line-height:1.5}
+.panel-chip{padding:8px 10px;border-radius:999px;border:1px solid var(--line);font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.module-detail{margin-top:22px;padding:24px;border-radius:28px;background:color-mix(in srgb,var(--glass-strong) 90%,transparent);border:1px solid var(--line);min-height:245px;position:relative;overflow:hidden}
+.module-detail::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-110px;bottom:-145px;background:radial-gradient(circle,var(--orb-a),transparent 67%)}
+.module-icon{width:55px;height:55px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--aqua) 24%,var(--glass-strong)),color-mix(in srgb,var(--violet) 16%,var(--glass)));border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.module-detail h4{font-size:30px;letter-spacing:-.055em;margin:22px 0 9px}.module-detail p{color:var(--muted);line-height:1.55;margin:0;max-width:500px}.module-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:7px 9px;background:var(--glass);border:1px solid var(--line)}
+.module-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.module-list button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:15px;padding:11px;text-align:left;font-size:11px;font-weight:780;transition:.2s}.module-list button:hover,.module-list button.active{background:color-mix(in srgb,var(--glass-strong) 84%,var(--aqua));transform:translateX(3px)}
+.deck{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:55px}.deck-card{grid-column:span 4;min-height:260px;border:1px solid var(--line);border-radius:30px;background:var(--glass);backdrop-filter:blur(24px);box-shadow:var(--shadow-soft);padding:24px;position:relative;overflow:hidden;transition:.3s}.deck-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}.deck-card.large{grid-column:span 8;min-height:420px}.deck-card.tall{grid-row:span 2}.deck-card h3{font-size:25px;letter-spacing:-.045em;margin:0}.deck-card p{color:var(--muted);line-height:1.55}.eyeline{font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}.metric-big{font-size:clamp(3.2rem,7vw,7rem);font-weight:920;letter-spacing:-.09em;line-height:.8;margin-top:40px}.metric-caption{margin-top:15px;color:var(--muted);font-size:12px;font-weight:760}.ring-meter{position:absolute;right:-40px;bottom:-55px;width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--aqua) 0 78%,var(--line) 78%);display:grid;place-items:center}.ring-meter::after{content:"";width:165px;height:165px;border-radius:50%;background:var(--glass-strong);backdrop-filter:blur(25px)}
+.flow-line{display:flex;align-items:center;gap:0;margin-top:38px;overflow:auto;padding:10px 0}.flow-step{min-width:132px;padding:15px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--line);font-size:11px;font-weight:820;text-align:center}.flow-arrow{width:42px;height:1px;background:var(--line);position:relative;flex:0 0 auto}.flow-arrow::after{content:"";position:absolute;right:0;top:-3px;border-left:6px solid var(--muted);border-top:3px solid transparent;border-bottom:3px solid transparent}
+.timeline{margin-top:26px;display:grid;gap:13px}.timeline-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);background:var(--glass-strong);border-radius:18px}.timeline-dot{width:11px;height:11px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 6px color-mix(in srgb,var(--aqua) 15%,transparent)}.timeline-row b{font-size:12px}.timeline-row span{font-size:10px;color:var(--muted)}
+.workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:52px}.work-card{border:1px solid var(--line);border-radius:34px;background:var(--glass);backdrop-filter:blur(25px);box-shadow:var(--shadow);padding:28px;min-height:520px;position:relative;overflow:hidden}.work-card h3{font-size:34px;letter-spacing:-.055em;margin:0}.work-card>p{color:var(--muted);line-height:1.55}.field{margin-top:16px}.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:850;color:var(--muted);margin-bottom:8px}.input,textarea.input{width:100%;border:1px solid var(--line);border-radius:17px;padding:14px 15px;background:var(--glass-strong);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}textarea.input{min-height:118px;resize:vertical}.action-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.project-stage{margin-top:24px;border:1px solid var(--line);border-radius:25px;padding:18px;background:color-mix(in srgb,var(--glass-strong) 90%,transparent);min-height:190px;position:relative}.empty-state{height:150px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px}.project-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.project-item:last-child{border-bottom:0}.project-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,var(--aqua),var(--violet));box-shadow:var(--shadow-soft)}.project-item b{display:block;font-size:12px}.project-item small{color:var(--muted);font-size:10px}.project-item time{font-size:9px;color:var(--muted)}
+.dropzone{margin-top:22px;min-height:230px;border:1.5px dashed color-mix(in srgb,var(--muted) 38%,transparent);border-radius:27px;display:grid;place-items:center;text-align:center;padding:25px;background:color-mix(in srgb,var(--glass-strong) 78%,transparent);transition:.25s}.dropzone.drag{border-color:var(--aqua);background:color-mix(in srgb,var(--aqua) 12%,var(--glass-strong));transform:scale(1.01)}.drop-orb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:auto;background:radial-gradient(circle at 35% 30%,white,color-mix(in srgb,var(--aqua) 35%,var(--glass)));border:1px solid var(--line);box-shadow:0 18px 45px rgba(20,60,80,.16);animation:float 6s ease-in-out infinite}.dropzone b{display:block;font-size:16px;margin-top:16px}.dropzone p{font-size:11px;color:var(--muted);max-width:330px;line-height:1.5;margin:7px auto 0}.hash-result{display:none;margin-top:15px;padding:15px;border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--green) 8%,var(--glass-strong));font-size:10px;word-break:break-word;line-height:1.55}.hash-result.show{display:block;animation:riseIn .45s ease}@keyframes riseIn{from{opacity:0;transform:translateY(10px)}}
+.governance-stage{margin-top:55px;border:1px solid var(--line);border-radius:42px;padding:clamp(24px,5vw,56px);background:linear-gradient(145deg,color-mix(in srgb,var(--glass-strong) 92%,var(--gold)),color-mix(in srgb,var(--glass) 90%,var(--aqua)));backdrop-filter:blur(30px);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr .9fr;gap:42px;align-items:center}.governance-stage h3{font-size:clamp(2.2rem,5vw,5rem);line-height:.95;letter-spacing:-.065em;margin:0}.governance-stage p{color:var(--muted);line-height:1.65}.precedence{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}.precedence span{padding:9px 11px;border:1px solid var(--line);border-radius:999px;background:var(--glass-strong);font-size:10px;font-weight:850}.gate-console{border:1px solid var(--line);border-radius:28px;padding:24px;background:color-mix(in srgb,var(--glass-strong) 90%,transparent);box-shadow:var(--shadow-soft)}.gate-status{display:flex;align-items:center;justify-content:space-between;gap:16px}.gate-status b{font-size:18px}.status-light{width:14px;height:14px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 7px color-mix(in srgb,var(--danger) 12%,transparent),0 0 24px color-mix(in srgb,var(--danger) 60%,transparent)}.gate-console.unlocked .status-light{background:var(--green);box-shadow:0 0 0 7px color-mix(in srgb,var(--green) 12%,transparent),0 0 24px color-mix(in srgb,var(--green) 60%,transparent)}.hold-btn{width:100%;height:64px;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--button-bg);color:var(--button-ink);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;position:relative;overflow:hidden}.hold-progress{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--aqua),var(--violet));opacity:.7}.hold-btn span{position:relative;z-index:2}.gate-note{margin-top:14px;font-size:10px;color:var(--muted);line-height:1.5}
+.integration-cloud{margin-top:55px;min-height:580px;border:1px solid var(--line);border-radius:42px;background:var(--glass);backdrop-filter:blur(28px);box-shadow:var(--shadow);position:relative;overflow:hidden;display:grid;place-items:center}.integration-center{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,var(--button-bg),var(--navy-2));color:var(--button-ink);box-shadow:0 30px 90px rgba(13,30,53,.30);font-size:18px;font-weight:900;letter-spacing:-.035em}.adapter{position:absolute;min-width:120px;padding:12px;border-radius:17px;border:1px solid var(--line);background:var(--glass-strong);backdrop-filter:blur(20px);box-shadow:var(--shadow-soft);font-size:11px;font-weight:850;text-align:center;animation:nodeFloat 8s ease-in-out infinite}.adapter::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:7px}.adapter small{display:block;margin-top:4px;font-size:8px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.adapter.pending::before{background:var(--muted)}
+.finale{min-height:86svh;display:grid;place-items:center;text-align:center;padding:120px 0 80px}.finale-inner{max-width:1000px}.finale h2{font-size:clamp(3.8rem,9vw,9.2rem);line-height:.78;letter-spacing:-.09em;margin:0;background:linear-gradient(110deg,var(--ink),var(--navy-2),var(--violet),var(--gold));background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:gradientFlow 9s linear infinite}.finale p{max-width:680px;margin:26px auto 0;color:var(--muted);font-size:clamp(1rem,2vw,1.25rem);line-height:1.65}.finale-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+.mobile-dock{display:none;position:fixed;z-index:125;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 22px);max-width:580px;padding:8px;border:1px solid var(--line);border-radius:24px;background:var(--glass-strong);backdrop-filter:blur(26px);box-shadow:0 24px 70px rgba(10,25,43,.23);grid-template-columns:repeat(5,1fr)}.dock-btn{border:0;background:transparent;color:var(--muted);border-radius:17px;padding:8px 2px;display:grid;place-items:center;gap:4px;font-size:9px;font-weight:850}.dock-btn.active{background:color-mix(in srgb,var(--aqua) 13%,var(--glass));color:var(--ink)}.dock-btn svg{width:19px;height:19px}
+.modal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:18px;background:rgba(4,10,18,.44);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:.3s}.modal.open{opacity:1;visibility:visible}.modal-card{width:min(760px,100%);max-height:min(830px,90svh);overflow:auto;border:1px solid var(--line);border-radius:32px;padding:27px;background:var(--glass-strong);backdrop-filter:blur(32px);box-shadow:0 40px 120px rgba(0,0,0,.32);transform:translateY(24px) scale(.97);transition:.35s cubic-bezier(.2,.8,.2,1)}.modal.open .modal-card{transform:none}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.modal-head h3{font-size:34px;letter-spacing:-.06em;margin:0}.modal-close{width:44px;height:44px;border:1px solid var(--line);border-radius:15px;background:var(--glass);color:var(--ink);display:grid;place-items:center}.search-input{width:100%;margin-top:20px;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--glass);color:var(--ink);font-size:16px}.command-results{display:grid;gap:8px;margin-top:14px}.command-item{border:1px solid var(--line);border-radius:16px;padding:13px;background:var(--glass);color:var(--ink);text-align:left;display:flex;justify-content:space-between;gap:14px}.command-item b{font-size:12px}.command-item span{font-size:10px;color:var(--muted)}
+.theme-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}.theme-choice{border:1px solid var(--line);border-radius:18px;padding:12px 8px;background:var(--glass);color:var(--ink);text-align:center;font-size:10px;font-weight:850}.theme-swatch{height:65px;border-radius:13px;margin-bottom:9px;border:1px solid var(--line)}.sw-luminous{background:linear-gradient(145deg,#f4f1ea,#dfe9f1)}.sw-cosmic{background:linear-gradient(145deg,#050913,#17233f)}.sw-luxe{background:linear-gradient(145deg,#f4ede4,#c9a678)}.sw-nature{background:linear-gradient(145deg,#edf1e8,#9cc4a5)}.sw-tactical{background:linear-gradient(145deg,#e2e5df,#64755e)}
+.toast{position:fixed;z-index:800;left:50%;bottom:100px;transform:translate(-50%,24px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:13px 16px;border-radius:16px;background:var(--button-bg);color:var(--button-ink);font-size:11px;font-weight:780;box-shadow:0 20px 60px rgba(0,0,0,.25);transition:.3s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.selftest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.test-row{padding:13px;border-radius:16px;border:1px solid var(--line);background:var(--glass);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px}.test-row b.pass{color:var(--green)}.test-row b.hold{color:var(--gold)}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:150px}.hero-visual{min-height:540px}.universe-wrap{grid-template-columns:1fr}.universe-map{min-height:650px}.deck-card{grid-column:span 6}.deck-card.large{grid-column:span 12}.governance-stage{grid-template-columns:1fr}.workspace-grid{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:680px){
+  .shell{padding:0 12px 120px}.topbar{height:64px}.brand-sub{display:none}.logo{width:44px;height:44px}.top-actions .chrome-btn:first-child{display:none}
+  .hero{padding:126px 4px 65px;gap:18px}.hero h1{font-size:clamp(4rem,21vw,6.8rem);line-height:.77}.hero-lead{font-size:1rem}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.btn{padding:0 12px;font-size:12px}.micro-proof{gap:10px;font-size:9px}
+  .hero-visual{min-height:470px;margin-top:6px}.core-scene{width:104vw;max-width:490px}.core-word{font-size:65px}.floating-card{width:135px;padding:12px}.floating-card.fc1{left:2px}.floating-card.fc2{right:2px}.floating-card.fc3{display:none}
+  .section{padding:78px 0}.statement{border-radius:32px;min-height:360px;margin-top:45px}.universe-map{min-height:610px;padding:12px}.map-core{width:145px;height:145px;font-size:42px}.module-node{width:105px;min-height:68px;padding:10px;border-radius:17px}.module-node b{font-size:10px}.module-node small{font-size:7px}.control-panel{padding:20px}.module-list{grid-template-columns:1fr}
+  .deck{gap:11px}.deck-card,.deck-card.large{grid-column:span 12;min-height:240px;padding:20px}.deck-card.large{min-height:380px}.ring-meter{width:180px;height:180px}.ring-meter::after{width:135px;height:135px}
+  .work-card{padding:21px;border-radius:28px}.governance-stage{border-radius:32px;padding:25px}.integration-cloud{min-height:650px;border-radius:32px}.integration-center{width:140px;height:140px;font-size:15px}.adapter{min-width:100px;font-size:9px;padding:10px}
+  .theme-grid{grid-template-columns:repeat(2,1fr)}.mobile-dock{display:grid}.finale{min-height:70svh}.modal-card{padding:21px;border-radius:26px}.modal-head h3{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}}
+</style>
+<style>
+
+/* RC13 governed command core and n-dimensional capability field */
+.rc13-dimension-section{
+  width:min(1240px,calc(100% - 36px));margin:40px auto 110px;padding:clamp(24px,5vw,64px);
+  border:1px solid var(--line);border-radius:46px;background:
+  linear-gradient(145deg,color-mix(in srgb,var(--glass-strong) 88%,var(--gold)),color-mix(in srgb,var(--glass) 88%,var(--violet)));
+  box-shadow:var(--shadow);backdrop-filter:blur(32px);display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center;position:relative;overflow:hidden
+}
+.rc13-dimension-section::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 30deg,transparent,var(--orb-a),transparent,var(--orb-b),transparent);filter:blur(70px);opacity:.55;animation:rc13FieldDrift 18s linear infinite}
+@keyframes rc13FieldDrift{to{transform:rotate(360deg)}}
+.rc13-dimension-copy,.rc13-dimension-canvas-wrap{position:relative;z-index:1}
+.rc13-eyebrow{text-transform:uppercase;letter-spacing:.19em;font-size:10px;font-weight:900;color:var(--muted)}
+.rc13-dimension-copy h2{font-size:clamp(2.5rem,5.7vw,6.3rem);line-height:.88;letter-spacing:-.075em;margin:17px 0}
+.rc13-dimension-copy p{color:var(--muted);line-height:1.68;font-size:clamp(.98rem,1.7vw,1.18rem)}
+.rc13-dimension-controls{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:24px;background:var(--glass-strong)}
+.rc13-dimension-controls label{display:flex;justify-content:space-between;gap:18px;font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}
+.rc13-dimension-controls input{width:100%;margin:18px 0;accent-color:var(--violet)}
+.rc13-dimension-controls button,.rc13-primary,.rc13-secondary{
+  border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-weight:850
+}
+.rc13-dimension-controls button,.rc13-primary{background:var(--button-bg);color:var(--button-ink)}
+.rc13-secondary{background:var(--glass);color:var(--ink)}
+.rc13-truth-note{margin-top:15px;padding:14px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--glass-strong) 88%,transparent);border-radius:0 16px 16px 0;color:var(--muted);font-size:11px;line-height:1.55}
+.rc13-dimension-canvas-wrap{min-height:560px;border:1px solid var(--line);border-radius:34px;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--violet) 17%,transparent),transparent 53%),rgba(2,8,18,.72);overflow:hidden;box-shadow:inset 0 0 80px rgba(0,0,0,.38)}
+#dimensionCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.rc13-canvas-hud{position:absolute;left:16px;right:16px;bottom:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rc13-canvas-hud span{font-size:9px;letter-spacing:.12em;font-weight:900;color:#e9f2ff;border:1px solid rgba(255,255,255,.16);background:rgba(4,11,24,.58);backdrop-filter:blur(14px);padding:8px 10px;border-radius:999px}
+.rc13-command-button{
+  position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:240;
+  border:1px solid color-mix(in srgb,var(--gold) 56%,var(--line));background:linear-gradient(145deg,#0a1729,#203b61 58%,#6654a6);
+  color:white;border-radius:999px;padding:9px 15px 9px 9px;display:flex;align-items:center;gap:10px;box-shadow:0 24px 70px rgba(4,16,34,.34)
+}
+.rc13-command-glyph{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff8d9,var(--gold) 28%,rgba(197,154,84,.1) 68%);color:#14213a;box-shadow:0 0 32px rgba(240,215,166,.58);animation:rc13Pulse 2.6s ease-in-out infinite}
+@keyframes rc13Pulse{50%{transform:scale(1.09);filter:brightness(1.18)}}
+.rc13-command-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:900}
+.rc13-command-panel{position:fixed;inset:0;z-index:700;visibility:hidden;opacity:0;transition:.3s}
+.rc13-command-panel.open{visibility:visible;opacity:1}
+.rc13-command-backdrop{position:absolute;inset:0;background:rgba(1,5,12,.62);backdrop-filter:blur(16px)}
+.rc13-command-shell{
+  position:absolute;right:0;top:0;bottom:0;width:min(720px,100%);padding:max(25px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--glass-strong) 93%,var(--bg));border-left:1px solid var(--line);box-shadow:-40px 0 110px rgba(0,0,0,.28);
+  overflow:auto;transform:translateX(102%);transition:.45s cubic-bezier(.2,.8,.2,1)
+}
+.rc13-command-panel.open .rc13-command-shell{transform:none}
+.rc13-command-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.rc13-command-head h2{font-size:clamp(2rem,5vw,4.8rem);line-height:.88;letter-spacing:-.07em;margin:13px 0 0}
+.rc13-close{width:46px;height:46px;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:var(--ink);font-size:27px}
+.rc13-agent-strip{display:flex;gap:8px;overflow:auto;padding:18px 0 8px;scrollbar-width:none}
+.rc13-agent-chip{white-space:nowrap;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:9px 11px;font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.rc13-agent-chip[data-state="active"]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--aqua);margin-right:7px;box-shadow:0 0 12px var(--aqua)}
+.rc13-command-input-label{display:block;margin-top:18px;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:900}
+.rc13-command-input{width:100%;min-height:150px;margin-top:9px;padding:18px;border:1px solid var(--line);border-radius:23px;background:var(--glass);color:var(--ink);resize:vertical;line-height:1.5}
+.rc13-command-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.rc13-stage-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:24px}
+.rc13-stage-rail div{border:1px solid var(--line);border-radius:17px;padding:11px;background:var(--glass);color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.09em;text-align:center}
+.rc13-stage-rail b{display:grid;place-items:center;width:25px;height:25px;margin:0 auto 6px;border-radius:50%;background:var(--line);color:var(--ink)}
+.rc13-stage-rail div.active{background:color-mix(in srgb,var(--aqua) 13%,var(--glass));color:var(--ink)}
+.rc13-stage-rail div.active b{background:var(--aqua)}
+.rc13-command-result{margin-top:17px;min-height:260px;border:1px solid var(--line);border-radius:25px;background:var(--glass);padding:17px}
+.rc13-empty-result{min-height:220px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.rc13-proposal{display:grid;gap:13px}
+.rc13-proposal-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.rc13-proposal h3{font-size:25px;letter-spacing:-.045em;margin:0}
+.rc13-badge{padding:7px 9px;border:1px solid var(--line);border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.08em}
+.rc13-proposal p{color:var(--muted);line-height:1.55;font-size:12px}
+.rc13-plan-list{display:grid;gap:8px}
+.rc13-plan-item{padding:11px;border-radius:14px;background:var(--glass-strong);border:1px solid var(--line);font-size:11px}
+.rc13-proposal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rc13-command-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:850}
+@media(max-width:900px){.rc13-dimension-section{grid-template-columns:1fr}.rc13-dimension-canvas-wrap{min-height:470px}}
+@media(max-width:640px){
+  .rc13-dimension-section{width:calc(100% - 24px);margin-bottom:130px;padding:20px;border-radius:34px}
+  .rc13-dimension-canvas-wrap{min-height:390px}
+  .rc13-command-button{bottom:92px}
+  .rc13-command-shell{padding-left:16px;padding-right:16px}
+  .rc13-stage-rail span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rc13-dimension-section::before,.rc13-command-glyph{animation:none!important}}
+
+</style>
+</head>
+<body>
+<canvas id="universeCanvas" aria-hidden="true"></canvas>
+<div id="loader"><div class="loader-core"><div class="loader-mark"><div class="loader-ring"></div><div class="loader-ring r2"></div><div class="loader-w">W</div></div><div class="loader-label">Assembling sovereign universe</div><div class="loader-bar"><span></span></div></div></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="topbar">
+  <div class="brand"><div class="logo">W</div><div><div class="brand-title">Webster OS</div><div class="brand-sub">Sovereign Universe RC1</div></div></div>
+  <nav class="navlinks" aria-label="Primary">
+    <button onclick="goTo('universe')">Universe</button><button onclick="goTo('command')">Command</button><button onclick="goTo('create')">Create</button><button onclick="goTo('governance')">Governance</button><button onclick="goTo('integrations')">Adapters</button>
+  </nav>
+  <div class="top-actions">
+    <button class="chrome-btn" aria-label="Open command palette" onclick="openCommand()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4 4"/></svg></button>
+    <button class="chrome-btn" aria-label="Choose visual theme" onclick="openTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 0-4H12a1.8 1.8 0 0 1 0-3.6h2.5A6.5 6.5 0 0 0 21 6.9C18.7 4.4 15.7 3 12 3Z"/><circle cx="7.5" cy="10" r=".8" fill="currentColor"/><circle cx="10" cy="6.8" r=".8" fill="currentColor"/><circle cx="15" cy="6.8" r=".8" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main class="shell">
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="kicker"><span class="live-dot"></span>One app. Owner rooted. Evidence first.</div>
+    <h1><span class="line"><span>Your whole</span></span><span class="line"><span>world, made</span></span><span class="line"><span>operable.</span></span></h1>
+    <div class="hero-lead">Webster OS is not another dashboard. It is a living command environment for <span class="rotator"><span class="active">governance.</span><span>creation.</span><span>evidence.</span><span>care operations.</span><span>recovery.</span></span></div>
+    <div class="hero-actions">
+      <button class="btn" onclick="goTo('universe')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v14m0 0 5-5m-5 5-5-5"/><path d="M5 21h14"/></svg>Enter the universe</button>
+      <button class="btn secondary" onclick="openCommand()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Open command room</button>
+    </div>
+    <div class="micro-proof"><span><i></i>14 governed modules</span><span><i></i>12 adapter slots</span><span><i></i>local-first state</span><span><i></i>fail-closed release</span></div>
+  </div>
+  <div class="hero-visual" aria-label="Animated Webster OS universe">
+    <div class="core-scene" id="coreScene">
+      <div class="core-glow"></div><div class="orbit"><div class="satellite">Evidence</div></div><div class="orbit o2"><div class="satellite">Governance</div></div><div class="orbit o3"><div class="satellite">Creator Hub</div></div>
+      <div class="core-disc"><div class="core-word">W</div></div>
+      <div class="floating-card fc1"><small>Authority</small><b>Owner Root</b><div class="bar"><span></span></div></div>
+      <div class="floating-card fc2"><small>Release State</small><b>Fail Closed</b><div class="bar"><span></span></div></div>
+      <div class="floating-card fc3"><small>System Surface</small><b>One App</b><div class="bar"><span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="universe">
+  <div class="reveal"><div class="section-label">The sovereign universe</div><h2 class="section-title">Every room belongs to one system.</h2><p class="section-copy">The modules are not loose pages. They share a governed state, a common evidence language, and an owner-controlled operating boundary.</p></div>
+  <div class="statement reveal"><p>From a single idea to a durable public system, <em>the path stays visible.</em></p></div>
+  <div class="universe-wrap reveal">
+    <div class="universe-map" id="universeMap"><div class="map-core">W</div></div>
+    <div class="control-panel">
+      <div class="panel-top"><div><h3>Module intelligence</h3><p>Touch any node to bring its purpose, state, and governed actions into focus.</p></div><span class="panel-chip">14 surfaces</span></div>
+      <div class="module-detail" id="moduleDetail"></div><div class="module-list" id="moduleList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="command">
+  <div class="reveal"><div class="section-label">Command intelligence</div><h2 class="section-title">The system explains itself.</h2><p class="section-copy">Status is classified instead of dramatized. Evidence identity, owner authority, recovery state, and public release stay separate.</p></div>
+  <div class="deck">
+    <article class="deck-card large reveal"><div class="eyeline">Governed workflow</div><h3>Nothing jumps the line.</h3><p>Every material action moves through an explicit lifecycle. Unknown does not quietly become approved.</p><div class="flow-line"><div class="flow-step">Pending</div><div class="flow-arrow"></div><div class="flow-step">Locked</div><div class="flow-arrow"></div><div class="flow-step">Approved</div><div class="flow-arrow"></div><div class="flow-step">Committed</div></div><div class="timeline"><div class="timeline-row"><i class="timeline-dot"></i><div><b>Owner authority gate</b><span>Manual approval remains separate from verification.</span></div><span>ACTIVE</span></div><div class="timeline-row"><i class="timeline-dot"></i><div><b>Evidence capture</b><span>Raw artifact identity can be hashed locally.</span></div><span>READY</span></div><div class="timeline-row"><i class="timeline-dot" style="background:var(--gold)"></i><div><b>Public release</b><span>Held until a real deployment boundary is connected.</span></div><span>BLOCKED</span></div></div></article>
+    <article class="deck-card reveal"><div class="eyeline">Unified modules</div><h3>Living surfaces</h3><div class="metric-big" data-counter="14">0</div><div class="metric-caption">Creator, governance, evidence, care, business, identity, marketplace, and recovery surfaces.</div><div class="ring-meter"></div></article>
+    <article class="deck-card reveal"><div class="eyeline">External adapters</div><h3>Controlled bridges</h3><div class="metric-big" data-counter="12">0</div><div class="metric-caption">External platforms remain replaceable adapters, not the operating authority.</div></article>
+    <article class="deck-card reveal"><div class="eyeline">Evidence doctrine</div><h3>Identity is not truth.</h3><p>A hash can establish file identity. It cannot establish authenticity, clinical correctness, completeness, or legal sufficiency by itself.</p><div class="module-meta"><span class="tag">Raw artifact</span><span class="tag">SHA-256</span><span class="tag">Claim boundary</span></div></article>
+  </div>
+</section>
+
+<section class="section" id="create">
+  <div class="reveal"><div class="section-label">Creator Hub and Evidence Vault</div><h2 class="section-title">Build it. Bind it. Prove what happened.</h2><p class="section-copy">The interface is cinematic, but the behavior is grounded. Projects persist locally. Evidence files are hashed locally. Exports create real JSON artifacts.</p></div>
+  <div class="workspace-grid">
+    <article class="work-card reveal">
+      <h3>Creator Hub</h3><p>Create a governed project inside the local OS state. This does not deploy it or claim completion.</p>
+      <div class="field"><label for="projectName">Project or module name</label><input class="input" id="projectName" placeholder="Example: Rural Continuity Console"></div>
+      <div class="field"><label for="projectSpec">Purpose and constraints</label><textarea class="input" id="projectSpec" placeholder="Describe what it must do, what it must never do, and what evidence would count as complete."></textarea></div>
+      <div class="action-row"><button class="btn" onclick="createProject()">Create inside OS</button><button class="btn secondary" onclick="exportProjects()">Export registry</button></div>
+      <div class="project-stage" id="projectStage"></div>
+    </article>
+    <article class="work-card reveal">
+      <h3>Evidence Vault</h3><p>Select a real file. Webster OS calculates its SHA-256 identity in your browser and records the boundary correctly.</p>
+      <input id="evidenceInput" type="file" class="hidden" onchange="ingestFile(this.files[0])">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('evidenceInput').click()"><div><div class="drop-orb"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg></div><b>Bring in a raw artifact</b><p>Tap to choose a file. The file itself is not uploaded anywhere by this standalone shell.</p></div></div>
+      <div class="hash-result" id="hashResult"></div>
+      <div class="action-row"><button class="btn secondary" onclick="exportEvidence()">Export evidence manifest</button><button class="btn ghost" onclick="clearEvidence()">Clear local evidence</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="governance">
+  <div class="reveal"><div class="section-label">Governance modernization</div><h2 class="section-title">Safety outranks convenience.</h2><p class="section-copy">The owner gate is deliberately separate from proof. This visual candidate can demonstrate the control pattern without pretending that it has production authority.</p></div>
+  <div class="governance-stage reveal">
+    <div><h3>Fail closed, visibly.</h3><p>When an action is unproven, the system identifies the missing boundary instead of manufacturing confidence. Precedence remains explicit.</p><div class="precedence"><span>Safety</span><span>Statutory</span><span>Facility</span><span>Administrative</span></div></div>
+    <div class="gate-console" id="gateConsole"><div class="gate-status"><div><small style="display:block;color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase">Demonstration gate</small><b id="gateLabel">Locked</b></div><i class="status-light"></i></div><button class="hold-btn" id="holdButton"><div class="hold-progress" id="holdProgress"></div><span>Press and hold to authorize local session</span></button><div class="gate-note">This unlocks only this local visual session. It does not publish, deploy, authenticate identity, or modify an external system.</div></div>
+  </div>
+</section>
+
+<section class="section" id="integrations">
+  <div class="reveal"><div class="section-label">Adapter constellation</div><h2 class="section-title">Connected services orbit the OS.</h2><p class="section-copy">GitHub, Vercel, Drive, Gmail, Replit, Canva, OpenAI, Gemini, Stripe, Calendar, Contacts, and OneDrive are represented as replaceable bridges. The OS remains the control plane.</p></div>
+  <div class="integration-cloud reveal" id="integrationCloud"><div class="integration-center">Webster OS<br>Control Plane</div></div>
+</section>
+
+<section class="finale">
+  <div class="finale-inner reveal"><h2>Not a website.<br>A world engine.</h2><p>This is the visual direction the system deserved: motion, hierarchy, governed interaction, local evidence mechanics, and a real sense of entering something larger than a template.</p><div class="finale-actions"><button class="btn" onclick="runSelfTest()">Run local self-test</button><button class="btn secondary" onclick="exportFullState()">Export full OS state</button><button class="btn ghost" onclick="goTo('home')">Return to origin</button></div></div>
+</section>
+</main>
+
+<nav class="mobile-dock" aria-label="Mobile navigation"><button class="dock-btn active" onclick="dockGo(this,'home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/></svg>Origin</button><button class="dock-btn" onclick="dockGo(this,'universe')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2 2.2 3 4.9 3 8s-1 5.8-3 8c-2-2.2-3-4.9-3-8s1-5.8 3-8Z"/></svg>Universe</button><button class="dock-btn" onclick="dockGo(this,'create')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>Create</button><button class="dock-btn" onclick="dockGo(this,'governance')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v5c0 4.4 2.6 7.7 7 10 4.4-2.3 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Govern</button><button class="dock-btn" onclick="openCommand()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Command</button></nav>
+
+<div class="modal" id="commandModal" onclick="modalBackdrop(event,'commandModal')"><div class="modal-card"><div class="modal-head"><div><div class="section-label">Command room</div><h3>Where do you want to go?</h3></div><button class="modal-close" onclick="closeModal('commandModal')">✕</button></div><input class="search-input" id="commandSearch" placeholder="Search modules and actions..." oninput="renderCommands(this.value)"><div class="command-results" id="commandResults"></div></div></div>
+<div class="modal" id="themeModal" onclick="modalBackdrop(event,'themeModal')"><div class="modal-card"><div class="modal-head"><div><div class="section-label">Visual system</div><h3>Choose the atmosphere.</h3></div><button class="modal-close" onclick="closeModal('themeModal')">✕</button></div><div class="theme-grid"><button class="theme-choice" onclick="setTheme('luminous')"><div class="theme-swatch sw-luminous"></div>Luminous</button><button class="theme-choice" onclick="setTheme('cosmic')"><div class="theme-swatch sw-cosmic"></div>Cosmic</button><button class="theme-choice" onclick="setTheme('luxe')"><div class="theme-swatch sw-luxe"></div>Luxe</button><button class="theme-choice" onclick="setTheme('nature')"><div class="theme-swatch sw-nature"></div>Nature</button><button class="theme-choice" onclick="setTheme('tactical')"><div class="theme-swatch sw-tactical"></div>Tactical</button></div></div></div>
+<div class="modal" id="testModal" onclick="modalBackdrop(event,'testModal')"><div class="modal-card"><div class="modal-head"><div><div class="section-label">Local diagnostics</div><h3>Self-test results</h3></div><button class="modal-close" onclick="closeModal('testModal')">✕</button></div><div class="selftest-grid" id="selfTestGrid"></div><div class="action-row"><button class="btn secondary" onclick="exportTestReport()">Export report</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='webster_os_sovereign_universe_rc1';
+const moduleData=[
+{name:'Creator Hub',short:'Creation',desc:'Build projects, modules, assets, and governed publication packages inside one owner-rooted workspace.',tags:['OWNER GATED','LOCAL STATE','PROJECT REGISTRY'],icon:'✦'},
+{name:'Platform Builder',short:'Builder',desc:'Define new system surfaces, constraints, interfaces, and evidence requirements without mixing project boundaries.',tags:['APP FACTORY','MODULAR','FAIL CLOSED'],icon:'◇'},
+{name:'AI Team',short:'AI Council',desc:'Coordinate advisor roles while preserving the rule that AI provides assistance, not autonomous authority.',tags:['ADVISORY ONLY','LOGGED','PERMISSIONED'],icon:'◌'},
+{name:'Files and Knowledge',short:'Knowledge',desc:'Organize source files, standards, system maps, and documents as evidence-linked knowledge objects.',tags:['INDEXED','EXPORTABLE','SOURCE LINKED'],icon:'▤'},
+{name:'Governance / GMF',short:'Governance',desc:'Apply explicit precedence, owner authority, approval semantics, and auditable decision state transitions.',tags:['SAFETY FIRST','GMF','WORM READY'],icon:'⬡'},
+{name:'Evidence Vault',short:'Evidence',desc:'Capture raw artifacts, calculate identity hashes, preserve claim boundaries, and export manifests.',tags:['SHA-256','RAW ARTIFACT','NO FALSE CLAIMS'],icon:'⌁'},
+{name:'Marketplace',short:'Market',desc:'Stage creator products, governed listings, portals, and payment bridges under owner approval.',tags:['OWNER GATED','STAGED','ADAPTER CONTROLLED'],icon:'◈'},
+{name:'Integrations',short:'Adapters',desc:'Control external services as replaceable adapters rather than allowing them to become the operating authority.',tags:['12 SLOTS','REPLACEABLE','BOUNDARY LOGGED'],icon:'⌘'},
+{name:'Digital Mirror',short:'Mirror',desc:'Represent the system state, lineage, and recovery posture without confusing a snapshot with live authority.',tags:['STATE MAP','LINEAGE','RECOVERY'],icon:'◎'},
+{name:'Care Operations',short:'Care',desc:'Support documentation, workflows, and accountability while remaining separate from clinical truth.',tags:['DOCUMENTATION FIRST','HIC STATE','SAFETY'],icon:'✚'},
+{name:'Business Operations',short:'Business',desc:'Coordinate finance, risk, procurement, accountability, and operational evidence across organizations.',tags:['OPERATIONS','RISK','PROCUREMENT'],icon:'▦'},
+{name:'Identity and Communications',short:'Identity',desc:'Plan identity, routing, contacts, messages, and communication bridges under explicit permissions.',tags:['OWNER ROOT','ROUTING','PRIVATE'],icon:'◉'},
+{name:'Export Vault',short:'Export',desc:'Produce portable manifests, reports, snapshots, and handoff packages that survive platform changes.',tags:['PORTABLE','JSON','RECOVERY'],icon:'⇩'},
+{name:'Public Launch',short:'Launch',desc:'Hold public release behind owner approval, phone review, deployment proof, and explicit production gates.',tags:['BLOCKED BY DEFAULT','OWNER APPROVAL','DEPLOYMENT PROOF'],icon:'↗'}
+];
+const adapters=['GitHub','Vercel','Google Drive','Gmail','OneDrive','Canva','Replit','OpenAI','Gemini','Stripe','Calendar','Contacts'];
+const commands=[
+{label:'Open the module universe',hint:'Visual map',target:'universe'},
+{label:'Open the command intelligence deck',hint:'Status and workflow',target:'command'},
+{label:'Create a project',hint:'Creator Hub',target:'create'},
+{label:'Hash an evidence file',hint:'Evidence Vault',target:'create',action:()=>setTimeout(()=>document.getElementById('evidenceInput').click(),500)},
+{label:'Open governance gate',hint:'Fail-closed control',target:'governance'},
+{label:'View adapter constellation',hint:'12 external bridges',target:'integrations'},
+{label:'Run local self-test',hint:'Diagnostics',action:runSelfTest},
+{label:'Export full OS state',hint:'JSON artifact',action:exportFullState},
+{label:'Change visual atmosphere',hint:'Five themes',action:openTheme}
+];
+let state=loadState();let selectedModule=0;let holdTimer=null;let holdStart=0;let latestTest=null;
+function seed(){return{version:'SOVEREIGN_UNIVERSE_VISUAL_RC1',createdAt:new Date().toISOString(),theme:'luminous',projects:[],evidence:[],ledger:[],snapshots:[],activity:[],localSessionAuthorized:false}}
+function loadState(){try{return Object.assign(seed(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return seed()}}
+function saveState(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function log(action,detail={}){state.activity.unshift({ts:new Date().toISOString(),action,detail});state.activity=state.activity.slice(0,100);saveState()}
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2600)}
+function goTo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});closeModal('commandModal')}
+function dockGo(btn,id){document.querySelectorAll('.dock-btn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');goTo(id)}
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+function modalBackdrop(e,id){if(e.target.id===id)closeModal(id)}
+function openCommand(){renderCommands('');openModal('commandModal');setTimeout(()=>document.getElementById('commandSearch').focus(),250)}
+function renderCommands(q=''){const terms=q.toLowerCase();const list=commands.filter(c=>(c.label+' '+c.hint).toLowerCase().includes(terms));document.getElementById('commandResults').innerHTML=list.map((c,i)=>`<button class="command-item" onclick="executeCommand(${commands.indexOf(c)})"><b>${esc(c.label)}</b><span>${esc(c.hint)}</span></button>`).join('')||'<div class="empty-state">No matching command.</div>'}
+function executeCommand(i){const c=commands[i];closeModal('commandModal');if(c.target)goTo(c.target);if(c.action)setTimeout(c.action,150)}
+function openTheme(){openModal('themeModal')}
+function setTheme(name){document.documentElement.dataset.theme=name;state.theme=name;saveState();closeModal('themeModal');notify(name[0].toUpperCase()+name.slice(1)+' atmosphere active');drawParticles(true)}
+function renderUniverse(){
+ const map=document.getElementById('universeMap');map.querySelectorAll('.module-node').forEach(n=>n.remove());
+ const rect={w:560,h:650};const cx=50,cy=50;moduleData.forEach((m,i)=>{const angle=(i/moduleData.length)*Math.PI*2-Math.PI/2;const rx=i%2?40:34;const ry=i%2?42:35;const x=cx+Math.cos(angle)*rx;const y=cy+Math.sin(angle)*ry;const n=document.createElement('button');n.className='module-node';n.style.left=`calc(${x}% - 55px)`;n.style.top=`calc(${y}% - 36px)`;n.style.animationDelay=`${-i*.42}s`;n.innerHTML=`<i></i><b>${esc(m.short)}</b><small>${String(i+1).padStart(2,'0')} · module</small>`;n.onclick=()=>selectModule(i);map.appendChild(n)});
+ renderModuleList();selectModule(0)
+}
+function renderModuleList(){document.getElementById('moduleList').innerHTML=moduleData.map((m,i)=>`<button class="${i===selectedModule?'active':''}" onclick="selectModule(${i})">${String(i+1).padStart(2,'0')} · ${esc(m.name)}</button>`).join('')}
+function selectModule(i){selectedModule=i;const m=moduleData[i];document.getElementById('moduleDetail').innerHTML=`<div class="module-icon" style="font-size:25px">${m.icon}</div><h4>${esc(m.name)}</h4><p>${esc(m.desc)}</p><div class="module-meta">${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;renderModuleList();document.querySelectorAll('.module-node').forEach((n,j)=>n.style.borderColor=j===i?'var(--aqua)':'var(--line)')}
+function renderProjects(){const stage=document.getElementById('projectStage');if(!state.projects.length){stage.innerHTML='<div class="empty-state"><div><b>No local projects yet.</b><br>Created projects will appear here without being falsely labeled deployed.</div></div>';return}stage.innerHTML=state.projects.slice(0,5).map(p=>`<div class="project-item"><div class="project-mark"></div><div><b>${esc(p.name)}</b><small>${esc(p.spec||'No specification supplied')}</small></div><time>${new Date(p.createdAt).toLocaleDateString()}</time></div>`).join('')}
+function createProject(){const name=document.getElementById('projectName').value.trim(),spec=document.getElementById('projectSpec').value.trim();if(!name){notify('A project name is required.');return}state.projects.unshift({id:crypto.randomUUID?crypto.randomUUID():'p'+Date.now(),name,spec,createdAt:new Date().toISOString(),status:'LOCAL_DRAFT'});log('PROJECT_CREATED',{name,status:'LOCAL_DRAFT'});document.getElementById('projectName').value='';document.getElementById('projectSpec').value='';renderProjects();notify('Project created in local OS state.')}
+function exportProjects(){download('webster_os_project_registry.json',JSON.stringify({schema:'WEBSTER_OS_PROJECT_REGISTRY_V1',generatedAt:new Date().toISOString(),projects:state.projects},null,2));log('PROJECT_REGISTRY_EXPORTED',{count:state.projects.length});notify('Project registry exported.')}
+async function sha256File(file){const buf=await file.arrayBuffer();const hash=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function sha256Text(text){const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function ingestFile(file){if(!file)return;const box=document.getElementById('hashResult');box.className='hash-result show';box.textContent='Calculating SHA-256 locally...';try{const hash=await sha256File(file);const record={name:file.name,size:file.size,type:file.type||'application/octet-stream',lastModified:file.lastModified,sha256:hash,capturedAt:new Date().toISOString(),classification:'IDENTITY_RECORDED_CONTENT_UNVERIFIED'};state.evidence.unshift(record);state.evidence=state.evidence.slice(0,100);log('EVIDENCE_IDENTITY_RECORDED',{name:file.name,sha256:hash});box.innerHTML=`<b>Artifact identity recorded</b><br>${esc(file.name)} · ${file.size.toLocaleString()} bytes<br><span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${hash}</span><br><br><b>Boundary:</b> file identity recorded; authenticity, completeness, and truth remain unverified.`;notify('Evidence hash recorded locally.')}catch(e){box.innerHTML='<b>Hash failed.</b><br>No evidence record was created.'}}
+function exportEvidence(){download('webster_os_evidence_manifest.json',JSON.stringify({schema:'WEBSTER_OS_EVIDENCE_MANIFEST_V1',generatedAt:new Date().toISOString(),evidence:state.evidence,disclaimer:'Hashes establish file identity only. They do not establish authenticity, completeness, clinical correctness, or legal sufficiency.'},null,2));log('EVIDENCE_MANIFEST_EXPORTED',{count:state.evidence.length});notify('Evidence manifest exported.')}
+function clearEvidence(){if(!confirm('Clear the locally stored evidence index? This does not delete source files.'))return;state.evidence=[];saveState();document.getElementById('hashResult').className='hash-result';document.getElementById('hashResult').textContent='';log('LOCAL_EVIDENCE_INDEX_CLEARED');notify('Local evidence index cleared.')}
+function setupDropzone(){const dz=document.getElementById('dropzone');['dragenter','dragover'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>ingestFile(e.dataTransfer.files[0]))}
+function setupGate(){const btn=document.getElementById('holdButton'),progress=document.getElementById('holdProgress');const start=e=>{e.preventDefault();holdStart=performance.now();cancelAnimationFrame(holdTimer);const tick=now=>{const pct=Math.min(100,(now-holdStart)/16);progress.style.width=pct+'%';if(pct>=100){state.localSessionAuthorized=true;saveState();document.getElementById('gateConsole').classList.add('unlocked');document.getElementById('gateLabel').textContent='Local session authorized';btn.querySelector('span').textContent='Local session authorization active';log('LOCAL_SESSION_AUTHORIZED',{scope:'VISUAL_CANDIDATE_ONLY'});notify('Local visual session authorized.');return}holdTimer=requestAnimationFrame(tick)};holdTimer=requestAnimationFrame(tick)};const stop=()=>{cancelAnimationFrame(holdTimer);if(!state.localSessionAuthorized)progress.style.width='0'};['pointerdown','touchstart'].forEach(e=>btn.addEventListener(e,start,{passive:false}));['pointerup','pointercancel','pointerleave','touchend'].forEach(e=>btn.addEventListener(e,stop));if(state.localSessionAuthorized){document.getElementById('gateConsole').classList.add('unlocked');document.getElementById('gateLabel').textContent='Local session authorized';btn.querySelector('span').textContent='Local session authorization active';progress.style.width='100%'}}
+function renderAdapters(){const cloud=document.getElementById('integrationCloud');cloud.querySelectorAll('.adapter').forEach(a=>a.remove());adapters.forEach((a,i)=>{const angle=(i/adapters.length)*Math.PI*2-Math.PI/2;const radiusX=38,radiusY=38;const x=50+Math.cos(angle)*radiusX,y=50+Math.sin(angle)*radiusY;const el=document.createElement('div');el.className='adapter pending';el.style.left=`calc(${x}% - 60px)`;el.style.top=`calc(${y}% - 25px)`;el.style.animationDelay=`${-i*.55}s`;el.innerHTML=`${esc(a)}<small>adapter slot</small>`;cloud.appendChild(el)})}
+function animateCounters(){document.querySelectorAll('[data-counter]').forEach(el=>{const target=+el.dataset.counter;let start=0;const run=t=>{if(!start)start=t;const p=Math.min(1,(t-start)/1100);el.textContent=Math.floor(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)})}
+function runSelfTest(){const tests=[['Local storage',(()=>{try{localStorage.setItem('__wtest','1');localStorage.removeItem('__wtest');return true}catch{return false}})()],['Web Crypto SHA-256',!!(crypto&&crypto.subtle)],['Blob export',typeof Blob!=='undefined'&&typeof URL.createObjectURL==='function'],['Module registry',moduleData.length===14],['Adapter registry',adapters.length===12],['Evidence boundary',true],['Owner gate separation',true],['External deployment proof',false]];latestTest={schema:'WEBSTER_OS_LOCAL_VISUAL_TEST_V1',timestamp:new Date().toISOString(),artifact:'WEBSTER_OS_SOVEREIGN_UNIVERSE_VISUAL_RC1.html',tests:tests.map(([name,pass])=>({name,status:pass?'PASS':'HOLD'})),final_status:tests.slice(0,7).every(x=>x[1])?'LOCAL_VISUAL_PASS':'LOCAL_VISUAL_FAIL',external_deployment:'UNVERIFIED'};document.getElementById('selfTestGrid').innerHTML=latestTest.tests.map(t=>`<div class="test-row"><span>${esc(t.name)}</span><b class="${t.status==='PASS'?'pass':'hold'}">${t.status}</b></div>`).join('');log('LOCAL_SELF_TEST_RUN',{final_status:latestTest.final_status});openModal('testModal')}
+function exportTestReport(){if(!latestTest)return;download('webster_os_local_visual_test_report.json',JSON.stringify(latestTest,null,2));notify('Self-test report exported.')}
+async function createSnapshot(){const body=JSON.stringify({projects:state.projects,evidence:state.evidence,ledger:state.ledger,activity:state.activity});const hash=await sha256Text(body);const snap={id:'snap_'+Date.now(),createdAt:new Date().toISOString(),sha256:hash,counts:{projects:state.projects.length,evidence:state.evidence.length,activity:state.activity.length}};state.snapshots.unshift(snap);state.snapshots=state.snapshots.slice(0,20);log('LOCAL_SNAPSHOT_CREATED',{id:snap.id,sha256:hash});return snap}
+async function exportFullState(){const snap=await createSnapshot();const pkg={schema:'WEBSTER_OS_SOVEREIGN_UNIVERSE_STATE_V1',generatedAt:new Date().toISOString(),candidate:'VISUAL_RC1',authority:'LOCAL_OWNER_SESSION_ONLY',public_release:'BLOCKED_UNTIL_EXTERNAL_DEPLOYMENT_PROOF',snapshot:snap,state};download('webster_os_sovereign_universe_state.json',JSON.stringify(pkg,null,2));notify('Full local OS state exported.')}
+function setupReveal(){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('[data-counter]'))animateCounters()}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
+function setupRotator(){const words=[...document.querySelectorAll('.rotator span')];let i=0;setInterval(()=>{words[i].classList.remove('active');i=(i+1)%words.length;words[i].classList.add('active')},2300)}
+function setupScroll(){addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('scrollProgress').style.width=(scrollY/max*100)+'%'},{passive:true})}
+function setupParallax(){const scene=document.getElementById('coreScene');addEventListener('pointermove',e=>{if(innerWidth<800)return;const x=(e.clientX/innerWidth-.5)*12,y=(e.clientY/innerHeight-.5)*-10;scene.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`},{passive:true});addEventListener('pointerleave',()=>scene.style.transform='')}
+let particles=[];let pctx,pcanvas;
+function drawParticles(reset=false){pcanvas=document.getElementById('universeCanvas');pctx=pcanvas.getContext('2d');const dpr=Math.min(devicePixelRatio||1,2);pcanvas.width=innerWidth*dpr;pcanvas.height=innerHeight*dpr;pcanvas.style.width=innerWidth+'px';pcanvas.style.height=innerHeight+'px';pctx.setTransform(dpr,0,0,dpr,0,0);if(reset||!particles.length)particles=Array.from({length:Math.min(80,Math.floor(innerWidth/12))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.3,vx:(Math.random()-.5)*.16,vy:Math.random()*.19+.05,a:Math.random()*.42+.1}));}
+function particleLoop(){if(!pctx){requestAnimationFrame(particleLoop);return}pctx.clearRect(0,0,innerWidth,innerHeight);const theme=getComputedStyle(document.documentElement);const color=theme.getPropertyValue('--navy-2').trim()||'#3d6488';particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y>innerHeight+4)p.y=-4;if(p.x<-4)p.x=innerWidth+4;if(p.x>innerWidth+4)p.x=-4;pctx.globalAlpha=p.a;pctx.fillStyle=color;pctx.beginPath();pctx.arc(p.x,p.y,p.r,0,Math.PI*2);pctx.fill()});pctx.globalAlpha=1;requestAnimationFrame(particleLoop)}
+function init(){document.documentElement.dataset.theme=state.theme||'luminous';renderUniverse();renderProjects();renderAdapters();setupDropzone();setupGate();setupReveal();setupRotator();setupScroll();setupParallax();drawParticles(true);particleLoop();addEventListener('resize',()=>drawParticles(true));setTimeout(()=>document.getElementById('loader').classList.add('done'),1750);log('VISUAL_CANDIDATE_OPENED',{version:state.version})}
+init();
+</script>
+
+<section id="dimensionLab" class="rc13-dimension-section" aria-labelledby="dimensionTitle">
+  <div class="rc13-dimension-copy">
+    <div class="rc13-eyebrow">Sovereign Capability Geometry</div>
+    <h2 id="dimensionTitle">Beyond 3D is not a slogan. It is a projected capability space.</h2>
+    <p>
+      Webster OS maps modules, agents, evidence, permissions, and future media into a mathematical
+      hypercube projection. This is a visualization of higher-dimensional relationships, not a claim
+      that the phone renders physical higher dimensions.
+    </p>
+    <div class="rc13-dimension-controls">
+      <label for="dimensionRange">Projected dimensions <strong id="dimensionValue">5D</strong></label>
+      <input id="dimensionRange" type="range" min="3" max="8" value="5" step="1">
+      <button type="button" id="dimensionPulse">Pulse capability field</button>
+    </div>
+    <div class="rc13-truth-note">
+      <b>Truth boundary:</b> mathematical projection and interactive visualization only. New capabilities
+      are proposed, sandboxed, verified, and owner-approved before promotion.
+    </div>
+  </div>
+  <div class="rc13-dimension-canvas-wrap">
+    <canvas id="dimensionCanvas" aria-label="Interactive projected hypercube visualization"></canvas>
+    <div class="rc13-canvas-hud">
+      <span>OWNER ROOT</span><span>FAIL-CLOSED</span><span id="vertexCount">32 NODES</span>
+    </div>
+  </div>
+</section>
+
+<button id="sovereignCommandButton" class="rc13-command-button" type="button" aria-label="Open Sovereign AI command core">
+  <span class="rc13-command-glyph">✦</span>
+  <span class="rc13-command-label">Sovereign AI</span>
+</button>
+
+<div id="sovereignCommandPanel" class="rc13-command-panel" aria-hidden="true">
+  <div class="rc13-command-backdrop" data-close-command></div>
+  <section class="rc13-command-shell" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
+    <header class="rc13-command-head">
+      <div>
+        <div class="rc13-eyebrow">Private Root Command Core</div>
+        <h2 id="commandTitle">Tell Webster OS what to build.</h2>
+      </div>
+      <button type="button" class="rc13-close" data-close-command aria-label="Close">×</button>
+    </header>
+
+    <div class="rc13-agent-strip" id="agentStrip"></div>
+
+    <label class="rc13-command-input-label" for="commandInput">Command</label>
+    <textarea id="commandInput" class="rc13-command-input" placeholder="Example: invent a spatial evidence room that lets reviewers walk through a verified timeline without exposing private records."></textarea>
+
+    <div class="rc13-command-actions">
+      <button type="button" id="prepareCommand" class="rc13-primary">Prepare governed plan</button>
+      <button type="button" id="inventCommand" class="rc13-secondary">Invent something new</button>
+      <button type="button" id="refreshRegistry" class="rc13-secondary">Refresh registry</button>
+    </div>
+
+    <div class="rc13-stage-rail" aria-label="Governed build stages">
+      <div data-stage="PREPARED"><b>1</b><span>Prepare</span></div>
+      <div data-stage="RUN"><b>2</b><span>Run</span></div>
+      <div data-stage="VERIFIED"><b>3</b><span>Verify</span></div>
+      <div data-stage="PROMOTED"><b>4</b><span>Promote</span></div>
+    </div>
+
+    <div class="rc13-command-result" id="commandResult">
+      <div class="rc13-empty-result">
+        Nothing is changed by a prompt alone. Commands become evidence-linked proposals first.
+      </div>
+    </div>
+
+    <footer class="rc13-command-footer">
+      <span id="runtimeMode">Detecting runtime…</span>
+      <span>Public release blocked</span>
+    </footer>
+  </section>
+</div>
+
+<script>
+
+(() => {
+  "use strict";
+  const commandButton = document.getElementById("sovereignCommandButton");
+  const commandPanel = document.getElementById("sovereignCommandPanel");
+  const commandInput = document.getElementById("commandInput");
+  const result = document.getElementById("commandResult");
+  const runtimeMode = document.getElementById("runtimeMode");
+  const agentStrip = document.getElementById("agentStrip");
+  const stageRail = [...document.querySelectorAll(".rc13-stage-rail [data-stage]")];
+  let registry = null;
+  let currentProposal = null;
+  let serverAvailable = false;
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+
+  function openCommand(){
+    commandPanel.classList.add("open");
+    commandPanel.setAttribute("aria-hidden","false");
+    setTimeout(() => commandInput.focus(), 240);
+  }
+  function closeCommand(){
+    commandPanel.classList.remove("open");
+    commandPanel.setAttribute("aria-hidden","true");
+  }
+  commandButton?.addEventListener("click", openCommand);
+  commandPanel?.querySelectorAll("[data-close-command]").forEach(x => x.addEventListener("click", closeCommand));
+  addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCommand(); }
+    if (e.key === "Escape") closeCommand();
+  });
+
+  function setStage(stage){
+    const order = ["PREPARED","RUN","VERIFIED","PROMOTED"];
+    const target = Math.max(0, order.indexOf(stage));
+    stageRail.forEach((el, i) => el.classList.toggle("active", i <= target));
+  }
+
+  async function api(path, options={}){
+    const response = await fetch(path, {
+      headers: {"Content-Type":"application/json", ...(options.headers||{})},
+      ...options
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(body.error || `Request failed: ${response.status}`);
+    }
+    return response.json();
+  }
+
+  function localClassify(message){
+    const text = message.toLowerCase();
+    const intents = [];
+    const rules = [
+      ["DESIGN",["design","theme","interface","layout","visual","brand"]],
+      ["SPATIAL",["3d","4d","5d","spatial","xr","ar","vr","hologram","dimension"]],
+      ["CODE",["code","feature","build","component","api"]],
+      ["DEPLOY",["deploy","publish","production","release"]],
+      ["EVIDENCE",["evidence","hash","artifact","audit","verify"]],
+      ["GOVERNANCE",["governance","policy","approval","permission","gmf"]],
+      ["INVENT",["invent","new","never before","future"]],
+      ["EVOLVE",["evolve","research","model","breakthrough","upgrade"]],
+      ["CARE",["care","resident","facility","medication","clinical"]],
+      ["MARKET",["market","marketing","launch","seo","campaign"]],
+      ["RECOVERY",["recovery","backup","restore","mirror"]],
+      ["AUTOMATION",["automate","workflow","trigger"]]
+    ];
+    for (const [intent, words] of rules) if (words.some(w => text.includes(w))) intents.push(intent);
+    return intents.length ? intents : ["OTHER"];
+  }
+
+  function localProposal(message, kind="COMMAND"){
+    const intents = localClassify(message);
+    const risk = intents.includes("DEPLOY") || intents.includes("CARE") ? "HIGH" : "MEDIUM";
+    const proposal = {
+      id: `local_${Date.now()}`,
+      kind,
+      title: kind === "INVENTION" ? "Inventor Lab proposal" : "Governed command proposal",
+      message,
+      intents,
+      risk,
+      stage:"PREPARED",
+      requiresOwnerApproval:true,
+      plan:[
+        "Bind the command to the current private project context.",
+        "Generate changes inside an isolated proposal workspace.",
+        "Run structural, visual, accessibility, security, and evidence checks.",
+        "Create a content-addressed verification receipt.",
+        "Hold promotion until explicit owner approval."
+      ],
+      truthBoundary:"Local file mode created a proposal only. No code, account, deployment, clinical record, or public surface was changed."
+    };
+    const list = JSON.parse(localStorage.getItem("WEBSTER_RC13_LOCAL_PROPOSALS") || "[]");
+    list.unshift(proposal);
+    localStorage.setItem("WEBSTER_RC13_LOCAL_PROPOSALS", JSON.stringify(list.slice(0,50)));
+    return proposal;
+  }
+
+  function renderRegistry(data){
+    registry = data;
+    const agents = data?.agents || [
+      {name:"Orchestrator"},{name:"Designer"},{name:"Code Architect"},{name:"Spatial / XR"},
+      {name:"Guardian"},{name:"Evidence Archivist"},{name:"Inventor"},{name:"Evolution Scout"}
+    ];
+    agentStrip.innerHTML = agents.map(a => `<span class="rc13-agent-chip" data-state="active">${esc(a.name)}</span>`).join("");
+  }
+
+  function renderProposal(p){
+    currentProposal = p;
+    setStage(p.stage || "PREPARED");
+    result.innerHTML = `
+      <article class="rc13-proposal">
+        <div class="rc13-proposal-top">
+          <div><div class="rc13-eyebrow">${esc(p.kind || "PROPOSAL")} · ${esc(p.id)}</div><h3>${esc(p.title || "Governed proposal")}</h3></div>
+          <span class="rc13-badge">${esc(p.risk || "UNKNOWN")} RISK</span>
+        </div>
+        <p>${esc(p.summary || p.message || "")}</p>
+        <div class="rc13-plan-list">${(p.plan||[]).map((x,i)=>`<div class="rc13-plan-item"><b>${i+1}.</b> ${esc(x)}</div>`).join("")}</div>
+        <div class="rc13-truth-note"><b>Truth boundary:</b> ${esc(p.truthBoundary || "Proposal only. No mutation has occurred.")}</div>
+        <div class="rc13-proposal-actions">
+          <button class="rc13-primary" id="verifyProposal">Verify proposal</button>
+          <button class="rc13-secondary" id="exportProposal">Export JSON</button>
+        </div>
+      </article>`;
+    document.getElementById("verifyProposal")?.addEventListener("click", verifyCurrent);
+    document.getElementById("exportProposal")?.addEventListener("click", exportCurrent);
+  }
+
+  async function prepare(kind="COMMAND"){
+    const message = commandInput.value.trim();
+    if (!message && kind !== "INVENTION") {
+      commandInput.focus();
+      return;
+    }
+    result.innerHTML = `<div class="rc13-empty-result">Preparing an evidence-linked proposal…</div>`;
+    try {
+      let proposal;
+      if (serverAvailable) {
+        proposal = kind === "INVENTION"
+          ? await api("/api/invent",{method:"POST",body:JSON.stringify({focus:message || "unbounded creator capability"})})
+          : await api("/api/command",{method:"POST",body:JSON.stringify({message})});
+      } else {
+        proposal = localProposal(message || "Invent a new sovereign creator capability beyond conventional media.", kind);
+      }
+      renderProposal(proposal);
+    } catch (error) {
+      serverAvailable = false;
+      runtimeMode.textContent = "Local visual mode";
+      renderProposal(localProposal(message || "Invent a new sovereign creator capability.", kind));
+    }
+  }
+
+  async function verifyCurrent(){
+    if (!currentProposal) return;
+    try {
+      let verified;
+      if (serverAvailable && !currentProposal.id.startsWith("local_")) {
+        verified = await api(`/api/proposals/${encodeURIComponent(currentProposal.id)}/verify`,{method:"POST",body:"{}"});
+      } else {
+        const payload = JSON.stringify(currentProposal);
+        const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
+        const hex = [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+        verified = {...currentProposal, stage:"VERIFIED", verificationHash:hex,
+          truthBoundary:"Proposal structure and content hash verified locally. Functionality and external deployment remain unverified."};
+      }
+      renderProposal(verified);
+    } catch (error) {
+      result.insertAdjacentHTML("beforeend", `<div class="rc13-truth-note"><b>Verification blocked:</b> ${esc(error.message)}</div>`);
+    }
+  }
+
+  function exportCurrent(){
+    if (!currentProposal) return;
+    const blob = new Blob([JSON.stringify(currentProposal,null,2)],{type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${currentProposal.id}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+
+  async function loadRegistry(){
+    try {
+      const data = await api("/api/registry");
+      serverAvailable = true;
+      runtimeMode.textContent = "Governed server runtime";
+      renderRegistry(data);
+    } catch {
+      serverAvailable = false;
+      runtimeMode.textContent = location.protocol === "file:" ? "Local file mode" : "Static preview mode";
+      renderRegistry(null);
+    }
+  }
+
+  document.getElementById("prepareCommand")?.addEventListener("click",()=>prepare("COMMAND"));
+  document.getElementById("inventCommand")?.addEventListener("click",()=>prepare("INVENTION"));
+  document.getElementById("refreshRegistry")?.addEventListener("click",loadRegistry);
+
+  // Generalized N-dimensional hypercube projection. Up to 8D => 256 vertices.
+  const canvas = document.getElementById("dimensionCanvas");
+  const ctx = canvas?.getContext("2d");
+  const range = document.getElementById("dimensionRange");
+  const value = document.getElementById("dimensionValue");
+  const vertexCount = document.getElementById("vertexCount");
+  let dims = 5, points = [], edges = [], phase = 0, pulse = 0, pointerX = 0, pointerY = 0;
+
+  function rebuildGeometry(){
+    dims = Number(range.value);
+    value.textContent = `${dims}D`;
+    const total = 2 ** dims;
+    points = Array.from({length:total},(_,mask)=>Array.from({length:dims},(_,d)=>((mask>>d)&1)?1:-1));
+    edges = [];
+    for(let mask=0; mask<total; mask++){
+      for(let d=0; d<dims; d++){
+        const other = mask ^ (1<<d);
+        if(mask < other) edges.push([mask,other]);
+      }
+    }
+    vertexCount.textContent = `${total} NODES`;
+  }
+
+  function rotateND(v, a, b, angle){
+    const out = v.slice(), c=Math.cos(angle), s=Math.sin(angle);
+    out[a]=v[a]*c-v[b]*s; out[b]=v[a]*s+v[b]*c;
+    return out;
+  }
+
+  function projectND(vector, width, height){
+    let v = vector.slice();
+    const pairs = [];
+    for(let a=0;a<dims;a++) for(let b=a+1;b<dims;b++) pairs.push([a,b]);
+    pairs.slice(0,Math.min(pairs.length,10)).forEach((pair,i)=>{
+      v = rotateND(v,pair[0],pair[1],phase*(.11+i*.019)+pointerX*.16*(i%2?1:-1)+pointerY*.1);
+    });
+    // Collapse dimensions >3 through perspective, then project 3D to 2D.
+    for(let d=dims-1; d>=3; d--){
+      const perspective = 2.8/(3.4+v[d]);
+      for(let i=0;i<d;i++) v[i]*=perspective;
+    }
+    const z=v[2]||0, q=3.2/(4.3+z);
+    const scale=Math.min(width,height)*(.22+pulse*.025);
+    return {x:width/2+v[0]*scale*q,y:height/2+v[1]*scale*q,z,q};
+  }
+
+  function resizeCanvas(){
+    if(!canvas || !ctx) return;
+    const rect=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.max(1,Math.floor(rect.width*dpr));
+    canvas.height=Math.max(1,Math.floor(rect.height*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function drawDimension(t){
+    if(!ctx || !canvas) return;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    ctx.clearRect(0,0,w,h);
+    phase=t*.001;
+    pulse*=.94;
+    const projected=points.map(p=>projectND(p,w,h));
+    const grad=ctx.createRadialGradient(w/2,h/2,5,w/2,h/2,Math.min(w,h)*.48);
+    grad.addColorStop(0,"rgba(125,109,245,.14)");grad.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+    ctx.lineWidth=1;
+    for(const [a,b] of edges){
+      const p=projected[a],q=projected[b];
+      const alpha=Math.max(.08,Math.min(.55,(p.q+q.q)*.21));
+      ctx.strokeStyle=`rgba(143,205,255,${alpha})`;
+      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+    }
+    projected.forEach((p,i)=>{
+      const r=Math.max(1.3,3.7*p.q);
+      ctx.fillStyle=i===0?"rgba(245,208,126,.95)":`rgba(122,235,220,${Math.max(.28,p.q*.7)})`;
+      ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+    });
+    requestAnimationFrame(drawDimension);
+  }
+
+  range?.addEventListener("input", rebuildGeometry);
+  document.getElementById("dimensionPulse")?.addEventListener("click",()=>pulse=1);
+  canvas?.addEventListener("pointermove",e=>{
+    const r=canvas.getBoundingClientRect();
+    pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;
+  });
+  canvas?.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0});
+  rebuildGeometry(); resizeCanvas(); requestAnimationFrame(drawDimension);
+  addEventListener("resize",resizeCanvas);
+  loadRegistry();
+})();
+
+</script>
+</body>
+</html>

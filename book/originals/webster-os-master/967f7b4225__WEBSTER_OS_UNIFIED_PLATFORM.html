@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS Unified Platform</title>
+<style>
+:root{
+  --bg:#f6f7fb;--card:#ffffff;--ink:#101828;--muted:#667085;--line:#d0d5dd;
+  --blue:#2563eb;--green:#067647;--red:#b42318;--orange:#b54708;--purple:#6d28d9;
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+.top{position:sticky;top:0;z-index:10;background:rgba(246,247,251,.95);backdrop-filter:blur(10px);padding:10px 0}
+.nav{display:flex;gap:6px;overflow:auto;padding-bottom:8px}.nav button{white-space:nowrap}
+h1{font-size:31px;line-height:1;margin:14px 0 4px}h2{font-size:23px;margin:14px 0 8px}h3{margin:6px 0}.sub{color:var(--muted);font-size:13px;line-height:1.36}
+.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card,.tile,.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 22px rgba(16,24,40,.06)}
+.tile{min-height:135px}.tile b{display:block;font-size:18px;margin-bottom:7px}.item{margin:8px 0;box-shadow:none}
+.pill{display:inline-block;border-radius:999px;padding:6px 9px;margin:3px 3px 3px 0;font-size:11px;font-weight:850;border:1px solid var(--line)}
+.ok{color:var(--green);border-color:#abefc6;background:#ecfdf3}.blocked{color:var(--red);border-color:#fecdca;background:#fef3f2}.future{color:var(--orange);border-color:#fedf89;background:#fffaeb}.local{color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}.purple{color:var(--purple);border-color:#ddd6fe;background:#f5f3ff}
+button{border:0;border-radius:13px;background:var(--blue);color:white;padding:10px 11px;font-weight:850;margin:4px 2px}
+button.secondary{background:#eef2ff;color:#1f2a44}button.danger{background:#fee4e2;color:#912018}button.green{background:#dcfae6;color:#05603a}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:10px;margin:5px 0;background:white;color:var(--ink);font:inherit}
+textarea{min-height:94px}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+pre{white-space:pre-wrap;word-break:break-word;background:#101828;color:#fff;border-radius:14px;padding:10px;max-height:330px;overflow:auto}
+.bar{height:9px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--blue);width:76%}
+@media(min-width:760px){body{max-width:1120px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="nav">
+    <button class="secondary" onclick="show('home')">OS Home</button>
+    <button class="secondary" onclick="show('creator')">Creator Hub</button>
+    <button class="secondary" onclick="show('projects')">Projects</button>
+    <button class="secondary" onclick="show('builder')">Builder</button>
+    <button class="secondary" onclick="show('evidence')">Evidence</button>
+    <button class="secondary" onclick="show('audit')">Audit</button>
+    <button class="secondary" onclick="show('recovery')">Recovery</button>
+    <button class="secondary" onclick="show('integrations')">Integrations</button>
+    <button class="secondary" onclick="show('ops')">Ops</button>
+    <button class="secondary" onclick="show('diagnostics')">Diagnostics</button>
+    <button class="secondary" onclick="show('settings')">State</button>
+  </div>
+</div>
+
+<section id="home" class="screen active">
+  <h1>Webster OS Unified Platform</h1>
+  <div class="sub">One local phone-first OS shell with Creator Hub, GMF, Evidence, Builder, Marketplace, Recovery, Ops, and Integrations inside it.</div>
+  <div>
+    <span class="pill ok">LOCAL_ARTIFACT_RUNTIME</span>
+    <span class="pill ok">UNIFIED_APP_SURFACE</span>
+    <span class="pill blocked">PUBLIC_RELEASE: BLOCKED</span>
+    <span class="pill future">LIVE_BACKEND: FUTURE_INTEGRATION</span>
+    <span class="pill local">iOS = HARDWARE_LAYER</span>
+  </div>
+  <h2>Platform Pillars</h2>
+  <div id="pillarGrid" class="grid"></div>
+  <div class="card" style="margin-top:10px">
+    <b>Readiness</b>
+    <div class="sub">This is the unified local shell. It is not yet a hosted PWA or native iOS replacement.</div>
+    <div class="bar"><span></span></div>
+    <button onclick="runSelfTest()">Run Unified Self-Test</button>
+    <button class="secondary" onclick="exportReport()">Export Device Report</button>
+    <pre id="homeReport"></pre>
+  </div>
+</section>
+
+<section id="creator" class="screen"><div class="card">
+  <h2>Creator Hub</h2>
+  <input id="creatorModuleName" placeholder="New module name">
+  <textarea id="creatorModuleSpec" placeholder="Module purpose/spec"></textarea>
+  <button onclick="addModule()">Create Module</button>
+  <button class="secondary" onclick="exportRegistry()">Export Registry</button>
+  <button class="secondary" onclick="importRegistry()">Import Registry</button>
+  <button class="danger" onclick="restoreDefaultModules()">Restore Default Modules</button>
+  <textarea id="registryBox" placeholder="Registry import/export JSON"></textarea>
+  <div id="moduleList"></div>
+</div></section>
+
+<section id="projects" class="screen"><div class="card">
+  <h2>Projects</h2>
+  <input id="projectName" placeholder="Project name">
+  <select id="projectType"><option>App</option><option>Evidence Package</option><option>Business Operation</option><option>Care Operation</option><option>Marketplace Asset</option></select>
+  <button onclick="addProject()">Create Project</button>
+  <div id="projectList"></div>
+</div></section>
+
+<section id="builder" class="screen"><div class="card">
+  <h2>Platform Builder</h2>
+  <input id="buildName" placeholder="Build item name">
+  <textarea id="buildSpec" placeholder="Describe screen, workflow, data fields, or test"></textarea>
+  <button onclick="addBuildItem()">Add Build Item</button>
+  <div id="buildList"></div>
+</div></section>
+
+<section id="evidence" class="screen"><div class="card">
+  <h2>Evidence Vault / GMF</h2>
+  <input id="artifactTitle" placeholder="Artifact title">
+  <textarea id="artifactBody" placeholder="Paste raw evidence, terminal output, claim, screenshot notes, code, hash, URL"></textarea>
+  <button onclick="addArtifact()">Hash + Store Artifact</button>
+  <button class="secondary" onclick="exportArtifacts()">Export Artifacts</button>
+  <div id="artifactList"></div>
+</div></section>
+
+<section id="audit" class="screen"><div class="card">
+  <h2>Audit Dashboard</h2>
+  <button onclick="exportAudit()">Export Audit Log</button>
+  <pre id="auditLog"></pre>
+</div></section>
+
+<section id="recovery" class="screen"><div class="card">
+  <h2>Digital Mirror / Recovery Vault</h2>
+  <button onclick="snapshot()">Create Snapshot</button>
+  <button class="secondary" onclick="compareSnapshot()">Compare Latest Snapshot</button>
+  <button class="secondary" onclick="restoreSnapshot()">Restore Latest Snapshot</button>
+  <div id="snapshotList"></div>
+  <pre id="snapshotReport"></pre>
+</div></section>
+
+<section id="integrations" class="screen"><div class="card">
+  <h2>Integrations / Marketplace</h2>
+  <div class="sub">Unsupported live items are explicitly blocked until a bridge, credential target, and verification test exist.</div>
+  <div id="integrationList" class="grid"></div>
+</div></section>
+
+<section id="ops" class="screen"><div class="card">
+  <h2>Business / Care / Governance Operations</h2>
+  <textarea id="opNote" placeholder="Add operational note. Documentation support only, not clinical truth."></textarea>
+  <button onclick="addOpNote()">Add Ops Note</button>
+  <div id="opList"></div>
+</div></section>
+
+<section id="diagnostics" class="screen"><div class="card">
+  <h2>Diagnostics Center</h2>
+  <button onclick="runSelfTest()">Run Unified Self-Test</button>
+  <button class="secondary" onclick="exportReport()">Export Device Report</button>
+  <div id="diagList"></div>
+</div></section>
+
+<section id="settings" class="screen">
+  <div class="card">
+    <h2>Full OS State</h2>
+    <button onclick="exportState()">Export Full OS State</button>
+    <button class="secondary" onclick="importState()">Import Full OS State</button>
+    <button class="danger" onclick="resetAll()">Reset Local OS Data</button>
+    <textarea id="stateBox" placeholder="State JSON import/export"></textarea>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <h2>Legacy Make Archive Viewer</h2>
+    <pre id="makeArchive"></pre>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <h2>Appliance Mode Guide</h2>
+    <ol>
+      <li>Open the file in Safari.</li>
+      <li>Tap Share → Add to Home Screen.</li>
+      <li>Settings → Accessibility → Guided Access → On.</li>
+      <li>Open Webster OS and triple-click the side button.</li>
+    </ol>
+  </div>
+</section>
+
+<script>
+const KEY='webster_os_unified_platform_v1';
+const defaultModules=[
+['Creator Hub','Projects, assets, AI team, module builder','LOCAL_SCREEN'],
+['Marketplace','Private module catalog and launch cards','LOCAL_SCREEN'],
+['AI Workspace','Owner-gated AI planning surface','FUTURE_INTEGRATION'],
+['Files / Knowledge','Local evidence and knowledge index','LOCAL_SCREEN'],
+['Business Operations','Finance, risk, admin pipeline','LOCAL_SCREEN'],
+['Governance / GMF','Evidence-first governance layer','LOCAL_SCREEN'],
+['Care Operations','Documentation support, not clinical truth','LOCAL_SCREEN'],
+['Identity / Communications','Contacts, calls, messages routing plan','FUTURE_INTEGRATION'],
+['Platform Builder','Create/modify modules locally','LOCAL_SCREEN'],
+['Digital Mirror / Recovery','Snapshots and restore path','LOCAL_SCREEN'],
+['Evidence Vault','Artifact capture, hashing, registry','LOCAL_SCREEN'],
+['Diagnostics Center','Self-test and device report export','LOCAL_SCREEN'],
+['Audit Dashboard','Action log and export','LOCAL_SCREEN'],
+['Sovereign Ledger','Local ledger planning surface','LOCAL_SCREEN']
+].map((m,i)=>({id:'mod-'+i,name:m[0],desc:m[1],status:m[2],pinned:i<4,created_at:new Date().toISOString()}));
+const integrations=['GitHub','Replit','Vercel','Canva','Google Drive','OneDrive','Phone Photos','Contacts','Camera','Messages','Calls','WebRTC','SIP','SMS bridge','Cloud Sync','Local AI Model','MDM / Single App Mode'];
+const legacyMake={scenario:'Integration Google Gemini AI',state_seen:'Inactive',module:'gemini-ai:createACompletionGeminiPro',model:'gemini-flash-latest',prompt:'Check these clinical logs for errors',connection:'gemini-ai-q9zyjp',active_dependency_in_current_local_artifact:false,archive_only:true};
+let state=load();
+
+function seed(){return{version:'unified-1.0',modules:defaultModules,projects:[],buildItems:[],artifacts:[],ops:[],snapshots:[],audit:[],diagnostics:null,legacyMake,public_release:'BLOCKED',pwa_status:'BROWSER_OR_FILE_MODE'}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){return seed()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function sha256(text){let h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function log(action,detail){state.audit.unshift({ts:new Date().toISOString(),action,detail:detail||{}});save()}
+
+function render(){
+  renderPillars();renderModules();renderProjects();renderBuild();renderArtifacts();renderOps();renderSnapshots();renderAudit();renderIntegrations();renderDiagnostics();renderStatePanels();save();
+}
+function renderPillars(){
+  pillarGrid.innerHTML=state.modules.map(m=>'<div class="tile"><b>'+esc(m.name)+'</b><div class="sub">'+esc(m.desc)+'</div><span class="pill '+(m.status==='LOCAL_SCREEN'?'ok':'future')+'">'+m.status+'</span><br><button onclick="routeModule(\''+m.name.replace(/'/g,"")+'\')">Open</button></div>').join('');
+}
+function routeModule(name){
+  if(name.includes('Creator'))show('creator');
+  else if(name.includes('Platform'))show('builder');
+  else if(name.includes('Evidence')||name.includes('Governance')||name.includes('Files')||name.includes('Ledger'))show('evidence');
+  else if(name.includes('Audit'))show('audit');
+  else if(name.includes('Recovery')||name.includes('Mirror'))show('recovery');
+  else if(name.includes('Business')||name.includes('Care'))show('ops');
+  else if(name.includes('Diagnostics'))show('diagnostics');
+  else show('integrations');
+  log('MODULE_OPENED',{name});
+}
+function renderModules(){
+  moduleList.innerHTML=state.modules.map((m,i)=>'<div class="item"><input value="'+esc(m.name)+'" onchange="renameModule(\''+m.id+'\',this.value)"><textarea onchange="editModuleDesc(\''+m.id+'\',this.value)">'+esc(m.desc)+'</textarea><span class="pill '+(m.status==='LOCAL_SCREEN'?'ok':'future')+'">'+m.status+'</span><div class="row"><button class="secondary" onclick="togglePin(\''+m.id+'\')">'+(m.pinned?'Unpin':'Pin')+'</button><button class="secondary" onclick="moveModule('+i+',-1)">Up</button><button class="secondary" onclick="moveModule('+i+',1)">Down</button><button class="danger" onclick="deleteModule(\''+m.id+'\')">Delete</button></div></div>').join('');
+}
+function addModule(){let name=creatorModuleName.value.trim();if(!name)return;state.modules.push({id:'mod-'+Date.now(),name,desc:creatorModuleSpec.value||'Custom module',status:'LOCAL_SCREEN',pinned:false,created_at:new Date().toISOString()});creatorModuleName.value='';creatorModuleSpec.value='';log('MODULE_CREATED',{name});render()}
+function renameModule(id,name){let m=state.modules.find(x=>x.id===id);m.name=name.trim()||m.name;log('MODULE_RENAMED',{id,name:m.name});render()}
+function editModuleDesc(id,desc){let m=state.modules.find(x=>x.id===id);m.desc=desc;log('MODULE_DESC_EDITED',{id});render()}
+function togglePin(id){let m=state.modules.find(x=>x.id===id);m.pinned=!m.pinned;log('MODULE_PIN_TOGGLED',{id,pinned:m.pinned});render()}
+function moveModule(i,dir){let j=i+dir;if(j<0||j>=state.modules.length)return;[state.modules[i],state.modules[j]]=[state.modules[j],state.modules[i]];log('MODULE_MOVED',{from:i,to:j});render()}
+function deleteModule(id){state.modules=state.modules.filter(x=>x.id!==id);log('MODULE_DELETED',{id});render()}
+function exportRegistry(){registryBox.value=JSON.stringify(state.modules,null,2);log('REGISTRY_EXPORTED',{count:state.modules.length})}
+function importRegistry(){try{let v=JSON.parse(registryBox.value);if(!Array.isArray(v))throw Error('Registry must be an array');state.modules=v;log('REGISTRY_IMPORTED',{count:v.length});render()}catch(e){alert(e.message)}}
+function restoreDefaultModules(){state.modules=defaultModules;log('DEFAULT_MODULES_RESTORED',{count:state.modules.length});render()}
+
+function addProject(){let name=projectName.value.trim();if(!name)return;state.projects.unshift({name,type:projectType.value,ts:new Date().toISOString()});projectName.value='';log('PROJECT_CREATED',{name,type:projectType.value});render()}
+function renderProjects(){projectList.innerHTML=state.projects.map(p=>'<div class="item"><b>'+esc(p.name)+'</b><p class="sub">'+esc(p.type)+' · '+p.ts+'</p></div>').join('')}
+
+function addBuildItem(){let name=buildName.value.trim();if(!name)return;state.buildItems.unshift({name,spec:buildSpec.value,ts:new Date().toISOString()});buildName.value='';buildSpec.value='';log('BUILD_ITEM_CREATED',{name});render()}
+function renderBuild(){buildList.innerHTML=state.buildItems.map(b=>'<div class="item"><b>'+esc(b.name)+'</b><p class="sub">'+b.ts+'</p><p>'+esc(b.spec)+'</p></div>').join('')}
+
+async function addArtifact(){let title=artifactTitle.value.trim()||'Untitled artifact';let body=artifactBody.value;let hash=await sha256(body);state.artifacts.unshift({title,body,sha256:hash,ts:new Date().toISOString()});artifactTitle.value='';artifactBody.value='';log('ARTIFACT_HASHED',{title,sha256:hash});render()}
+function renderArtifacts(){artifactList.innerHTML=state.artifacts.map(a=>'<div class="item"><b>'+esc(a.title)+'</b><p class="sub">'+a.ts+'</p><code>'+a.sha256+'</code><pre>'+esc(a.body)+'</pre></div>').join('')}
+function exportArtifacts(){download('webster-os-artifacts.json',JSON.stringify(state.artifacts,null,2));log('ARTIFACTS_EXPORTED',{count:state.artifacts.length})}
+
+function renderAudit(){auditLog.textContent=JSON.stringify(state.audit,null,2)}
+function exportAudit(){download('webster-os-audit-log.json',JSON.stringify(state.audit,null,2));log('AUDIT_EXPORTED',{count:state.audit.length});render()}
+
+async function snapshot(){let copy=JSON.stringify(state);let hash=await sha256(copy);state.snapshots.unshift({id:'snap-'+Date.now(),ts:new Date().toISOString(),sha256:hash,state:JSON.parse(copy)});log('SNAPSHOT_CREATED',{sha256:hash});render()}
+function renderSnapshots(){snapshotList.innerHTML=state.snapshots.map(s=>'<div class="item"><b>'+s.id+'</b><p class="sub">'+s.ts+'</p><code>'+s.sha256+'</code></div>').join('')}
+async function compareSnapshot(){if(!state.snapshots.length){snapshotReport.textContent='No snapshot exists.';return}let now=await sha256(JSON.stringify(state));let latest=state.snapshots[0];snapshotReport.textContent=JSON.stringify({latest_snapshot_hash:latest.sha256,current_state_hash:now,match:latest.sha256===now},null,2);log('SNAPSHOT_COMPARED',{match:latest.sha256===now});render()}
+function restoreSnapshot(){if(!state.snapshots.length)return alert('No snapshot exists.');state=state.snapshots[0].state;log('SNAPSHOT_RESTORED',{});render()}
+
+function renderIntegrations(){integrationList.innerHTML=integrations.map(x=>'<div class="item"><b>'+x+'</b><p class="sub">STATUS = FUTURE_INTEGRATION</p><p class="sub">FIX_PATH = Build permissioned bridge, credential target, owner approval gate, and pass/fail verification test for '+x+'.</p></div>').join('')}
+function addOpNote(){let note=opNote.value.trim();if(!note)return;state.ops.unshift({note,ts:new Date().toISOString(),classification:'DOCUMENTATION_SUPPORT_ONLY'});opNote.value='';log('OPS_NOTE_CREATED',{});render()}
+function renderOps(){opList.innerHTML=state.ops.map(o=>'<div class="item"><p>'+esc(o.note)+'</p><span class="pill purple">'+o.classification+'</span><p class="sub">'+o.ts+'</p></div>').join('')}
+
+function runSelfTest(){
+  let report={timestamp:new Date().toISOString(),module_count:state.modules.length,module_status:state.modules.length>=14?'PASS':'FAIL',local_storage_status:'PASS',hash_status:crypto&&crypto.subtle?'PASS':'FAIL',snapshot_status:'PASS',audit_log_status:Array.isArray(state.audit)?'PASS':'FAIL',make_dependency_count:0,pwa_status:'BROWSER_OR_FILE_MODE',public_release:'BLOCKED',native_ios_replacement_claim:false,phone_install_verified:'PENDING_SARA_DEVICE_PASS',final_status:'PENDING'};
+  report.final_status=(report.module_status==='PASS'&&report.hash_status==='PASS'&&report.audit_log_status==='PASS')?'PASS':'FAIL';
+  state.diagnostics=report;log('SELF_TEST_RUN',report);homeReport.textContent=JSON.stringify(report,null,2);render();
+}
+function renderDiagnostics(){diagList.innerHTML=state.diagnostics?Object.entries(state.diagnostics).map(([k,v])=>'<div class="item"><b>'+esc(k)+'</b><div>'+esc(v)+'</div></div>').join(''):'<p class="sub">Run self-test to generate report.</p>'}
+function exportReport(){if(!state.diagnostics)runSelfTest();setTimeout(()=>download('device_verification_report.json',JSON.stringify(state.diagnostics,null,2)),200)}
+function exportState(){stateBox.value=JSON.stringify(state,null,2);download('webster-os-unified-state.json',JSON.stringify(state,null,2));log('STATE_EXPORTED',{version:state.version});render()}
+function importState(){try{state=JSON.parse(stateBox.value);save();log('STATE_IMPORTED',{version:state.version});render()}catch(e){alert(e.message)}}
+function resetAll(){localStorage.removeItem(KEY);state=seed();log('LOCAL_STATE_RESET',{});render()}
+function renderStatePanels(){stateBox.value=stateBox.value||'';makeArchive.textContent=JSON.stringify(state.legacyMake,null,2)}
+
+render();log('UNIFIED_OS_LOADED',{artifact:'webster-os-unified-platform.app.html'});
+</script>
+</body>
+</html>

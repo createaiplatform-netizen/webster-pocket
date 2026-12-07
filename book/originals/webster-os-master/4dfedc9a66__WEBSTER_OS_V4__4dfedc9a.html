@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WEBSTER_OS_V4</title>
+<style>
+body{font-family:monospace;background:#000;color:#0f0;padding:20px}
+.nav-bar{position:sticky;top:0;z-index:10;background:#111;padding:10px;border-bottom:1px solid #0f0;display:flex;flex-wrap:wrap;gap:5px}
+.screen{border:1px solid #333;padding:15px;margin-bottom:20px;scroll-margin-top:90px}
+.locked{color:#f00;font-weight:bold}
+button{background:#222;color:#0f0;border:1px solid #0f0;cursor:pointer;padding:8px;margin:4px}
+input,select,textarea{background:#000;color:#0f0;border:1px solid #0f0;padding:7px;width:95%;margin-bottom:5px}
+textarea{min-height:100px} li{margin:6px 0}
+</style></head><body>
+
+<h1>WEBSTER_OS BOARD V1</h1>
+<p>WEBSTER_OS_V4_READY</p><p>VERSION MODULE: Files / Knowledge Vault</p><p>MODULES: Dashboard, Safety Locks, Sync, Broadcast Draft, Export JSON, Emergency Halt, Creator Hub, Evidence Log, Files / Knowledge Vault</p>
+<div class="locked"><p>PUBLIC_RELEASE_BLOCKED: YES</p><p>LIVE_BROADCAST_BLOCKED: YES</p><p>CLINICAL_DATA_BLOCKED: YES</p><p>OWNER_APPROVAL_REQUIRED: YES</p></div>
+<div class="screen" id="dashboard"><h3>DASHBOARD</h3><p>STATUS: TEST_MODE_ACTIVE</p><p>SYSTEM_HEALTH: NOMINAL</p></div>
+
+<div class="screen" id="creator-hub"><h3>CREATOR_HUB</h3>
+<input id="project-name" placeholder="Project name">
+<button onclick="addProject()">New Project</button><ul id="project-list"></ul></div>
+<div class="screen" id="evidence"><h3>EVIDENCE_LOG</h3>
+<input id="evidence-input" placeholder="Enter evidence note">
+<button onclick="addEvidence()">Log Evidence</button><ul id="evidence-list"></ul></div>
+
+<div class="screen" id="vault"><h3>FILES / KNOWLEDGE VAULT</h3>
+<input id="v-title" placeholder="Title"><input id="v-desc" placeholder="Description">
+<select id="v-cat"><option>Artifact</option><option>Evidence</option><option>Project</option><option>Governance</option><option>Personal</option><option>Other</option></select>
+<button onclick="addVault()">Add to Vault</button><ul id="vault-list"></ul></div>
+
+<div class="screen" id="sync"><h3>SYNC & BROADCAST</h3><button onclick="syncNode()">Sync Node</button><p id="sync-out"></p><button onclick="broadcastDraft()">Broadcast Draft</button><p id="bc-out"></p></div>
+<div class="screen" id="controls"><h3>SYSTEM CONTROLS</h3><button onclick="exportData()">Export JSON</button><button onclick="emergencyHalt()">Emergency Halt</button><textarea id="export-box" placeholder="Export JSON appears here"></textarea></div>
+<script>
+const FINAL_STATE="WEBSTER_OS_V4_READY";
+function go(id){document.getElementById(id).scrollIntoView();}
+function readJSON(k,f){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f));}catch{return f;}}
+function writeJSON(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
+function now(){return new Date().toISOString();}
+function addEvidenceNote(note){let e=readJSON('evidence',[]);e.push({note,time:now()});writeJSON('evidence',e);updateUI();}
+function addProject(){const n=document.getElementById('project-name')?.value.trim()||prompt('Project Name:');if(n){let p=readJSON('projects',[]);p.push(n);writeJSON('projects',p);addEvidenceNote('Project created: '+n);}}
+function addEvidence(){const n=document.getElementById('evidence-input')?.value.trim();if(n){addEvidenceNote(n);document.getElementById('evidence-input').value='';}}
+function addVault(){const title=document.getElementById('v-title')?.value.trim();const desc=document.getElementById('v-desc')?.value.trim();const cat=document.getElementById('v-cat')?.value;if(title){let a=readJSON('vault',[]);a.push({title,desc,cat,time:now()});writeJSON('vault',a);addEvidenceNote('Vault entry added: ['+cat+'] '+title);}}
+function syncNode(){document.getElementById('sync-out').innerText='SYNC_ACK: RECEIPT_001_SAVED';localStorage.setItem('sync_receipt','RECEIPT_001_SAVED');addEvidenceNote('Sync Node executed');}
+function broadcastDraft(){document.getElementById('bc-out').innerText='DRAFT_SAVED';localStorage.setItem('broadcast_status','DRAFT_SAVED');addEvidenceNote('Broadcast Draft executed. Live broadcast remains blocked.');}
+function saveField(k,v,msg){localStorage.setItem(k,v);addEvidenceNote(msg+': '+v);}
+function addListItem(key,inputId,selectId,listId,msg){const title=document.getElementById(inputId).value.trim();const status=document.getElementById(selectId).value;if(title){let a=readJSON(key,[]);a.push({title,status,time:now()});writeJSON(key,a);addEvidenceNote(msg+': '+title);document.getElementById(inputId).value='';updateUI();}}
+function saveGovernance(){addEvidenceNote('Governance checklist updated');document.getElementById('gov-out').innerText='GOVERNANCE_CHECKLIST_SAVED';}
+function addDaily(){const n=document.getElementById('daily-note')?.value.trim();if(n){let d=readJSON('daily_reviews',[]);d.push({note:n,time:now()});writeJSON('daily_reviews',d);document.getElementById('daily-note').value='';addEvidenceNote('Daily review added');}}
+function searchLocal(){const q=(document.getElementById('search-query').value||'').toLowerCase();const all=[...readJSON('projects',[]).map(x=>String(x)),...readJSON('evidence',[]).map(x=>x.note),...readJSON('vault',[]).map(x=>x.title+' '+x.desc+' '+x.cat)];document.getElementById('search-results').innerHTML=all.filter(x=>x.toLowerCase().includes(q)).map(x=>`<li>${esc(x)}</li>`).join('');}
+function addQueue(){const n=document.getElementById('queue-item')?.value.trim();if(n){let a=readJSON('task_queue',[]);a.push({item:n,time:now()});writeJSON('task_queue',a);document.getElementById('queue-item').value='';addEvidenceNote('Queue item added: '+n);}}
+function addSchedule(){const title=document.getElementById('schedule-title')?.value.trim();const date=document.getElementById('schedule-date')?.value;if(title){let a=readJSON('schedule',[]);a.push({title,date,time:now()});writeJSON('schedule',a);addEvidenceNote('Schedule added: '+title);updateUI();}}
+function addRegistry(){const name=document.getElementById('registry-name')?.value.trim();const note=document.getElementById('registry-note')?.value.trim();if(name){let a=readJSON('registry',[]);a.push({name,note,time:now()});writeJSON('registry',a);addEvidenceNote('Registry entry added: '+name);updateUI();}}
+function addAINote(){const note=document.getElementById('ai-note')?.value.trim();if(note){let a=readJSON('ai_notes',[]);a.push({note,time:now()});writeJSON('ai_notes',a);document.getElementById('ai-note').value='';addEvidenceNote('AI note added');updateUI();}}
+function addIntegration(){const name=document.getElementById('integration-name')?.value.trim();const status=document.getElementById('integration-status')?.value;if(name){let a=readJSON('integrations',[]);a.push({name,status,time:now()});writeJSON('integrations',a);addEvidenceNote('Integration added: '+name);updateUI();}}
+function emergencyHalt(){localStorage.setItem('halt_status','SYSTEM_HALTED_LOCAL');addEvidenceNote('Emergency Halt pressed');alert('SYSTEM_HALTED_LOCAL');}
+function updateUI(){
+const map=[['project-list','projects',p=>esc(p)],['evidence-list','evidence',e=>esc(e.time)+' - '+esc(e.note)],['vault-list','vault',v=>'['+esc(v.cat)+'] '+esc(v.title)+': '+esc(v.desc||'')],['task-list','admin_tasks',t=>'['+esc(t.status)+'] '+esc(t.title)],['contact-list','contacts_integrations',c=>'['+esc(c.status)+'] '+esc(c.title)],['daily-list','daily_reviews',d=>esc(d.time)+' - '+esc(d.note)],['queue-list','task_queue',q=>esc(q.item)],['schedule-list','schedule',s=>esc(s.date||'')+' - '+esc(s.title)],['registry-list','registry',r=>esc(r.name)+': '+esc(r.note||'')],['ai-list','ai_notes',a=>esc(a.time)+' - '+esc(a.note)],['integration-list','integrations',i=>'['+esc(i.status)+'] '+esc(i.name)]];
+map.forEach(([id,key,fn])=>{const el=document.getElementById(id);if(el)el.innerHTML=readJSON(key,[]).map(x=>`<li>${fn(x)}</li>`).join('');});
+}
+function exportData(){const data={final_state:FINAL_STATE,safety:{public_release_blocked:true,live_broadcast_blocked:true,clinical_data_blocked:true,owner_approval_required:true},projects:readJSON('projects',[]),vault:readJSON('vault',[]),evidence:readJSON('evidence',[]),admin_tasks:readJSON('admin_tasks',[]),contacts_integrations:readJSON('contacts_integrations',[]),daily_reviews:readJSON('daily_reviews',[]),task_queue:readJSON('task_queue',[]),schedule:readJSON('schedule',[]),registry:readJSON('registry',[]),ai_notes:readJSON('ai_notes',[]),integrations:readJSON('integrations',[]),sync_receipt:localStorage.getItem('sync_receipt'),broadcast_status:localStorage.getItem('broadcast_status'),halt_status:localStorage.getItem('halt_status'),theme_choice:localStorage.getItem('theme_choice')};document.getElementById('export-box').value=JSON.stringify(data,null,2);addEvidenceNote('Export JSON rendered locally');}
+updateUI();
+</script></body></html>

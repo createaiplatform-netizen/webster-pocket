@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Webster OS Future-Code Engine</title>
+<style>
+:root{
+  --bg:#08111f;--panel:#101d32;--panel2:#14243d;--text:#f6f8fb;--muted:#aebbd0;
+  --gold:#d7ad45;--blue:#61a8ff;--green:#63d58a;--red:#ff6d6d;--line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:
+radial-gradient(circle at 20% 0%,rgba(97,168,255,.22),transparent 34%),
+radial-gradient(circle at 80% 8%,rgba(215,173,69,.18),transparent 32%),
+linear-gradient(180deg,#07101e,#0b1322 45%,#050912);color:var(--text);min-height:100vh}
+.app{max-width:1180px;margin:auto;padding:18px}
+header{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;padding:18px 0 16px}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:46px;height:46px;border-radius:17px;background:linear-gradient(145deg,var(--gold),#fff0a3);color:#1b1405;font-weight:1000;display:grid;place-items:center;box-shadow:0 0 30px rgba(215,173,69,.35)}
+h1{font-size:clamp(30px,8vw,76px);line-height:.92;margin:12px 0;font-family:Georgia,serif;letter-spacing:-.05em}
+p{color:var(--muted);line-height:1.55}.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 10px;color:var(--muted);background:rgba(255,255,255,.04);font-size:12px;font-weight:800;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 4;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 16px 48px rgba(0,0,0,.22);backdrop-filter:blur(14px)}
+.card.big{grid-column:span 8}.card.full{grid-column:1/-1}.card h2,.card h3{margin:0 0 8px}.eyebrow{color:var(--gold);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:10px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--text);border-radius:14px;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:14px;padding:12px 14px;font-weight:900;color:#08111f;background:var(--gold);cursor:pointer}button.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}button.danger{background:rgba(255,109,109,.18);color:#ffd7d7;border:1px solid rgba(255,109,109,.35)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{display:inline-flex;margin:4px 5px 0 0;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.status{font-weight:1000}.pass{color:var(--green)}.fail{color:var(--red)}.hold{color:var(--gold)}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}.table th{color:var(--gold);font-size:11px;text-transform:uppercase}
+.timeline{display:grid;gap:10px}.step{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04)}.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--gold);font-weight:900;flex:0 0 auto}
+footer{padding:28px 0;color:var(--muted);font-size:12px}
+@media(max-width:800px){.card,.card.big{grid-column:1/-1}header{display:block}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div>
+    <div class="brand"><div class="mark">∞</div><div><b>Webster OS</b><br><span class="badge">Future-Code Engine</span></div></div>
+    <h1>Register the future. Build only with proof.</h1>
+    <p>This local-first engine turns any new life-system into a governed capability: idea → ID → spec → code package → tests → evidence hash → owner approval → merge. Nothing becomes “real” without receipts.</p>
+  </div>
+  <div class="badge">Generated: <span id="generatedAt"></span></div>
+</header>
+
+<section class="grid">
+  <article class="card big">
+    <div class="eyebrow">Create new system</div>
+    <h2>Capability intake</h2>
+    <label>System / capability name</label>
+    <input id="capName" placeholder="Example: Starlink Continuity Console">
+    <label>Life domain</label>
+    <select id="domain">
+      <option>Governance / GMF</option><option>Creator Hub</option><option>Healthcare / Care</option><option>Children's Gardens</option>
+      <option>Golden Dome</option><option>Eden</option><option>Marketplace</option><option>Wallet / Token / Ledger</option>
+      <option>Business Operations</option><option>Identity / Communications</option><option>Digital Mirror / Recovery</option>
+      <option>Infrastructure / Starlink / Rural Continuity</option><option>AI Workspace</option><option>Other Future System</option>
+    </select>
+    <label>What it must do</label>
+    <textarea id="mustDo" placeholder="Concrete behavior. What should the system create, display, record, or decide?"></textarea>
+    <label>What it must never do</label>
+    <textarea id="neverDo" placeholder="Safety boundaries. Example: never publish private care records; never claim clinical truth; never move money."></textarea>
+    <label>Evidence required before promotion</label>
+    <textarea id="evidenceReq" placeholder="Example: screenshot, local self-test, JSON export, hash, mobile pass, owner approval."></textarea>
+    <div class="actions">
+      <button onclick="createCapability()">Create governed capability</button>
+      <button class="secondary" onclick="loadExample()">Load Starlink example</button>
+      <button class="danger" onclick="clearAll()">Clear local registry</button>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="eyebrow">Fail-closed status</div>
+    <h2 id="gateStatus" class="status hold">NO CAPABILITY SELECTED</h2>
+    <p id="gateText">Create or select a capability. Release is blocked until tests pass and owner approval is recorded.</p>
+    <div class="timeline">
+      <div class="step"><div class="dot">1</div><div><b>Idea registered</b><br><span class="muted">Capability ID created.</span></div></div>
+      <div class="step"><div class="dot">2</div><div><b>Spec generated</b><br><span class="muted">Requirements and boundaries captured.</span></div></div>
+      <div class="step"><div class="dot">3</div><div><b>Code package built</b><br><span class="muted">Files generated as draft source.</span></div></div>
+      <div class="step"><div class="dot">4</div><div><b>Evidence sealed</b><br><span class="muted">Hash, test result, and approval recorded.</span></div></div>
+    </div>
+  </article>
+
+  <article class="card full">
+    <div class="eyebrow">Generated spec</div>
+    <h2>Merge-ready manifest</h2>
+    <pre id="specOut" class="mono">No capability yet.</pre>
+    <div class="actions">
+      <button onclick="buildCodePackage()">Build code package</button>
+      <button class="secondary" onclick="runSelfTest()">Run local self-test</button>
+      <button class="secondary" onclick="recordOwnerApproval()">Record owner approval</button>
+      <button onclick="exportJson()">Export JSON evidence</button>
+      <button onclick="downloadPackage()">Download HTML package</button>
+    </div>
+  </article>
+
+  <article class="card full">
+    <div class="eyebrow">Capability registry</div>
+    <h2>Local future-code ledger</h2>
+    <table class="table">
+      <thead><tr><th>ID</th><th>Name</th><th>Domain</th><th>Status</th><th>Hash</th><th>Actions</th></tr></thead>
+      <tbody id="registryRows"></tbody>
+    </table>
+  </article>
+
+  <article class="card full">
+    <div class="eyebrow">Replit handoff</div>
+    <h2>Copy/paste instruction for Replit</h2>
+    <pre class="mono" id="replitPrompt"></pre>
+  </article>
+</section>
+
+<footer>
+  Webster OS Future-Code Engine. Local-first. Owner-controlled. External services are adapters only. No future capability is promoted without evidence.
+</footer>
+</div>
+
+<script>
+const BUILD_ID = "WEBSTER_OS_FUTURE_CODE_ENGINE_1_0";
+const GENERATED_AT = "2026-07-01T16:31:20Z";
+document.getElementById("generatedAt").textContent = GENERATED_AT;
+
+let state = JSON.parse(localStorage.getItem("webster_future_code_engine") || '{"items":[],"selected":null}');
+function save(){ localStorage.setItem("webster_future_code_engine", JSON.stringify(state)); render(); }
+function uid(){ return "FUT-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2,6).toUpperCase(); }
+async function sha256(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function selected(){ return state.items.find(x=>x.id===state.selected) || null; }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function makeSpec(item){
+return {
+  build_id: BUILD_ID,
+  capability_id: item.id,
+  name: item.name,
+  domain: item.domain,
+  lifecycle: ["IDEA","CAPABILITY_ID","SPEC","CODE","TEST","EVIDENCE","OWNER_APPROVAL","MERGE"],
+  must_do: item.mustDo,
+  must_never_do: item.neverDo,
+  evidence_required: item.evidenceReq,
+  release_gate: {
+    default: "BLOCKED",
+    promotion_requires: ["local_self_test_PASS","artifact_hash_present","owner_approval_TRUE"],
+    fail_closed: true
+  },
+  generated_files: item.package ? Object.keys(item.package.files) : [],
+  evidence: item.evidence || {},
+  status: item.status
+};}
+
+async function createCapability(){
+  const item = {
+    id: uid(),
+    name: document.getElementById("capName").value.trim() || "Untitled Future Capability",
+    domain: document.getElementById("domain").value,
+    mustDo: document.getElementById("mustDo").value.trim(),
+    neverDo: document.getElementById("neverDo").value.trim(),
+    evidenceReq: document.getElementById("evidenceReq").value.trim(),
+    status: "SPEC_CREATED_RELEASE_BLOCKED",
+    created_at: new Date().toISOString(),
+    evidence: { owner_approval: false, local_self_test: "NOT_RUN" }
+  };
+  item.evidence.spec_hash = await sha256(JSON.stringify(makeSpec(item)));
+  state.items.unshift(item); state.selected = item.id; save();
+}
+
+function codeFor(item){
+const safe = item.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "future-capability";
+const manifest = makeSpec(item);
+return {
+  files: {
+    "README.md": `# ${item.name}\n\nDomain: ${item.domain}\n\nStatus: ${item.status}\n\n## Must do\n${item.mustDo || "(not provided)"}\n\n## Must never do\n${item.neverDo || "(not provided)"}\n\n## Evidence required\n${item.evidenceReq || "(not provided)"}\n`,
+    "webster-capability.manifest.json": JSON.stringify(manifest,null,2),
+    "index.html": `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(item.name)}</title><style>body{font-family:system-ui;margin:0;background:#08111f;color:#f6f8fb;padding:24px}.card{max-width:760px;margin:auto;background:#101d32;border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:22px}b{color:#d7ad45}</style></head><body><main class="card"><b>${item.domain}</b><h1>${esc(item.name)}</h1><p>This is a Webster OS future capability package. It is release-blocked until evidence passes.</p><h2>Must do</h2><p>${esc(item.mustDo)}</p><h2>Must never do</h2><p>${esc(item.neverDo)}</p><h2>Evidence required</h2><p>${esc(item.evidenceReq)}</p><pre id="status"></pre><script>document.getElementById('status').textContent=${JSON.stringify(JSON.stringify(manifest,null,2))};<\/script></main></body></html>`,
+    "tests/self-test.json": JSON.stringify({
+      syntax_check: "PENDING",
+      mobile_review: "PENDING_OWNER_DEVICE",
+      privacy_boundary: item.neverDo ? "DECLARED" : "MISSING",
+      evidence_requirement: item.evidenceReq ? "DECLARED" : "MISSING",
+      release_status: "BLOCKED"
+    },null,2)
+  }
+};}
+
+async function buildCodePackage(){
+  const item = selected(); if(!item) return alert("Create/select a capability first.");
+  item.package = codeFor(item);
+  item.status = "CODE_PACKAGE_CREATED_RELEASE_BLOCKED";
+  item.evidence.package_hash = await sha256(JSON.stringify(item.package));
+  save();
+}
+
+async function runSelfTest(){
+  const item = selected(); if(!item) return alert("Create/select a capability first.");
+  const tests = [];
+  tests.push(["name_present", !!item.name]);
+  tests.push(["must_do_present", !!item.mustDo]);
+  tests.push(["must_never_do_present", !!item.neverDo]);
+  tests.push(["evidence_required_present", !!item.evidenceReq]);
+  tests.push(["package_created", !!item.package]);
+  const pass = tests.every(t=>t[1]);
+  item.evidence.local_self_test = pass ? "PASS" : "FAIL";
+  item.evidence.self_test_details = tests.map(([name,ok])=>({name, ok}));
+  item.evidence.self_test_at = new Date().toISOString();
+  item.status = pass ? "TEST_PASS_AWAITING_OWNER_APPROVAL" : "TEST_FAIL_QUARANTINED";
+  item.evidence.spec_hash = await sha256(JSON.stringify(makeSpec(item)));
+  save();
+}
+
+async function recordOwnerApproval(){
+  const item = selected(); if(!item) return alert("Create/select a capability first.");
+  item.evidence.owner_approval = true;
+  item.evidence.owner_approval_at = new Date().toISOString();
+  if(item.evidence.local_self_test === "PASS" && item.evidence.package_hash){
+    item.status = "MERGE_READY_OWNER_APPROVED";
+  } else {
+    item.status = "OWNER_APPROVED_BUT_RELEASE_BLOCKED_PENDING_TEST_OR_PACKAGE";
+  }
+  item.evidence.spec_hash = await sha256(JSON.stringify(makeSpec(item)));
+  save();
+}
+
+function selectItem(id){ state.selected = id; save(); }
+
+function render(){
+  const item = selected();
+  document.getElementById("registryRows").innerHTML = state.items.map(x=>`<tr>
+    <td class="mono">${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.domain)}</td><td>${esc(x.status)}</td>
+    <td class="mono">${esc((x.evidence?.package_hash||x.evidence?.spec_hash||"").slice(0,18))}</td>
+    <td><button class="secondary" onclick="selectItem('${x.id}')">Open</button></td>
+  </tr>`).join("") || `<tr><td colspan="6">No future capabilities registered yet.</td></tr>`;
+  document.getElementById("specOut").textContent = item ? JSON.stringify(makeSpec(item),null,2) : "No capability yet.";
+  const ok = item && item.status === "MERGE_READY_OWNER_APPROVED";
+  document.getElementById("gateStatus").textContent = ok ? "MERGE READY" : item ? "RELEASE BLOCKED" : "NO CAPABILITY SELECTED";
+  document.getElementById("gateStatus").className = "status " + (ok ? "pass" : "hold");
+  document.getElementById("gateText").textContent = ok ? "This capability has package hash, local PASS, and owner approval." : "Fail-closed: code may exist as draft, but release is blocked until evidence passes.";
+  document.getElementById("replitPrompt").textContent = replitPrompt();
+}
+function exportJson(){
+  const blob = new Blob([JSON.stringify({build_id:BUILD_ID, generated_at:GENERATED_AT, registry:state},null,2)], {type:"application/json"});
+  downloadBlob(blob, "WEBSTER_OS_FUTURE_CODE_ENGINE_EXPORT.json");
+}
+function downloadPackage(){
+  const item = selected(); if(!item) return alert("Create/select a capability first.");
+  if(!item.package) item.package = codeFor(item);
+  const bundle = { capability: makeSpec(item), package: item.package, exported_at: new Date().toISOString() };
+  downloadBlob(new Blob([JSON.stringify(bundle,null,2)],{type:"application/json"}), `${item.id}_${item.name.replace(/[^a-z0-9]+/gi,"_")}_PACKAGE.json`);
+}
+function downloadBlob(blob, name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000); }
+function clearAll(){ if(confirm("Clear local future-code registry on this device?")){state={items:[],selected:null};save();}}
+function loadExample(){
+  document.getElementById("capName").value = "Rural Starlink Continuity Console";
+  document.getElementById("domain").value = "Infrastructure / Starlink / Rural Continuity";
+  document.getElementById("mustDo").value = "Track connectivity state, offline buffer status, sync windows, evidence exports, and fallback operating mode for rural infrastructure.";
+  document.getElementById("neverDo").value = "Never expose credentials, never claim network uptime without measured evidence, never block safety-critical local access during outage, never publish private facility data.";
+  document.getElementById("evidenceReq").value = "Connectivity test receipt, offline-mode screenshot, export hash, owner phone review, recovery-path test, release manifest.";
+}
+function replitPrompt(){
+return `REPLIT TASK: Import Webster OS Future-Code Engine
+
+Create a new Replit project or update the existing Webster OS project with the uploaded file WEBSTER_OS_FUTURE_CODE_ENGINE.html as a standalone local-first tool.
+
+REQUIREMENTS:
+1. Do not replace the canonical Webster OS app.
+2. Add this as /future-code or /tools/future-code.
+3. Keep it local-first. No required database, no required external API, no credentials.
+4. Preserve fail-closed semantics:
+   - IDEA → CAPABILITY ID → SPEC → CODE → TEST → EVIDENCE → OWNER APPROVAL → MERGE
+   - If any evidence is missing, status must remain RELEASE BLOCKED.
+5. Add download/export support for JSON packages.
+6. Do not claim generated capabilities are production-ready.
+7. Do not publish private care records, credentials, family material, or internal ledgers.
+8. Commit the file unchanged first, then create a branch for improvements.
+9. Return:
+   - live preview URL
+   - file path added
+   - commit SHA
+   - any errors
+   - confirmation that public release is still blocked pending owner approval.
+
+EXPECTED FILE:
+WEBSTER_OS_FUTURE_CODE_ENGINE.html
+
+AUTHORITY:
+Webster OS remains the control plane.
+Creator Hub remains the creation workspace.
+GMF remains the governance kernel.
+SSI remains the release/recovery pipeline.
+External services remain replaceable adapters only.`;
+}
+render();
+</script>
+</body>
+</html>

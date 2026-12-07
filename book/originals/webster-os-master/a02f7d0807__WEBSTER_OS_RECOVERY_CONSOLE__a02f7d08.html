@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Webster OS Recovery Console</title>
+<style>
+:root{
+  --bg:#f7f4ee;--card:#fff;--ink:#102033;--muted:#6b7280;--line:#e3dccf;
+  --navy:#132a45;--gold:#b8862f;--green:#146c43;--red:#a12525;--blue:#1f5f99;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 16px}
+h1{margin:0;font-size:22px} h2{margin:0 0 8px}
+main{padding:14px 14px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px rgba(19,42,69,.06)}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:5px 8px;margin:3px;background:#eef2f7;color:var(--navy);font-weight:700}
+.status{background:var(--gold);color:#111}
+button{border:0;border-radius:12px;padding:10px 11px;background:var(--navy);color:white;font-weight:700;margin:3px 2px}
+button.green{background:var(--green)} button.red{background:var(--red)} button.gold{background:var(--gold);color:#111} button.gray{background:#e9edf2;color:#111}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;margin:5px 0;font-size:15px;background:white}
+textarea{min-height:88px;font-family:ui-monospace,monospace;font-size:12px}
+.target{border:1px solid var(--line);border-radius:14px;padding:10px;margin:9px 0;background:#fff}
+.small{font-size:12px;color:var(--muted);line-height:1.35}
+.warn{font-size:12px;color:var(--red);line-height:1.35}
+.ledger{max-height:220px;overflow:auto;background:#07111f;color:#dbeafe;border-radius:14px;padding:10px;font-size:12px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:white;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.tab{background:transparent;color:var(--muted);font-size:11px;padding:8px 2px}.tab.active{background:#eef2f7;color:var(--navy)}
+.screen{display:none}.screen.active{display:block}
+.checkrow{display:flex;align-items:center;gap:8px;margin:8px 0}.checkrow input{width:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Webster OS Recovery Console</h1>
+  <div class="small" style="color:#d8e3ef">Real recovery inventory. No fake status. No simulated verification.</div>
+</header>
+
+<main>
+<section id="dashboard" class="screen active">
+  <div class="card">
+    <span class="pill status" id="classification">PUBLIC_APP_STATUS: UNKNOWN</span>
+    <span class="pill" id="net">NETWORK: CHECKING</span>
+    <h2>Recovery Dashboard</h2>
+    <p class="small">Use this to find what still exists: domains, Vercel deployments, local files, and app shells.</p>
+    <p class="warn">This console cannot magically confirm a page loaded. You tap Open, observe the result, then mark it LOADS / FAILS / UNKNOWN. That keeps the evidence clean.</p>
+    <button onclick="show('targets')">Test Known Targets</button>
+    <button class="gray" onclick="show('checklist')">Recovery Checklist</button>
+    <button class="gold" onclick="exportReport()">Generate Recovery Report</button>
+  </div>
+
+  <div class="card">
+    <h2>Current Targets</h2>
+    <div id="miniTargets"></div>
+  </div>
+
+  <div class="card">
+    <h2>Evidence Ledger</h2>
+    <div id="ledger" class="ledger"></div>
+  </div>
+</section>
+
+<section id="targets" class="screen">
+  <div class="card">
+    <h2>Known Target Registry</h2>
+    <input id="newName" placeholder="App name">
+    <input id="newUrl" placeholder="URL or file name">
+    <select id="newType">
+      <option>domain</option>
+      <option>Vercel deployment</option>
+      <option>local file</option>
+      <option>unknown</option>
+    </select>
+    <textarea id="newNotes" placeholder="Notes"></textarea>
+    <button onclick="addTarget()">Add Target</button>
+  </div>
+  <div class="card">
+    <h2>Open Test Targets</h2>
+    <div id="targetsList"></div>
+  </div>
+</section>
+
+<section id="checklist" class="screen">
+  <div class="card">
+    <h2>Domain Recovery Checklist</h2>
+    <div id="checks"></div>
+    <button onclick="saveChecklist()">Save Checklist</button>
+  </div>
+</section>
+
+<section id="export" class="screen">
+  <div class="card">
+    <h2>Export Recovery Report</h2>
+    <button class="gold" onclick="exportReport()">Generate JSON</button>
+    <button class="gray" onclick="copyExport()">Copy JSON</button>
+    <textarea id="exportBox" readonly></textarea>
+  </div>
+</section>
+</main>
+
+<nav class="tabs">
+  <button class="tab active" onclick="show('dashboard')">Home</button>
+  <button class="tab" onclick="show('targets')">Targets</button>
+  <button class="tab" onclick="show('checklist')">Checklist</button>
+  <button class="tab" onclick="show('export')">Export</button>
+</nav>
+
+<script>
+const KEY='webster_os_recovery_console_v1';
+const defaultTargets=[
+  {name:'os.websterintegrity.com',url:'https://os.websterintegrity.com',type:'domain',notes:'User-reported Webster OS public domain',result:'UNKNOWN'},
+  {name:'websterintegrity.com',url:'https://websterintegrity.com',type:'domain',notes:'Root domain seen failing in Safari',result:'UNKNOWN'},
+  {name:'webster-class-infrastructure',url:'https://webster-class-infrastructure.vercel.app',type:'Vercel deployment',notes:'Previously user-reported public demo URL',result:'UNKNOWN'},
+  {name:'os-webster',url:'https://os-webster.vercel.app',type:'Vercel deployment',notes:'Previously user-reported deployment URL',result:'UNKNOWN'},
+  {name:'webster-os-framework-phi',url:'https://webster-os-framework-phi.vercel.app',type:'Vercel deployment',notes:'Previously user-reported project deployment URL',result:'UNKNOWN'},
+  {name:'WEBSTER_OS_STANDALONE_RC1_FINAL_PASS.html',url:'WEBSTER_OS_STANDALONE_RC1_FINAL_PASS.html',type:'local file',notes:'Local standalone file artifact',result:'UNKNOWN'}
+];
+const defaultChecks=[
+  'Domain loads',
+  'Vercel deployment loads',
+  'Phone icon exists',
+  'App shell opens',
+  'Export works',
+  'Self-test passes'
+];
+let state=load() || {targets:defaultTargets,checks:defaultChecks.map(x=>({label:x,done:false})),ledger:[],classification:'UNKNOWN'};
+function load(){try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));classify();render()}
+function now(){return new Date().toISOString()}
+function log(type,msg){state.ledger.push({ts:now(),type,msg});localStorage.setItem(KEY,JSON.stringify(state));render()}
+function classify(){
+  const hasDomain=state.targets.some(t=>t.type==='domain' && t.result==='LOADS');
+  const hasVercel=state.targets.some(t=>t.type==='Vercel deployment' && t.result==='LOADS');
+  const hasLocal=state.targets.some(t=>t.type==='local file' && t.result==='LOADS');
+  if(hasDomain) state.classification='DOMAIN_RECOVERED';
+  else if(hasVercel) state.classification='DEPLOYMENT_FOUND';
+  else if(hasLocal) state.classification='LOCAL_ONLY';
+  else state.classification='NOT_RECOVERED';
+}
+function openTarget(i){
+  const t=state.targets[i];
+  log('URL_TESTED',t.url);
+  if(t.url.startsWith('http')) window.open(t.url,'_blank');
+  else alert('Local file target: open this from your Files app or same folder. File name: '+t.url);
+}
+function mark(i,result){
+  state.targets[i].result=result;
+  state.targets[i].testedAt=now();
+  const type=result==='LOADS'?'URL_LOADS':result==='FAILS'?'URL_FAILS':'URL_UNKNOWN';
+  log(type,state.targets[i].url);
+  save();
+}
+function updateNote(i,val){state.targets[i].notes=val;save()}
+function addTarget(){
+  const name=v('newName'),url=v('newUrl'),type=v('newType'),notes=v('newNotes');
+  if(!name||!url){alert('Name and URL/file name required.');return}
+  state.targets.push({name,url,type,notes,result:'UNKNOWN'});
+  log('TARGET_ADDED',url);
+  ['newName','newUrl','newNotes'].forEach(id=>document.getElementById(id).value='');
+  save();
+}
+function saveChecklist(){
+  document.querySelectorAll('[data-check]').forEach(el=>state.checks[Number(el.dataset.check)].done=el.checked);
+  log('CHECKLIST_SAVED','Recovery checklist updated');
+  save();
+}
+function exportReport(){
+  classify();
+  const report={generatedAt:now(),currentClassification:state.classification,targets:state.targets,checklist:state.checks,ledger:state.ledger};
+  document.getElementById('exportBox').value=JSON.stringify(report,null,2);
+  log('RECOVERY_REPORT_GENERATED',state.classification);
+  show('export');
+}
+function copyExport(){const el=document.getElementById('exportBox');el.select();document.execCommand('copy')}
+function render(){
+  document.getElementById('classification').innerText='PUBLIC_APP_STATUS: '+state.classification;
+  document.getElementById('net').innerText='NETWORK: '+(navigator.onLine?'ONLINE':'OFFLINE');
+  document.getElementById('miniTargets').innerHTML=state.targets.map((t,i)=>'<div class="target"><b>'+esc(t.name)+'</b><br><span class="small">'+esc(t.url)+'</span><br><span class="pill">'+esc(t.type)+'</span><span class="pill">'+esc(t.result)+'</span></div>').join('');
+  document.getElementById('targetsList').innerHTML=state.targets.map((t,i)=>'<div class="target"><b>'+esc(t.name)+'</b><br><span class="small">'+esc(t.url)+'</span><br><span class="pill">'+esc(t.type)+'</span><span class="pill">'+esc(t.result)+'</span><div><button onclick="openTarget('+i+')">Open URL</button><button class="green" onclick="mark('+i+',\\'LOADS\\')">Mark LOADS</button><button class="red" onclick="mark('+i+',\\'FAILS\\')">Mark FAILS</button><button class="gray" onclick="mark('+i+',\\'UNKNOWN\\')">Mark UNKNOWN</button></div><textarea onchange="updateNote('+i+',this.value)" placeholder="Failure note / recovery note">'+esc(t.notes||'')+'</textarea></div>').join('');
+  document.getElementById('checks').innerHTML=state.checks.map((c,i)=>'<label class="checkrow"><input type="checkbox" data-check="'+i+'" '+(c.done?'checked':'')+'> '+esc(c.label)+'</label>').join('');
+  document.getElementById('ledger').innerHTML=state.ledger.slice().reverse().map(e=>'<div><b>'+esc(e.type)+'</b><br>'+esc(e.ts)+'<br>'+esc(e.msg)+'</div><hr>').join('');
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const map={dashboard:0,targets:1,checklist:2,export:3};
+  document.querySelectorAll('.tab')[map[id]].classList.add('active');
+  render();
+}
+function v(id){return document.getElementById(id).value.trim()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+window.addEventListener('online',render);
+window.addEventListener('offline',render);
+classify();render();
+</script>
+</body>
+</html>
