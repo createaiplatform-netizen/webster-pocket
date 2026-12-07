@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WEBSTER_OS_USE_THIS</title>
+    <style>
+        body { font-family: monospace; background: #000; color: #0f0; padding: 20px; }
+        .screen { border: 1px solid #333; padding: 15px; margin-bottom: 20px; }
+        .locked { color: #f00; font-weight: bold; }
+        button { background: #222; color: #0f0; border: 1px solid #0f0; cursor: pointer; padding: 10px; margin: 4px; }
+    </style>
+</head>
+<body>
+    <h1>WEBSTER_OS BOARD V1</h1>
+    <div id="safety-status" class="locked">
+        <p>PUBLIC_RELEASE_BLOCKED: YES</p>
+        <p>LIVE_BROADCAST_BLOCKED: YES</p>
+        <p>CLINICAL_DATA_BLOCKED: YES</p>
+        <p>OWNER_APPROVAL_REQUIRED: YES</p>
+    </div>
+
+    <div class="screen">
+        <h3>DASHBOARD</h3>
+        <p>STATUS: TEST_MODE_ACTIVE</p>
+        <p>SYSTEM_HEALTH: NOMINAL</p>
+    </div>
+
+    <div class="screen">
+        <h3>SYNC</h3>
+        <button onclick="document.getElementById('sync-out').innerText='SYNC_ACK: RECEIPT_001_SAVED'; localStorage.setItem('sync_receipt', 'RECEIPT_001_SAVED');">Sync Node</button>
+        <p id="sync-out"></p>
+    </div>
+
+    <div class="screen">
+        <h3>BROADCAST</h3>
+        <button onclick="document.getElementById('bc-out').innerText='DRAFT_SAVED'; localStorage.setItem('broadcast_status', 'DRAFT_SAVED');">Broadcast Draft</button>
+        <p id="bc-out"></p>
+    </div>
+
+    <div class="screen">
+        <h3>SYSTEM CONTROLS</h3>
+        <button onclick="alert(JSON.stringify({log: 'AUDIT_RECORD_001', status: 'READY'}))">Export JSON</button>
+        <button onclick="alert('SYSTEM_HALTED')">Emergency Halt</button>
+    </div>
+</body>
+</html>

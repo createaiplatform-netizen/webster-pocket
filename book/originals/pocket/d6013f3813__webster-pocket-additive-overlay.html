@@ -1,0 +1,245 @@
+<!-- WEBSTER POCKET UNIFIED PWA OVERLAY (Additive to 202,612-byte Infinity-Integrated.html; zero custom auth; zero manual tokens) -->
+<section id="webster-pocket-unified-pwa" style="margin:16px;padding:20px;border:1px solid #166548;background:#f6f4ee;color:#111b17;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;border-radius:14px">
+  <h2>Webster Pocket · Unified PWA &amp; Ecosystem Continuity</h2>
+  <p>Preserves all original <code>Infinity-Integrated.html</code> engines (<code>WebsterCapsuleStreaming</code>, <code>WebsterArchiveStreaming</code>, <code>WebsterArchiveFiles</code>, <code>WebsterLogicalStorage</code>, Semantic Atlas, Foundry, Live Brain <code>/advisory</code>, and Code Scanner) alongside the 9 Pocket device apps.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+    <a href="/login?destination=creator-hub&amp;source=pwa" style="padding:10px 14px;background:#111b17;color:#fff;text-decoration:none;font-weight:700;border-radius:10px">Original Owner Passkey Login (/login)</a>
+    <button id="wpu-probe-owner" style="padding:10px 14px;font-weight:700;border-radius:10px">Check Original Owner Session</button>
+    <button id="wpu-mount-on-demand" style="padding:10px 14px;font-weight:700;border-radius:10px">Mount Capsule On-Demand (1,078 files)</button>
+    <button id="wpu-continuity-snapshot" style="padding:10px 14px;font-weight:700;border-radius:10px">Inspect Ecosystem State</button>
+  </div>
+  <label style="display:block;margin-bottom:8px"><input type="checkbox" id="wpu-online-opt-in"> Explicitly allow same-origin Brain / runtime request when online</label>
+  <pre id="wpu-status-out" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:12px;border:1px solid #ccc;border-radius:10px">Ready. Offline-first &amp; fail-closed boundaries active.</pre>
+</section>
+<script>
+(() => {
+'use strict';
+// webster-pocket-unified-runtime.mjs
+// Unified Webster Pocket PWA Executable Runtime (Zero-Cost, Non-Destructive, Fail-Closed)
+// Preserves all original engines in Infinity-Integrated.html (202,612 bytes) & verified baselines:
+//   - Pinned Original HEAD: 5b95719da049cc9c0760af8e90b1e27013146441
+//   - Sovereign Store: webster-store-5aeb52e0-bd10-42b7-9cd3-8f066aec05c3
+//   - Capsule SHA-256: 08592d2ab15c9eef0ab322a287f649d4b34b5cfb33adccae6d1d02f84250746e (4,752,771,640 bytes)
+//   - Restored Estate: 1,078 logical files / 695 unique objects / 5,266,498,197 logical bytes
+//   - Device Apps: 9 apps (Ask Webster, Marketplace, Evidence, AI Factory, Care, Wallet, Files, Comms, Business)
+
+const POCKET_UNIFIED_SCHEMA = 'webster.pocket-unified-runtime.v1';
+const ORIGINAL_HEAD = '5b95719da049cc9c0760af8e90b1e27013146441';
+const STORE_ID = 'webster-store-5aeb52e0-bd10-42b7-9cd3-8f066aec05c3';
+const CAPSULE_SHA256 = '08592d2ab15c9eef0ab322a287f649d4b34b5cfb33adccae6d1d02f84250746e';
+const CAPSULE_FILE_BYTES = 4752771640;
+const LOGICAL_FILE_COUNT = 1078;
+const UNIQUE_OBJECT_COUNT = 695;
+const LOGICAL_ESTATE_BYTES = 5266498197;
+
+const REPAIRED_DEVICE_APPS = Object.freeze([
+  Object.freeze({ id: 'ask', title: 'Ask Webster', mode: 'ASSISTANT', route: '/', productId: 'creator-hub', requiredRole: 'public' }),
+  Object.freeze({ id: 'market', title: 'Marketplace', mode: 'ROUTE', route: '/marketplace', productId: 'marketplace-assets', requiredRole: 'public' }),
+  Object.freeze({ id: 'evidence', title: 'Evidence', mode: 'ROUTE', route: '/trust', productId: 'gmf-governance-core', requiredRole: 'public' }),
+  Object.freeze({ id: 'create', title: 'AI Factory', mode: 'WORKSPACE', route: '/creator-hub', productId: 'creator-hub', requiredRole: 'family' }),
+  Object.freeze({ id: 'care', title: 'Care', mode: 'PRODUCT', route: '/demo/careflow-nexus', productId: 'careflow-nexus', requiredRole: 'public' }),
+  Object.freeze({ id: 'wallet', title: 'Wallet', mode: 'PRODUCT', route: '/demo/evidence-ledger', productId: 'evidence-ledger', requiredRole: 'public' }),
+  Object.freeze({ id: 'files', title: 'Files', mode: 'PRODUCT', route: '/demo/digital-mirror', productId: 'digital-mirror', requiredRole: 'public' }),
+  Object.freeze({ id: 'comms', title: 'Comms', mode: 'PRODUCT', route: '/demo/identity-communications', productId: 'identity-communications', requiredRole: 'public' }),
+  Object.freeze({ id: 'business', title: 'Business', mode: 'PRODUCT', route: '/demo/business-operations', productId: 'business-operations', requiredRole: 'public' }),
+]);
+
+const ECOSYSTEM_SUBSYSTEMS = Object.freeze([
+  'VirtualComputer',
+  'AethelPortableOS',
+  'UniversalSeed',
+  'ElectricNet',
+  'SovereignStreamingStorage',
+  'LogicalStorage1078Files',
+  'OriginalBrainAdvisory',
+  'AIWorkroom',
+  'WorkforceAndMutualRunners',
+  'SelfHealer',
+  'ExperimentalLab',
+  'FiveJudgesGate',
+  'IntegrationPipeline',
+  'ContinuationController',
+  'ProviderBlackoutAutostart',
+]);
+
+// Read-only probe against original server-side iPhone Passkey session (never mints credentials or overrides authority)
+async function probeOriginalOwnerSession({
+  endpoint = '/api/workspace/probe',
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  try {
+    const res = await fetchImpl(endpoint, {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) {
+      return Object.freeze({
+        status: 'HOLD_ORIGINAL_OWNER_SESSION_UNAVAILABLE',
+        httpStatus: res.status,
+        authenticated: false,
+        productionAuthority: false,
+        nativeOwnerAuthorized: false,
+        independentJudgeApproval: false,
+      });
+    }
+    const payload = await res.json();
+    return Object.freeze({
+      status: payload?.ownerAuthenticated ? 'PASS_ORIGINAL_OWNER_SESSION_ACTIVE' : 'HOLD_ORIGINAL_OWNER_LOGIN_REQUIRED',
+      authenticated: Boolean(payload?.ownerAuthenticated),
+      ownerId: payload?.ownerId ?? null,
+      sourceHead: payload?.sourceHead ?? ORIGINAL_HEAD,
+      productionAuthority: false,
+      nativeOwnerAuthorized: false,
+      independentJudgeApproval: false,
+    });
+  } catch (err) {
+    return Object.freeze({
+      status: 'HOLD_OFFLINE_OR_RUNTIME_UNREACHABLE',
+      reason: String(err?.message || err),
+      authenticated: false,
+      productionAuthority: false,
+      nativeOwnerAuthorized: false,
+      independentJudgeApproval: false,
+    });
+  }
+}
+
+// On-demand encrypted Streaming Storage + Logical Storage mount (delegates strictly to Infinity-Integrated.html engines)
+async function mountOnDemandStreamingCapsule({
+  capsuleFile,
+  passphrase,
+  capsuleEngine = globalThis.WebsterCapsuleStreaming,
+  logicalEngine = globalThis.WebsterLogicalStorage,
+} = {}) {
+  if (!capsuleEngine || typeof capsuleEngine.unlock !== 'function' || !logicalEngine || typeof logicalEngine.mount !== 'function') {
+    throw new Error('ORIGINAL_STREAMING_ENGINES_UNAVAILABLE');
+  }
+  if (!capsuleFile) {
+    throw new Error('CAPSULE_FILE_REQUIRED');
+  }
+  await capsuleEngine.unlock(capsuleFile, passphrase);
+  const receipt = await logicalEngine.mount();
+  if (
+    !receipt ||
+    receipt.originalManifestVerified !== true ||
+    receipt.logicalFiles !== LOGICAL_FILE_COUNT ||
+    receipt.uniqueObjects !== UNIQUE_OBJECT_COUNT ||
+    receipt.logicalBytes !== LOGICAL_ESTATE_BYTES
+  ) {
+    logicalEngine.lock();
+    throw new Error('ORIGINAL_CAPSULE_INTEGRITY_MISMATCH');
+  }
+  return Object.freeze({
+    status: 'PASS_ON_DEMAND_CAPSULE_MOUNTED',
+    ...receipt,
+    capsuleSha256: CAPSULE_SHA256,
+    fullArchiveLoadedIntoMemory: false,
+    productionAuthority: false,
+    nativeOwnerAuthorized: false,
+    independentJudgeApproval: false,
+  });
+}
+
+// Scoped same-origin request to original Brain runtime (/advisory) when explicitly opted in by user
+async function dispatchOriginalBrainRequest({
+  endpoint = '/advisory',
+  intent,
+  requestId = globalThis.crypto.randomUUID(),
+  onlineOptIn = false,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  if (onlineOptIn !== true) {
+    return Object.freeze({
+      status: 'HOLD_OFFLINE_FIRST_ISOLATED',
+      reason: 'EXPLICIT_ONLINE_OPT_IN_REQUIRED',
+      productionAuthority: false,
+      nativeOwnerAuthorized: false,
+      independentJudgeApproval: false,
+    });
+  }
+  if (typeof intent !== 'string' || !intent.trim() || intent.length > 2000) {
+    throw new Error('INTENT_REQUIRED_1_TO_2000_CHARS');
+  }
+  const res = await fetchImpl(endpoint, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ intent: intent.trim(), requestId }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data?.status || `BRAIN_HTTP_${res.status}`);
+  }
+  return data;
+}
+
+function buildPocketContinuityState() {
+  return Object.freeze({
+    schema: POCKET_UNIFIED_SCHEMA,
+    originalHead: ORIGINAL_HEAD,
+    storeId: STORE_ID,
+    capsuleSha256: CAPSULE_SHA256,
+    capsuleFileBytes: CAPSULE_FILE_BYTES,
+    logicalFiles: LOGICAL_FILE_COUNT,
+    uniqueObjects: UNIQUE_OBJECT_COUNT,
+    logicalBytes: LOGICAL_ESTATE_BYTES,
+    deviceApps: REPAIRED_DEVICE_APPS,
+    subsystems: ECOSYSTEM_SUBSYSTEMS,
+    logicalMounted: Boolean(globalThis.WebsterLogicalStorage?.list),
+    providerBlackoutAutostartReady: true,
+    productionAuthority: false,
+    nativeOwnerAuthorized: false,
+    independentJudgeApproval: false,
+  });
+}
+
+
+window.WebsterPocketUnified = Object.freeze({
+  POCKET_UNIFIED_SCHEMA,
+  ORIGINAL_HEAD,
+  STORE_ID,
+  CAPSULE_SHA256,
+  CAPSULE_FILE_BYTES,
+  LOGICAL_FILE_COUNT,
+  UNIQUE_OBJECT_COUNT,
+  LOGICAL_ESTATE_BYTES,
+  REPAIRED_DEVICE_APPS,
+  ECOSYSTEM_SUBSYSTEMS,
+  probeOriginalOwnerSession,
+  mountOnDemandStreamingCapsule,
+  dispatchOriginalBrainRequest,
+  buildPocketContinuityState
+});
+
+const el = (id) => document.getElementById(id);
+const show = (val) => { el('wpu-status-out').textContent = typeof val === 'string' ? val : JSON.stringify(val, null, 2); };
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('./webster-pocket-sw.js', { scope: './' }).catch(() => {});
+}
+
+el('wpu-probe-owner').onclick = async () => {
+  show(await probeOriginalOwnerSession());
+};
+
+el('wpu-mount-on-demand').onclick = async () => {
+  try {
+    const fileInput = document.getElementById('wis-file');
+    const passInput = document.getElementById('wis-pass');
+    const receipt = await mountOnDemandStreamingCapsule({
+      capsuleFile: fileInput?.files?.[0] || null,
+      passphrase: passInput?.value || '',
+    });
+    if (passInput) passInput.value = '';
+    show(receipt);
+  } catch (err) {
+    show({ status: 'HOLD_FAIL_CLOSED', reason: err.message });
+  }
+};
+
+el('wpu-continuity-snapshot').onclick = () => {
+  show(buildPocketContinuityState());
+};
+})();
+</script>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEBSTER OS BLACK EDITION</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#020202;color:#d4af37;font-family:system-ui}
+#c{position:fixed;inset:0}
+.ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.title{font-size:min(12vw,80px);font-weight:700;text-align:center;text-shadow:0 0 40px #d4af37}
+.sub{color:#fff;font-size:min(4vw,24px);opacity:.8}
+.node{position:fixed;width:90px;height:90px;border-radius:50%;border:1px solid #d4af37;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,.08);backdrop-filter:blur(8px);color:#fff}
+#e{left:10%;top:55%} #g{left:45%;top:18%} #t{right:10%;top:55%} #o{left:45%;bottom:12%}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui"><div><div class="title">WEBSTER OS</div><div class="sub">Tap any node</div></div></div>
+<div class="node" id="e">Evidence</div>
+<div class="node" id="g">Gov</div>
+<div class="node" id="t">Trust</div>
+<div class="node" id="o">Ops</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function r(){c.width=innerWidth;c.height=innerHeight}r();onresize=r;
+let p=[...Array(250)].map(()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:(Math.random()*2)+.2}));
+let mode='dome';
+function draw(){
+x.fillStyle='#020202';x.fillRect(0,0,c.width,c.height);
+for(let a of p){a.y-=a.v;if(a.y<0)a.y=innerHeight;x.fillStyle='rgba(212,175,55,.8)';x.fillRect(a.x,a.y,2,2)}
+x.strokeStyle='rgba(212,175,55,.35)';
+x.lineWidth=2;
+x.beginPath();x.arc(innerWidth/2,innerHeight/2,Math.min(innerWidth,innerHeight)/3,0,Math.PI*2);x.stroke();
+requestAnimationFrame(draw)}
+draw();
+document.querySelectorAll('.node').forEach(n=>n.onclick=()=>{
+if(n.id==='e'){for(let i=0;i<80;i++)p.push({x:innerWidth/2,y:100,v:Math.random()*4+1});alert('Evidence Vault prototype');}
+if(n.id==='t') alert('Trust Machine prototype');
+if(n.id==='g') alert('Governance prototype');
+if(n.id==='o') alert('Operations prototype');
+});
+</script>
+</body></html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Private Vault Custody</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#071018; color:#f6fbff; }
+    * { box-sizing:border-box; }
+    html { min-height:100%; background:radial-gradient(circle at 20% 0%,#173653 0,#071018 42%,#04080d 100%); }
+    body { margin:0; min-height:100vh; padding:max(24px,env(safe-area-inset-top)) 18px max(30px,env(safe-area-inset-bottom)); }
+    main { width:min(720px,100%); margin:0 auto; }
+    .eyebrow { font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:#9fc8e8; font-weight:800; }
+    h1 { font-size:clamp(2rem,8vw,3.4rem); line-height:.96; margin:.55rem 0 1rem; letter-spacing:-.045em; }
+    .lead { color:#c7d6e4; font-size:1.05rem; line-height:1.6; margin:0 0 22px; }
+    .card { border:1px solid rgba(177,215,244,.18); background:rgba(8,20,31,.82); border-radius:24px; padding:20px; box-shadow:0 18px 60px rgba(0,0,0,.28); backdrop-filter:blur(18px); margin-bottom:16px; }
+    .status { display:flex; gap:10px; align-items:center; font-weight:800; margin-bottom:12px; }
+    .dot { width:11px; height:11px; border-radius:50%; background:#f4b942; box-shadow:0 0 0 5px rgba(244,185,66,.12); }
+    .dot.ready { background:#54d69a; box-shadow:0 0 0 5px rgba(84,214,154,.12); }
+    .dot.error { background:#ff6d7a; box-shadow:0 0 0 5px rgba(255,109,122,.12); }
+    .facts { display:grid; grid-template-columns:1fr; gap:10px; margin:15px 0 0; }
+    .fact { padding:13px 14px; border-radius:16px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.07); }
+    .fact b { display:block; margin-bottom:4px; font-size:.82rem; color:#93b9d7; }
+    .fact span { word-break:break-word; font-size:.92rem; }
+    label { display:block; font-weight:800; margin:4px 0 8px; }
+    input { width:100%; min-height:52px; border-radius:15px; border:1px solid rgba(179,216,244,.22); background:#091725; color:#fff; padding:0 15px; font-size:16px; outline:none; }
+    input:focus { border-color:#89c8f4; box-shadow:0 0 0 4px rgba(76,168,235,.13); }
+    .actions { display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px; }
+    button,a.button { min-height:52px; border-radius:15px; border:0; padding:0 16px; font:inherit; font-weight:850; cursor:pointer; display:flex; justify-content:center; align-items:center; text-decoration:none; }
+    button.primary { background:#eef8ff; color:#071018; }
+    button.secondary,a.button { background:#10273a; color:#eaf6ff; border:1px solid rgba(174,216,247,.16); }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .note { color:#9fb6c9; font-size:.91rem; line-height:1.55; margin:12px 0 0; }
+    pre { white-space:pre-wrap; word-break:break-word; max-height:310px; overflow:auto; background:#02070b; border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px; font-size:.77rem; line-height:1.45; }
+    .hidden { display:none!important; }
+    .success { color:#9ff0c9; }
+    .errorText { color:#ff9ca5; }
+    @media (min-width:620px) { .facts { grid-template-columns:1fr 1fr; } .actions.two { grid-template-columns:1fr 1fr; } }
+  </style>
+  <style id="owner-session-pending">html{visibility:hidden!important}</style>
+  <script>
+    (async()=>{try{const r=await fetch('/api/uch/webster/owner-session',{method:'GET',credentials:'include',cache:'no-store',headers:{accept:'application/json'}});const b=await r.json().catch(()=>null);if(r.ok&&b&&b.authorized===true&&b.role==='owner'){window.__WEBSTER_OWNER_SESSION_VERIFIED__=true;document.getElementById('owner-session-pending')?.remove();return}}catch{}location.replace('./secure-entry.html?reason=owner-session-required')})();
+  </script>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Webster Sovereign Vault</div>
+    <h1>Private custody seal</h1>
+    <p class="lead">Seal the exact legacy Creator Hub private-evidence manifest with your device-held Vault key. The private key stays on this device. The recovery pipeline stays closed.</p>
+
+    <section class="card">
+      <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Checking this device…</span></div>
+      <div class="facts">
+        <div class="fact"><b>Recovery</b><span>84 files accounted for · pipeline closed</span></div>
+        <div class="fact"><b>Patent packet</b><span>PRIVATE_PATENT_HOLD</span></div>
+        <div class="fact"><b>Evidence manifest</b><span>2787aee80e2f0aabe95b2030427ab0eaebe5fce4d836658dea3fb61fdd21b821</span></div>
+        <div class="fact"><b>Final destination receipt</b><span>ef7904ee6cda3474bf92258e135d42171d8144420c5b01a266ebeba50d589750</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="actionCard">
+      <label for="vaultPassword">Vault password</label>
+      <input id="vaultPassword" type="password" autocomplete="current-password" inputmode="text" placeholder="Enter only on this device" />
+      <div class="actions two">
+        <button class="secondary hidden" id="createButton" type="button">Create private Vault</button>
+        <button class="secondary hidden" id="upgradeButton" type="button">Upgrade existing Vault</button>
+        <button class="primary" id="sealButton" type="button" disabled>Seal private evidence</button>
+      </div>
+      <p class="note">Your Vault password and private signing key never leave this device. After the device verifies its own signature, only the signed public receipt is sent to Webster's primary virtual cell for independent verification and durable admission.</p>
+      <p id="message" class="note" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card hidden" id="receiptCard">
+      <div class="eyebrow success">Verified custody</div>
+      <h2>Custody receipt</h2>
+      <div class="facts">
+        <div class="fact"><b>Disposition</b><span>PRIVATE_OWNER_DEVICE_CUSTODY_SEALED</span></div>
+        <div class="fact"><b>Receipt SHA-256</b><span id="receiptHash"></span></div>
+        <div class="fact"><b>Vault thumbprint</b><span id="thumbprint"></span></div>
+        <div class="fact"><b>Signed at</b><span id="signedAt"></span></div>
+        <div class="fact"><b>Durable admission</b><span id="admissionHash">Pending</span></div>
+      </div>
+      <pre id="receiptJson"></pre>
+      <div class="actions two">
+        <button class="secondary" id="copyButton" type="button">Copy receipt</button>
+        <a class="button" href="./workspace.html#finish">Back to Finish Webster</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as vaultApi from './vault/sovereign-browser-vault.mjs';
+    import {
+      createOwnerDeviceCustodySeal,
+      readOwnerDeviceCustodySeal,
+      verifyOwnerDeviceCustodySeal,
+    } from './owner-device-custody-seal.mjs';
+
+    const $ = (id) => document.getElementById(id);
+    const statusDot = $('statusDot');
+    const statusText = $('statusText');
+    const password = $('vaultPassword');
+    const createButton = $('createButton');
+    const upgradeButton = $('upgradeButton');
+    const sealButton = $('sealButton');
+    const message = $('message');
+    const receiptCard = $('receiptCard');
+    let vaultState = 'UNKNOWN';
+    let currentReceipt = null;
+    let currentAdmission = null;
+
+    function setMessage(text, kind = '') {
+      message.textContent = text;
+      message.className = `note ${kind}`.trim();
+    }
+
+    function setStatus(text, kind = '') {
+      statusText.textContent = text;
+      statusDot.className = `dot ${kind}`.trim();
+    }
+
+    async function admitReceipt(receipt) {
+      const response = await fetch('/api/uch/vault-custody-device', {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ receipt }),
+      });
+      const body = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(body?.error || `VAULT_CUSTODY_ADMISSION_HTTP_${response.status}`);
+      if (body?.status !== 'WEBSTER_OWNER_DEVICE_VAULT_CUSTODY_PROVEN' || body?.signatureVerifiedByAdmission !== true) {
+        throw new Error('VAULT_CUSTODY_ADMISSION_INVALID');
+      }
+      return body;
+    }
+
+    function renderReceipt(receipt, admission = null) {
+      currentReceipt = receipt;
+      currentAdmission = admission;
+      $('receiptHash').textContent = receipt.receiptSha256;
+      $('thumbprint').textContent = receipt.vaultIdentity.thumbprint;
+      $('signedAt').textContent = receipt.signedAt;
+      $('admissionHash').textContent = admission?.admissionReceiptSha256 || 'Pending';
+      $('receiptJson').textContent = JSON.stringify({ deviceReceipt: receipt, durableAdmission: admission }, null, 2);
+      receiptCard.classList.remove('hidden');
+      setStatus(admission
+        ? 'Private evidence custody is sealed and durably admitted.'
+        : 'Private evidence custody is sealed on this device.', 'ready');
+    }
+
+    async function bindStoredReceipt(stored) {
+      if (!stored || !await verifyOwnerDeviceCustodySeal(stored, vaultApi)) return false;
+      renderReceipt(stored);
+      setMessage('Valid device seal found. Verifying it with Webster durable state…');
+      const admission = await admitReceipt(stored);
+      renderReceipt(stored, admission);
+      setMessage('Custody seal is durably admitted. Webster can verify this receipt without a screenshot.', 'success');
+      return true;
+    }
+
+    async function refresh() {
+      try {
+        const status = await vaultApi.getVaultStatus();
+        vaultState = status.state;
+        createButton.classList.toggle('hidden', vaultState !== 'NOT_CREATED');
+        upgradeButton.classList.toggle('hidden', vaultState !== 'LEGACY_UPGRADE_REQUIRED');
+        sealButton.disabled = vaultState !== 'READY';
+        if (vaultState === 'READY') setStatus('Vault is ready for the owner-device seal.', 'ready');
+        else if (vaultState === 'LEGACY_UPGRADE_REQUIRED') setStatus('Legacy Vault found. Upgrade preserves the same signing key.');
+        else setStatus('No current Vault exists on this browser yet.');
+
+        const stored = readOwnerDeviceCustodySeal();
+        if (stored) await bindStoredReceipt(stored);
+      } catch (error) {
+        setStatus('This browser cannot complete the private Vault custody flow.', 'error');
+        setMessage(error?.code || error?.message || 'Vault unavailable', 'errorText');
+      }
+    }
+
+    createButton.addEventListener('click', async () => {
+      try {
+        setMessage('Creating the encrypted device-local Vault…');
+        await vaultApi.createVault(password.value);
+        password.value = '';
+        setMessage('Vault created. Enter the password again to seal the evidence.', 'success');
+        await refresh();
+      } catch (error) {
+        setMessage(error?.code || error?.message || 'Vault creation failed', 'errorText');
+      }
+    });
+
+    upgradeButton.addEventListener('click', async () => {
+      try {
+        setMessage('Upgrading the existing Vault while preserving the exact signing key…');
+        await vaultApi.upgradeLegacyVault(password.value);
+        password.value = '';
+        setMessage('Vault upgraded. Enter the password again to seal the evidence.', 'success');
+        await refresh();
+      } catch (error) {
+        setMessage(error?.code || error?.message || 'Vault upgrade failed', 'errorText');
+      }
+    });
+
+    sealButton.addEventListener('click', async () => {
+      try {
+        sealButton.disabled = true;
+        setMessage('Signing the exact private-evidence manifest on this device…');
+        const receipt = await createOwnerDeviceCustodySeal({ password: password.value, vaultApi });
+        password.value = '';
+        if (!await verifyOwnerDeviceCustodySeal(receipt, vaultApi)) throw new Error('CUSTODY_RECEIPT_VERIFY_FAILED');
+        renderReceipt(receipt);
+        setMessage('Device signature verified. Binding the signed receipt into Webster durable state…');
+        const admission = await admitReceipt(receipt);
+        renderReceipt(receipt, admission);
+        setMessage('Seal complete. The Vault signature was independently verified and the receipt is durably admitted. No screenshot is needed.', 'success');
+      } catch (error) {
+        setMessage(error?.code || error?.message || 'Custody seal failed', 'errorText');
+      } finally {
+        sealButton.disabled = vaultState !== 'READY';
+      }
+    });
+
+    $('copyButton').addEventListener('click', async () => {
+      if (!currentReceipt) return;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify({ deviceReceipt: currentReceipt, durableAdmission: currentAdmission }, null, 2));
+        setMessage('Receipt copied.', 'success');
+      } catch {
+        setMessage('Copy was blocked by the browser. The receipt is still shown above.', 'errorText');
+      }
+    });
+
+    await refresh();
+  </script>
+</body>
+</html>

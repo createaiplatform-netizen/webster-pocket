@@ -1,0 +1,187 @@
+<!--
+  webster-pocket-additive-activation-v4.html — Pocket additive block v4 (unified iPhone activation)
+  =============================================================================================
+  INSERTION: paste this whole file immediately before the only </body> of
+  Webster-Canonical-Pocket-Integrated-v2-20261129.html (SHA-256
+  4dbedbedbaf1f7306fa94f3c6b70a15dbcc2009c85d9a677d342a18787622736).
+  It ADDS the unified activation page on top of canonical v2. It does NOT
+  modify, remove, or reorder any canonical v2 content. Canonical v2 is
+  untouched; removing this block byte-for-byte restores canonical v2.
+
+  PURPOSE (2026-11-30, Obj10): one unified activation experience on the
+  iPhone. The Owner opens Webster in Pocket, authenticates through the
+  existing Passkey ceremony where deployed, and taps once to open the
+  staged activation entrance (Colab notebook, 50 cells, STAGE-approved).
+  The remaining authorized activation then runs in that entrance, and the
+  Owner types the custody passphrase ONLY into the Colab getpass prompt.
+
+  VERDICT (see UNIFIED_IPHONE_ACTIVATION_20261130.md): PARTIALLY possible
+  now. This block is the smallest connection the existing inventions
+  support. A fully automatic one-tap activation from the iPhone alone is
+  NOT possible now, for four evidenced reasons:
+  1. The .enc restore is a Python program (restore, 124 lines): it needs
+     Python 3.12+ (tarfile.data_filter), the `cryptography` package,
+     hashlib.scrypt(n=32768, r=8, p=1), git rev-parse, hardcoded Colab
+     paths (/content/drive/MyDrive/...), and >7 GB free disk. iOS Safari
+     and a PWA provide none of these, and WebCrypto has no scrypt.
+  2. The staged controller is Python (223,653 bytes) and needs Python +
+     Node v24.22.3 + git at the pinned head + the provisioner. A browser
+     page cannot spawn processes.
+  3. The Owner Passkey ceremony needs a deployed /login +
+     /api/workspace/probe. Live 2026-11-30 10:07:06Z: /webster-pocket/
+     is 404, /api/workspace/probe is 404 at the host root, and only
+     /login at the host root returns 200. The session cannot be verified
+     by the PWA until the probe endpoint is deployed.
+  4. The Gen70 v2 bridge carries no activation request anywhere: its only
+     transport is a runtime-supplied authorized MessagePort or adapter
+     (connectExternalAiTransport, env-gated, default disabled); Pocket
+     supplies no authorized port, and CSP connect-src 'none' is preserved
+     for the bridge. There is no live endpoint and no cross-origin channel
+     to Colab or any host.
+
+  WHAT THIS BLOCK DOES:
+  - Proves the Owner session where deployed: same-origin fetch to
+    /api/workspace/probe only (the same probe the entrance page and the
+    app shell already use). Fails closed offline or undeployed.
+  - Presents the staged entrance as a one-tap handoff: a plain hyperlink
+    to the Colab notebook. A hyperlink is the ONLY existing channel from
+    the PWA to the activation host; there is no programmatic channel.
+  - Shows the verified staging facts, rendered from the constants below,
+    so the Owner can confirm the entrance is the reviewed one.
+  - States the exact minimal one-time manual steps and why each is
+    unavoidable, with the evidence for each.
+
+  FAIL-CLOSED DEFAULTS (this block):
+  - This block contains NO password input and NO passphrase field. The
+    custody passphrase is entered ONLY in the Colab getpass prompt inside
+    the Colab session, or through the FD channel on an admitted host. It
+    is never typed here, never stored here, and never transmitted through
+    AI chats, the Journal, or any bridge message.
+  - The ONLY network call in this block is the same-origin Owner probe
+    (/api/workspace/probe). No other fetch, no XMLHttpRequest, no
+    WebSocket, no EventSource, no sendBeacon, no postMessage.
+  - No storage: no localStorage, no sessionStorage, no IndexedDB, no
+    cookies set by this block.
+  - No auto-run: nothing in this block starts, triggers, or resumes the
+    restore or the controller. The Owner taps the Colab link and runs the
+    cell; the controller runs only in the Colab session.
+  - The Cold Capsule unlock is NOT duplicated here. The existing capsule
+    panel in canonical v2 unlocks the Cold Capsule (PBKDF2-310k, 842
+    chunks) in the browser. That is a DIFFERENT archive from the .enc
+    restore archive (scrypt, 1,525,845,398 bytes). Do not confuse them:
+    unlocking the Cold Capsule does not restore the workspace.
+  - Deployment note: for this block to be served, it must be admitted to
+    the route-adapter allowlist (currently 7 files) by the deployment
+    task. This file alone does not deploy anything.
+
+  PROVENANCE (all verified 2026-11-30):
+  - Controller: webster-infinity-continue-boot-to-work-v2.py, 223,653
+    bytes, SHA-256 edb74e7effdca31e3e10b55b72fd47ae37d8ae62d9fe992d2a3ea44d514e4419,
+    Drive 1wc9KRgNz6g0MRXFRh4K9e4bShWB4OvoW (Infinity-Continuation).
+    Round-3 focused security re-review verdict STAGE, report SHA
+    7f55ad6e50f1d80a8850b9dab272b1c609b192f3c963621bd8e901d68cfd256c.
+  - Notebook: WEBSTER_COLAB_ONE_ORIGINAL_CONTINUE_20261122.ipynb, Drive
+    1p3WW7dqReLUGcAMGyB-U2H9UQxPr_GER, SHA-256
+    73b24e1d5356b482d0ee746632fa45b9b05c1ad1b9dd912fff66529937f9b0ce,
+    822,479 bytes, 50 cells (cell 0 WbstrRestore29, cell 1 WbstrEnroll29).
+  - 49-cell backup: Drive 1vjir3nE_5vNXVzUHpZYTjT7UKwYq59mY.
+  - Complete chain verified 22/22 MATCH by fresh Drive download + hash.
+-->
+<section id="webster-pocket-activation-v4" aria-label="Unified activation">
+  <h2>Unified activation (v4) — iPhone entrance</h2>
+  <p>Activation: <strong id="webster-activation-v4-state">NOT STARTED — one-time Colab step required</strong></p>
+  <p>Owner session: <span id="webster-activation-v4-session">not probed yet</span></p>
+
+  <h3>1. Authenticate — existing Passkey ceremony only</h3>
+  <p>
+    <a id="webster-activation-v4-login" href="/login?destination=creator-hub&amp;source=pwa">Owner sign-in (iPhone Passkey)</a>
+  </p>
+  <p>
+    <button id="webster-activation-v4-probe" type="button">Probe Owner Session (/api/workspace/probe)</button>
+  </p>
+  <pre id="webster-activation-v4-probe-out">Not probed yet. This is the only network call on this page, same-origin only. It fails closed while Pocket is undeployed.</pre>
+
+  <h3>2. One-tap activation handoff — the staged entrance</h3>
+  <p>
+    <a id="webster-activation-v4-colab" href="https://colab.research.google.com/drive/1p3WW7dqReLUGcAMGyB-U2H9UQxPr_GER">Open the staged activation entrance (Colab, 50 cells)</a>
+  </p>
+  <p>Minimal one-time steps — nothing else can be removed with the existing inventions:</p>
+  <ol>
+    <li><b>Tap the link above.</b> Unavoidable: a hyperlink is the only existing channel from Pocket to the activation host. No programmatic channel exists.</li>
+    <li><b>Connect a Colab runtime.</b> Unavoidable: the restore and the controller run only inside a Colab Python session; no page can connect a runtime for you.</li>
+    <li><b>Run cell 0.</b> Unavoidable: cell 0 restores the encrypted workspace and runs the staged controller through stages 2–7. A browser cannot run Python, Node, or git.</li>
+    <li><b>Type the custody passphrase into the Colab getpass prompt when it appears — never anywhere else.</b> Unavoidable and the only secret step: the .enc decryption happens inside the Colab Python process (scrypt + AES-256-GCM), and the passphrase must reach that process through its own secure prompt. WebCrypto has no scrypt, and this page has no password field by design.</li>
+    <li><b>Later, run cell 1</b> for the enrollment decision (what-to-enroll + YES only). No receipt and no public key are collected.</li>
+  </ol>
+
+  <h3>3. Verified staging facts</h3>
+  <dl id="webster-activation-v4-facts"></dl>
+
+  <h3>4. What the iPhone can and cannot do</h3>
+  <ul>
+    <li><b>Can:</b> probe the Owner Passkey session where deployed; unlock the Cold Capsule in the browser (existing capsule panel, PBKDF2-310k); open the staged entrance with one tap; show these verified facts offline.</li>
+    <li><b>Cannot:</b> decrypt the .enc (needs Python + scrypt + git + Drive mount + &gt;7 GB); run the staged controller (needs Python + Node v24.22.3 + git at the pinned head); verify the Owner session while /api/workspace/probe is 404; send an activation request to any host (the Gen70 bridge has no live endpoint and no cross-origin channel).</li>
+  </ul>
+
+  <p id="webster-activation-v4-boundary"><b>Passphrase boundary:</b> the custody passphrase is entered ONLY in the Colab getpass prompt. This block has no password field, stores nothing, and transmits nothing except the same-origin Owner probe. It is never sent through AI chats, the Journal, or any bridge message.</p>
+</section>
+<script id="webster-activation-v4-core">
+(function () {
+  "use strict";
+  var FACTS = {
+    controllerSha256: "edb74e7effdca31e3e10b55b72fd47ae37d8ae62d9fe992d2a3ea44d514e4419",
+    controllerBytes: 223653,
+    controllerDriveId: "1wc9KRgNz6g0MRXFRh4K9e4bShWB4OvoW",
+    notebookSha256: "73b24e1d5356b482d0ee746632fa45b9b05c1ad1b9dd912fff66529937f9b0ce",
+    notebookBytes: 822479,
+    notebookCells: 50,
+    notebookDriveId: "1p3WW7dqReLUGcAMGyB-U2H9UQxPr_GER",
+    backup49DriveId: "1vjir3nE_5vNXVzUHpZYTjT7UKwYq59mY",
+    chainVerified: "22/22 MATCH",
+    reviewVerdict: "STAGE (round-3 focused re-review)",
+    pinnedHead: "5b95719da049cc9c0760af8e90b1e27013146441",
+    archiveSha256: "b50aad021c9b82ecf723a62173eae950fc5a6787eba023d487eb5a65147ad064",
+    archiveBytes: 1525845398,
+    liveCheck: "2026-11-30T10:07:06Z: /webster-pocket/ 404; /login at host root 200; /api/workspace/probe at host root 404"
+  };
+  var LABELS = {
+    controllerSha256: "Controller SHA-256",
+    controllerBytes: "Controller bytes",
+    controllerDriveId: "Controller Drive id",
+    notebookSha256: "Notebook SHA-256",
+    notebookBytes: "Notebook bytes",
+    notebookCells: "Notebook cells",
+    notebookDriveId: "Notebook Drive id",
+    backup49DriveId: "49-cell backup Drive id",
+    chainVerified: "Complete chain verified",
+    reviewVerdict: "Security review verdict",
+    pinnedHead: "Pinned head",
+    archiveSha256: "Encrypted archive SHA-256",
+    archiveBytes: "Encrypted archive bytes",
+    liveCheck: "Live check"
+  };
+  var factsEl = document.getElementById("webster-activation-v4-facts");
+  Object.keys(FACTS).forEach(function (k) {
+    var dt = document.createElement("dt");
+    dt.textContent = LABELS[k] || k;
+    var dd = document.createElement("dd");
+    dd.textContent = String(FACTS[k]);
+    factsEl.appendChild(dt);
+    factsEl.appendChild(dd);
+  });
+  var probeBtn = document.getElementById("webster-activation-v4-probe");
+  var probeOut = document.getElementById("webster-activation-v4-probe-out");
+  var sessionEl = document.getElementById("webster-activation-v4-session");
+  probeBtn.onclick = async function () {
+    try {
+      var r = await fetch("/api/workspace/probe", { credentials: "same-origin", headers: { Accept: "application/json" } });
+      var body = await r.json().catch(function () { return {}; });
+      probeOut.textContent = JSON.stringify({ httpStatus: r.status, ownerSession: body }, null, 2);
+      sessionEl.textContent = r.status === 200 ? "PROBED — see output below" : "HOLD — endpoint returned " + r.status;
+    } catch (e) {
+      probeOut.textContent = JSON.stringify({ status: "HOLD_OFFLINE_OR_ENDPOINT_UNREACHABLE", reason: e.message, note: "The activation handoff below still works: it is a link, not a network call." }, null, 2);
+      sessionEl.textContent = "HOLD_OFFLINE_OR_ENDPOINT_UNREACHABLE";
+    }
+  };
+})();
+</script>
