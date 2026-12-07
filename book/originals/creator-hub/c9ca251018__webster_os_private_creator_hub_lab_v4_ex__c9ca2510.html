@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Webster OS · Private Creator Hub Lab</title>
+  <meta name="theme-color" content="#090814" />
+  <style>
+    :root {
+      --bg: #05050a;
+      --panel: rgba(15, 18, 32, .72);
+      --panel2: rgba(255,255,255,.07);
+      --line: rgba(255,255,255,.13);
+      --text: #f8fbff;
+      --muted: rgba(248,251,255,.68);
+      --soft: rgba(248,251,255,.42);
+      --accent: #a78bfa;
+      --accent2: #67e8f9;
+      --good: #86efac;
+      --warn: #fde68a;
+      --bad: #fda4af;
+      --shadow: 0 30px 90px rgba(0,0,0,.45);
+      --radius: 26px;
+    }
+
+    [data-theme="luxe"] {
+      --bg: #160a12;
+      --panel: rgba(63, 23, 48, .68);
+      --panel2: rgba(255, 232, 242, .13);
+      --line: rgba(255, 209, 230, .20);
+      --accent: #f9a8d4;
+      --accent2: #f5d0fe;
+    }
+
+    [data-theme="nature"] {
+      --bg: #07120d;
+      --panel: rgba(14, 38, 27, .70);
+      --panel2: rgba(220, 252, 231, .08);
+      --line: rgba(187, 247, 208, .16);
+      --accent: #86efac;
+      --accent2: #bef264;
+    }
+
+    [data-theme="tactical"] {
+      --bg: #070805;
+      --panel: rgba(31, 27, 15, .72);
+      --panel2: rgba(255, 237, 174, .08);
+      --line: rgba(252, 211, 77, .16);
+      --accent: #f59e0b;
+      --accent2: #a3e635;
+    }
+
+    [data-theme="light"] {
+      --bg: #eef5ff;
+      --panel: rgba(255,255,255,.72);
+      --panel2: rgba(15,23,42,.055);
+      --line: rgba(15,23,42,.10);
+      --text: #07111f;
+      --muted: rgba(7,17,31,.70);
+      --soft: rgba(7,17,31,.48);
+      --accent: #60a5fa;
+      --accent2: #a78bfa;
+      --shadow: 0 30px 90px rgba(59, 130, 246, .18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 10%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 34rem),
+        radial-gradient(circle at 90% 30%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 24rem),
+        linear-gradient(140deg, var(--bg), #04050b 58%, var(--bg));
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: max(16px, env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));
+    }
+
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .card {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: 22px;
+      min-height: 380px;
+    }
+
+    .brandline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .sigil {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%);
+      box-shadow: 0 0 36px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .sigil::before {
+      content: "✦";
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    h1 {
+      margin: 24px 0 8px;
+      font-size: clamp(38px, 10vw, 86px);
+      line-height: .86;
+      letter-spacing: -.075em;
+      max-width: 790px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .orb-wrap {
+      position: absolute;
+      right: -80px;
+      top: 20px;
+      width: 360px;
+      height: 360px;
+      opacity: .92;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      inset: 62px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 45% 38%, rgba(255,255,255,.94), color-mix(in srgb, var(--accent) 80%, transparent) 18%, color-mix(in srgb, var(--accent2) 38%, transparent) 42%, transparent 72%);
+      box-shadow:
+        0 0 90px color-mix(in srgb, var(--accent) 40%, transparent),
+        inset 0 0 40px rgba(255,255,255,.35);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .ring {
+      position: absolute;
+      inset: 92px 20px;
+      border: 1px solid color-mix(in srgb, var(--accent2) 35%, transparent);
+      border-radius: 50%;
+      transform: rotateX(68deg);
+      box-shadow: 0 0 30px color-mix(in srgb, var(--accent2) 28%, transparent);
+      animation: spin 16s linear infinite;
+    }
+
+    .ring:nth-child(2) {
+      inset: 120px 0;
+      animation-duration: 23s;
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    }
+
+    @keyframes spin { to { transform: rotateX(68deg) rotateZ(360deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+      max-width: 640px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quick {
+      min-height: 86px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel2) 84%, transparent);
+      color: var(--text);
+      padding: 12px 10px;
+      text-align: left;
+      transition: .2s ease;
+    }
+
+    .quick:hover, .quick.active {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+      background: color-mix(in srgb, var(--accent) 20%, var(--panel2));
+    }
+
+    .quick .icon { font-size: 21px; display: block; margin-bottom: 10px; }
+    .quick b { font-size: 12px; display: block; }
+    .quick span { color: var(--muted); font-size: 10px; display: block; margin-top: 4px; }
+
+    .mission-strip {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .mission {
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(0,0,0,.16);
+      border: 1px solid var(--line);
+    }
+
+    .mission small {
+      display: block;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .mission strong { display: block; margin-top: 6px; font-size: 13px; }
+
+    .section {
+      margin-top: 14px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .two { grid-template-columns: 1fr 1fr; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+
+    .panel {
+      padding: 18px;
+      border-radius: 28px;
+    }
+
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      letter-spacing: -.03em;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .mode-row, .theme-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 2px;
+      scrollbar-width: none;
+    }
+    .mode-row::-webkit-scrollbar, .theme-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 13px;
+      font-weight: 800;
+      font-size: 12px;
+      transition: .2s ease;
+    }
+
+    .pill.active {
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 68%, transparent);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .project-room {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 14px;
+    }
+
+    .plane {
+      min-height: 124px;
+      padding: 14px;
+      border-radius: 23px;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plane::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      right: -30px;
+      top: -30px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      filter: blur(4px);
+    }
+
+    .plane b { display: block; font-size: 14px; position: relative; z-index: 2; }
+    .plane small { color: var(--soft); display: block; margin-top: 8px; line-height: 1.45; position: relative; z-index: 2; }
+    .plane .state {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .form {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 13px 14px;
+      outline: none;
+    }
+
+    textarea { min-height: 84px; resize: vertical; }
+
+    .primary {
+      border: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #041018;
+      font-weight: 950;
+      padding: 13px 14px;
+      box-shadow: 0 12px 34px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel2);
+      color: var(--text);
+      font-weight: 850;
+      padding: 12px 14px;
+    }
+
+    .portal-card {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border-radius: 20px;
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      margin-top: 10px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--accent) 24%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+      font-weight: 950;
+    }
+
+    .portal-card b { display: block; font-size: 13px; }
+    .portal-card span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+
+    .tiny {
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--soft);
+      font-weight: 900;
+    }
+
+    .log {
+      margin-top: 12px;
+      max-height: 290px;
+      overflow: auto;
+      display: grid;
+      gap: 9px;
+    }
+
+    .log-item {
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.14);
+      border-radius: 16px;
+      padding: 11px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(560px, calc(100% - 24px));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px;
+      border-radius: 30px;
+      background: rgba(10, 12, 22, .84);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,.62);
+      border-radius: 22px;
+      padding: 9px 4px;
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+
+    .nav-btn span { display: block; font-size: 18px; margin-bottom: 3px; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+
+    .ai-boot {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 28px;
+      border: 1px solid color-mix(in srgb, var(--accent2) 30%, transparent);
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 13%, transparent), transparent),
+        rgba(0,0,0,.16);
+    }
+
+    .ai-boot h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -.03em;
+    }
+
+    .ai-boot p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .handoff-box {
+      margin-top: 12px;
+      max-height: 230px;
+      overflow: auto;
+      white-space: pre-wrap;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px;
+      background: rgba(0,0,0,.24);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .action-card {
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      border-radius: 20px;
+      padding: 12px;
+    }
+
+    .action-card b {
+      display: block;
+      font-size: 13px;
+    }
+
+    .action-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+
+    .connector-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 14px;
+    }
+
+    .connector-card {
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      border-radius: 22px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .connector-card::before {
+      content: "";
+      position: absolute;
+      inset: -40px auto auto -40px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--accent2) 15%, transparent);
+      filter: blur(2px);
+    }
+
+    .connector-card b, .connector-card span, .connector-card small {
+      position: relative;
+      z-index: 1;
+    }
+
+    .connector-card b {
+      display: block;
+      font-size: 14px;
+    }
+
+    .connector-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .connector-status {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .flow-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .flow-list li {
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.14);
+      border-radius: 18px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .prompt-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .connector-grid { grid-template-columns: 1fr; }
+      .ai-separation, .export-actions { grid-template-columns: 1fr; }
+    }
+
+
+
+    .owner-lock {
+      position: sticky;
+      top: max(8px, env(safe-area-inset-top));
+      z-index: 20;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent);
+      background: color-mix(in srgb, var(--warn) 12%, rgba(0,0,0,.72));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 38px rgba(0,0,0,.28);
+    }
+
+    .ai-separation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .ai-console {
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.14);
+      border-radius: 22px;
+      padding: 14px;
+    }
+
+    .ai-console b { display: block; font-size: 14px; }
+
+    .ai-console span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+      margin-top: 5px;
+    }
+
+    .mini-label {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 9px;
+      font-weight: 950;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .export-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hidden-file {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .notice {
+      margin-top: 14px;
+      border-radius: 22px;
+      padding: 14px;
+      border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+      background: color-mix(in srgb, var(--warn) 11%, transparent);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .status {
+      padding: 13px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.12);
+    }
+
+    .status small {
+      color: var(--soft);
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 9px;
+      font-weight: 950;
+    }
+
+    .status strong { display: block; margin-top: 5px; font-size: 14px; }
+
+    @media (max-width: 760px) {
+      .hero { min-height: auto; padding: 18px; }
+      .orb-wrap { right: -130px; top: -34px; opacity: .45; transform: scale(.82); }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .mission-strip { grid-template-columns: repeat(2, 1fr); }
+      .two, .three { grid-template-columns: 1fr; }
+      .project-room { grid-template-columns: repeat(2, 1fr); }
+      .panel { padding: 16px; }
+      h1 { margin-top: 18px; }
+    }
+
+    @media (max-width: 390px) {
+      .quick-grid, .project-room, .mission-strip, .status-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="cosmic">
+  <div class="shell">
+    <div class="owner-lock">PRIVATE LAB ONLY · PUBLIC DEPLOY BLOCKED · EXPORT BEFORE SHUTDOWN</div>
+    <section id="homeView" class="view active">
+      <div class="hero glass">
+        <div class="orb-wrap" aria-hidden="true">
+          <div class="ring"></div><div class="ring"></div><div class="orb"></div>
+        </div>
+        <div class="brandline"><div class="sigil"></div> Webster OS · Private Lab</div>
+        <h1>Your OS. Your Creator Hub.</h1>
+        <p class="subtitle">A private phone-first command surface for Sara and approved portal members. Creator Hub, communications, marketplace, Digital Mirror, wallet/token, evidence, and export all run together inside one project room.</p>
+
+        <div class="quick-grid">
+          <button class="quick active" data-jump="createView"><span class="icon">✦</span><b>Create</b><span>Thought → project</span></button>
+          <button class="quick" data-jump="connectionsView"><span class="icon">⛓</span><b>Connect</b><span>Inventory old tools</span></button>
+          <button class="quick" data-jump="portalView"><span class="icon">◈</span><b>Portals</b><span>Invite-only access</span></button>
+          <button class="quick" data-jump="projectView"><span class="icon">◎</span><b>Project Room</b><span>All planes together</span></button>
+        </div>
+
+        <div class="mission-strip">
+          <div class="mission"><small>Public Status</small><strong>Blocked</strong></div>
+          <div class="mission"><small>Owner Mode</small><strong>Active</strong></div>
+          <div class="mission"><small>Marketplace</small><strong>Private Draft</strong></div>
+          <div class="mission"><small>Digital Mirror</small><strong>Permissioned</strong></div>
+        </div>
+
+      <div class="ai-boot">
+        <div class="brandline"><div class="sigil"></div> AI Boot Protocol</div>
+        <h2>This app starts from the best of the past.</h2>
+        <p>When Sara opens the Creator Hub, the AI should not ask her to rebuild the context. It should load the mission, respect owner authority, preserve evidence, and offer the next best actions.</p>
+        <div class="action-stack">
+          <div class="action-card"><b>Next Best Action 1: Create Root Build</b><span>Start the private root project room for the Sovereign Creator Hub. All planes attach together.</span></div>
+          <div class="action-card"><b>Next Best Action 2: Build the Archive Bridge</b><span>Move screenshots, AI generations, code, ledger evidence, and Gemini/GitHub outputs into O.S. Platform Archive.</span></div>
+          <div class="action-card"><b>Next Best Action 3: Add External App Registry</b><span>Classify every old app as Created by Us, Bridge, Partner, Replace, Retire Later, or Unknown. Do not delete yet.</span></div>
+        </div>
+        <button class="secondary" id="copyHandoffBtn" style="margin-top:12px;width:100%;">Copy AI Handoff Message</button>
+        <div class="handoff-box" id="handoffBox"></div>
+      </div>
+
+      </div>
+
+      <div class="section two">
+        <div class="panel glass">
+          <h2>Adaptive Modes</h2>
+          <p>Change the whole operating posture without splitting the app into separate pieces.</p>
+          <div class="mode-row" id="modeRow"></div>
+        </div>
+        <div class="panel glass">
+          <h2>Theme Lab</h2>
+          <p>Rebuild the night where the phone felt alive. Try skins, screenshot what works, and keep the Creator Hub underneath unchanged.</p>
+          <div class="theme-row" id="themeRow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="createView" class="view">
+      <div class="panel glass">
+        <div class="brandline"><div class="sigil"></div> Thought Intake</div>
+        <h2 style="font-size:34px;margin-top:16px;">What do you want to create?</h2>
+        <p>Every idea creates one Project Room. All planes attach immediately: identity, communication, marketplace, token, evidence, export, Digital Mirror, and OS module.</p>
+        <div class="form">
+          <input id="ideaInput" placeholder="Example: I need a pet store website with a marketplace listing" />
+          <select id="categoryInput">
+            <option>Business Launch Kit</option>
+            <option>Website</option>
+            <option>Mobile App</option>
+            <option>AI Agent</option>
+            <option>Document Kit</option>
+            <option>Marketplace Product</option>
+            <option>OS Skin Module</option>
+          </select>
+          <button class="primary" id="createProjectBtn">Create Private Project Room</button>
+        </div>
+
+        <div class="ai-separation">
+          <div class="ai-console">
+            <b>Talk-to-Create AI</b>
+            <span>This side is for speaking ideas into existence. It may create private project rooms and draft assets, but it does not change the OS platform itself.</span>
+            <textarea id="createAiText" placeholder="Say what you want to create. Example: Build the next screen for my Creator Hub with a buyer portal and export vault."></textarea>
+            <button class="primary" id="createFromTalkBtn" style="margin-top:10px;width:100%;">Create From What I Said</button>
+            <small class="mini-label">Creation plane</small>
+          </div>
+          <div class="ai-console">
+            <b>OS Platform Change AI</b>
+            <span>This side is separate. It can only draft a proposed platform change. Nothing applies until owner approval and evidence review.</span>
+            <textarea id="osChangeText" placeholder="Propose a change to the OS platform. Example: Add export-safe backup before public deployment."></textarea>
+            <button class="secondary" id="captureOsChangeBtn" style="margin-top:10px;width:100%;">Capture OS Change Proposal</button>
+            <small class="mini-label">Propose only · owner gated</small>
+          </div>
+        </div>
+        <div class="notice">Fail-closed rule: this does not publish, sell, tokenize, email customers, or disable old platforms. It only creates the private room and logs the intent.</div>
+      </div>
+      <div class="panel glass" style="margin-top:14px;">
+        <h2>Latest Project</h2>
+        <div id="latestProject"></div>
+      </div>
+    </section>
+
+    <section id="projectView" class="view">
+      <div class="panel glass">
+        <div class="brandline"><div class="sigil"></div> Project Room</div>
+        <h2 style="font-size:34px;margin-top:16px;">All planes run together</h2>
+        <p>Nothing important lives as a separate app. The room below is the integrated model every creation gets.</p>
+        <div class="project-room" id="planeGrid"></div>
+      </div>
+    </section>
+
+    <section id="portalView" class="view">
+      <div class="panel glass">
+        <div class="brandline"><div class="sigil"></div> Access + Portals</div>
+        <h2 style="font-size:34px;margin-top:16px;">Your hub is root. Their portal is permissioned.</h2>
+        <p>People you invite receive their own portal powered by the same Creator Hub engine. You can collaborate, but they only see and do what you allow.</p>
+        <div class="form">
+          <input id="portalName" placeholder="Portal member name, e.g. Shelly, designer, buyer, family member" />
+          <select id="portalRole">
+            <option>Collaborator</option>
+            <option>Reviewer</option>
+            <option>Marketplace Buyer</option>
+            <option>Creator Member</option>
+            <option>Family Portal</option>
+            <option>Read Only</option>
+          </select>
+          <button class="primary" id="addPortalBtn">Create Invite Draft</button>
+        </div>
+        <div id="portalList"></div>
+      </div>
+    </section>
+
+
+    <section id="connectionsView" class="view">
+      <div class="panel glass">
+        <div class="brandline"><div class="sigil"></div> Connector Command Center</div>
+        <h2 style="font-size:34px;margin-top:16px;">Connect everything, claim nothing until verified.</h2>
+        <p>This is the bridge room for Replit, Vercel, GitHub, Google Drive, OneDrive, DriveHQ, phone screenshots, ChatGPT artifacts, and old app services. The goal is to see what was actually built, copy evidence into O.S. Platform Archive, and then merge only what passes review.</p>
+
+        <div class="connector-grid" id="connectorGrid"></div>
+
+        <div class="notice">Security rule: no raw passwords. Live connectors must use OAuth, provider exports, access tokens stored as secrets, or manual uploads. Unknown sources go to Recovery / Unknown.</div>
+      </div>
+
+      <div class="section two">
+        <div class="panel glass">
+          <h2>Import Pipeline</h2>
+          <p>Every outside platform follows the same fail-closed chain.</p>
+          <ul class="flow-list">
+            <li><b>1. Connect or upload export.</b><br>Use OAuth/API/export/screenshot. Never paste passwords into the app.</li>
+            <li><b>2. Inventory.</b><br>List repos, apps, deployments, files, images, domains, logs, branches, and links.</li>
+            <li><b>3. Copy evidence.</b><br>Move screenshots, code, docs, exports, and ledger clues into O.S. Platform Archive.</li>
+            <li><b>4. Classify.</b><br>Created by Us, Bridge, Partner, Connector, Replace, Retire Later, or Unknown.</li>
+            <li><b>5. Merge only after review.</b><br>Nothing overwrites Creator Hub until the owner approves.</li>
+          </ul>
+        </div>
+
+        <div class="panel glass">
+          <h2>AI Pull Prompts</h2>
+          <p>Use these prompts with the outside tools until native connectors are built.</p>
+          <div class="prompt-grid">
+            <button class="secondary" id="copyGeminiAudit">Copy Gemini GitHub Audit Prompt</button>
+            <button class="secondary" id="copyReplitAudit">Copy Replit Inventory Prompt</button>
+            <button class="secondary" id="copyVercelAudit">Copy Vercel Deployment Prompt</button>
+          </div>
+          <div class="handoff-box" id="connectorPromptBox"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="evidenceView" class="view">
+      <div class="panel glass">
+        <div class="brandline"><div class="sigil"></div> Evidence + Export</div>
+        <h2 style="font-size:34px;margin-top:16px;">Do not disable old platforms yet</h2>
+        <p>Old platforms stay active until every asset, repo, screenshot, ledger file, domain, email, and deployment has been inventoried, copied, verified, and exported into OS Platform.</p>
+        <div class="status-grid">
+          <div class="status"><small>Public Deploy</small><strong>Blocked</strong></div>
+          <div class="status"><small>Old Platforms</small><strong>Keep Until Verified</strong></div>
+          <div class="status"><small>OS Platform Archive</small><strong>Required</strong></div>
+          <div class="status"><small>Strangers’ Test</small><strong>Pending</strong></div>
+        </div>
+
+        <div class="export-actions">
+          <button class="primary" id="exportJsonBtn">Export Evidence JSON</button>
+          <button class="secondary" id="importJsonBtn">Import Evidence JSON</button>
+          <input class="hidden-file" id="importJsonFile" type="file" accept="application/json,.json" />
+        </div>
+        <div class="notice">Export before shutdown. Import only trusted JSON packages that came from this lab or a verified archive copy.</div>
+        <div class="log" id="eventLog"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Main navigation" style="grid-template-columns: repeat(6, 1fr);">
+    <button class="nav-btn active" data-view="homeView"><span>⌂</span>Home</button>
+    <button class="nav-btn" data-view="createView"><span>✦</span>Create</button>
+    <button class="nav-btn" data-view="connectionsView"><span>⛓</span>Connect</button>
+    <button class="nav-btn" data-view="projectView"><span>◎</span>Room</button>
+    <button class="nav-btn" data-view="portalView"><span>◈</span>Portals</button>
+    <button class="nav-btn" data-view="evidenceView"><span>▣</span>Log</button>
+  </nav>
+
+  <script>
+
+    const APP_VERSION = "4.0.0-export-safe";
+
+    const aiHandoffMessage = `AI HANDOFF MESSAGE — WEBSTER OS / SOVEREIGN CREATOR HUB
+
+You are operating inside Sara's private Creator Hub / Webster OS phone lab.
+
+Start from the best verified state of the past. Do not ask Sara to rebuild context unless a specific missing fact is required.
+
+MISSION:
+- Build the Universal Sovereign OS Platform with the Creator Hub as the private root command center.
+- The Creator Hub is for Sara and only people she gives access to.
+- Invited users get their own portals, powered by the same platform, with collaboration only where Sara permits.
+- Every subscriber or buyer eventually receives a permissioned Digital Mirror.
+- Creator Hub, Marketplace, Communication, Wallet/Token, Evidence Ledger, Export Vault, Digital Mirror, and OS Skin are not separate apps. They are operating planes inside one platform.
+
+CURRENT POSTURE:
+- Private phone-first UI lab only.
+- No public deployment.
+- No public marketplace.
+- No disabling old platforms.
+- No deleting Replit, GitHub, Vercel, DriveHQ, Google Drive, OneDrive, Apple apps, or phone apps until verified migration.
+- OS Platform Archive is the evidence vault.
+
+NEXT BEST ACTIONS:
+1. Create project: "Sovereign Creator Hub Root Build" as a private Project Room.
+2. Create portal draft: "Owner Test Portal" with role "Creator Member".
+3. Open Connector Command Center and inventory Replit, Vercel, GitHub, Google Drive, OneDrive, DriveHQ, ChatGPT artifacts, phone screenshots, and old apps.
+4. Build O.S. Platform Archive with:
+   - 00_Unsorted_Intake
+   - 01_UI_Screenshots
+   - 02_AI_Generations
+   - 03_Code_and_Logic
+   - 04_Ledger_Evidence
+   - 05_Gemini_GitHub_Backside
+   - 06_Creator_Hub_Private_App
+   - 07_Public_Proof_Packet
+5. Add External App Registry:
+   - Created by Us
+   - Bridge
+   - Partner
+   - Connector
+   - Replace
+   - Retire Later
+   - Unknown
+6. Add Communication Plane inside each Project Room, not as a separate app.
+7. Preserve all evidence first, then migrate, then retire tools only after verification.
+
+FAIL-CLOSED RULE:
+If permission, source, identity, payment, token access, legal status, or ownership is unclear: block action and ask for owner approval.
+
+OPERATING PRINCIPLE:
+One app. One Project Room. All planes running together. Owner authority first. Evidence before claims. Export before shutdown.`;
+
+    function renderHandoff() {
+      const box = document.getElementById("handoffBox");
+      if (box) box.textContent = aiHandoffMessage;
+      const copyBtn = document.getElementById("copyHandoffBtn");
+      if (copyBtn) {
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(aiHandoffMessage);
+            copyBtn.textContent = "Copied AI Handoff Message";
+            logEvent("AI Handoff Message copied for use inside Creator Hub or another AI.");
+          } catch {
+            copyBtn.textContent = "Copy failed — select text manually";
+          }
+        };
+      }
+    }
+
+
+    const connectorSources = [
+      ["Replit", "Projects, files, exports, logs, mobile app data, app names", "Manual export / Replit agent first"],
+      ["GitHub", "Repos, branches, commits, issues, file trees, visibility", "Gemini audit first"],
+      ["Vercel", "Deployments, domains, build targets, live URLs", "Dashboard export / screenshot"],
+      ["Google Drive", "O.S. Platform Archive, images, docs, Sheets ledger", "Connected archive"],
+      ["OneDrive", "Possible missing files and screenshots", "Copy into archive"],
+      ["DriveHQ", "wwwhome files, possible hosting/storage clues", "Evidence source"],
+      ["Phone Photos", "UI screenshots, AI generations, screen recordings", "Upload to archive"],
+      ["ChatGPT Artifacts", "Private app HTML, UI drafts, build logic", "Save to archive"],
+      ["External Apps", "Any current app/service on phone", "Classify before retiring"]
+    ];
+
+    const geminiAuditPrompt = `Gemini, inspect all GitHub repositories connected to Sara Stadler / Webster Integrity Systems / Creator Hub / OS Platform work.
+
+Do not modify, delete, rename, deploy, or overwrite anything.
+
+Return:
+1. Repository name
+2. Visibility status
+3. Creation date
+4. Last modified date
+5. Branches
+6. File tree
+7. Creator Hub logic
+8. Marketplace logic
+9. Communication/email/phone logic
+10. Ledger/evidence logic
+11. UI/theme/OS shell logic
+12. Authentication/portal logic
+13. Crypto/token/wallet logic
+14. Public deploy links
+15. Forks, watchers, issues, PRs, or outside contributors
+16. Duplicate or overlapping work
+17. Missing files or broken setup warnings
+18. Recommended keep / merge / archive / rebuild decision
+
+Return a table first, then an evidence-preservation checklist.`;
+
+    const replitAuditPrompt = `Inspect this Replit account/project inventory for Sara's OS Platform / Creator Hub work.
+
+Do not modify, delete, rename, deploy, or overwrite anything.
+
+Return:
+1. Project names
+2. Current visibility
+3. Previous visibility if visible
+4. Public URLs or deployment URLs
+5. Creation dates
+6. Last modified dates
+7. Important files and folders
+8. Files related to Creator Hub, marketplace, communication, healthcare, translation, ledger, tokens, portals, or OS UI
+9. Secrets exposed in code, if any
+10. Fork/remix/share history, if visible
+11. Export instructions
+12. Recommended keep / merge / archive / rebuild decision.`;
+
+    const vercelAuditPrompt = `Inspect Vercel deployments related to Sara Stadler / Webster Integrity Systems / Creator Hub / OS Platform.
+
+Do not modify, delete, rename, redeploy, or overwrite anything.
+
+Return:
+1. Project names
+2. Deployment URLs
+3. Custom domains
+4. Framework/build command
+5. Git repository connections
+6. Environment variable names only, not values
+7. Last deployment date
+8. Failed deployments
+9. Any public URLs that may have exposed the app
+10. Recommended preserve / archive / connect / retire decision.`;
+
+    function renderConnectors() {
+      const grid = document.getElementById("connectorGrid");
+      if (!grid) return;
+      grid.innerHTML = connectorSources.map(([name, desc, status]) => `
+        <div class="connector-card">
+          <b>${name}</b>
+          <span>${desc}</span>
+          <small class="connector-status">${status}</small>
+        </div>
+      `).join("");
+
+      const box = document.getElementById("connectorPromptBox");
+      const setPrompt = (text) => {
+        if (box) box.textContent = text;
+        navigator.clipboard?.writeText(text).then(() => logEvent("Connector audit prompt copied.")).catch(() => {});
+      };
+
+      const geminiBtn = document.getElementById("copyGeminiAudit");
+      const replitBtn = document.getElementById("copyReplitAudit");
+      const vercelBtn = document.getElementById("copyVercelAudit");
+
+      if (geminiBtn) geminiBtn.onclick = () => setPrompt(geminiAuditPrompt);
+      if (replitBtn) replitBtn.onclick = () => setPrompt(replitAuditPrompt);
+      if (vercelBtn) vercelBtn.onclick = () => setPrompt(vercelAuditPrompt);
+      if (box && !box.textContent) box.textContent = "Choose a pull prompt. Native live connectors come later after secure auth and secrets are designed.";
+    }
+
+    const modes = ["Executive", "Creator", "Outdoor", "Family", "Child", "Recovery"];
+    const themes = [
+      ["cosmic", "Cosmic"],
+      ["luxe", "Luxe"],
+      ["nature", "Nature"],
+      ["tactical", "Tactical"],
+      ["light", "Light"]
+    ];
+
+    const planes = [
+      ["Identity", "Owner, organization, product, buyer-facing brand", "Active"],
+      ["Communication", "Email, phone, SMS, support, marketplace messages", "Always attached"],
+      ["Creator Hub", "Private build tools, project rooms, assets", "Private"],
+      ["Marketplace", "Listing draft, product bundle, buyer access", "Draft only"],
+      ["Commerce", "Pricing, receipts, refund path, revenue records", "Gated"],
+      ["Wallet / Token", "Access/license/proof token route", "Optional"],
+      ["Digital Mirror", "Acts for user only inside permission", "Fail-closed"],
+      ["Evidence Ledger", "Events, approvals, versions, exports", "Required"],
+      ["Export Vault", "ZIP/HTML/JSON/PDF backup path", "Required"]
+    ];
+
+    const state = {
+      mode: localStorage.getItem("webster-mode") || "Creator",
+      theme: localStorage.getItem("webster-theme") || "cosmic",
+      project: JSON.parse(localStorage.getItem("webster-project") || "null"),
+      portals: JSON.parse(localStorage.getItem("webster-portals") || "[]"),
+      osProposals: JSON.parse(localStorage.getItem("webster-os-proposals") || "[]"),
+      log: JSON.parse(localStorage.getItem("webster-log") || "[]")
+    };
+
+    function save() {
+      localStorage.setItem("webster-mode", state.mode);
+      localStorage.setItem("webster-theme", state.theme);
+      localStorage.setItem("webster-project", JSON.stringify(state.project));
+      localStorage.setItem("webster-portals", JSON.stringify(state.portals));
+      localStorage.setItem("webster-os-proposals", JSON.stringify(state.osProposals || []));
+      localStorage.setItem("webster-log", JSON.stringify(state.log.slice(0, 100)));
+    }
+
+    function makeEvidenceObject(action, claim, source = "Creator Hub Lab", status = "RECORDED") {
+      const entropy = Math.random().toString(36).slice(2, 8).toUpperCase();
+      return {
+        evidence_id: `EVID-${Date.now()}-${entropy}`,
+        timestamp: new Date().toISOString(),
+        actor: "Sara / Owner",
+        action,
+        source,
+        claim,
+        status
+      };
+    }
+
+    function logEvent(text, action = "EVENT_RECORDED", source = "Creator Hub Lab", status = "RECORDED") {
+      state.log.unshift(makeEvidenceObject(action, text, source, status));
+      save();
+      renderLog();
+    }
+
+    function setView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderModes() {
+      const row = document.getElementById("modeRow");
+      row.innerHTML = modes.map(m => `<button class="pill ${state.mode === m ? "active" : ""}" data-mode="${m}">${m} Mode</button>`).join("");
+      row.querySelectorAll("button").forEach(btn => btn.onclick = () => {
+        state.mode = btn.dataset.mode;
+        save();
+        renderHandoff();
+    renderConnectors();
+    renderModes();
+        logEvent(`Mode changed to ${state.mode}.`);
+      });
+    }
+
+    function renderThemes() {
+      document.body.dataset.theme = state.theme;
+      const row = document.getElementById("themeRow");
+      row.innerHTML = themes.map(([key,label]) => `<button class="pill ${state.theme === key ? "active" : ""}" data-theme-key="${key}">${label}</button>`).join("");
+      row.querySelectorAll("button").forEach(btn => btn.onclick = () => {
+        state.theme = btn.dataset.themeKey;
+        save();
+        renderThemes();
+        logEvent(`Theme changed to ${btn.textContent}.`);
+      });
+    }
+
+    function renderPlanes() {
+      const grid = document.getElementById("planeGrid");
+      grid.innerHTML = planes.map(([name, desc, status]) => `
+        <div class="plane">
+          <b>${name}</b>
+          <small>${desc}</small>
+          <span class="state">${status}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderProject() {
+      const el = document.getElementById("latestProject");
+      if (!state.project) {
+        el.innerHTML = `<div class="notice">No project room yet. Create one from the Create tab.</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="portal-card">
+          <div class="avatar">✦</div>
+          <div>
+            <b>${escapeHtml(state.project.idea)}</b>
+            <span>${escapeHtml(state.project.category)} · Private · All planes attached</span>
+          </div>
+          <span class="tiny">Owner Root</span>
+        </div>
+      `;
+    }
+
+    function renderPortals() {
+      const el = document.getElementById("portalList");
+      if (!state.portals.length) {
+        el.innerHTML = `<div class="notice">No invite drafts yet. Add a person, buyer, family member, or collaborator above.</div>`;
+        return;
+      }
+      el.innerHTML = state.portals.map(p => `
+        <div class="portal-card">
+          <div class="avatar">${escapeHtml(p.name[0] || "P")}</div>
+          <div>
+            <b>${escapeHtml(p.name)}</b>
+            <span>${escapeHtml(p.role)} · Portal draft · Permissioned collaboration</span>
+          </div>
+          <span class="tiny">Invite Locked</span>
+        </div>
+      `).join("");
+    }
+
+    function renderLog() {
+      const el = document.getElementById("eventLog");
+      const items = state.log.length ? state.log : [
+        makeEvidenceObject("SYSTEM_INITIALIZED", "Private UI Lab initialized. No public deployment authorized.", "System", "ACTIVE"),
+        makeEvidenceObject("MIGRATION_HOLD", "Old platforms remain active until assets are verified and exported.", "System", "ACTIVE")
+      ];
+      el.innerHTML = items.map(item => {
+        const id = item.evidence_id || "LEGACY-LOG";
+        const stamp = item.timestamp || item.stamp || "System";
+        const action = item.action || "LEGACY_EVENT";
+        const status = item.status || "RECORDED";
+        const source = item.source || "Legacy Local Log";
+        const claim = item.claim || item.text || "No claim recorded.";
+        return `<div class="log-item"><b>${escapeHtml(id)}</b><br><span class="tiny">${escapeHtml(action)} · ${escapeHtml(status)}</span><br>${escapeHtml(claim)}<br><span class="tiny">${escapeHtml(stamp)} · ${escapeHtml(source)}</span></div>`;
+      }).join("");
+    }
+
+    function inferCategoryFromText(text) {
+      const t = text.toLowerCase();
+      if (t.includes("website") || t.includes("landing page") || t.includes("web page")) return "Website";
+      if (t.includes("app") || t.includes("mobile")) return "Mobile App";
+      if (t.includes("agent") || t.includes("ai")) return "AI Agent";
+      if (t.includes("marketplace") || t.includes("product") || t.includes("sell")) return "Marketplace Product";
+      if (t.includes("document") || t.includes("packet") || t.includes("pdf")) return "Document Kit";
+      if (t.includes("skin") || t.includes("theme") || t.includes("interface")) return "OS Skin Module";
+      return "Business Launch Kit";
+    }
+
+    function createPrivateProjectRoom(idea, category, source = "Manual Intake") {
+      state.project = {
+        id: "PROJECT-" + Date.now(),
+        idea,
+        category,
+        status: "PRIVATE_PROJECT_ROOM_CREATED",
+        planes: planes.map(p => p[0])
+      };
+      save();
+      renderProject();
+      logEvent(`Project Room created for "${idea}". All operating planes attached. Public launch blocked.`, "PROJECT_ROOM_CREATED", source, "PRIVATE_ONLY");
+      setView("projectView");
+    }
+
+    function buildExportPackage() {
+      return {
+        app_version: APP_VERSION,
+        export_timestamp: new Date().toISOString(),
+        owner_lock: "PRIVATE_LAB_ONLY_PUBLIC_DEPLOY_BLOCKED_EXPORT_BEFORE_SHUTDOWN",
+        mode: state.mode,
+        theme: state.theme,
+        project: state.project,
+        portals: state.portals,
+        os_change_proposals: state.osProposals || [],
+        event_log: state.log,
+        connector_sources: connectorSources.map(([name, desc, status]) => ({ name, description: desc, status })),
+        planes: planes.map(([name, desc, status]) => ({ name, description: desc, status }))
+      };
+    }
+
+    function exportStateJson() {
+      logEvent("Evidence JSON export created by owner action.", "JSON_EXPORT_CREATED", "Evidence + Export", "EXPORTED");
+      const pkg = buildExportPackage();
+      const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `webster_os_creator_hub_evidence_${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreFromPackage(pkg) {
+      if (!pkg || typeof pkg !== "object") throw new Error("Invalid package.");
+      state.mode = pkg.mode || state.mode;
+      state.theme = pkg.theme || state.theme;
+      state.project = pkg.project || null;
+      state.portals = Array.isArray(pkg.portals) ? pkg.portals : [];
+      state.osProposals = Array.isArray(pkg.os_change_proposals) ? pkg.os_change_proposals : [];
+      state.log = Array.isArray(pkg.event_log) ? pkg.event_log : [];
+      save();
+      renderHandoff();
+      renderConnectors();
+      renderModes();
+      renderThemes();
+      renderPlanes();
+      renderProject();
+      renderPortals();
+      renderLog();
+      logEvent("Evidence JSON package imported and restored into local lab state.", "JSON_IMPORT_COMPLETED", "Evidence + Export", "RESTORED");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[ch]));
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => setView(btn.dataset.view));
+    document.querySelectorAll("[data-jump]").forEach(btn => btn.onclick = () => setView(btn.dataset.jump));
+
+    document.getElementById("createProjectBtn").onclick = () => {
+      const idea = document.getElementById("ideaInput").value.trim() || "Untitled private creation";
+      const category = document.getElementById("categoryInput").value;
+      createPrivateProjectRoom(idea, category, "Manual Thought Intake");
+    };
+
+    document.getElementById("addPortalBtn").onclick = () => {
+      const name = document.getElementById("portalName").value.trim() || "Unnamed Portal";
+      const role = document.getElementById("portalRole").value;
+      state.portals.unshift({ id: "PORTAL-" + Date.now(), name, role });
+      save();
+      renderPortals();
+      logEvent(`Invite draft created for ${name} as ${role}. Portal remains locked until owner approves.`, "PORTAL_INVITE_DRAFT_CREATED", "Portal Intake", "OWNER_APPROVAL_REQUIRED");
+    };
+
+
+
+    document.getElementById("createFromTalkBtn").onclick = () => {
+      const text = document.getElementById("createAiText").value.trim();
+      if (!text) {
+        logEvent("Talk-to-Create received empty input. No project created.", "CREATE_AI_EMPTY_INPUT", "Talk-to-Create AI", "REJECTED");
+        return;
+      }
+      createPrivateProjectRoom(text, inferCategoryFromText(text), "Talk-to-Create AI");
+    };
+
+    document.getElementById("captureOsChangeBtn").onclick = () => {
+      const text = document.getElementById("osChangeText").value.trim();
+      if (!text) {
+        logEvent("OS Platform Change AI received empty proposal. No platform change captured.", "OS_CHANGE_EMPTY_INPUT", "OS Platform Change AI", "REJECTED");
+        return;
+      }
+      const proposal = makeEvidenceObject("OS_CHANGE_PROPOSAL_CAPTURED", text, "OS Platform Change AI", "OWNER_APPROVAL_REQUIRED");
+      state.osProposals.unshift(proposal);
+      state.log.unshift(proposal);
+      save();
+      renderLog();
+      document.getElementById("osChangeText").value = "";
+      setView("evidenceView");
+    };
+
+    document.getElementById("exportJsonBtn").onclick = exportStateJson;
+
+    document.getElementById("importJsonBtn").onclick = () => {
+      document.getElementById("importJsonFile").click();
+    };
+
+    document.getElementById("importJsonFile").onchange = async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const pkg = JSON.parse(text);
+        restoreFromPackage(pkg);
+      } catch (err) {
+        logEvent(`Evidence JSON import failed: ${err.message}`, "JSON_IMPORT_FAILED", "Evidence + Export", "REJECTED");
+        alert("Import failed. Use a valid Webster OS Creator Hub evidence JSON file.");
+      } finally {
+        event.target.value = "";
+      }
+    };
+
+    renderHandoff();
+    renderConnectors();
+    renderModes();
+    renderThemes();
+    renderPlanes();
+    renderProject();
+    renderPortals();
+    renderLog();
+    if (!state.log.length) {
+      logEvent("Private phone-first Creator Hub lab opened.");
+    }
+  </script>
+</body>
+</html>

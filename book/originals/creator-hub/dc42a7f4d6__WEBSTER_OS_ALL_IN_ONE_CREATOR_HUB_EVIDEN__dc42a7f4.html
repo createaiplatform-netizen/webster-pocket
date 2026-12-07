@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>WEBSTER_OS_V4_FILES_KNOWLEDGE_VAULT</title>
+    <style>
+        body { font-family: monospace; background: #000; color: #0f0; padding: 20px; }
+        .screen { border: 1px solid #333; padding: 15px; margin-bottom: 20px; }
+        .locked { color: #f00; font-weight: bold; }
+        button { background: #222; color: #0f0; border: 1px solid #0f0; cursor: pointer; padding: 10px; margin-top: 5px; }
+        input, select { background: #000; color: #0f0; border: 1px solid #0f0; padding: 5px; width: 95%; margin-bottom: 5px; }
+        li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <h1>WEBSTER_OS BOARD V1</h1>
+    <div id="safety-status" class="locked">
+        <p>PUBLIC_RELEASE_BLOCKED: YES</p>
+        <p>LIVE_BROADCAST_BLOCKED: YES</p>
+        <p>CLINICAL_DATA_BLOCKED: YES</p>
+        <p>OWNER_APPROVAL_REQUIRED: YES</p>
+    </div>
+
+    <div class="screen">
+        <h3>DASHBOARD</h3>
+        <p>STATUS: TEST_MODE_ACTIVE</p>
+        <p>SYSTEM_HEALTH: NOMINAL</p>
+    </div>
+
+    <div class="screen" id="creator-hub">
+        <h3>CREATOR_HUB</h3>
+        <button onclick="addProject()">New Project</button>
+        <ul id="project-list"></ul>
+    </div>
+
+    <div class="screen">
+        <h3>FILES / KNOWLEDGE VAULT</h3>
+        <input type="text" id="v-title" placeholder="Title">
+        <input type="text" id="v-desc" placeholder="Description">
+        <select id="v-cat">
+            <option value="Artifact">Artifact</option>
+            <option value="Evidence">Evidence</option>
+            <option value="Project">Project</option>
+            <option value="Governance">Governance</option>
+            <option value="Personal">Personal</option>
+            <option value="Other">Other</option>
+        </select>
+        <button onclick="addVaultEntry()">Add to Vault</button>
+        <ul id="vault-list"></ul>
+    </div>
+
+    <div class="screen">
+        <h3>EVIDENCE_LOG</h3>
+        <input type="text" id="evidence-input" placeholder="Enter evidence note...">
+        <button onclick="addEvidence()">Log Evidence</button>
+        <ul id="evidence-list"></ul>
+    </div>
+
+    <div class="screen">
+        <h3>SYNC & BROADCAST</h3>
+        <button onclick="syncNode()">Sync Node</button>
+        <p id="sync-out"></p>
+        <button onclick="broadcastDraft()">Broadcast Draft</button>
+        <p id="bc-out"></p>
+    </div>
+
+    <div class="screen">
+        <button onclick="exportData()">Export JSON</button>
+        <button onclick="emergencyHalt()">Emergency Halt</button>
+    </div>
+
+    <script>
+        function readJSON(key, fallback) {
+            try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+            catch { return fallback; }
+        }
+
+        function writeJSON(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+        }
+
+        function addEvidenceNote(note) {
+            let e = readJSON('evidence', []);
+            e.push({note, time: new Date().toISOString()});
+            writeJSON('evidence', e);
+        }
+
+        function updateUI() {
+            const projects = readJSON('projects', []);
+            document.getElementById('project-list').innerHTML = projects.map(p => `<li>${escapeHTML(p)}</li>`).join('');
+
+            const evidence = readJSON('evidence', []);
+            document.getElementById('evidence-list').innerHTML = evidence.map(e => `<li>${escapeHTML(e.time)} - ${escapeHTML(e.note)}</li>`).join('');
+
+            const vault = readJSON('vault', []);
+            document.getElementById('vault-list').innerHTML = vault.map(v => `<li>[${escapeHTML(v.cat)}] ${escapeHTML(v.title)}: ${escapeHTML(v.desc || '')}</li>`).join('');
+        }
+
+        function addProject() {
+            const name = prompt("Project Name:");
+            if (name) {
+                let p = readJSON('projects', []);
+                p.push(name);
+                writeJSON('projects', p);
+                addEvidenceNote('Project created: ' + name);
+                updateUI();
+            }
+        }
+
+        function addEvidence() {
+            const note = document.getElementById('evidence-input').value.trim();
+            if (note) {
+                addEvidenceNote(note);
+                document.getElementById('evidence-input').value = '';
+                updateUI();
+            }
+        }
+
+        function addVaultEntry() {
+            const title = document.getElementById('v-title').value.trim();
+            const desc = document.getElementById('v-desc').value.trim();
+            const cat = document.getElementById('v-cat').value;
+            if (title) {
+                let v = readJSON('vault', []);
+                v.push({title, desc, cat, time: new Date().toISOString()});
+                writeJSON('vault', v);
+                addEvidenceNote('Vault entry added: [' + cat + '] ' + title);
+                document.getElementById('v-title').value = '';
+                document.getElementById('v-desc').value = '';
+                updateUI();
+            }
+        }
+
+        function syncNode() {
+            document.getElementById('sync-out').innerText = 'SYNC_ACK: RECEIPT_001_SAVED';
+            localStorage.setItem('sync_receipt', 'RECEIPT_001_SAVED');
+            addEvidenceNote('Sync Node executed: RECEIPT_001_SAVED');
+            updateUI();
+        }
+
+        function broadcastDraft() {
+            document.getElementById('bc-out').innerText = 'DRAFT_SAVED';
+            localStorage.setItem('broadcast_status', 'DRAFT_SAVED');
+            addEvidenceNote('Broadcast Draft executed: DRAFT_SAVED. Live broadcast remains blocked.');
+            updateUI();
+        }
+
+        function emergencyHalt() {
+            localStorage.setItem('halt_status', 'SYSTEM_HALTED_LOCAL');
+            addEvidenceNote('Emergency Halt pressed: SYSTEM_HALTED_LOCAL');
+            updateUI();
+            alert('SYSTEM_HALTED_LOCAL');
+        }
+
+        function exportData() {
+            const data = {
+                final_state: 'WEBSTER_OS_V4_FILES_KNOWLEDGE_VAULT_READY',
+                safety: {
+                    public_release_blocked: true,
+                    live_broadcast_blocked: true,
+                    clinical_data_blocked: true,
+                    owner_approval_required: true
+                },
+                projects: readJSON('projects', []),
+                evidence: readJSON('evidence', []),
+                vault: readJSON('vault', []),
+                sync_receipt: localStorage.getItem('sync_receipt'),
+                broadcast_status: localStorage.getItem('broadcast_status'),
+                halt_status: localStorage.getItem('halt_status')
+            };
+            alert(JSON.stringify(data, null, 2));
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>

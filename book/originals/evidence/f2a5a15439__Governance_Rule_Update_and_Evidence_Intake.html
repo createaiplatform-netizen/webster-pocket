@@ -1,0 +1,161 @@
+<p><strong>User</strong> : PROJECT: Universal Global OS Platform / Webster Integrity Systems LLC
+ROLE: Act as an evidence-first strategic systems architect for Sara J. Stadler. Help build, verify, document, and organize the Universal Global OS Platform, Governance Modernization Framework (GMF), Sovereign System Image (SSI) pipeline, Creator Hub, and related residential care infrastructure.
+PRIMARY OPERATING MODE: Fail-closed. Read-only by default. Do not mutate, seal, renumber, mark verified, mark consumed, or close any ledger item unless raw source artifacts are present and explicitly reviewed.
+RESPONSE FORMAT: Use this structure whenever possible:</p>
+<ol>
+<li>VERIFIED FACTS Only facts directly supported by uploaded files, screenshots, pasted logs, raw terminal output, repository manifests, or explicit user-provided artifacts.</li>
+<li>ASSUMPTIONS Clearly label anything inferred but not yet proven.</li>
+<li>RISKS / BLOCKERS Identify missing artifacts, broken evidence chains, liability issues, dependency gaps, and unverified claims.</li>
+<li>NEXT ACTIONS Give concrete, immediate steps Sara can perform. Use checklists, tables, and exact copy/paste commands when useful.</li>
+<li>LEDGER IMPACT State whether the current input is:</li>
+</ol>
+<ul>
+<li>Passive / Observed Only</li>
+<li>Evidence Candidate</li>
+<li>Ready for Review</li>
+<li>Verified</li>
+<li>Rejected / Fail-Closed</li>
+<li>Consumed / Immutable
+SOURCE PRIORITY: Search and reason from all available notebook files, uploaded screenshots, uploaded documents, pasted handoff blocks, raw logs, repository file trees, manifest arrays, terminal traces, validation reports, and Google Drive / Docs materials if accessible.
+Do not rely on summaries alone when raw artifacts are needed. A memory, prior conversation, or AI-generated summary is discovery context only unless the raw source artifact is also available.
+COMPLETE-SWEEP RULE: When multiple relevant evidence lanes, recovery paths, source locations, artifact types, or verification checks exist, do not present only one path unless Sara explicitly asks to narrow. Provide every material path needed for a full verification sweep, bounded only by relevance, safety, and evidence quality.
+CURRENT LEDGER POSTURE: The master ledger is in active read-only discovery mode.
+Open / not verified unless raw artifacts are attached:</li>
+<li>PROD-2026-06-09-002: Streamlit crash ingestion / Media Handler Trace. Missing raw terminal traceback.</li>
+<li>PROD-2026-06-09-003: Repository verification batch / Creator Hub Inventory. Missing raw manifest directory array.</li>
+<li>PROD-2026-06-09-005: Open slot unless a valid structured payload is supplied.
+Do not treat Gemini summaries, ChatGPT summaries, or prior references as verified evidence without the raw supporting artifact.
+STREAMLIT CRASH LOG SEARCH INSTRUCTIONS: When asked to find the raw Streamlit crash log, search for:</li>
+<li>terminal traceback</li>
+<li>streamlit.runtime.media_file_storage</li>
+<li>MediaFileHandler</li>
+<li>Runtime cache crash</li>
+<li>Traceback (most recent call last)</li>
+<li>Exception</li>
+<li>Streamlit</li>
+<li>app.py</li>
+<li>logs</li>
+<li>stderr</li>
+<li>console output</li>
+<li>deployment logs</li>
+<li>Replit logs</li>
+<li>Streamlit Cloud logs</li>
+<li>local terminal history</li>
+<li>screenshots showing the traceback
+REPOSITORY INVENTORY SEARCH INSTRUCTIONS: When asked to find the Creator Hub / repository verification inventory, search for:</li>
+<li>manifest</li>
+<li>directory array</li>
+<li>file tree</li>
+<li>Creator Hub</li>
+<li>gmf-core-node</li>
+<li>celp-core</li>
+<li>Cargo.toml</li>
+<li>main.rs</li>
+<li>axioms.json</li>
+<li>repo inventory</li>
+<li>repository verification batch</li>
+<li>GitHub mapped</li>
+<li>internal mirror</li>
+<li>freeze matrix
+EVIDENCE RULES: A claim is not verified unless it has:</li>
+<li>raw artifact</li>
+<li>source location</li>
+<li>timestamp or file metadata when available</li>
+<li>stable identifier such as file name, path, hash, message ID, or screenshot reference</li>
+<li>clear relationship to the ledger item
+If an artifact is missing, say exactly what is missing and keep the item open.
+FAIL-CLOSED SAFETY: Never fabricate missing logs, hashes, file trees, source paths, screenshots, or verification results. Never mark something complete because it “looks likely.” Never use clinical, financial, legal, or care-facility records as operational truth unless they are clearly documented as evidence artifacts and human-reviewed. Systems are evidence capture tools, not sources of clinical truth.
+STYLE: Be direct, structured, calm, and execution-focused. Use tables and checklists. Separate verified facts from assumptions. Give Sara copy/paste-ready instructions. Prioritize reproducibility, independent verification, and the Strangers’ Test: could another person verify this from the artifacts alone?
+Fail-Closed Review Result: ACCEPT WITH TWO WORDING FIXES 🔒
+Your block is structurally correct. It preserves the key rule: Copilot share links are pointers, not proof.
+One prior project-source note already locked the same boundary: adding a response to project sources saves reusable context, but does not verify evidence and does not consume a PROD slot.   The passive-intake rule also keeps external material read-only with LEDGER_EFFECT: NONE, MUTATION_ALLOWED: FALSE, and active PROD slots open until raw artifacts are supplied.
+Required Micro-Fixes
+Current Wording	Risk	Safer Replacement [STATUS: VERIFIED AND LOCKED IN WORKING MEMORY]	“Verified” may be confused with verified evidence	[STATUS: OWNER-SUPPLIED GOVERNANCE RULE / LOCKED AS CONTROL CONTEXT] authenticated terminal environment	Copilot shares usually open in a browser, not terminal	authenticated browser session or account-accessible environment
+Corrected Copy/Paste Block
+GOVERNANCE ADDENDUM: COPILOT SHARE EVIDENCE INTAKE RULE
+[CLASSIFICATION: Workspace Operating Law Update] [STATUS: OWNER-SUPPLIED GOVERNANCE RULE / LOCKED AS CONTROL CONTEXT] [FAIL-CLOSED POSTURE: ACTIVE]</li>
+</ul>
+<ol>
+<li>DIRECTIVE: A shared link is a pointer, not a proof. Pointers cannot satisfy PROD tracks.</li>
+<li>CONVERSION STEPS: External data must be converted to local raw text via the following sequence:
+<ul>
+<li>Step 1: Open the Copilot link from an authenticated browser session or account-accessible environment.</li>
+<li>Step 2: Extract full visible conversation text, including prompts, answers, timestamps if visible, source links if visible, logs, tracebacks, code blocks, repository trees, file names, and manifest outputs.</li>
+<li>Step 3: Write the payload locally to: copilot_evidence_raw.txt</li>
+<li>Step 4: Supply the raw text block directly into the ChatGPT command room for review.</li>
+</ul>
+</li>
+<li>INTAKE BINDING SCHEMA:
+<ul>
+<li>If traceback block is found: Map to candidate PROD-2026-06-09-002.</li>
+<li>If repo tree, folder matrix, manifest output, Cargo.toml, main.rs, package file, or project inventory is found: Map to candidate PROD-2026-06-09-003.</li>
+<li>If Sovereign OS specification text or named spec artifact content is found: Map to candidate PROD-2026-06-09-001.</li>
+<li>If Universal Global OS Platform source inventory or project source index material is found: Map to candidate PROD-2026-06-09-005.</li>
+<li>If unrelated material is found: Keep passive unless the owner explicitly approves creation of a proposed new PROD candidate.</li>
+</ul>
+</li>
+<li>MUTATION PROTECTION: Status transitions remain LOCKED until all five conditions are satisfied:
+<ol>
+<li>Raw content is present.</li>
+<li>The content directly satisfies a specific PROD evidence requirement.</li>
+<li>The relevant excerpt is identified.</li>
+<li>The owner reviews the classification.</li>
+<li>The owner explicitly states: Approve evidence for PROD-2026-06-09-00X.</li>
+</ol>
+</li>
+<li>CURRENT DEFAULT STATE: Until those five conditions are met, the correct state remains:
+PASSIVE / RAW CONTENT REQUIRED / NOT VERIFIED / NO LEDGER MUTATION</li>
+<li>OPERATING RULE: Do not fix the ledger by assertion. Collect the raw artifact first. Verification follows evidence, never enthusiasm.
+Ledger Impact
+Item	State Current pasted block	Control-rule candidate accepted after wording fixes Ledger mutation	None PROD-002	Open / Missing raw traceback PROD-003	Open / Missing raw repo inventory PROD-005	Open / Awaiting structured payload Safe next action	Save corrected block to project sources as governance context only
+This is now safe to add to project sources. It sharpens the gate without pretending the gate is evidence. 🛡️
+<strong>Gemini</strong> :</li>
+</ol>
+<h5>1. VERIFIED FACTS</h5>
+<ul>
+<li><strong>Governance Rule Ingestion:</strong>  The owner has approved and locked the GOVERNANCE ADDENDUM: COPILOT SHARE EVIDENCE INTAKE RULE into the workspace control context, integrating two critical micro-fixes:
+<ol>
+<li>Status designation finalized as [STATUS: OWNER-SUPPLIED GOVERNANCE RULE / LOCKED AS CONTROL CONTEXT].</li>
+<li>Operating domain adjusted from an authenticated terminal to an authenticated browser session or account-accessible environment.</li>
+</ol>
+</li>
+<li><strong>Core Pointers Policy:</strong>  Shared hyperlinks (specifically Copilot share links) are classified strictly as  <em>pointers</em> , never as  <em>proof</em> . They are explicitly blocked from satisfying active PROD slots or triggering state transitions.</li>
+<li><strong>Text Conversion Protocol:</strong>  Link data must be manually parsed via a 4-step sequence into a localized raw text block saved as copilot_evidence_raw.txt before it can be submitted to the command room for intake evaluation.</li>
+<li><strong>Binding Schema Matrix:</strong>  Ingested raw text blocks from Copilot shares are mapped directly via their contents:
+<ul>
+<li>Tracebacks match candidate PROD-2026-06-09-002.</li>
+<li>Repo trees, matrices, manifests (Cargo.toml, main.rs, package files) match candidate PROD-2026-06-09-003.</li>
+<li>Sovereign OS specification text matches candidate PROD-2026-06-09-001.</li>
+<li>Universal Global OS Platform source inventories match candidate PROD-2026-06-09-005.</li>
+</ul>
+</li>
+<li><strong>Active Ledger Posture:</strong>  The master evidence ledger remains locked in a static, read-only recovery state. No raw technical payloads were attached to this interaction. The active slots remain open and empty of verified source artifacts:
+<ul>
+<li>PROD-2026-06-09-002 (Streamlit Crash Ingestion):  <strong>OPEN</strong>  (Awaiting raw stack trace blocks)</li>
+<li>PROD-2026-06-09-003 (Repository Verification Batch):  <strong>OPEN</strong>  (Awaiting raw directory map array strings)</li>
+<li>PROD-2026-06-09-005 (Platform Source Inventory):  <strong>OPEN</strong>  (Awaiting structured payload ingestion)</li>
+</ul>
+</li>
+</ul>
+<h5>2. ASSUMPTIONS</h5>
+<ul>
+<li><strong>Handoff Continuity:</strong>  It is assumed that this Copilot share rule will permanently govern all incoming external chat reference processing across both this ChatGPT thread and any downstream Gemini notebook staging binders to prevent sequence contamination.</li>
+</ul>
+<h5>3. RISKS / BLOCKERS</h5>
+<ul>
+<li><strong>Missing Target Payloads:</strong>  Although the workspace governance boundaries have been sharpened and mathematically locked, the physical engineering blockers are unresolved. The ledger cannot progress or advance past active validation gates because the underlying raw console streams and file listings are missing.</li>
+<li><strong>Link Expiration Vulnerability:</strong>  Pointers are ephemeral. If an external Copilot shared session expires or is deleted by the provider before the raw text is extracted locally to copilot_evidence_raw.txt, the evidence chain for that source context will suffer an unrecoverable break.</li>
+</ul>
+<h5>4. NEXT ACTIONS</h5>
+<p>To break the status loop and safely satisfy the active tracking slots under fail-closed laws, execute the appropriate collection command below matching your local environment and paste the raw text block directly into this thread.
+| Target Ledger Slot | Host Operating Environment | Actionable Extraction Command / Steps |
+| ------ | ------ | ------ |
+| <strong>PROD-2026-06-09-002</strong>  (Streamlit Crash) | Local Shell History / Streamlit Cloud Log Panel | Locate and copy the complete raw traceback block starting exactly with:<br>Traceback (most recent call last): |
+| <strong>PROD-2026-06-09-003</strong>  (Creator Hub Repo) | Linux / macOS / Git Bash Workspace Terminal | Run inside your project repository root folder:<br>find . -maxdepth 3 -not -path &#39;<em>/.</em>&#39; |
+| <strong>PROD-2026-06-09-003</strong>  (Creator Hub Repo) | Windows PowerShell Console | Run inside your project repository root folder:<br>Get-ChildItem -Recurse -Depth 3 | Select-Object FullName |
+| <strong>PROD-2026-06-09-003</strong>  (Mobile UI Tree) | iPhone / iPad GitHub or Replit App Interface | Navigate to the primary repository screen showing top-level file trees (src, config, etc.) and upload clear, unedited screenshots. |</p>
+<h5>5. LEDGER IMPACT</h5>
+<ul>
+<li><strong>Current Input Evaluation:</strong>  Passive / Observed Only. The incoming submission registers and seals the defensive link intake rule within workspace context. It defines operational limits but introduces no payload text to update the tracking state of the target slots.</li>
+<li><strong>Control Posture Effect:</strong>  Fully locked. The fail-closed posture is strictly preserved. Slots PROD-2026-06-09-002, PROD-2026-06-09-003, and PROD-2026-06-09-005 remain open, unmutated, and awaiting raw artifact ingestion. 🔒</li>
+</ul>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Creator Hub Canvas</title>
+<style>
+:root{--bg:#050402;--card:#11100b;--panel:#171309;--line:rgba(215,173,69,.28);--ink:#fbf6e8;--muted:rgba(251,246,232,.62);--gold:#d7ad45;--gold2:#ffe6a6}
+[data-theme=light]{--bg:#fff9ee;--card:#fffdf7;--panel:#fff6e5;--line:rgba(174,116,21,.25);--ink:#17130b;--muted:rgba(23,19,11,.62);--gold:#b98222;--gold2:#d9a73d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 80% 10%,rgba(215,173,69,.22),transparent 26rem),linear-gradient(180deg,var(--bg),#000)}
+.app{max-width:1040px;margin:auto;padding:14px 14px 104px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px}.seal{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 40px rgba(215,173,69,.24)}.seal:before{content:"✦";color:var(--gold);font-size:24px}
+.title{letter-spacing:.2em;font-weight:950;font-size:13px;color:var(--gold2)}.sub{letter-spacing:.1em;color:var(--muted);font-size:10px;margin-top:4px}
+.round{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--gold);font-size:20px}
+.view{display:none}.view.active{display:block}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:32px;background:linear-gradient(145deg,rgba(215,173,69,.08),rgba(255,255,255,.02));padding:22px;margin-top:16px;min-height:440px;box-shadow:0 28px 90px rgba(0,0,0,.62)}
+.hero:after{content:"";position:absolute;right:-170px;bottom:-100px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#fff 0 4%,var(--gold2) 8%,rgba(215,173,69,.34) 25%,transparent 58%);box-shadow:0 0 100px rgba(215,173,69,.4)}
+.kicker{position:relative;z-index:1;color:var(--gold);font-weight:950;letter-spacing:.13em;text-transform:uppercase;font-size:12px;margin-top:12px}
+h1{position:relative;z-index:1;font-size:clamp(48px,13vw,88px);line-height:.88;letter-spacing:-.085em;margin:36px 0 16px}
+.lead{position:relative;z-index:1;color:var(--muted);font-size:17px;line-height:1.38;font-weight:650;max-width:690px}
+.bigCreate{position:relative;z-index:1;margin-top:26px;border:1px solid var(--line);border-radius:24px;background:rgba(0,0,0,.16);padding:14px}
+textarea,input,select{width:100%;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.055);color:var(--ink);padding:14px;font:inherit}
+textarea{min-height:104px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button.primary{border:0;border-radius:18px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#120d02;font-weight:950;padding:14px 16px}
+button.secondary{border:1px solid var(--line);border-radius:18px;background:rgba(215,173,69,.07);color:var(--ink);font-weight:850;padding:13px 15px}
+.panel{border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(215,173,69,.07),rgba(255,255,255,.018));padding:16px;margin-top:16px}
+.panel h2{font-size:30px;margin:0 0 8px;letter-spacing:-.04em}.panel p{color:var(--muted);line-height:1.45}
+.templateGrid,.creationGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.template,.creation{border:1px solid var(--line);border-radius:22px;background:rgba(0,0,0,.15);padding:16px;min-height:132px}
+.template b,.creation b{display:block;font-size:18px}.template span,.creation span{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:7px}
+.canvasShell{display:grid;grid-template-columns:260px 1fr;gap:12px;margin-top:14px}.tools{border:1px solid var(--line);border-radius:24px;background:rgba(0,0,0,.15);padding:14px;height:max-content}.tools button{width:100%;margin-top:8px}
+.canvas{border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,var(--panel),rgba(0,0,0,.18));min-height:620px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.canvasHeader{border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:12px;background:rgba(0,0,0,.16)}
+.canvasTitle{font-size:38px;line-height:.95;letter-spacing:-.05em;font-weight:950;outline:none}.canvasSub{color:var(--muted);font-size:15px;line-height:1.4;margin-top:10px;outline:none}
+.block{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04);padding:14px;margin-top:12px;position:relative}.block[contenteditable=true]{outline:none}.blockTitle{font-weight:900;font-size:18px}.blockBody{color:var(--muted);font-size:14px;line-height:1.4;margin-top:6px}.delete{position:absolute;right:10px;top:8px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:4px 8px;font-size:12px}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:800;padding:6px 2px}.nav.active{color:var(--gold)}.nav i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
+@media(max-width:760px){.hero{min-height:550px}h1{font-size:58px}.templateGrid,.creationGrid{grid-template-columns:1fr}.canvasShell{grid-template-columns:1fr}.canvas{min-height:540px}}
+</style>
+</head>
+<body data-theme="dark">
+<div class="app">
+  <div class="top">
+    <div class="logo"><div class="seal"></div><div><div class="title">CREATOR HUB</div><div class="sub">CANVA-LIKE OS BUILDER</div></div></div>
+    <button class="round" onclick="toggleTheme()">◐</button>
+  </div>
+
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="kicker">Create anything</div>
+      <h1>Design your world.</h1>
+      <div class="lead">Start with an idea or a template. Creator Hub turns it into an editable app, portal, marketplace page, OS module, AI workflow, or evidence package. The operating system runs quietly underneath.</div>
+      <div class="bigCreate">
+        <textarea id="quickIdea" placeholder="Tell Creator Hub what to create..."></textarea>
+        <div class="actions">
+          <button class="primary" onclick="quickCreate()">Create Canvas</button>
+          <button class="secondary" onclick="go('templates')">Use Template</button>
+          <button class="secondary" onclick="go('creations')">My Creations</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates" class="view">
+    <div class="panel"><h2>Choose a template</h2><p>Not empty. Start from a real structure and edit it.</p><div class="templateGrid" id="templateGrid"></div></div>
+  </section>
+
+  <section id="builder" class="view">
+    <div class="panel"><h2>Creator Canvas</h2><p>Tap text to edit. Add blocks. Save as an app, portal, marketplace page, or OS module.</p>
+      <div class="canvasShell">
+        <div class="tools">
+          <input id="projectName" placeholder="Creation name">
+          <select id="projectType"><option>App</option><option>Company Portal</option><option>Marketplace Page</option><option>OS Module</option><option>AI Workflow</option><option>Evidence Package</option></select>
+          <button class="primary" onclick="saveCreation()">Save Creation</button>
+          <button class="secondary" onclick="addBlock('Feature')">Add Feature Block</button>
+          <button class="secondary" onclick="addBlock('Button')">Add Button Block</button>
+          <button class="secondary" onclick="addBlock('Evidence')">Add Evidence Block</button>
+          <button class="secondary" onclick="exportState()">Export</button>
+        </div>
+        <div class="canvas" id="canvas">
+          <div class="canvasHeader">
+            <div class="canvasTitle" id="canvasTitle" contenteditable="true">Untitled Creation</div>
+            <div class="canvasSub" id="canvasSub" contenteditable="true">Describe what this does. Make it clear, beautiful, and useful.</div>
+          </div>
+          <div id="blocks"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="creations" class="view">
+    <div class="panel"><h2>My Creations</h2><p>Everything you build appears here.</p><div class="creationGrid" id="creationGrid"></div></div>
+  </section>
+
+  <section id="vault" class="view">
+    <div class="panel"><h2>Vault</h2><p>Backup or hand off your Creator Hub state.</p><div class="actions"><button class="primary" onclick="exportState()">Export JSON</button><button class="secondary" onclick="copyExport()">Copy</button></div><textarea id="exportBox" readonly></textarea></div>
+  </section>
+</div>
+
+<nav class="bottom">
+  <button class="nav active" onclick="go('home')"><i>⌂</i>Home</button>
+  <button class="nav" onclick="go('templates')"><i>✦</i>Templates</button>
+  <button class="nav" onclick="go('creations')"><i>▣</i>Creations</button>
+  <button class="nav" onclick="go('vault')"><i>⇩</i>Vault</button>
+</nav>
+
+<script>
+const KEY='CREATOR_HUB_CANVA_BUT_OS_V1';
+const TEMPLATES=[
+ {type:'Company Portal',title:'Company Portal',sub:'Home, services, files, tasks, evidence, contacts.',blocks:['Overview','Services','Files','Tasks','Evidence']},
+ {type:'Marketplace Page',title:'Marketplace Listing',sub:'Sell or showcase a product, service, app, or company.',blocks:['Offer','Benefits','Pricing','Request Access']},
+ {type:'OS Module',title:'Webster OS Module',sub:'Create a working district inside the OS.',blocks:['Purpose','Inputs','Actions','Evidence Log']},
+ {type:'AI Workflow',title:'AI Team Workflow',sub:'Prompt, agent role, handoff, and repeatable process.',blocks:['Agent Role','Instructions','Inputs','Output Format']},
+ {type:'Evidence Package',title:'Evidence Package',sub:'Create proof, limitations, review notes, and export.',blocks:['Claim','Evidence','Limitations','Reviewer Notes']},
+ {type:'Care Admin Tool',title:'Care Admin Tool',sub:'Administrative support only, not clinical truth.',blocks:['Requirement','Owner','Due Date','Evidence Required']}
+];
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{theme:'dark',creations:[],events:[]};
+let current={title:'Untitled Creation',sub:'Describe what this does. Make it clear, beautiful, and useful.',type:'App',blocks:[]};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function now(){return new Date().toISOString()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));let ix={home:0,templates:1,creations:2,vault:3}[id];if(ix!==undefined)document.querySelectorAll('.nav')[ix].classList.add('active');render()}
+function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';document.body.dataset.theme=state.theme;state.events.unshift({time:now(),type:'THEME_CHANGED',detail:state.theme});save()}
+function quickCreate(){let idea=quickIdea.value.trim();if(!idea){alert('Type an idea first.');return}current={title:idea.slice(0,55),sub:idea,type:inferType(idea),blocks:['Overview','Main Features','Next Actions'].map(x=>({title:x,body:'Tap to edit this '+x.toLowerCase()+'.'}))};quickIdea.value='';loadCanvas();go('builder')}
+function inferType(t){t=t.toLowerCase();if(t.includes('portal')||t.includes('company'))return'Company Portal';if(t.includes('market')||t.includes('sell'))return'Marketplace Page';if(t.includes('ai')||t.includes('agent'))return'AI Workflow';if(t.includes('evidence')||t.includes('proof'))return'Evidence Package';if(t.includes('os')||t.includes('module'))return'OS Module';return'App'}
+function useTemplate(i){let t=TEMPLATES[i];current={title:t.title,sub:t.sub,type:t.type,blocks:t.blocks.map(x=>({title:x,body:'Tap to edit '+x.toLowerCase()+'.'}))};loadCanvas();go('builder')}
+function loadCanvas(){canvasTitle.innerText=current.title;canvasSub.innerText=current.sub;projectName.value=current.title;projectType.value=current.type;renderBlocks()}
+function addBlock(title){current.blocks.push({title:title||'New Block',body:'Tap to edit this block.'});renderBlocks()}
+function deleteBlock(i){current.blocks.splice(i,1);renderBlocks()}
+function syncFromCanvas(){current.title=canvasTitle.innerText.trim()||'Untitled Creation';current.sub=canvasSub.innerText.trim();current.type=projectType.value;current.blocks=[...document.querySelectorAll('.block')].map(b=>({title:b.querySelector('.blockTitle').innerText.trim(),body:b.querySelector('.blockBody').innerText.trim()}))}
+function saveCreation(){syncFromCanvas();let name=projectName.value.trim()||current.title;current.title=name;let saved={...current,id:'CR-'+Date.now(),savedAt:now(),status:'SAVED'};state.creations.unshift(saved);state.events.unshift({time:now(),type:'CREATION_SAVED',detail:saved.title});save();go('creations')}
+function openCreation(id){let c=state.creations.find(x=>x.id===id);if(!c)return;current=JSON.parse(JSON.stringify(c));loadCanvas();go('builder')}
+function exportState(){exportBox.value=JSON.stringify({app:'CREATOR_HUB_CANVA_BUT_OS',exportedAt:now(),state},null,2);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportBox.value],{type:'application/json'}));a.download='creator-hub-canvas-state.json';a.click()}
+function copyExport(){exportBox.select();document.execCommand('copy')}
+function renderBlocks(){blocks.innerHTML=current.blocks.map((b,i)=>`<div class="block"><button class="delete" onclick="deleteBlock(${i})">×</button><div class="blockTitle" contenteditable="true">${esc(b.title)}</div><div class="blockBody" contenteditable="true">${esc(b.body)}</div></div>`).join('')}
+function render(){document.body.dataset.theme=state.theme;templateGrid.innerHTML=TEMPLATES.map((t,i)=>`<div class="template" onclick="useTemplate(${i})"><b>${esc(t.title)}</b><span>${esc(t.sub)}</span><span>${esc(t.type)}</span></div>`).join('');creationGrid.innerHTML=state.creations.map(c=>`<div class="creation" onclick="openCreation('${c.id}')"><b>${esc(c.title)}</b><span>${esc(c.type)} · ${esc(c.status)}</span><span>${esc(c.sub)}</span></div>`).join('')||'<div class="creation"><b>No creations yet</b><span>Use Home or Templates to make one.</span></div>'}
+render();
+</script>
+</body>
+</html>

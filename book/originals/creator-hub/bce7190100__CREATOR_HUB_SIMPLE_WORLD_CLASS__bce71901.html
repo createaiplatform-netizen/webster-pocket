@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Creator Hub</title>
+<style>
+:root{--bg:#050402;--card:#11100b;--line:rgba(215,173,69,.28);--ink:#fbf6e8;--muted:rgba(251,246,232,.62);--gold:#d7ad45;--gold2:#ffe6a6;--green:#36d96b}
+[data-theme=light]{--bg:#fff9ee;--card:#fffdf7;--line:rgba(174,116,21,.25);--ink:#17130b;--muted:rgba(23,19,11,.62);--gold:#b98222;--gold2:#d9a73d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 75% 15%,rgba(215,173,69,.24),transparent 25rem),linear-gradient(180deg,var(--bg),#000)}
+.app{max-width:920px;margin:auto;padding:16px 16px 104px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;gap:12px;align-items:center}
+.seal{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 40px rgba(215,173,69,.24)}
+.seal:before{content:"✦";color:var(--gold);font-size:25px}
+.title{letter-spacing:.22em;font-weight:950;font-size:13px;color:var(--gold2)}
+.sub{letter-spacing:.12em;color:var(--muted);font-size:10px;margin-top:4px}
+.round{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--gold);font-size:20px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:32px;background:linear-gradient(145deg,rgba(215,173,69,.08),rgba(255,255,255,.02));padding:22px;margin-top:18px;min-height:540px;box-shadow:0 28px 90px rgba(0,0,0,.62)}
+.hero:after{content:"";position:absolute;right:-180px;bottom:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#fff 0 4%,var(--gold2) 8%,rgba(215,173,69,.34) 25%,transparent 58%);box-shadow:0 0 100px rgba(215,173,69,.4);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.kicker{position:relative;z-index:1;color:var(--gold);font-weight:950;letter-spacing:.13em;text-transform:uppercase;font-size:12px;margin-top:12px}
+h1{position:relative;z-index:1;font-size:clamp(48px,13vw,92px);line-height:.88;letter-spacing:-.085em;margin:42px 0 16px}
+.lead{position:relative;z-index:1;color:var(--muted);font-size:18px;line-height:1.38;font-weight:650;max-width:660px}
+.createBox{position:relative;z-index:1;margin-top:28px;border:1px solid var(--line);border-radius:24px;background:rgba(0,0,0,.18);padding:14px}
+textarea,input{width:100%;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.055);color:var(--ink);padding:14px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button.primary{border:0;border-radius:18px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#120d02;font-weight:950;padding:14px 16px}
+button.secondary{border:1px solid var(--line);border-radius:18px;background:rgba(215,173,69,.07);color:var(--ink);font-weight:850;padding:13px 15px}
+.panel{display:none;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(215,173,69,.07),rgba(255,255,255,.018));padding:18px;margin-top:16px}
+.panel.active{display:block}
+.panel h2{font-size:30px;margin:0 0 8px;letter-spacing:-.04em}
+.panel p{color:var(--muted);line-height:1.45}
+.card{border:1px solid var(--line);border-radius:20px;background:rgba(0,0,0,.15);padding:14px;margin-top:10px}
+.card b{display:block}.card span{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:6px}
+.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:7px 10px;margin:4px 4px 0 0;color:var(--gold);font-size:11px;font-weight:950}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:800;padding:6px 2px}
+.nav.active{color:var(--gold)}.nav i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
+.hidden{display:none}
+@media(max-width:760px){.hero{min-height:610px}h1{font-size:60px}.lead{font-size:16px}}
+</style>
+</head>
+<body data-theme="dark">
+<div class="app">
+  <div class="top">
+    <div class="logo"><div class="seal"></div><div><div class="title">CREATOR HUB</div><div class="sub">BUILD ANYTHING FROM HERE</div></div></div>
+    <button class="round" onclick="toggleTheme()">◐</button>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">Sara + Family Command Center</div>
+    <h1>What do you want to create?</h1>
+    <div class="lead">Type the idea. Creator Hub decides whether it is an app, OS module, company portal, marketplace item, file, workflow, or governance package. The complicated Webster OS machinery runs in the background.</div>
+
+    <div class="createBox">
+      <textarea id="idea" placeholder="Example: Create a company portal for Lakeside with files, tasks, evidence, and a private AI assistant."></textarea>
+      <div class="actions">
+        <button class="primary" onclick="createThing()">Create</button>
+        <button class="secondary" onclick="openPanel('os')">Open My OS</button>
+        <button class="secondary" onclick="openPanel('apps')">My Apps</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="homePanel" class="panel active">
+    <h2>Simple Home</h2>
+    <p>This is the only screen you need most of the time. Everything else is stored and organized in the background.</p>
+    <span class="pill">Creator Hub</span><span class="pill">Webster OS</span><span class="pill">Marketplace</span><span class="pill">Evidence</span>
+  </section>
+
+  <section id="osPanel" class="panel">
+    <h2>My OS</h2>
+    <p>The full Webster OS is already organized behind Creator Hub. Open a district only when you need it.</p>
+    <div id="osList"></div>
+  </section>
+
+  <section id="appsPanel" class="panel">
+    <h2>My Apps</h2>
+    <p>Everything you create appears here. Nothing starts empty.</p>
+    <div id="appsList"></div>
+  </section>
+
+  <section id="vaultPanel" class="panel">
+    <h2>Vault</h2>
+    <p>Export the Creator Hub state when you want a backup or handoff.</p>
+    <div class="actions"><button class="primary" onclick="exportState()">Export JSON</button><button class="secondary" onclick="copyExport()">Copy</button></div>
+    <textarea id="exportBox" readonly></textarea>
+  </section>
+</div>
+
+<nav class="bottom">
+  <button class="nav active" onclick="openPanel('home')"><i>⌂</i>Home</button>
+  <button class="nav" onclick="focusCreate()"><i>✦</i>Create</button>
+  <button class="nav" onclick="openPanel('apps')"><i>▣</i>Apps</button>
+  <button class="nav" onclick="openPanel('vault')"><i>⇩</i>Vault</button>
+</nav>
+
+<script>
+const KEY='CREATOR_HUB_SIMPLE_WORLD_CLASS_V1';
+const OS_DISTRICTS=['Creator Hub','Webster OS Platform','Marketplace','Companies','Projects','Files & Knowledge','AI Team','Governance','Evidence Ledger','Care Operations','Business Operations','Identity & Communications','Digital Mirror','Export Vault','Public Launch'];
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{
+  theme:'dark',
+  apps:[
+    {type:'OS',title:'Webster OS Platform',body:'Full platform controlled by Creator Hub.',status:'READY'},
+    {type:'Marketplace',title:'Marketplace',body:'Companies, services, portals, products.',status:'OWNER-GATED'},
+    {type:'Creator',title:'Creator Hub',body:'Private Sara + family build command center.',status:'ACTIVE'}
+  ],
+  events:[]
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function now(){return new Date().toISOString()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function log(type,detail){state.events.unshift({time:now(),type,detail});state.events=state.events.slice(0,200);save()}
+function inferType(t){t=t.toLowerCase();if(t.includes('company')||t.includes('portal'))return'Company Portal';if(t.includes('market')||t.includes('sell')||t.includes('product'))return'Marketplace';if(t.includes('care')||t.includes('facility'))return'Care Ops';if(t.includes('govern')||t.includes('evidence')||t.includes('audit'))return'Governance';if(t.includes('ai')||t.includes('assistant'))return'AI Team';if(t.includes('os')||t.includes('platform'))return'OS Module';return'Project'}
+function createThing(){const text=idea.value.trim();if(!text){alert('Type what you want to create.');return}const type=inferType(text);state.apps.unshift({type,title:text.slice(0,64),body:text,status:'CREATED'});idea.value='';log('CREATED_FROM_CREATOR_HUB',text);openPanel('apps')}
+function openPanel(name){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(name+'Panel').classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));const map={home:0,apps:2,vault:3};if(map[name]!==undefined)document.querySelectorAll('.nav')[map[name]].classList.add('active');render()}
+function focusCreate(){document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));document.querySelectorAll('.nav')[1].classList.add('active');idea.focus();window.scrollTo({top:0,behavior:'smooth'})}
+function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';document.body.dataset.theme=state.theme;log('THEME_CHANGED',state.theme)}
+function exportState(){exportBox.value=JSON.stringify({app:'CREATOR_HUB_SIMPLE_WORLD_CLASS',exportedAt:now(),state},null,2);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportBox.value],{type:'application/json'}));a.download='creator-hub-simple-world-class.json';a.click();log('EXPORT_CREATED','Creator Hub state exported')}
+function copyExport(){exportBox.select();document.execCommand('copy')}
+function render(){document.body.dataset.theme=state.theme;osList.innerHTML=OS_DISTRICTS.map(x=>`<div class="card"><b>${esc(x)}</b><span>Runs behind Creator Hub. Open only when needed.</span></div>`).join('');appsList.innerHTML=state.apps.map(a=>`<div class="card"><b>${esc(a.title)}</b><span>${esc(a.type)} · ${esc(a.status)}</span><span>${esc(a.body)}</span></div>`).join('')}
+render();
+</script>
+</body>
+</html>

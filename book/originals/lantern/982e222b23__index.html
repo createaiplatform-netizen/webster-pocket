@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081024">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Webster Sovereign Mail Mesh</title>
+<style>
+:root{
+  --bg:#071022;--panel:#0c1830;--panel2:#101f3c;--line:#24375c;--gold:#ddb24e;--gold2:#f7e5ae;
+  --text:#f7f4e9;--muted:#9eb0cc;--ok:#66d7a6;--warn:#f1b864;--bad:#ef7a86;--shadow:0 24px 70px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;background:
+radial-gradient(circle at 15% 0%,rgba(72,94,163,.23),transparent 35%),
+radial-gradient(circle at 90% 10%,rgba(221,178,78,.13),transparent 30%),var(--bg);
+color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+button,input,textarea,select{font:inherit} button{cursor:pointer}
+.shell{max-width:1180px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(86px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:13px;padding:18px 4px 14px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,transparent)}
+.brandmark{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#172a50,#0b1530);
+border:1px solid rgba(221,178,78,.7);box-shadow:0 8px 30px rgba(221,178,78,.12);font-size:22px}
+.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.status{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted);font-size:12px;background:rgba(12,24,48,.8)}
+.status b{color:var(--ok)}
+.hero{border:1px solid rgba(221,178,78,.25);background:linear-gradient(150deg,rgba(25,43,79,.94),rgba(10,20,43,.97));
+border-radius:27px;padding:23px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border:1px solid rgba(221,178,78,.18);border-radius:50%;box-shadow:0 0 80px rgba(221,178,78,.08)}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.hero h2{font-size:31px;line-height:1.06;margin:10px 0 10px;max-width:680px}.hero p{color:var(--muted);max-width:720px;margin:0 0 18px}
+.address{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border:1px solid var(--line);padding:10px 13px;border-radius:13px;color:var(--gold2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.grid{display:grid;grid-template-columns:1.4fr .9fr;gap:15px;margin-top:15px}
+.card{background:rgba(12,24,48,.88);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.card h3{margin:0 0 4px;font-size:16px}.sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,textarea,select{width:100%;color:var(--text);background:#071127;border:1px solid var(--line);border-radius:13px;padding:12px;outline:none}
+textarea{min-height:120px;resize:vertical} input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.btn{border:1px solid var(--line);border-radius:13px;padding:11px 14px;background:#132341;color:var(--text);font-weight:700}
+.btn.gold{background:linear-gradient(145deg,#e4bd5b,#b98728);color:#1c1607;border-color:#f0d37d}
+.btn.ghost{background:transparent}.btn.danger{border-color:rgba(239,122,134,.45);color:#ffc1c8}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{position:fixed;z-index:10;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);
+display:flex;gap:4px;background:rgba(7,16,34,.94);backdrop-filter:blur(18px);border:1px solid var(--line);padding:6px;border-radius:19px;box-shadow:var(--shadow);max-width:calc(100vw - 20px);overflow:auto}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:13px;white-space:nowrap}.tab.active{background:#172845;color:var(--gold2)}
+.view{display:none}.view.active{display:block}.mail{padding:13px;border:1px solid var(--line);border-radius:15px;margin:9px 0;background:#0a152c}
+.mail .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}.mail h4{margin:6px 0 4px}.mail p{margin:0;color:#d7dfed;white-space:pre-wrap}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#132d39;color:var(--ok);font-size:10px;font-weight:800}
+.lock{position:fixed;inset:0;z-index:99;background:rgba(4,9,20,.96);display:grid;place-items:center;padding:18px}
+.lockbox{width:min(460px,100%);background:linear-gradient(160deg,#142548,#091328);border:1px solid rgba(221,178,78,.4);border-radius:28px;padding:25px;box-shadow:var(--shadow)}
+.lockbox h2{margin:9px 0 7px}.lockbox p{color:var(--muted)}.error{color:#ffadb6;font-size:12px;min-height:18px}
+.qr{display:block;width:min(300px,100%);margin:12px auto;border-radius:18px;background:white;padding:10px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;font-size:10px;color:var(--muted);max-height:110px;overflow:auto;padding:10px;background:#071127;border-radius:12px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.kpi div{padding:12px;background:#09152c;border:1px solid var(--line);border-radius:14px}.kpi b{display:block;font-size:20px}.kpi span{color:var(--muted);font-size:10px}
+.notice{padding:12px;border-left:3px solid var(--gold);background:rgba(221,178,78,.08);border-radius:0 12px 12px 0;color:#dfd7bd;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero h2{font-size:27px}.status{display:none}.kpi{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="lock" class="lock">
+  <div class="lockbox">
+    <div class="brandmark">✉︎</div>
+    <div class="eyebrow">Owner vault</div>
+    <h2>Unlock Webster Mail</h2>
+    <p>Your identity and mailbox are encrypted locally. Nothing is sent to a server.</p>
+    <label>Owner recovery key</label>
+    <input id="unlockKey" type="password" autocomplete="off" placeholder="Enter the recovery key">
+    <div id="unlockError" class="error"></div>
+    <button class="btn gold" style="width:100%" onclick="unlock()">Unlock sovereign mailbox</button>
+  </div>
+</div>
+
+<div class="shell">
+  <header class="top">
+    <div class="brandmark">✉︎</div>
+    <div class="brand"><h1>Webster Sovereign Mail Mesh</h1><p>Encrypted • local-first • owner-controlled</p></div>
+    <div class="status"><b>●</b> Offline sovereign mode</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Webster identity active</div>
+    <h2>Your own mail world, without borrowing somebody else’s mailbox.</h2>
+    <p>Messages are encrypted for the recipient, signed by the sender, stored locally, and moved as portable <b>.wmail</b> envelopes.</p>
+    <button class="address" onclick="copyText(APP.owner.public_card.address)">⧉ <span id="ownerAddress">sara@webster.mesh</span></button>
+    <div class="kpi">
+      <div><b id="inboxCount">0</b><span>INBOX</span></div>
+      <div><b id="sentCount">0</b><span>SENT</span></div>
+      <div><b id="contactCount">0</b><span>CONTACTS</span></div>
+    </div>
+  </section>
+
+  <main style="margin-top:15px">
+    <section id="inbox" class="view active">
+      <div class="card"><h3>Inbox</h3><div class="sub">Imported envelopes addressed to your Webster identity.</div><div id="inboxList"></div></div>
+    </section>
+
+    <section id="compose" class="view">
+      <div class="grid">
+        <div class="card">
+          <h3>Compose encrypted mail</h3><div class="sub">The recipient must be in Contacts.</div>
+          <label>To</label><select id="composeTo"></select>
+          <label>Subject</label><input id="composeSubject" maxlength="160" placeholder="Subject">
+          <label>Message</label><textarea id="composeBody" maxlength="12000" placeholder="Write your message"></textarea>
+          <div class="row" style="margin-top:12px"><button class="btn gold" onclick="sendMail()">Seal and export .wmail</button><button class="btn ghost" onclick="clearCompose()">Clear</button></div>
+          <div id="composeStatus" class="sub" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Receive mail</h3><div class="sub">Import an encrypted Webster envelope from Files, AirDrop, or another device.</div>
+          <input id="mailImport" type="file" accept=".wmail,application/json">
+          <button class="btn" style="width:100%;margin-top:10px" onclick="importMail()">Open encrypted envelope</button>
+          <div id="importStatus" class="sub" style="margin-top:10px"></div>
+          <div class="notice">A file that is not addressed to your identity cannot be decrypted by this mailbox.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sent" class="view">
+      <div class="card"><h3>Sent</h3><div class="sub">Local records of envelopes created by this identity.</div><div id="sentList"></div></div>
+    </section>
+
+    <section id="contacts" class="view">
+      <div class="grid">
+        <div class="card">
+          <h3>Your QR contact card</h3><div class="sub">Other Webster Mail users scan this to add your public encryption and verification keys.</div>
+          <img class="qr" src="data:image/png;base64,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" alt="Sara Webster contact QR code">
+          <div class="row"><button class="btn gold" onclick="downloadPublicCard()">Download contact card</button><button class="btn" onclick="sharePublicCard()">Share card</button></div>
+          <div class="code" id="contactUri"></div>
+        </div>
+        <div class="card">
+          <h3>Add a contact</h3><div class="sub">Paste a Webster contact code or import its JSON card.</div>
+          <label>Contact code</label><textarea id="contactPaste" placeholder="webster-contact:... or public contact JSON"></textarea>
+          <div class="row"><button class="btn gold" onclick="importContactText()">Add contact</button><input id="contactFile" type="file" accept=".json,application/json"></div>
+          <button class="btn" style="width:100%;margin-top:9px" onclick="importContactFile()">Import contact file</button>
+          <div id="contactsList" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vault" class="view">
+      <div class="grid">
+        <div class="card">
+          <h3>Encrypted vault</h3><div class="sub">Your mailbox is encrypted before it is written to this browser.</div>
+          <div class="notice">The recovery key is the root of this identity. Losing it means losing access. Anyone who obtains it can unlock this local mailbox copy.</div>
+          <div class="row" style="margin-top:13px"><button class="btn gold" onclick="exportVault()">Export encrypted backup</button><button class="btn" onclick="document.getElementById('vaultImport').click()">Restore backup</button></div>
+          <input class="hidden" id="vaultImport" type="file" accept=".wvault,application/json" onchange="restoreVault()">
+        </div>
+        <div class="card">
+          <h3>Security receipts</h3><div class="sub">Local events recorded by this app.</div><div id="receiptList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="view">
+      <div class="card">
+        <h3>System boundary</h3>
+        <div class="sub">What this build does and does not claim.</div>
+        <div class="notice">
+          Webster Mail Mesh is a sovereign private messaging system. It does not use SMTP, Gmail, Outlook, or a hosted mail relay.
+          It does not send ordinary internet email. It exchanges encrypted Webster envelopes between Webster identities.
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn" onclick="lockApp()">Lock mailbox</button><button class="btn danger" onclick="resetLocalMailbox()">Erase local mailbox copy</button></div>
+        <p class="sub">Identity fingerprint: <span id="fingerprint"></span></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" data-view="inbox">Inbox</button>
+  <button class="tab" data-view="compose">Compose</button>
+  <button class="tab" data-view="sent">Sent</button>
+  <button class="tab" data-view="contacts">Contacts</button>
+  <button class="tab" data-view="vault">Vault</button>
+  <button class="tab" data-view="settings">Settings</button>
+</nav>
+
+<script>
+const EMBEDDED_IDENTITY = {"version":"WEBSTER_ENCRYPTED_IDENTITY_V1","kdf":"PBKDF2-SHA256","iterations":310000,"salt":"diE0LE-K8S8fT6EwLTrI-A","cipher":"AES-256-GCM","iv":"Z4z438Qa6Ih2wGQD","aad":"WEBSTER_MAIL_OWNER_IDENTITY_V1","ciphertext":"KeeTiz0gxbLZTJzCn5jgZb4iKihHQ_0w19RlSiLxmtXd-FruMoKBFBNUiF1sn77gU1ZTHe9tgc81SrhoU4xkK56amwh1Ell90VnD0IIldoefzmOg8-DtgCOtij-lxnvXhkfrlSH4IjSV0B4E0A3KeY_DxoKrVHht4WPrUDUHox7G4hDUe0V9nPudY_KaIkThfzfCSDdO7DSd1n-30CET9IcqkKMy8wMrnYlvt_AzwmpbV4XtVYPAFiOPmzx4wBO5iDiPXGm47JuGVKgZ1OWQui-C8L1Ow2EvAYdvDxFk6Lz10LiQ87Aggo5zk_c5tBOnTtjzWBF915yS0FW1c5qSSZbaN03zMPYTnHI0esFhUfVkdD6VfMi9oSgBIXhUIBUkvYGGW_7uWp6AN3FClGJWVI3Tbci2cOFiY2a7XiCwJWxWeE6WGW9BmtqrZCGJxdfbVy7GqgDKV-KxDeQbZFi7PcMQLzE8CaC32gP_V_lwgU8mkqfApiua_Mv7Xl2EZlyLZ59p8q5pPArRe7m1qgR5H9I8AZjD7Zc0SQdDMgMqa4-lfhGaQxCj2uvXsyYm9KupaiZn8AntbAs4IGNgW9-l3qVcxEf-PTvfzOICgDSCU1lBvPkg5l3lWkiJ6WbM9ifJST-AhcTn6QxnUHb8_OLA2pHYKsjWClgQ7ZKarZOmoRM9ecFnOBtaY97N1H_p7FvtXOmqt33Yk3hg8dMyaSuXvmtPFVJKkp5HzWLXblYT6oLzwtX2pHwPMXXwN1YwL-EvJ1NH4Extowp9WMk-d3g93cnTeu9gB5s_XiLjZWXXw8xOnfEj9_CO8djnexYez-_bSHewgeBAKgXDaW9Ps1dcIzXMSsnriCf9NkkAK0luAtrJfDsNYU0pFUcMkQwKmhqJBasFQA7DSpYP_sjnQ1rDOgQQ_aw9jXoid-YCQLqp9n-MQ5Vi2E9K1PrTsWdx7JaVD20V5Lqr9G0N_pSjyuEcBJKIU1LNq1vDT1Z3w7zfub974_g7eDPvu5rEAfqSPtxq-mCnaB5m7aaAI2T8QrnmCgXsFtn32N6d2s9Vd9wpHbshQAFPhB0MZBkRFQB6tUPBKz3OBSM7b_fhyy3gBtNi3E_iJefxtaGO3_HYdFulbzgqmhOjIxkDX8i-0XnURaabFzBhuAQa9Jw3WJk3eQx9Szeglr2Kfm0aUCHqxLFBjT_x_DsLQ1xZwi1o7VvnovMl14GVr7_qTqG0np3MSYADeCA1X0PueUZcaHuMzTjrsVw6oH92-3Nv8l4eQTxZV79kae4LaQMXDISOkK6koGzZlVVGh38fqElvMkIWFQ0mRmIXOCW9RJcePx1YAOe2PB7FYJ6tWlY03zdkp2oG7QH-p_UtC9-NOOT2hjQKrqg3vAhKaARmSuY8JVF4aOakm1HkWGv11LKVw74uUCgHC4C_Zeg6ZKyJpC7lsp_6dWfzZs1QGQvk5OmUmHaRiP8G3hOzHXhHqv5vJVyIq_ZGJV2mtZLB1C4r6Du1dEbDf9be7B8purZiWJ27qihQ8kSbjcCsGim8iiwQo50dtfWzJWVggqSw","fingerprint":"eb037077a50721c65df7b44aedce584085453844926eed66cf1b5e97568cac21"};
+const PUBLIC_CARD = {"version":"WEBSTER_CONTACT_V1","address":"sara@webster.mesh","display_name":"Sara Stadler","enc_pub":{"kty":"EC","crv":"P-256","x":"mUGE3hcWhLjXwtFOwl30OTCWEMYuMjxpVil2Am23vnQ","y":"zqGq2iGg2Mj_cdSQdZh2ccAK50HBQ8y61c98UgtEcQg","ext":true,"key_ops":["deriveBits"]},"sign_pub":{"kty":"EC","crv":"P-256","x":"VxGIQn_RzzZMBIMH5YklQlYhEsIwj81-KkxBrXeqzkY","y":"2N4lunpRSBpCFhD9o7CmvZpd97sXe9LG_8MNAQNS5bw","ext":true,"key_ops":["verify"]},"fingerprint":"eb037077a50721c65df7b44aedce584085453844926eed66cf1b5e97568cac21"};
+const CONTACT_URI = "webster-contact:eyJ2ZXJzaW9uIjoiV0VCU1RFUl9DT05UQUNUX1YxIiwiYWRkcmVzcyI6InNhcmFAd2Vic3Rlci5tZXNoIiwiZGlzcGxheV9uYW1lIjoiU2FyYSBTdGFkbGVyIiwiZW5jX3B1YiI6eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6Im1VR0UzaGNXaExqWHd0Rk93bDMwT1RDV0VNWXVNanhwVmlsMkFtMjN2blEiLCJ5IjoienFHcTJpR2cyTWpfY2RTUWRaaDJjY0FLNTBIQlE4eTYxYzk4VWd0RWNRZyIsImV4dCI6dHJ1ZSwia2V5X29wcyI6WyJkZXJpdmVCaXRzIl19LCJzaWduX3B1YiI6eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6IlZ4R0lRbl9SenpaTUJJTUg1WWtsUWxZaEVzSXdqODEtS2t4QnJYZXF6a1kiLCJ5IjoiMk40bHVucFJTQnBDRmhEOW83Q212WnBkOTdzWGU5TEdfOE1OQVFOUzVidyIsImV4dCI6dHJ1ZSwia2V5X29wcyI6WyJ2ZXJpZnkiXX0sImZpbmdlcnByaW50IjoiZWIwMzcwNzdhNTA3MjFjNjVkZjdiNDRhZWRjZTU4NDA4NTQ1Mzg0NDkyNmVlZDY2Y2YxYjVlOTc1NjhjYWMyMSJ9";
+const STORE_KEY = "WEBSTER_MAIL_MESH_VAULT_V1";
+const APP = {
+  unlocked:false, vaultKey:null, owner:null,
+  mailbox:{inbox:[],sent:[],contacts:[],receipts:[]}
+};
+
+const te = new TextEncoder(), td = new TextDecoder();
+const b64u = bytes => {
+  let s=""; for (const b of new Uint8Array(bytes)) s+=String.fromCharCode(b);
+  return btoa(s).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+};
+const unb64u = s => {
+  s=s.replaceAll("-","+").replaceAll("_","/"); while(s.length%4)s+="=";
+  const raw=atob(s), out=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i); return out;
+};
+const download = (name, blob) => {
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+const copyText = async value => { await navigator.clipboard.writeText(value); toast("Copied"); };
+const now = () => new Date().toISOString();
+const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){ const el=document.getElementById("composeStatus"); if(el)el.textContent=msg; }
+
+async function deriveVaultKey(passphrase){
+  const material=await crypto.subtle.importKey("raw",te.encode(passphrase),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    {name:"PBKDF2",salt:unb64u(EMBEDDED_IDENTITY.salt),iterations:EMBEDDED_IDENTITY.iterations,hash:"SHA-256"},
+    material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]
+  );
+}
+async function unlock(){
+  const pass=document.getElementById("unlockKey").value;
+  const err=document.getElementById("unlockError"); err.textContent="";
+  try{
+    const key=await deriveVaultKey(pass);
+    const plain=await crypto.subtle.decrypt(
+      {name:"AES-GCM",iv:unb64u(EMBEDDED_IDENTITY.iv),additionalData:te.encode(EMBEDDED_IDENTITY.aad)},
+      key,unb64u(EMBEDDED_IDENTITY.ciphertext)
+    );
+    APP.owner=JSON.parse(td.decode(plain)); APP.vaultKey=key; APP.unlocked=true;
+    await loadMailbox();
+    receipt("UNLOCK_MAILBOX","PERMIT",{mode:"LOCAL"});
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("fingerprint").textContent=APP.owner.fingerprint;
+    document.getElementById("contactUri").textContent=CONTACT_URI;
+    render();
+  }catch(e){err.textContent="Recovery key did not unlock this identity."; console.error(e)}
+}
+async function saveMailbox(){
+  if(!APP.vaultKey)return;
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const cipher=await crypto.subtle.encrypt(
+    {name:"AES-GCM",iv,additionalData:te.encode("WEBSTER_MAIL_VAULT_V1")},
+    APP.vaultKey,te.encode(JSON.stringify(APP.mailbox))
+  );
+  localStorage.setItem(STORE_KEY,JSON.stringify({version:1,iv:b64u(iv),ciphertext:b64u(cipher)}));
+}
+async function loadMailbox(){
+  const saved=localStorage.getItem(STORE_KEY);
+  if(!saved){
+    APP.mailbox={inbox:[],sent:[],contacts:[],receipts:[]};
+    await saveMailbox(); return;
+  }
+  const box=JSON.parse(saved);
+  const plain=await crypto.subtle.decrypt(
+    {name:"AES-GCM",iv:unb64u(box.iv),additionalData:te.encode("WEBSTER_MAIL_VAULT_V1")},
+    APP.vaultKey,unb64u(box.ciphertext)
+  );
+  APP.mailbox=JSON.parse(td.decode(plain));
+}
+function receipt(action,decision,details={}){
+  APP.mailbox.receipts.unshift({id:crypto.randomUUID(),at:now(),action,decision,details});
+  APP.mailbox.receipts=APP.mailbox.receipts.slice(0,200);
+  saveMailbox();
+}
+async function importPublicKey(jwk, usage){
+  if(usage==="enc") return crypto.subtle.importKey("jwk",jwk,{name:"ECDH",namedCurve:"P-256"},true,[]);
+  return crypto.subtle.importKey("jwk",jwk,{name:"ECDSA",namedCurve:"P-256"},true,["verify"]);
+}
+async function importPrivateKey(jwk, usage){
+  if(usage==="enc") return crypto.subtle.importKey("jwk",jwk,{name:"ECDH",namedCurve:"P-256"},false,["deriveBits"]);
+  return crypto.subtle.importKey("jwk",jwk,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
+}
+async function envelopeKey(privateKey, publicKey, salt){
+  const shared=await crypto.subtle.deriveBits({name:"ECDH",public:publicKey},privateKey,256);
+  const ikm=await crypto.subtle.importKey("raw",shared,"HKDF",false,["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    {name:"HKDF",hash:"SHA-256",salt,info:te.encode("WEBSTER_MAIL_ENVELOPE_V1")},
+    ikm,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]
+  );
+}
+function canonicalEnvelope(e){
+  return JSON.stringify({
+    version:e.version,id:e.id,from:e.from,to:e.to,created_at:e.created_at,
+    ephemeral_pub:e.ephemeral_pub,salt:e.salt,iv:e.iv,ciphertext:e.ciphertext
+  });
+}
+async function sendMail(){
+  const address=document.getElementById("composeTo").value;
+  const contact=APP.mailbox.contacts.find(c=>c.address===address);
+  const subject=document.getElementById("composeSubject").value.trim();
+  const body=document.getElementById("composeBody").value.trim();
+  if(!contact){toast("Add a recipient contact first.");return}
+  if(!subject||!body){toast("Subject and message are required.");return}
+  try{
+    const recipientKey=await importPublicKey(contact.enc_pub,"enc");
+    const eph=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveBits"]);
+    const ephPub=await crypto.subtle.exportKey("jwk",eph.publicKey);
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const key=await envelopeKey(eph.privateKey,recipientKey,salt);
+    const payload={subject,body,from:APP.owner.public_card.address,to:contact.address,created_at:now()};
+    const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:te.encode("WEBSTER_MAIL_BODY_V1")},key,te.encode(JSON.stringify(payload)));
+    const env={
+      version:"WEBSTER_WMAIL_V1",id:crypto.randomUUID(),from:APP.owner.public_card,to:contact.address,created_at:payload.created_at,
+      ephemeral_pub:ephPub,salt:b64u(salt),iv:b64u(iv),ciphertext:b64u(cipher)
+    };
+    const signKey=await importPrivateKey(APP.owner.sign_private,"sign");
+    const signature=await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},signKey,te.encode(canonicalEnvelope(env)));
+    env.signature=b64u(signature);
+    APP.mailbox.sent.unshift({...payload,id:env.id,verified:true});
+    receipt("SEAL_MAIL","PERMIT",{to:contact.address,id:env.id});
+    await saveMailbox();
+    download(`${env.id}.wmail`,new Blob([JSON.stringify(env,null,2)],{type:"application/json"}));
+    clearCompose(); render(); toast("Encrypted envelope exported.");
+  }catch(e){console.error(e);toast("Could not seal this envelope.")}
+}
+async function importMail(){
+  const file=document.getElementById("mailImport").files[0];
+  const status=document.getElementById("importStatus");
+  if(!file){status.textContent="Choose a .wmail file.";return}
+  try{
+    const env=JSON.parse(await file.text());
+    if(env.version!=="WEBSTER_WMAIL_V1")throw new Error("Unsupported envelope");
+    if(env.to!==APP.owner.public_card.address)throw new Error("This envelope is addressed to another identity.");
+    const verifyKey=await importPublicKey(env.from.sign_pub,"sign");
+    const valid=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},verifyKey,unb64u(env.signature),te.encode(canonicalEnvelope(env)));
+    if(!valid)throw new Error("Sender signature failed verification.");
+    const ownerPrivate=await importPrivateKey(APP.owner.enc_private,"enc");
+    const ephPublic=await importPublicKey(env.ephemeral_pub,"enc");
+    const key=await envelopeKey(ownerPrivate,ephPublic,unb64u(env.salt));
+    const plain=await crypto.subtle.decrypt(
+      {name:"AES-GCM",iv:unb64u(env.iv),additionalData:te.encode("WEBSTER_MAIL_BODY_V1")},
+      key,unb64u(env.ciphertext)
+    );
+    const payload=JSON.parse(td.decode(plain));
+    if(!APP.mailbox.contacts.some(c=>c.fingerprint===env.from.fingerprint)) APP.mailbox.contacts.push(env.from);
+    APP.mailbox.inbox.unshift({...payload,id:env.id,verified:true,fingerprint:env.from.fingerprint});
+    receipt("OPEN_MAIL","PERMIT",{from:env.from.address,id:env.id,signature:"VERIFIED"});
+    await saveMailbox(); render(); status.textContent="Envelope decrypted and signature verified.";
+  }catch(e){console.error(e);receipt("OPEN_MAIL","DENY",{reason:String(e.message||e)});status.textContent=String(e.message||"Could not open envelope.")}
+}
+function parseContact(text){
+  text=text.trim();
+  if(text.startsWith("webster-contact:")) return JSON.parse(td.decode(unb64u(text.slice(16))));
+  return JSON.parse(text);
+}
+async function addContact(card){
+  if(card.version!=="WEBSTER_CONTACT_V1"||!card.address||!card.enc_pub||!card.sign_pub)throw new Error("Invalid Webster contact card.");
+  if(card.address===APP.owner.public_card.address)throw new Error("That is your own identity.");
+  const idx=APP.mailbox.contacts.findIndex(c=>c.address===card.address);
+  if(idx>=0)APP.mailbox.contacts[idx]=card;else APP.mailbox.contacts.push(card);
+  receipt("ADD_CONTACT","PERMIT",{address:card.address,fingerprint:card.fingerprint});
+  await saveMailbox();render();
+}
+async function importContactText(){
+  try{await addContact(parseContact(document.getElementById("contactPaste").value));document.getElementById("contactPaste").value=""}
+  catch(e){alert(e.message)}
+}
+async function importContactFile(){
+  const f=document.getElementById("contactFile").files[0];if(!f)return;
+  try{await addContact(JSON.parse(await f.text()))}catch(e){alert(e.message)}
+}
+function downloadPublicCard(){download("SARA_WEBSTER_PUBLIC_CONTACT.json",new Blob([JSON.stringify(APP.owner.public_card,null,2)],{type:"application/json"}))}
+async function sharePublicCard(){
+  const file=new File([JSON.stringify(APP.owner.public_card,null,2)],"SARA_WEBSTER_PUBLIC_CONTACT.json",{type:"application/json"});
+  if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:"Sara Webster Mail contact",files:[file]});
+  else downloadPublicCard();
+}
+async function exportVault(){
+  const stored=localStorage.getItem(STORE_KEY);
+  const backup={version:"WEBSTER_VAULT_BACKUP_V1",identity_fingerprint:APP.owner.fingerprint,encrypted_mailbox:JSON.parse(stored),exported_at:now()};
+  receipt("EXPORT_VAULT","PERMIT",{});
+  download(`webster-mail-vault-${Date.now()}.wvault`,new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}));
+}
+async function restoreVault(){
+  const f=document.getElementById("vaultImport").files[0];if(!f)return;
+  try{
+    const backup=JSON.parse(await f.text());
+    if(backup.version!=="WEBSTER_VAULT_BACKUP_V1"||backup.identity_fingerprint!==APP.owner.fingerprint)throw new Error("Backup belongs to another identity.");
+    localStorage.setItem(STORE_KEY,JSON.stringify(backup.encrypted_mailbox));
+    await loadMailbox();receipt("RESTORE_VAULT","PERMIT",{});render();alert("Encrypted vault restored.");
+  }catch(e){alert(e.message)}
+}
+function render(){
+  document.getElementById("inboxCount").textContent=APP.mailbox.inbox.length;
+  document.getElementById("sentCount").textContent=APP.mailbox.sent.length;
+  document.getElementById("contactCount").textContent=APP.mailbox.contacts.length;
+  const mailHtml=list=>list.length?list.map(m=>`<article class="mail"><div class="meta"><span>${esc(m.from)} → ${esc(m.to)}</span><span>${new Date(m.created_at).toLocaleString()}</span></div><h4>${esc(m.subject)}</h4><p>${esc(m.body)}</p><div style="margin-top:8px"><span class="badge">SIGNATURE VERIFIED</span></div></article>`).join(""):`<div class="sub">Nothing here yet.</div>`;
+  document.getElementById("inboxList").innerHTML=mailHtml(APP.mailbox.inbox);
+  document.getElementById("sentList").innerHTML=mailHtml(APP.mailbox.sent);
+  const opts=APP.mailbox.contacts.map(c=>`<option value="${esc(c.address)}">${esc(c.display_name)} · ${esc(c.address)}</option>`).join("");
+  document.getElementById("composeTo").innerHTML=opts||`<option value="">No contacts yet</option>`;
+  document.getElementById("contactsList").innerHTML=APP.mailbox.contacts.length?APP.mailbox.contacts.map(c=>`<div class="mail"><h4>${esc(c.display_name)}</h4><p>${esc(c.address)}</p><div class="sub">${esc(c.fingerprint?.slice(0,24))}…</div></div>`).join(""):`<div class="sub">No contacts added.</div>`;
+  document.getElementById("receiptList").innerHTML=APP.mailbox.receipts.length?APP.mailbox.receipts.slice(0,30).map(r=>`<div class="mail"><div class="meta"><span>${esc(r.action)}</span><span>${new Date(r.at).toLocaleString()}</span></div><p>${esc(r.decision)}</p></div>`).join(""):`<div class="sub">No local receipts.</div>`;
+}
+function clearCompose(){document.getElementById("composeSubject").value="";document.getElementById("composeBody").value=""}
+function lockApp(){APP.unlocked=false;APP.vaultKey=null;APP.owner=null;document.getElementById("unlockKey").value="";document.getElementById("lock").classList.remove("hidden")}
+function resetLocalMailbox(){if(confirm("Erase only this browser's encrypted mailbox copy? Your recovery key and exported backups are not affected.")){localStorage.removeItem(STORE_KEY);location.reload()}}
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.view));
+}));
+if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+</script>
+</body>
+</html>

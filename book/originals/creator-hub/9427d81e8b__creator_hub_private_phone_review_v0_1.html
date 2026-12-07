@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Creator Hub Private Phone Review v0.1</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171b26;
+      --panel2: #202637;
+      --text: #f5f7fb;
+      --muted: #aeb7cc;
+      --line: #343b4f;
+      --ok: #8fd19e;
+      --warn: #ffd166;
+      --bad: #ff6b6b;
+      --info: #8ecae6;
+      --shadow: 0 18px 50px rgba(0,0,0,.34);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(142,202,230,.18), transparent 34%),
+        radial-gradient(circle at 90% 8%, rgba(255,209,102,.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      padding: 18px 14px calc(120px + env(safe-area-inset-bottom));
+    }
+
+    .shell {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .glyph {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(142,202,230,.9), rgba(255,209,102,.72));
+      display: grid;
+      place-items: center;
+      color: #0f1117;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+
+    .sub {
+      margin: 3px 0 0;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      color: var(--warn);
+      background: rgba(255,209,102,.08);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: rgba(23,27,38,.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 12px 0;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 10px 0;
+      align-items: flex-start;
+    }
+
+    .status-row:last-child { border-bottom: 0; }
+
+    .label {
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.25;
+    }
+
+    .value {
+      text-align: right;
+      font-weight: 800;
+      font-size: .82rem;
+      line-height: 1.25;
+      max-width: 58%;
+    }
+
+    .bad { color: var(--bad); }
+    .warn { color: var(--warn); }
+    .ok { color: var(--ok); }
+    .info { color: var(--info); }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: .98rem;
+      letter-spacing: -.01em;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .module {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .module:active { transform: translateY(1px); }
+
+    .module-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 850;
+    }
+
+    .module-desc {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+
+    .state {
+      font-size: .68rem;
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--warn);
+      background: rgba(255,209,102,.08);
+      white-space: nowrap;
+    }
+
+    .active-panel {
+      min-height: 188px;
+    }
+
+    .active-panel p {
+      color: var(--muted);
+      line-height: 1.42;
+      margin: 8px 0;
+      font-size: .9rem;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-item {
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.035);
+      border-radius: 14px;
+      padding: 10px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, transparent, rgba(15,17,23,.88) 12%, rgba(15,17,23,.98));
+      z-index: 10;
+    }
+
+    .dock-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      background: rgba(23,27,38,.96);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .dock-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #f5f7fb;
+      color: #0f1117;
+    }
+
+    .secondary {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .log {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.25;
+      min-height: 18px;
+    }
+
+    .hidden { display: none; }
+
+    textarea, select, input {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #0f1117;
+      color: var(--text);
+      padding: 12px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .notice {
+      border: 1px solid rgba(255,209,102,.35);
+      background: rgba(255,209,102,.08);
+      color: var(--warn);
+      border-radius: 16px;
+      padding: 11px;
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+
+    @media (min-width: 620px) {
+      body { padding-top: 28px; }
+      .module-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div class="brand">
+        <div class="glyph">CH</div>
+        <div>
+          <h1>Creator Hub</h1>
+          <p class="sub">Private phone review shell v0.1</p>
+        </div>
+      </div>
+      <div class="pill">PRIVATE ONLY</div>
+    </section>
+
+    <section class="card">
+      <h2>Fail-Closed Status</h2>
+      <div class="status-grid">
+        <div class="status-row">
+          <div class="label">STATUS</div>
+          <div class="value bad">BLOCKED</div>
+        </div>
+        <div class="status-row">
+          <div class="label">CREATOR HUB PRIVATE LINK</div>
+          <div class="value bad">NOT GENERATED</div>
+        </div>
+        <div class="status-row">
+          <div class="label">PROJECT LOCATION</div>
+          <div class="value warn">LOCAL REVIEW FILE</div>
+        </div>
+        <div class="status-row">
+          <div class="label">DEPLOYMENT / PREVIEW</div>
+          <div class="value bad">NOT DEPLOYED</div>
+        </div>
+        <div class="status-row">
+          <div class="label">PUBLIC DEPLOYMENT</div>
+          <div class="value bad">BLOCKED</div>
+        </div>
+        <div class="status-row">
+          <div class="label">EVIDENCE CERTIFICATION</div>
+          <div class="value bad">BLOCKED</div>
+        </div>
+        <div class="status-row">
+          <div class="label">PHONE REVIEW</div>
+          <div class="value ok">ALLOWED</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card active-panel" id="activePanel">
+      <h2 id="activeTitle">Creator Hub Home</h2>
+      <p id="activeBody">This is a private, non-certified interface review shell. It proves only that this static local UI artifact exists. It does not prove deployment, production readiness, evidence integrity, or app hosting.</p>
+      <div class="mini-list" id="activeList">
+        <div class="mini-item">Core directive: collect broadly, classify strictly, promote narrowly.</div>
+        <div class="mini-item">Notebook rule: curated timeline truth, not a dumping ground.</div>
+        <div class="mini-item">Sensitive data rule: no raw resident, medical, banking, identity, or private facility data.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Modules</h2>
+      <div class="module-grid">
+        <button class="module" data-module="home">
+          <span class="module-title">Creator Hub Home <span class="state">REVIEW</span></span>
+          <span class="module-desc">Private root dashboard and current status map.</span>
+        </button>
+        <button class="module" data-module="intake">
+          <span class="module-title">Digital Sweep Intake <span class="state">UNVERIFIED</span></span>
+          <span class="module-desc">Broad collection lane with strict first-pass quarantine.</span>
+        </button>
+        <button class="module" data-module="queue">
+          <span class="module-title">Unverified Intake Queue <span class="state">LOCKED</span></span>
+          <span class="module-desc">Everything enters here before any promotion.</span>
+        </button>
+        <button class="module" data-module="vault">
+          <span class="module-title">Evidence Vault <span class="state">BLOCKED</span></span>
+          <span class="module-desc">Verified artifacts only. Requires inspectable source material.</span>
+        </button>
+        <button class="module" data-module="notebook">
+          <span class="module-title">Timeline Notebook <span class="state">CURATED</span></span>
+          <span class="module-desc">Owner-reviewed timeline, not bulk storage.</span>
+        </button>
+        <button class="module" data-module="mirror">
+          <span class="module-title">Digital Mirror <span class="state">REFERENCE</span></span>
+          <span class="module-desc">Personal visibility map, not an evidence oracle.</span>
+        </button>
+        <button class="module" data-module="archive">
+          <span class="module-title">Archive / Quarantine <span class="state">SAFE</span></span>
+          <span class="module-desc">Duplicates, sensitive material, and unsafe payloads remain isolated.</span>
+        </button>
+        <button class="module" data-module="healthcare">
+          <span class="module-title">Care Governance Console <span class="state">PLACEHOLDER</span></span>
+          <span class="module-desc">Kareflow Nexus lane with no raw clinical ingestion.</span>
+        </button>
+        <button class="module" data-module="platform">
+          <span class="module-title">Platform Builder / Sovereign OS <span class="state">DESIGN</span></span>
+          <span class="module-desc">SSI / GMF build lane and promotion controls.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="intakeForm">
+      <h2>Digital Sweep Intake Test</h2>
+      <div class="notice">Private UI test only. Do not paste raw resident, medical, banking, identity, or facility-sensitive data.</div>
+      <div class="form-grid">
+        <input id="sourceInput" placeholder="Source label, e.g. Gemini handoff, Gmail draft, screenshot" />
+        <select id="classInput">
+          <option>NEEDS_VERIFICATION</option>
+          <option>USER_SUPPLIED_CLAIM</option>
+          <option>REFERENCE_ONLY</option>
+          <option>SENSITIVE_BLOCKED</option>
+          <option>DUPLICATE</option>
+          <option>QUARANTINE</option>
+          <option>VERIFIED_FACT</option>
+        </select>
+        <textarea id="noteInput" placeholder="Safe redacted note only"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-dock">
+    <div class="dock-inner">
+      <div class="dock-buttons">
+        <button class="btn secondary" id="reviewBtn">Log Review Tap</button>
+        <button class="btn primary" id="intakeBtn">Open Intake</button>
+      </div>
+      <div class="log" id="logLine">Ready for private phone visual review.</div>
+    </div>
+  </nav>
+
+  <script>
+    const modules = {
+      home: {
+        title: "Creator Hub Home",
+        body: "This private shell separates UI review from production claims. It can be inspected visually, but it is not hosted or certified.",
+        items: [
+          "Private phone review: allowed.",
+          "Public deployment: blocked until Sara approves.",
+          "Evidence certification: blocked without raw inspectable artifacts."
+        ]
+      },
+      intake: {
+        title: "Digital Sweep Intake",
+        body: "All imported notes, chats, screenshots, files, and exports enter first as UNVERIFIED_INTAKE.",
+        items: [
+          "Collect broadly.",
+          "Classify strictly.",
+          "Promote narrowly."
+        ],
+        showForm: true
+      },
+      queue: {
+        title: "Unverified Intake Queue",
+        body: "Queue is a holding bay. Nothing here becomes ledger truth without owner review and evidence classification.",
+        items: [
+          "Allowed labels: USER_SUPPLIED_CLAIM, REFERENCE_ONLY, NEEDS_VERIFICATION.",
+          "Unsafe or sensitive material routes to QUARANTINE.",
+          "No automatic status promotion."
+        ]
+      },
+      vault: {
+        title: "Evidence Vault",
+        body: "Vault remains blocked for this build lane until raw source artifacts are provided and inspected.",
+        items: [
+          "No simulated evidence.",
+          "No placeholder hashes.",
+          "No certification without source artifacts."
+        ]
+      },
+      notebook: {
+        title: "Timeline Notebook",
+        body: "Notebook is curated timeline truth. It is deliberately smaller than the intake universe.",
+        items: [
+          "Requires source label.",
+          "Requires classification.",
+          "Requires owner review."
+        ]
+      },
+      mirror: {
+        title: "Digital Mirror",
+        body: "Digital Mirror can display reference maps and personal operating context, but it is not an evidence oracle.",
+        items: [
+          "Reference only by default.",
+          "Promotion requires evidence path.",
+          "No private/sensitive raw ingestion."
+        ]
+      },
+      archive: {
+        title: "Archive / Quarantine",
+        body: "Material that is duplicate, sensitive, malformed, or unsafe stays isolated.",
+        items: [
+          "SENSITIVE_BLOCKED.",
+          "DUPLICATE.",
+          "QUARANTINE."
+        ]
+      },
+      healthcare: {
+        title: "Care Governance Console / Kareflow Nexus",
+        body: "Healthcare pillar is present as a placeholder lane only. It must not receive raw clinical/resident data in this prototype.",
+        items: [
+          "Documentation-first.",
+          "No clinical truth claims.",
+          "No raw resident data."
+        ]
+      },
+      platform: {
+        title: "Platform Builder / Sovereign OS Layer",
+        body: "Platform lane tracks SSI / GMF build status and deployment gates.",
+        items: [
+          "Private UI review allowed.",
+          "Cloud/public release blocked.",
+          "Production-ready claim blocked."
+        ]
+      }
+    };
+
+    const activeTitle = document.getElementById("activeTitle");
+    const activeBody = document.getElementById("activeBody");
+    const activeList = document.getElementById("activeList");
+    const intakeForm = document.getElementById("intakeForm");
+    const logLine = document.getElementById("logLine");
+
+    function renderModule(key) {
+      const mod = modules[key];
+      activeTitle.textContent = mod.title;
+      activeBody.textContent = mod.body;
+      activeList.innerHTML = mod.items.map(item => `<div class="mini-item">${item}</div>`).join("");
+      intakeForm.classList.toggle("hidden", !mod.showForm);
+      logLine.textContent = `Opened: ${mod.title}`;
+    }
+
+    document.querySelectorAll(".module").forEach(btn => {
+      btn.addEventListener("click", () => renderModule(btn.dataset.module));
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", () => {
+      const stamp = new Date().toLocaleString();
+      logLine.textContent = `Private review tap recorded locally at ${stamp}.`;
+    });
+
+    document.getElementById("intakeBtn").addEventListener("click", () => {
+      renderModule("intake");
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

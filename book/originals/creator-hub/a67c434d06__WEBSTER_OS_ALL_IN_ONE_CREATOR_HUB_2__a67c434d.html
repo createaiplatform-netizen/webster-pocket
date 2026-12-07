@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>WEBSTER_OS_ALL_IN_ONE_CREATOR_HUB</title>
+<style>
+:root{
+  --bg:#050607; --panel:#0b0f12; --line:#22313a; --green:#00ff66; --red:#ff3434;
+  --yellow:#ffd54a; --blue:#66d9ff; --muted:#9fb3bd;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--green);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;padding:18px}
+h1{font-size:24px;margin:0 0 10px}
+h2{font-size:17px;margin:0 0 8px;color:var(--green)}
+p{margin:6px 0}
+button{background:#111;color:var(--green);border:1px solid var(--green);padding:10px 12px;margin:4px;border-radius:4px;font-weight:700}
+button:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:8px}
+.locked{color:var(--red);font-weight:800}
+.warn{color:var(--yellow)}
+.info{color:var(--blue)}
+.muted{color:var(--muted)}
+.log{white-space:pre-wrap;background:#020303;border:1px solid #142025;padding:10px;min-height:110px;max-height:260px;overflow:auto}
+input,textarea{width:100%;background:#020303;color:var(--green);border:1px solid var(--line);padding:10px;border-radius:4px}
+textarea{min-height:90px}
+.badge{display:inline-block;border:1px solid var(--green);padding:3px 6px;border-radius:999px;margin:2px;font-size:12px}
+.danger{border-color:var(--red);color:var(--red)}
+.project{border:1px solid #1e3a2c;padding:8px;margin:6px 0;border-radius:4px;background:#061009}
+</style>
+</head>
+<body>
+<h1>WEBSTER_OS ALL-IN-ONE</h1>
+<p class="info">LOCAL PHONE MODE · TEST_MODE_ACTIVE · PRIVATE REVIEW ONLY · CREATOR HUB ENABLED</p>
+
+<div class="card locked">
+  <p>PUBLIC_RELEASE_BLOCKED: YES</p>
+  <p>LIVE_BROADCAST_BLOCKED: YES</p>
+  <p>CLINICAL_DATA_BLOCKED: YES</p>
+  <p>OWNER_APPROVAL_REQUIRED: YES</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Dashboard</h2>
+    <p>STATUS: <b>TEST_MODE_ACTIVE</b></p>
+    <p>SYSTEM_HEALTH: <b>NOMINAL</b></p>
+    <p>RUNTIME: <b>EDGE_EXTERNAL_FILE / LOCAL</b></p>
+    <span class="badge">Dashboard</span><span class="badge">Creator Hub</span><span class="badge">Sync</span><span class="badge">Ledger</span><span class="badge">Evidence</span><span class="badge">Broadcast Draft</span>
+  </div>
+
+  <div class="card">
+    <h2>Creator Hub · Projects</h2>
+    <input id="projectName" placeholder="Project name" />
+    <textarea id="projectNote" placeholder="Project note / next action"></textarea>
+    <button onclick="addProject()">New Project</button>
+    <button onclick="clearProjects()">Clear Projects</button>
+    <div id="projectList"></div>
+  </div>
+
+  <div class="card">
+    <h2>Sync Node</h2>
+    <button onclick="syncNode()">Sync Node</button>
+    <p id="syncOut" class="info"></p>
+  </div>
+
+  <div class="card">
+    <h2>Ledger Export</h2>
+    <button onclick="createLedger()">Create Ledger Entry</button>
+    <button onclick="exportJSON()">Export JSON</button>
+    <p id="ledgerOut" class="info"></p>
+  </div>
+
+  <div class="card">
+    <h2>Facility Status Test Data</h2>
+    <p>NODE_UPTIME: 99.9%</p>
+    <p>LOAD_AVG: 0.12</p>
+    <p>BATTERY: 88%</p>
+    <p class="warn">Safe test data only. No resident or clinical records.</p>
+  </div>
+
+  <div class="card">
+    <h2>Broadcast Draft Mode</h2>
+    <button onclick="broadcastDraft()">Broadcast Draft</button>
+    <p id="broadcastOut" class="info"></p>
+    <p class="locked">LIVE SEND PATH: DISABLED</p>
+  </div>
+
+  <div class="card">
+    <h2>Evidence Packet</h2>
+    <button onclick="snapshotEvidence()">Create Evidence Snapshot</button>
+    <button onclick="copyEvidence()">Copy Evidence</button>
+    <textarea id="evidenceBox" placeholder="Evidence snapshot will appear here."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Owner Review Gate</h2>
+    <input id="ownerText" placeholder='Type: I APPROVE LOCAL TEST MODE' />
+    <button onclick="ownerApprove()">Record Owner Review</button>
+    <p id="ownerOut" class="warn">OWNER_APPROVAL_STATUS: PENDING</p>
+  </div>
+
+  <div class="card">
+    <h2>Emergency Halt</h2>
+    <button class="danger" onclick="haltSystem()">Emergency Halt</button>
+    <p id="haltOut" class="locked"></p>
+  </div>
+
+  <div class="card">
+    <h2>Audit Log</h2>
+    <button onclick="clearLog()">Clear Local Log</button>
+    <pre id="auditLog" class="log"></pre>
+  </div>
+</div>
+
+<script>
+const state = {
+  app: "WEBSTER_OS_ALL_IN_ONE_CREATOR_HUB",
+  mode: "TEST_MODE_ACTIVE",
+  public_release_blocked: true,
+  live_broadcast_blocked: true,
+  clinical_data_blocked: true,
+  owner_approval_required: true,
+  final_state: "USABLE_LOCAL_PHONE_APP_READY_PRIVATE_ONLY_CREATOR_HUB"
+};
+
+function now(){ return new Date().toISOString(); }
+function loadJSON(key, fallback){ try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } }
+function saveJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+function loadLog(){ return loadJSON("webster_os_audit_log", []); }
+function saveLog(log){ saveJSON("webster_os_audit_log", log); renderLog(); }
+function addLog(type, detail){
+  const log = loadLog();
+  log.push({time: now(), type, detail});
+  saveLog(log);
+}
+function renderLog(){
+  document.getElementById("auditLog").textContent = JSON.stringify(loadLog(), null, 2);
+}
+function loadProjects(){ return loadJSON("webster_os_projects", []); }
+function saveProjects(projects){ saveJSON("webster_os_projects", projects); renderProjects(); }
+function renderProjects(){
+  const box = document.getElementById("projectList");
+  const projects = loadProjects();
+  if(projects.length === 0){
+    box.innerHTML = '<p class="muted">No projects yet.</p>';
+    return;
+  }
+  box.innerHTML = projects.map((p, i) => `
+    <div class="project">
+      <b>${i+1}. ${escapeHTML(p.name)}</b>
+      <p>${escapeHTML(p.note || "No note")}</p>
+      <p class="muted">${p.created_at}</p>
+    </div>
+  `).join("");
+}
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+}
+function addProject(){
+  const name = document.getElementById("projectName").value.trim();
+  const note = document.getElementById("projectNote").value.trim();
+  if(!name){ alert("Enter a project name."); return; }
+  const projects = loadProjects();
+  const project = {name, note, created_at: now(), status:"LOCAL_ONLY"};
+  projects.push(project);
+  saveProjects(projects);
+  document.getElementById("projectName").value = "";
+  document.getElementById("projectNote").value = "";
+  addLog("CREATOR_HUB_PROJECT_CREATED", project);
+}
+function clearProjects(){
+  if(confirm("Clear local projects?")){
+    localStorage.removeItem("webster_os_projects");
+    renderProjects();
+    addLog("CREATOR_HUB_PROJECTS_CLEARED", {status:"CLEARED_LOCAL"});
+  }
+}
+function syncNode(){
+  const receipt = {status:"SYNC_ACK", receipt_id:"RECEIPT_001_SAVED", mode:"LOCAL_TEST", time:now()};
+  localStorage.setItem("sync_receipt", JSON.stringify(receipt));
+  document.getElementById("syncOut").textContent = "SYNC_ACK: RECEIPT_001_SAVED";
+  addLog("SYNC_NODE", receipt);
+}
+function createLedger(){
+  const entry = {ledger_id:"LEDGER_LOCAL_001", status:"CREATED", time:now(), safety:"FAIL_CLOSED"};
+  localStorage.setItem("ledger_entry", JSON.stringify(entry));
+  document.getElementById("ledgerOut").textContent = "LEDGER_ENTRY_CREATED: LEDGER_LOCAL_001";
+  addLog("LEDGER_ENTRY", entry);
+}
+function exportJSON(){
+  const payload = {
+    state,
+    projects: loadProjects(),
+    sync_receipt: JSON.parse(localStorage.getItem("sync_receipt") || "null"),
+    ledger_entry: JSON.parse(localStorage.getItem("ledger_entry") || "null"),
+    broadcast_status: localStorage.getItem("broadcast_status"),
+    owner_review: localStorage.getItem("owner_review"),
+    audit_log: loadLog()
+  };
+  const text = JSON.stringify(payload, null, 2);
+  document.getElementById("evidenceBox").value = text;
+  addLog("EXPORT_JSON", {status:"EXPORT_RENDERED_LOCALLY"});
+}
+function broadcastDraft(){
+  localStorage.setItem("broadcast_status","DRAFT_SAVED");
+  document.getElementById("broadcastOut").textContent = "DRAFT_SAVED";
+  addLog("BROADCAST_DRAFT", {status:"DRAFT_SAVED", live_send:false});
+}
+function snapshotEvidence(){
+  exportJSON();
+  addLog("EVIDENCE_SNAPSHOT", {status:"SNAPSHOT_READY"});
+}
+function copyEvidence(){
+  const box = document.getElementById("evidenceBox");
+  if(!box.value) exportJSON();
+  box.select();
+  document.execCommand("copy");
+  addLog("COPY_EVIDENCE", {status:"COPIED_ATTEMPTED"});
+}
+function ownerApprove(){
+  const text = document.getElementById("ownerText").value.trim();
+  if(text === "I APPROVE LOCAL TEST MODE"){
+    localStorage.setItem("owner_review", JSON.stringify({status:"APPROVED_LOCAL_TEST_MODE", time:now()}));
+    document.getElementById("ownerOut").textContent = "OWNER_APPROVAL_STATUS: APPROVED_LOCAL_TEST_MODE";
+    addLog("OWNER_REVIEW", {status:"APPROVED_LOCAL_TEST_MODE"});
+  } else {
+    document.getElementById("ownerOut").textContent = "OWNER_APPROVAL_STATUS: PENDING - EXACT TEXT REQUIRED";
+    addLog("OWNER_REVIEW", {status:"PENDING", reason:"TEXT_MISMATCH"});
+  }
+}
+function haltSystem(){
+  localStorage.setItem("halt_status","SYSTEM_HALTED_LOCAL");
+  document.getElementById("haltOut").textContent = "SYSTEM_HALTED_LOCAL";
+  addLog("EMERGENCY_HALT", {status:"SYSTEM_HALTED_LOCAL"});
+}
+function clearLog(){
+  localStorage.removeItem("webster_os_audit_log");
+  renderLog();
+}
+function init(){
+  renderProjects();
+  addLog("APP_OPENED", {state:state.final_state});
+  renderLog();
+}
+init();
+</script>
+</body>
+</html>

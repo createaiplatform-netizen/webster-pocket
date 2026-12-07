@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'unsafe-inline'"></head><body><pre id="result">RUNNING</pre><script src="lantern-core.js"></script><script>
+(async()=>{
+ const checks=[];async function check(name,fn){try{await fn();checks.push({name,result:"PASS"})}catch(e){checks.push({name,result:"FAIL",detail:e.message})}}
+ let a,b,card,env;
+ await check("identities",async()=>{a=await Lantern.makeIdentity("A","a1@webster.mesh");b=await Lantern.makeIdentity("B","b1@webster.mesh");if(a.fingerprint===b.fingerprint)throw Error("collision")});
+ await check("lens",async()=>{card=Lantern.decodeLensMatrix(Lantern.lensMatrix(b));if(card.fingerprint!==b.fingerprint)throw Error("mismatch")});
+ await check("roundtrip",async()=>{env=await Lantern.sealEnvelope(a,card,{subject:"s",body:"hello"});const x=await Lantern.openEnvelope(b,env,new Set());if(x.body!=="hello")throw Error("plaintext")});
+ await check("replay",async()=>{let ok=false;try{await Lantern.openEnvelope(b,env,new Set([env.id]))}catch(e){ok=true}if(!ok)throw Error("accepted")});
+ await check("tamper",async()=>{const x=JSON.parse(JSON.stringify(env));x.signature=x.signature.slice(0,-1)+(x.signature.endsWith("A")?"B":"A");let ok=false;try{await Lantern.openEnvelope(b,x,new Set())}catch(e){ok=true}if(!ok)throw Error("accepted")});
+ await check("backup",async()=>{const box=await Lantern.encryptJson(a,"fourteen-char-proof","WEBSTER_LANTERN_IDENTITY_V3");const r=await Lantern.decryptJson(box,"fourteen-char-proof");if(r.fingerprint!==a.fingerprint)throw Error("restore")});
+ await check("wrong-pass",async()=>{const box=await Lantern.encryptJson(a,"fourteen-char-proof","WEBSTER_LANTERN_IDENTITY_V3");let ok=false;try{await Lantern.decryptJson(box,"wrong-wrong-wrong")}catch(e){ok=true}if(!ok)throw Error("accepted")});
+ await check("rotation",async()=>{const r=await Lantern.rotateIdentity(a);if(r.key_version!==2||!r.revocations.length)throw Error("rotation")});
+ await check("attestation",async()=>{const at=await Lantern.signAttestation(a,{entry_type:"TEST",release_hash:"x",result:"PASS",timestamp:Lantern.now(),evidence_refs:[]});if(!await Lantern.verifyAttestation(at))throw Error("verify");at.entry.result="FAIL";if(await Lantern.verifyAttestation(at))throw Error("tamper accepted")});
+ const out={version:"WEBSTER_LANTERN_BROWSER_TEST_V1",checks,passed:checks.filter(x=>x.result==="PASS").length,total:checks.length,result:checks.every(x=>x.result==="PASS")?"PASS":"FAIL"};
+ document.getElementById("result").textContent=JSON.stringify(out);
+ document.title=out.result;
+})();
+</script></body></html>

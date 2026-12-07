@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Webster Owner Dashboard | Private Review V1</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--red:#991b1b;--green:#065f46;--amber:#92400e;--blue:#1d4ed8;--purple:#6d28d9;--shadow:0 10px 24px rgba(17,24,39,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+    main{max-width:1180px;margin:auto;padding:16px 14px 34px}.hero,.section,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+    .hero{padding:18px;margin-bottom:12px}.eyebrow{font-size:.74rem;font-weight:900;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(1.85rem,8vw,3.7rem);margin:4px 0 8px;letter-spacing:-.055em;line-height:.96}.sub{margin:0;color:var(--muted);font-size:.95rem}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.badge{border-radius:999px;padding:7px 10px;font-size:.72rem;font-weight:900;text-transform:uppercase}
+    .ok{background:#dcfce7;color:var(--green)}.fail{background:#fee2e2;color:var(--red)}.wait{background:#fef3c7;color:var(--amber)}.private{background:#ede9fe;color:var(--purple)}
+    .section{padding:14px;margin-bottom:12px}.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+    h2{margin:0;font-size:1.12rem;letter-spacing:-.025em}.grid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:760px){.grid.two{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(3,1fr)}}
+    .card{padding:14px;box-shadow:none;border-radius:18px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+    h3{margin:0;font-size:1rem;letter-spacing:-.02em}.tag{font-size:.64rem;border:1px solid var(--line);border-radius:999px;padding:4px 7px;color:var(--muted);font-weight:900;text-transform:uppercase;white-space:nowrap}
+    p{margin:0 0 8px;color:var(--muted);font-size:.86rem}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:8px;color:var(--muted);font-size:.72rem;overflow-wrap:anywhere}
+    .table-wrap{overflow-x:auto}.table{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:720px}.table th{text-align:left;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:0 8px}
+    .table td{background:#f9fafb;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 8px;font-size:.84rem}.table td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;font-weight:800}.table td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0;color:var(--muted)}
+    .status{font-weight:900}.verified{color:var(--green)}.unknown{color:var(--amber)}.blocked{color:var(--red)}
+    footer{text-align:center;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;margin-top:18px}
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Owner Command Surface</div>
+    <h1>Webster Owner Dashboard</h1>
+    <p class="sub">Private inventory dashboard for companies, facilities, platforms, domains, repositories, evidence gates, and deployment status.</p>
+    <div class="badges">
+      <span class="badge private">Private Review</span>
+      <span class="badge ok">Dashboard Package Complete</span>
+      <span class="badge fail">Public Release Blocked</span>
+      <span class="badge wait">External Receipts Pending</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h2>Companies / Operating Entities</h2><span class="tag">Evidence-first</span></div>
+    <div class="table-wrap"><table class="table">
+      <tr><th>Name</th><th>Role</th><th>Status</th><th>Evidence Boundary</th></tr>
+      <tr><td>Webster Integrity Systems LLC</td><td>Governance modernization, Webster OS, GMF, SSI pipeline</td><td class="status verified">Verified from project context</td><td>Formal registry/docs still need attachment if used publicly</td></tr>
+      <tr><td>Kapes Lakeside</td><td>Residential care / operations context</td><td class="status unknown">Known reference</td><td>Ownership/entity details need direct evidence before publication</td></tr>
+      <tr><td>Lakeside Trinity</td><td>Residential care facility context</td><td class="status unknown">Known reference</td><td>Facility details require source documents before public use</td></tr>
+      <tr><td>Countryside Living</td><td>Residential care facility context</td><td class="status unknown">Known reference</td><td>Facility details require source documents before public use</td></tr>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h2>Platform Pillars</h2><span class="tag">Unified OS</span></div>
+    <div class="grid three">
+      <article class="card"><div class="top"><h3>Creator Hub</h3><span class="tag">Core</span></div><p>Owner-rooted project, asset, and creation surface.</p><div class="mono">Status: Dashboard-visible; implementation pending evidence</div></article>
+      <article class="card"><div class="top"><h3>GMF / Evidence Vault</h3><span class="tag">Core</span></div><p>Governance Modernization Framework, manifests, receipts, hashes.</p><div class="mono">Status: Concept locked; running proof pending</div></article>
+      <article class="card"><div class="top"><h3>AI Workspace</h3><span class="tag">Core</span></div><p>Permissioned AI workspace for drafts, checks, summaries, and build support.</p><div class="mono">Status: Dashboard-visible; permission model pending</div></article>
+      <article class="card"><div class="top"><h3>Files / Knowledge</h3><span class="tag">Core</span></div><p>Document, screenshot, payload, and artifact review layer.</p><div class="mono">Status: Dashboard-visible; connector ingestion pending</div></article>
+      <article class="card"><div class="top"><h3>Business Operations</h3><span class="tag">Core</span></div><p>Invoices, procurement, risk, tasks, and admin oversight.</p><div class="mono">Status: Dashboard-visible</div></article>
+      <article class="card"><div class="top"><h3>Care Operations</h3><span class="tag">Docs</span></div><p>Care operations documentation support. Not a clinical truth source.</p><div class="mono">Status: Dashboard-visible; fail-closed safety boundary active</div></article>
+      <article class="card"><div class="top"><h3>Communications / Identity</h3><span class="tag">Core</span></div><p>Contacts, identity, portals, and owner-gated communication flows.</p><div class="mono">Status: Dashboard-visible</div></article>
+      <article class="card"><div class="top"><h3>Platform Builder</h3><span class="tag">Build</span></div><p>Build, package, deploy, and verify surfaces.</p><div class="mono">Status: Dashboard-visible</div></article>
+      <article class="card"><div class="top"><h3>Marketplace / Wallet</h3><span class="tag">Future</span></div><p>Templates, modules, licensing, value/account controls.</p><div class="mono">Status: Placeholder; no live financial function</div></article>
+      <article class="card"><div class="top"><h3>Digital Mirror / Recovery</h3><span class="tag">Resilience</span></div><p>Continuity, backup, reconstruction, and recovery planning.</p><div class="mono">Status: Dashboard-visible</div></article>
+      <article class="card"><div class="top"><h3>Deployment / Audit Log</h3><span class="tag">Evidence</span></div><p>Tracks package, local, cloud, screenshot, and stranger-test receipts.</p><div class="mono">Status: External provider receipts pending</div></article>
+      <article class="card"><div class="top"><h3>Domains / Public Presence</h3><span class="tag">Public</span></div><p>Permanent front doors and public-facing documentation.</p><div class="mono">Status: Domain binding not evidenced in dashboard</div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h2>Assets / Deployment Targets</h2><span class="tag">Registry view</span></div>
+    <div class="table-wrap"><table class="table">
+      <tr><th>Asset</th><th>Type</th><th>Status</th><th>Next Gate</th></tr>
+      <tr><td>WEBSTER_OS_PRIVATE_REVIEW_V1_FIXED</td><td>Static deployable package</td><td class="status verified">Complete</td><td>Upload to external provider</td></tr>
+      <tr><td>WEBSTER_OWNER_DASHBOARD_V1</td><td>Owner inventory dashboard</td><td class="status verified">This package</td><td>Deploy after review</td></tr>
+      <tr><td>webster-integrity-gmf</td><td>GitHub repository reference</td><td class="status unknown">Referenced</td><td>Verify repo URL and latest commit</td></tr>
+      <tr><td>websterintegrity.com</td><td>Domain reference</td><td class="status unknown">Referenced</td><td>Verify ownership/DNS</td></tr>
+      <tr><td>Vercel / Netlify</td><td>Deployment providers</td><td class="status unknown">Targets referenced</td><td>Generate provider receipt</td></tr>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h2>Evidence Gate Summary</h2><span class="tag">Fail-closed</span></div>
+    <div class="grid two">
+      <article class="card"><div class="top"><h3>Verified Now</h3><span class="tag">Pass</span></div><div class="mono">Package files generated<br>Phone file presence shown by screenshots<br>Dashboard package generated<br>Core modules visible</div></article>
+      <article class="card"><div class="top"><h3>Still Requires Provider</h3><span class="tag">Pending</span></div><div class="mono">EXTERNAL_PUBLIC_URL<br>DEPLOYMENT_SUCCESS_SCREENSHOT<br>LIVE_MOBILE_SCREENSHOT<br>HEALTH_CHECK_RESULT</div></article>
+    </div>
+  </section>
+  <footer>WEBSTER_OWNER_DASHBOARD_V1 | PRIVATE OWNER REVIEW | FAIL-CLOSED UNTIL EXTERNAL RECEIPTS EXIST</footer>
+</main>
+</body>
+</html>

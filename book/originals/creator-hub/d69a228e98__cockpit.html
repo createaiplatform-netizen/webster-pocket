@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <title>Webster Cockpit · Universal Creator Hub</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./simple-shell.css" />
+  <style>
+    body { margin: 0; background: #f7f7f5; color: #191919; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .cockpit-shell { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .cockpit-top { display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:28px; }
+    .cockpit-top a { color: inherit; text-decoration:none; }
+    .cockpit-top .secondary-button, #refresh-cockpit, #run-phase395, #run-phase395-exact-patch, #unlock-webster-owner-session, #lock-webster-owner-session { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+    .cockpit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:18px 0 26px; }
+    .cockpit-card { min-width:0; background:white; border:1px solid #e5e5e1; border-radius:18px; padding:18px; box-shadow:0 8px 28px rgba(0,0,0,.04); }
+    .cockpit-card strong { display:block; font-size:1.45rem; margin-top:6px; overflow-wrap:anywhere; word-break:break-word; }
+    .cockpit-card small, .cockpit-muted { color:#6e6e68; }
+    .cockpit-status { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:8px 12px; background:#eef7ef; color:#245a2a; font-weight:700; }
+    .cockpit-status.fail { background:#fff0ef; color:#8b2923; }
+    .project-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; padding:15px 0; border-top:1px solid #ededeb; }
+    .project-row code { font-size:.75rem; overflow-wrap:anywhere; }
+    .continuity-line { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:7px; }
+    .continuity-pill { display:inline-flex; border-radius:999px; padding:4px 8px; font-size:.72rem; font-weight:750; background:#eef7ef; color:#245a2a; }
+    .continuity-pill.fail { background:#fff0ef; color:#8b2923; }
+    .truth-box { margin-top:24px; padding:16px 18px; border-radius:16px; background:#fff; border:1px solid #e5e5e1; }
+    .truth-box p, .truth-box code { max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
+    .truth-box code { display:block; white-space:normal; }
+    .phase395-control { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+    .owner-unlock-input { min-height:44px; min-width:min(340px, 100%); flex:1 1 280px; border:1px solid #d9d9d3; border-radius:12px; padding:0 12px; font:inherit; background:#fff; }
+    #phase395-owner-result, #phase395-exact-patch-result { margin-top:10px; }
+    @media (max-width:640px) { .project-row { grid-template-columns:1fr; } .owner-unlock-input { width:100%; } }
+  </style>
+</head>
+<body>
+  <main class="cockpit-shell">
+    <div class="cockpit-top">
+      <div><p class="eyebrow">WEBSTER COCKPIT</p><h1>Sovereign runtime & state</h1><p class="cockpit-muted">Operational truth from Webster's first-party runtime, persistent Project store, Wingman, hash-linked ledger and canonical Continuity Kernel.</p></div>
+      <div><span id="cockpit-status" class="cockpit-status">Checking…</span> <a class="secondary-button" href="/workspace">Creator Hub</a></div>
+    </div>
+
+    <section class="cockpit-grid" aria-label="Sovereign runtime metrics">
+      <article class="cockpit-card"><small>Wingman runtime</small><strong id="wingman-runtime">—</strong></article>
+      <article class="cockpit-card"><small>Phase 395 continuation</small><strong id="phase395-state">—</strong></article>
+      <article class="cockpit-card"><small>Runtime authority</small><strong id="runtime-authority">—</strong></article>
+      <article class="cockpit-card"><small>Persistence authority</small><strong id="persistence-authority">—</strong></article>
+      <article class="cockpit-card"><small>Continuity authority</small><strong id="continuity-authority">—</strong></article>
+      <article class="cockpit-card"><small>Continuity completion</small><strong id="continuity-completion">—</strong></article>
+      <article class="cockpit-card"><small>Persisted Projects</small><strong id="project-count">—</strong></article>
+      <article class="cockpit-card"><small>Ledger entries</small><strong id="ledger-count">—</strong></article>
+      <article class="cockpit-card"><small>GitHub required to boot</small><strong id="github-required">—</strong></article>
+      <article class="cockpit-card"><small>Vercel required to boot</small><strong id="vercel-required">—</strong></article>
+    </section>
+
+    <section class="truth-box">
+      <strong>Wingman execution</strong>
+      <p id="wingman-detail" class="cockpit-muted">Checking durable Wingman runtime receipt.</p>
+      <code id="wingman-receipt">wingman receipt: —</code>
+      <code id="wingman-target">Webster target: —</code>
+    </section>
+
+    <section class="truth-box" aria-labelledby="webster-owner-session-heading">
+      <strong id="webster-owner-session-heading">Owner control session</strong>
+      <p class="cockpit-muted">This session authorizes bounded owner control requests. On a public provider host it does not turn that host into Webster execution authority. If an owner session is already active, no additional credential is needed; otherwise use the configured Cockpit owner credential. The page never stores it in localStorage or sessionStorage.</p>
+      <div class="phase395-control">
+        <input id="webster-owner-token" class="owner-unlock-input" type="password" autocomplete="current-password" spellcheck="false" placeholder="Configured Cockpit owner credential" aria-label="Configured Cockpit owner credential" />
+        <button id="unlock-webster-owner-session" class="secondary-button" type="button">Unlock Owner Control</button>
+        <button id="lock-webster-owner-session" class="secondary-button" type="button" disabled>Lock</button>
+      </div>
+      <p id="webster-owner-session-status" class="cockpit-muted">Checking owner control session…</p>
+    </section>
+
+    <section class="truth-box" aria-labelledby="phase395-exact-patch-heading">
+      <strong id="phase395-exact-patch-heading">Owner #976 exact repair</strong>
+      <p class="cockpit-muted">This is a first-party Webster control only. Public provider hosts may display its status but cannot execute it. The existing Source Vault and bounded exact-patch adapter remain the only allowed execution path.</p>
+      <div class="phase395-control">
+        <button id="run-phase395-exact-patch" class="secondary-button" type="button" disabled>Checking exact repair…</button>
+        <span id="phase395-exact-patch-status" class="cockpit-muted">Checking Webster first-party control…</span>
+      </div>
+      <code id="phase395-exact-patch-result">repair receipt: —</code>
+    </section>
+
+    <section class="truth-box" aria-labelledby="phase395-owner-heading">
+      <strong id="phase395-owner-heading">Phase 395 completion</strong>
+      <p class="cockpit-muted">The first-party Always-Alive heartbeat automatically schedules the exact-head pressure sweep and then staged completion when Webster is attached. This public Cockpit is control and witness only; it never runs the Phase 395 chain on the website host.</p>
+      <div class="phase395-control">
+        <button id="run-phase395" class="secondary-button" type="button" disabled>Checking Webster runtime…</button>
+        <span id="phase395-owner-status" class="cockpit-muted">Checking first-party runtime…</span>
+      </div>
+      <code id="phase395-owner-result">completion receipt: —</code>
+    </section>
+
+    <section class="cockpit-card">
+      <div class="page-heading"><div><p class="eyebrow">PROJECT STATE</p><h2>Persisted Projects</h2></div><button id="refresh-cockpit" class="secondary-button" type="button">Refresh</button></div>
+      <div id="cockpit-projects"><p class="cockpit-muted">Loading Webster state…</p></div>
+    </section>
+
+    <section class="truth-box">
+      <strong>Continuity provenance</strong>
+      <p id="continuity-provenance" class="cockpit-muted">Waiting for canonical continuity proof.</p>
+      <code id="continuity-mirror">mirror: —</code>
+    </section>
+
+    <section class="truth-box">
+      <strong>Truth boundary</strong>
+      <p id="truth-boundary" class="cockpit-muted">No claim is made until Webster's first-party state, runtime receipts and continuity bindings verify.</p>
+      <code id="ledger-head">ledger: —</code>
+    </section>
+  </main>
+  <script type="module" src="./cockpit.mjs"></script>
+  <script type="module" src="./phase395-owner-exact-patch-cockpit.mjs"></script>
+</body>
+</html>

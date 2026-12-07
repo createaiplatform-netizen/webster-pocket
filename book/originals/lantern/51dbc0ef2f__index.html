@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-release="WEBSTER_LANTERN_MAIL_RC3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061020">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Webster Lantern Mail</title>
+<style>
+:root{--bg:#061020;--panel:#0b1931;--panel2:#102442;--line:#283f66;--gold:#e2b84e;--cream:#f7e8b4;--text:#f5f4ed;--muted:#9fb2ce;--ok:#65d8a5;--bad:#f18491;--warn:#f0bd67;--shadow:0 28px 78px rgba(0,0,0,.38)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 10% -10%,rgba(47,77,143,.32),transparent 37%),radial-gradient(circle at 100% 5%,rgba(226,184,78,.13),transparent 31%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+html.large-text{font-size:19px}html.reduced-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:env(safe-area-inset-top) 14px calc(98px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:13px;padding:17px 3px;position:sticky;top:0;z-index:8;background:linear-gradient(var(--bg) 76%,transparent)}
+.logo{width:49px;height:49px;border:1px solid rgba(226,184,78,.72);border-radius:17px;background:linear-gradient(145deg,#162c52,#0a1730);display:grid;place-items:center;font-size:23px;box-shadow:0 9px 35px rgba(226,184,78,.12)}
+.brand h1{margin:0;font-size:18px}.brand p{margin:2px 0;color:var(--muted);font-size:11px}.state{margin-left:auto;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}.state b{color:var(--ok)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(18,39,73,.97),rgba(8,19,40,.98));border:1px solid rgba(226,184,78,.27);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(226,184,78,.15);border-radius:50%;right:-130px;top:-150px;box-shadow:0 0 100px rgba(226,184,78,.08)}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}.hero h2{font-size:32px;line-height:1.05;margin:9px 0}.hero p{color:var(--muted);max-width:760px}.address{display:inline-flex;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:#07142b;color:var(--cream);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}.kpis div{background:rgba(5,15,32,.56);border:1px solid var(--line);border-radius:14px;padding:11px}.kpis b{display:block;font-size:21px}.kpis span{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
+.card{background:rgba(11,25,49,.91);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 16px 48px rgba(0,0,0,.18);margin-top:15px}.card h3{margin:0 0 4px;font-size:17px}.sub,.muted{color:var(--muted)}.sub{font-size:12px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:block;color:var(--muted);font-size:11px;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#061329;color:var(--text);outline:none}textarea{min-height:120px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.row,.actions{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.btn,.actions button,.message button{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#142a4a;color:var(--text);font-weight:750}.btn.primary{background:linear-gradient(145deg,#e7c15f,#b98526);color:#191305}.danger{color:#ffc0c8!important;border-color:rgba(241,132,145,.45)!important}.hidden{display:none!important}
+.view{display:none}.view.active{display:block}.tabs{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:calc(100vw - 18px);overflow:auto;background:rgba(5,14,30,.95);backdrop-filter:blur(18px);border:1px solid var(--line);padding:6px;border-radius:19px;box-shadow:var(--shadow)}.tab{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:12px;white-space:nowrap}.tab.active{background:#173050;color:var(--cream)}
+.message{background:#07152c;border:1px solid var(--line);border-radius:16px;padding:13px;margin:9px 0}.message h4{margin:5px 0}.message p{white-space:pre-wrap;color:#d8e0ed}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.badge{display:inline-block;background:#123a34;color:var(--ok);border-radius:999px;padding:4px 8px;font-size:9px;font-weight:900}.finger{font:9px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);word-break:break-all;margin:8px 0}.notice{padding:12px;border-left:3px solid var(--gold);background:rgba(226,184,78,.08);border-radius:0 12px 12px 0;color:#e7dfc5;font-size:12px}.attachment{display:flex;justify-content:space-between;gap:8px;background:#10213b;padding:8px;border-radius:9px;margin:5px 0;font-size:11px}
+.lens-wrap{display:grid;place-items:center;background:#fff;border-radius:18px;padding:12px;overflow:auto}.lens-wrap canvas{max-width:100%;height:auto;image-rendering:pixelated}.camera{width:100%;border-radius:16px;background:#000;max-height:440px}.proof{white-space:pre-wrap;background:#030b18;color:#aee7c9;border:1px solid #1c493e;border-radius:14px;padding:13px;max-height:430px;overflow:auto;font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.onboard{max-width:620px;margin:8vh auto}.onboard h2{font-size:34px;margin:9px 0}.seal{display:inline-flex;color:var(--gold);font-weight:900;letter-spacing:1px;font-size:10px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero h2,.onboard h2{font-size:27px}.state{display:none}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="logo">🏮</div><div class="brand"><h1>Webster Lantern Mail</h1><p>Sovereign messages • signed evidence • local-first identity</p></div><div class="state"><b>●</b> No external transport</div></header>
+
+<section id="onboarding" class="hero onboard">
+<div class="seal">PUBLIC INSTALLER · NO EMBEDDED OWNER</div>
+<h2>Light your own mailbox.</h2>
+<p>Keys are generated on this device and encrypted with your recovery phrase. Nothing is sent to Gmail, Supabase, analytics, or a remote identity provider.</p>
+<label>Display name</label><input id="setupName" placeholder="Your name">
+<label>Webster address</label><input id="setupAddress" placeholder="name@webster.mesh">
+<label>Recovery phrase</label><input id="setupPass" type="password" autocomplete="new-password" placeholder="At least 14 characters">
+<label>Confirm recovery phrase</label><input id="setupPass2" type="password" autocomplete="new-password">
+<div class="row" style="margin-top:13px"><button class="btn primary" onclick="createIdentity()">Create encrypted identity</button><button id="unlockExisting" class="btn hidden" onclick="unlockLocal()">Unlock local identity</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" onclick="document.getElementById('identityImport').click()">Restore identity file</button></div>
+<input class="hidden" id="identityImport" type="file" accept=".widentity,application/json" onchange="restoreIdentityFile()">
+<div id="setupStatus" class="sub"></div>
+</section>
+
+<div id="app" class="hidden">
+<section class="hero">
+<div class="eyebrow">Identity active · key version <span id="keyVersion">1</span></div>
+<h2 id="identityName"></h2><div id="identityAddress" class="address"></div>
+<div id="fingerprint" class="finger"></div>
+<div class="kpis"><div><b id="countInbox">0</b><span>INBOX</span></div><div><b id="countSent">0</b><span>SENT</span></div><div><b id="countDraft">0</b><span>DRAFTS</span></div><div><b id="countContact">0</b><span>CONTACTS</span></div></div>
+</section>
+
+<section id="inbox" class="view active"><div class="card"><h3>Inbox</h3><div class="sub">Verified imports addressed to this exact identity.</div><div class="row"><input id="search" placeholder="Search" oninput="renderAll()"><select id="folder" onchange="renderAll()"><option>INBOX</option><option>ARCHIVE</option><option>TRASH</option><option>SPAM</option></select></div><div id="inboxList"></div></div></section>
+
+<section id="compose" class="view"><div class="grid"><div class="card"><h3>Compose encrypted envelope</h3><label>Recipient</label><select id="composeTo"></select><label>Subject</label><input id="composeSubject" maxlength="160"><label>Message</label><textarea id="composeBody" maxlength="20000"></textarea><label>Expiry</label><select id="composeExpiry"><option value="">No expiry</option><option value="3600000">1 hour</option><option value="86400000">24 hours</option><option value="604800000">7 days</option></select><label>Attachments</label><input id="composeFiles" type="file" multiple><div class="notice">Maximum 2 MB per attachment and 5 MB total. Links remain plain text rather than opening automatically.</div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="sendMessage()">Seal and export</button><button class="btn" onclick="saveDraft()">Save draft</button></div><div id="composeStatus" class="sub"></div></div>
+<div class="card"><h3>Import received envelope</h3><div class="sub">Transfer occurs through Files, AirDrop, removable storage, or another channel you choose.</div><input id="messageImport" type="file" accept=".wmail,application/json"><button class="btn primary" style="width:100%;margin-top:10px" onclick="importMessage()">Verify and decrypt</button><div id="importStatus" class="sub"></div></div></div></section>
+
+<section id="sent" class="view"><div class="card"><h3>Sent</h3><div id="sentList"></div><h3 style="margin-top:20px">Drafts</h3><div id="draftList"></div></div></section>
+
+<section id="contacts" class="view"><div class="grid"><div class="card"><h3>Your Webster Lens Code</h3><div class="sub">Our own local visual contact code. No cloud QR generator.</div><div class="lens-wrap"><canvas id="lensCanvas"></canvas></div><div class="row" style="margin-top:10px"><button class="btn primary" onclick="downloadLens()">Download Lens image</button><button class="btn" onclick="downloadContact()">Download contact file</button><button class="btn" onclick="shareContact()">Share</button></div></div>
+<div class="card"><h3>Add contact</h3><textarea id="contactText" placeholder="Paste a Webster contact card"></textarea><div class="row"><button class="btn primary" onclick="addContactText()">Add pasted contact</button><button class="btn" onclick="document.getElementById('contactFile').click()">Import contact file</button></div><input class="hidden" id="contactFile" type="file" accept=".wcontact,application/json" onchange="addContactFile()"><hr style="border-color:var(--line);margin:18px 0"><h3>Scan Webster Lens</h3><div class="row"><button class="btn primary" onclick="startCamera()">Open camera</button><button class="btn" onclick="document.getElementById('lensImage').click()">Import Lens image</button></div><input class="hidden" id="lensImage" type="file" accept="image/*" onchange="decodeLensImageFile()"><div id="cameraPanel" class="hidden" style="margin-top:10px"><video id="camera" class="camera" playsinline muted></video><div class="row"><button class="btn primary" onclick="captureLens()">Capture and decode</button><button class="btn" onclick="stopCamera()">Close</button></div></div><div id="scanStatus" class="sub"></div><div id="contactList"></div></div></div></section>
+
+<section id="vault" class="view"><div class="grid"><div class="card"><h3>Recovery vault</h3><div class="notice">A complete recovery needs both the encrypted identity file, the encrypted mailbox backup, and the recovery phrase.</div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="exportIdentity()">Export identity</button><button class="btn" onclick="exportMailbox()">Export mailbox</button></div><button class="btn" style="width:100%;margin-top:9px" onclick="document.getElementById('mailboxImport').click()">Restore mailbox backup</button><input class="hidden" id="mailboxImport" type="file" accept=".wvault,application/json" onchange="restoreMailboxFile()"><button class="btn danger" style="width:100%;margin-top:9px" onclick="eraseLocal()">Erase local device copy</button></div><div class="card"><h3>Key lifecycle</h3><p class="muted">Rotation creates new signing and encryption keys, increments the key version, and records the prior fingerprint as revoked.</p><button class="btn danger" onclick="rotateKeys()">Rotate identity keys</button><div id="rotationList"></div></div></div></section>
+
+<section id="proof" class="view"><div class="grid"><div class="card"><h3>Built-in Proof Lab</h3><div class="sub">Creates two disposable identities and tests encryption, decryption, signing, tampering, replay rejection, recovery, rotation, Lens encoding, and release attestations.</div><button class="btn primary" style="width:100%" onclick="runProofLab()">Run full proof lab</button><pre id="proofOutput" class="proof">No proof run yet.</pre></div><div class="card"><h3>Physical evidence boundary</h3><div class="notice">The lab proves software behavior in this browser. It cannot invent a second physical device, an independent reviewer, or Sara's visual observation. Those events can be signed below when they actually occur.</div></div></div></section>
+
+<section id="attest" class="view"><div class="grid"><div class="card"><h3>Sign release evidence</h3><label>Entry type</label><select id="attestType"><option>EXACT_BUILD_DEVICE_TEST</option><option>ENCRYPTED_ROUNDTRIP_TEST</option><option>RECOVERY_DRILL</option><option>KEY_ROTATION_TEST</option><option>COMPATIBILITY_ACCESSIBILITY_TEST</option><option>INDEPENDENT_SECURITY_REVIEW</option><option>CONTROLLED_PILOT_RESULT</option><option>ARCHITECT_EXACT_BUILD_DECISION</option><option>PUBLICATION_RECEIPT</option></select><label>Exact release hash</label><input id="attestHash" placeholder="SHA-256"><label>Result</label><select id="attestResult"><option>PASS</option><option>CONDITIONAL</option><option>FAIL</option><option>APPROVED</option><option>DENIED</option></select><label>Statement</label><textarea id="attestStatement"></textarea><label>Evidence references, one per line</label><textarea id="attestEvidence"></textarea><button class="btn primary" style="width:100%" onclick="createAttestation()">Sign and export .wattest</button></div><div class="card"><h3>Verify an attestation</h3><input id="attestationImport" type="file" accept=".wattest,application/json" onchange="verifyAttestationFile()"><div id="verifyAttestStatus" class="sub"></div><h3>Signed locally</h3><div id="attestationList"></div></div></div></section>
+
+<section id="receipts" class="view"><div class="card"><h3>Local evidence receipts</h3><div id="receiptList"></div></div></section>
+
+<section id="settings" class="view"><div class="card"><h3>Settings and truthful boundary</h3><label><input id="largeText" type="checkbox" onchange="savePreferences()"> Large text</label><label><input id="reducedMotion" type="checkbox" onchange="savePreferences()"> Reduced motion</label><label>Auto-lock</label><select id="autoLock" onchange="savePreferences()"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select><div class="notice" style="margin-top:12px">Webster Lantern Mail is a sovereign portable-message system. It is not SMTP email and does not automatically deliver to Gmail, Outlook, or ordinary internet mailboxes.</div><button class="btn" style="margin-top:12px" onclick="lockApp()">Lock now</button></div></section>
+</div>
+</div>
+
+<nav id="tabs" class="tabs hidden"><button class="tab active" data-view="inbox">Inbox</button><button class="tab" data-view="compose">Compose</button><button class="tab" data-view="sent">Sent</button><button class="tab" data-view="contacts">Contacts</button><button class="tab" data-view="vault">Vault</button><button class="tab" data-view="proof">Proof Lab</button><button class="tab" data-view="attest">Attest</button><button class="tab" data-view="receipts">Receipts</button><button class="tab" data-view="settings">Settings</button></nav>
+
+<script src="lantern-core.js"></script>
+<script src="lantern-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Invite · Webster Lantern</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script src="/portal.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav">
+    <a class="brand" href="/">🏮 WEBSTER LANTERN</a>
+    <div class="links">
+      <a href="/invite/">Invite</a>
+      <a href="/security/">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </div>
+  </nav>
+</div>
+<main>
+  <div class="shell hero">
+    <div>
+      <div class="eyebrow">One-link invitation</div>
+      <h1>Bring someone into Lantern.</h1>
+      <p class="lead">Send this page. The recipient opens it in Safari, installs Lantern
+      to the Home Screen, creates a separate identity, and returns only a public contact.</p>
+      <div class="actions">
+        <button class="button" id="share">Share invitation</button>
+        <a class="button secondary" id="sms">Send by text</a>
+        <a class="button secondary" id="mail">Send by email</a>
+        <button class="button secondary" id="copy">Copy directions</button>
+      </div>
+      <p id="status" style="color:var(--ok);font-weight:800"></p>
+    </div>
+    <div class="qrpanel">
+      <img src="/assets/lantern-invite-qr.png" alt="Webster Lantern invitation QR">
+      <p data-invite-url></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="shell">
+      <h2>Recipient directions</h2>
+      <div class="steps">
+        <div class="step"><div><b>1. Open this page in Safari.</b>
+          <p>Other browsers may view it, but Safari supplies iPhone Home Screen installation.</p></div></div>
+        <div class="step"><div><b>2. Tap Open Lantern.</b>
+          <p>Confirm the identity setup screen loads and the Create encrypted identity button responds.</p></div></div>
+        <div class="step"><div><b>3. Install it.</b>
+          <p>Safari Share → Add to Home Screen → Open as Web App → Add.</p></div></div>
+        <div class="step"><div><b>4. Create a separate identity.</b>
+          <p>Create a private recovery phrase. Never send it to the inviter or anyone else.</p></div></div>
+        <div class="step"><div><b>5. Return only the public contact.</b>
+          <p>Send the <code>.wcontact</code> file or scan the Lens contact code.</p></div></div>
+      </div>
+      <div class="actions" style="margin-top:30px">
+        <a class="button" href="/app/">Open Lantern</a>
+      </div>
+      <h2 style="margin-top:55px">Invitation text</h2>
+      <textarea id="inviteText" readonly></textarea>
+      <div class="notice" style="margin-top:20px">
+        Never share a recovery phrase, <code>.widentity</code>, or <code>.wvault</code>.
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="shell foot">
+  <span>© 2026 Webster Integrity Systems LLC</span>
+  <span>Invitation contains no private key material</span>
+</div></footer>
+</body></html>

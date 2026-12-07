@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="theme-color" content="#030303" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./owner-workspace.webmanifest" />
+  <link rel="stylesheet" href="./owner-workspace.css" />
+  <link rel="stylesheet" href="./owner-workspace-polish.css" />
+  <title>Webster | Owner Console</title>
+  <style id="webster-owner-auth-pending">html{visibility:hidden!important}</style>
+  <script>
+  /* WEBSTER_OWNER_WORKSPACE_SESSION_GATE_V1 */
+  (async()=>{try{const response=await fetch('/api/uch/webster/owner-session',{method:'GET',credentials:'include',cache:'no-store',headers:{accept:'application/json'}});const body=await response.json().catch(()=>null);if(response.ok&&body?.authorized===true&&body?.role==='owner'){document.getElementById('webster-owner-auth-pending')?.remove();return}}catch{}location.replace('/secure-entry.html?destination=creator-hub')})();
+  </script>
+</head>
+<body>
+  <!-- Webster Owner Workspace: compatibility marker for the first-party inert-shell contract. -->
+  <header class="topbar">
+    <div><div class="eyebrow">PRIVATE OWNER CONSOLE</div><h1>Webster</h1></div>
+    <div class="topbar-actions">
+      <div id="truth-clock" class="truth-clock" aria-live="polite"><span id="truth-clock-light" class="status gray">TRUTH UNOBSERVED</span><span id="truth-clock-time">Not verified</span></div>
+      <button id="refresh" class="round" type="button" aria-label="Refresh current proof">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="live-row"><span id="freshness" class="status gray">CHECKING CURRENT PROOF</span><span id="observed">Not loaded</span></div>
+      <h2>Your Webster command center.</h2>
+      <p>See what is working, what needs attention, and where to go next. Every green state must be backed by current proof.</p>
+      <div class="hero-grid">
+        <article><strong id="tree-count">—</strong><span>File tree</span></article>
+        <article><strong id="catalog-count">—</strong><span>Verified components</span></article>
+        <article><strong id="health-state">—</strong><span>System health</span></article>
+        <article><strong id="lifecycle-score">—</strong><span>Lifecycle coverage</span></article>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Owner Workspace sections">
+      <button data-tab="overview" class="active">Home</button>
+      <button data-tab="ask">Ask Webster</button>
+      <button data-tab="work">Work</button>
+      <button data-tab="files">Files & Cloud</button>
+      <button data-tab="tools">Tools</button>
+      <button data-tab="health">Health</button>
+      <button data-tab="map">How Webster Connects</button>
+      <button data-tab="file-tree">Repository</button>
+      <button data-tab="blueprint">Blueprint</button>
+      <button data-tab="workforce">AI Workforce</button>
+      <button data-tab="business">Business</button>
+      <button data-tab="evidence">Evidence</button>
+    </nav>
+
+    <section id="tab-overview" class="panel active">
+      <div class="section-head launcher-head"><div><div class="eyebrow">YOUR WEBSTER.OS</div><h2>Open anything from here.</h2></div><span class="mini">OWNER APP LAUNCHER</span></div>
+      <div class="os-discovery" aria-label="Search your existing Webster estate">
+        <label for="os-app-search">Find an app, engine, AI team, or capability</label>
+        <input id="os-app-search" type="search" placeholder="Search the whole Webster estate…" autocomplete="off" />
+        <p id="os-app-summary" class="mini" role="status" aria-live="polite">Loading verified system catalog…</p>
+        <div id="os-app-results" class="list" aria-label="Matching existing systems"></div>
+      </div>
+      <div class="owner-app-launcher" aria-label="Owner app launcher">
+        <a class="owner-app" href="./workspace.html#ai-room"><span class="owner-app-icon ai">✦</span><strong>Webster AI</strong><small>Ask, plan, write, research</small></a>
+        <a class="owner-app" href="./workspace.html"><span class="owner-app-icon create">＋</span><strong>Create</strong><small>Creator Hub workspace</small></a>
+        <a class="owner-app" href="./apps.html"><span class="owner-app-icon apps">▦</span><strong>Webster Library</strong><small>All Apps &amp; admitted tools</small></a>
+        <a class="owner-app" href="./vault-custody.html"><span class="owner-app-icon vault">▣</span><strong>Vault</strong><small>Private files & custody</small></a>
+        <a class="owner-app" href="./patent-review.html"><span class="owner-app-icon patent">⚖</span><strong>Patent Hub</strong><small>Private invention review</small></a>
+        <a class="owner-app" href="/code-reuse-scanner/"><span class="owner-app-icon scanner">⌕</span><strong>World Code Scanner</strong><small>Local comparison & receipt</small></a>
+        <button class="owner-app" type="button" data-owner-tab="work"><span class="owner-app-icon work">✓</span><strong>Work</strong><small>Current system work</small></button>
+        <button class="owner-app" type="button" data-owner-tab="files"><span class="owner-app-icon files">◇</span><strong>Files & Cloud</strong><small>Owned state & workspace</small></button>
+        <button class="owner-app" type="button" data-owner-tab="health"><span class="owner-app-icon health">♥</span><strong>Health</strong><small>Proof before green</small></button>
+        <button class="owner-app" type="button" data-owner-tab="blueprint"><span class="owner-app-icon blueprint">◎</span><strong>Blueprint</strong><small>How Webster fits together</small></button>
+        <button class="owner-app" type="button" data-owner-tab="workforce"><span class="owner-app-icon workforce">∞</span><strong>AI Workforce</strong><small>Workers & automation</small></button>
+        <button class="owner-app" type="button" data-owner-tab="workforce"><span class="owner-app-icon workforce">✧</span><strong>AI Academy</strong><small>Find Academy and certified specialists in the workforce</small></button>
+        <button class="owner-app" type="button" data-owner-tab="tools"><span class="owner-app-icon blueprint">⚙</span><strong>Engineering Engines</strong><small>Search existing factories, compilers and systems</small></button>
+        <button class="owner-app" type="button" data-owner-tab="map"><span class="owner-app-icon blueprint">◈</span><strong>Atlas</strong><small>Explore the whole connected estate</small></button>
+        <button class="owner-app" type="button" data-owner-tab="business"><span class="owner-app-icon business">$</span><strong>Business</strong><small>Business systems & tools</small></button>
+        <button class="owner-app" type="button" data-owner-tab="evidence"><span class="owner-app-icon evidence">⌘</span><strong>Evidence</strong><small>Receipts & history</small></button>
+      </div>
+
+      <div class="section-head balcony-head"><div><div class="eyebrow">OWNER VIEW</div><h2>What needs attention next</h2></div><span class="mini">VERIFIED CURRENT STATE</span></div>
+      <div class="runway-metrics">
+        <article><strong id="steps-to-link">—</strong><span>private connection steps left</span></article>
+        <article><strong id="steps-to-phone">—</strong><span>phone setup checks left</span></article>
+        <article><strong id="major-steps-left">—</strong><span>major steps left</span></article>
+        <article><strong id="atomic-gates-left">—</strong><span>proof checks left</span></article>
+      </div>
+      <article class="card wide"><div class="card-head"><h3>Next safe step</h3><span class="mini">CURRENT PLAN</span></div><p id="next-runway-step">Waiting for current state…</p></article>
+      <div id="overview-cards" class="card-grid"></div>
+      <article class="card wide"><div class="card-head"><h3>What Webster is doing next</h3><span class="mini">CURRENT GATE</span></div><p id="next-gate">Waiting for current state…</p></article>
+
+      <div class="section-head map-head"><div><div class="eyebrow">SYSTEM CONNECTIONS</div><h2>How Webster Connects</h2></div><button id="open-full-map" class="ghost-button" type="button">Open full map</button></div>
+      <div class="map-layout">
+        <article class="card map-card"><div id="system-map-mini" class="map-shell compact-map" aria-label="Webster live system map"></div></article>
+        <article class="card route-card"><div class="card-head"><h3>Fastest safe ways forward</h3><span id="map-route-count" class="mini">—</span></div><div id="overview-route-list" class="route-list"></div></article>
+      </div>
+
+      <div class="section-head lifecycle-head"><div><div class="eyebrow">WHAT “FINISHED” MEANS</div><h2>Completion Standard</h2></div><span id="definition-percent" class="status gray">—</span></div>
+      <div id="gate-strip" class="gate-strip"></div>
+      <article class="card wide"><div class="card-head"><h3>Private link runway</h3><span class="mini">PRIVATE & WEBSTER-CONTROLLED</span></div><div id="private-link-runway" class="runway-list"></div></article>
+      <article class="card wide"><div class="card-head"><h3>What is left to finish</h3><span class="mini">AUTOMATED WHERE SAFE</span></div><div id="completion-runway" class="runway-list"></div></article>
+    </section>
+
+    <section id="tab-map" class="panel">
+      <div class="section-head"><div><div class="eyebrow">SYSTEM OVERVIEW</div><h2>How Webster Connects</h2></div><div class="map-controls"><button id="map-show-all" type="button" class="ghost-button active">All</button><button id="map-show-problems" type="button" class="ghost-button">Problems</button><button id="map-show-fastest" type="button" class="ghost-button">Fastest route</button></div></div>
+      <article class="card wide map-card"><div id="system-map-full" class="map-shell full-map" aria-label="Interactive Webster dependency map"></div></article>
+      <div class="map-layout detail-layout">
+        <article class="card"><div class="card-head"><h3>Selected thing</h3><span id="map-selected-light" class="status gray">NONE</span></div><div id="map-selected-detail" class="rows"><div class="empty">Tap anything to see what it depends on, what is working, and what still needs proof.</div></div></article>
+        <article class="card"><div class="card-head"><h3>Best next fixes</h3><span class="mini">GUIDANCE ONLY</span></div><div id="map-route-list" class="route-list"></div></article>
+      </div>
+    </section>
+
+    <section id="tab-file-tree" class="panel">
+      <div class="section-head"><div><div class="eyebrow">LIVE FILE TREE</div><h2>Repository</h2></div><input id="tree-search" type="search" placeholder="Find a repository home" /></div>
+      <div id="area-progress" class="area-grid"></div>
+      <div id="leaf-list" class="list"></div>
+    </section>
+
+    <section id="tab-blueprint" class="panel">
+      <div class="section-head"><div><div class="eyebrow">HOW WEBSTER FITS TOGETHER</div><h2>Blueprint</h2></div></div>
+      <div id="blueprint-roots" class="card-grid"></div>
+      <article class="card wide"><h3>How it connects</h3><div id="relationship-summary" class="rows"></div></article>
+    </section>
+
+    <section id="tab-health" class="panel">
+      <div class="section-head"><div><div class="eyebrow">PROOF BEFORE GREEN</div><h2>Health</h2></div><input id="health-search" type="search" placeholder="Find any app, engine, bridge, leaf…" /></div>
+      <div id="health-cards" class="card-grid"></div>
+      <article class="card wide"><h3>Light totals</h3><div id="health-summary" class="rows"></div></article>
+      <article class="card wide"><h3>Current blockers</h3><div id="health-blockers" class="rows"></div></article>
+      <div class="section-head inventory-head"><div><div class="eyebrow">DETAILED COMPLETION CHECKS</div><h2>Every required layer</h2></div></div>
+      <div id="definition-summary" class="card-grid"></div>
+      <div id="lifecycle-gates" class="lifecycle-grid"></div>
+      <div class="section-head inventory-head"><div><div class="eyebrow">COMPLETE SYSTEM INVENTORY</div><h2>Everything with a light</h2></div></div>
+      <div id="health-list" class="list"></div>
+    </section>
+
+    <section id="tab-ask" class="panel">
+      <div class="section-head"><div><div class="eyebrow">WEBSTER SEARCH</div><h2>Ask Webster</h2></div></div>
+      <label for="ask-mode">Choose how Webster answers</label><select id="ask-mode" aria-label="Webster answer mode"><option value="atlas">Search verified Atlas</option><option value="ai-room">Talk to Webster AI</option></select><p class="mini" id="ai-room-connection-status" role="status" aria-live="polite">AI connection NOT VERIFIED. A green navigation badge is not proof that a live model is running. A successful authenticated model response is required before Webster can claim live AI.</p><form id="ask-form" class="ask-box"><input id="ask-query" autocomplete="off" placeholder="Where is the Workspace Gateway?" /><button type="submit">Ask</button></form>
+      <div id="ask-results" class="list"><div class="empty">Ask about a tool, engine, fabric, file-tree area or capability.</div></div>
+    </section>
+
+    <section id="tab-work" class="panel">
+      <div class="section-head"><div><div class="eyebrow">ACTIVE SYSTEM WORK</div><h2>Work</h2></div></div>
+      <div id="work-list" class="list"></div>
+    </section>
+
+    <section id="tab-workforce" class="panel">
+      <div class="section-head"><div><div class="eyebrow">AI & AUTOMATION</div><h2>AI Workforce</h2></div><span id="workforce-overall" class="status gray">UNOBSERVED</span></div>
+      <div class="runway-metrics workforce-metrics">
+        <article><strong id="workforce-active">0</strong><span>actively working now</span></article>
+        <article><strong id="workforce-assigned">0</strong><span>declared assignments</span></article>
+        <article><strong id="workforce-unattended">0</strong><span>assigned but unattended</span></article>
+        <article><strong id="workforce-failures">0</strong><span>verified worker failures</span></article>
+      </div>
+      <article class="card wide"><div class="card-head"><h3>Automation supervisor</h3><span id="truth-supervisor-state" class="status gray">NOT OBSERVED</span></div><div id="truth-supervisor-detail" class="rows"></div></article>
+      <div class="workforce-grid">
+        <article class="card"><div class="card-head"><h3>Assignments</h3><span class="mini">DECLARED VS EXECUTING</span></div><div id="workforce-assignments" class="list compact-list"></div></article>
+        <article class="card"><div class="card-head"><h3>AI / workers / supervisors</h3><span class="mini">OBSERVED ACTORS</span></div><div id="workforce-actors" class="list compact-list"></div></article>
+      </div>
+      <div class="workforce-grid">
+        <article class="card"><div class="card-head"><h3>Current issues</h3><span class="mini">NO FAKE RED</span></div><div id="workforce-issues" class="list compact-list"></div></article>
+        <article class="card"><div class="card-head"><h3>Execution locks</h3><span class="mini">SINGLE-FLIGHT SAFETY</span></div><div id="workforce-locks" class="rows"></div></article>
+      </div>
+      <article class="card wide"><div class="card-head"><h3>Workforce receipt</h3><span class="mini">MACHINE EVIDENCE</span></div><p id="workforce-receipt" class="hash">No current workforce receipt.</p></article>
+    </section>
+
+    <section id="tab-files" class="panel">
+      <div class="section-head"><div><div class="eyebrow">WEBSTER-OWNED STATE</div><h2>Files & Cloud</h2></div></div>
+      <div class="card-grid">
+        <a class="card link-card" href="./workspace"><h3>Workspace</h3><p>Open the first-party source workspace and project state.</p><span>Open →</span></a>
+        <a class="card link-card" href="./cockpit"><h3>System Cockpit</h3><p>Open local runtime, continuity and persisted-project evidence.</p><span>Open →</span></a>
+      </div>
+      <article class="card wide"><h3>Canonical estate</h3><p id="estate-source">Waiting for live source binding…</p></article>
+    </section>
+
+    <section id="tab-tools" class="panel">
+      <div class="section-head"><div><div class="eyebrow">TOOLS WEBSTER KNOWS ABOUT</div><h2>Tools & Capabilities</h2></div><input id="tool-search" type="search" placeholder="Scanner, Patent, Vault…" /></div>
+      <div id="tool-list" class="list"></div>
+    </section>
+
+    <section id="tab-business" class="panel">
+      <div class="section-head"><div><div class="eyebrow">BUSINESS TOOLS & SYSTEMS</div><h2>Business</h2></div></div>
+      <div id="business-list" class="list"></div>
+    </section>
+
+    <section id="tab-evidence" class="panel">
+      <div class="section-head"><div><div class="eyebrow">VERIFIED HISTORY</div><h2>Evidence & History</h2></div></div>
+      <div id="evidence-list" class="list"></div>
+    </section>
+  </main>
+
+  <footer><span>Webster-owned state</span><span id="offline-note">Current proof required</span></footer>
+  <script type="module" src="./owner-workspace.mjs"></script>
+</body>
+</html>

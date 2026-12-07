@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>Family Access · Private Creator Hub</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back" href="../provider-command/">← Commerce Command</a>
+      <span class="private">Private</span>
+    </header>
+
+    <section id="ownerView" class="view hidden">
+      <div class="hero">
+        <p class="eyebrow">Private Creator Hub</p>
+        <h1>Family Access</h1>
+        <p>Invite someone directly, choose what they may use, Disable access at any time, and keep protected history behind the scenes.</p>
+      </div>
+
+      <section class="card">
+        <p class="eyebrow">Invite someone</p>
+        <h2>Send a private invitation</h2>
+        <form id="inviteForm">
+          <label>Name<input id="inviteName" required placeholder="Family member's name"></label>
+          <label>Email address<input id="inviteEmail" type="email" placeholder="Optional when a mobile number is entered"></label>
+          <label>Mobile number<input id="invitePhone" type="tel" placeholder="Optional when an email is entered"></label>
+          <button class="primary" type="submit">Send private invitation</button>
+        </form>
+        <div id="inviteResult" class="message hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="heading-row"><div><p class="eyebrow">People with access</p><h2>Manage family</h2></div><button id="refreshFamily" class="secondary" type="button">Refresh</button></div>
+        <div id="familyList" class="list"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="card">
+        <div class="heading-row"><div><p class="eyebrow">Protected history</p><h2>What happened</h2></div><span id="historyState" class="badge">Checking</span></div>
+        <p class="muted">This history is cryptographically linked so hidden changes or reordered entries can be detected.</p>
+        <div id="historyList" class="list"></div>
+      </section>
+    </section>
+
+    <section id="recipientView" class="view hidden">
+      <div class="hero">
+        <p class="eyebrow">Private family invitation</p>
+        <h1 id="recipientTitle">Set up your access</h1>
+        <p>Create your own passcode and add Face ID, Touch ID, fingerprint, or your device passcode. Sara does not receive your biometric information.</p>
+      </div>
+      <section class="card">
+        <form id="recipientForm">
+          <label>Choose a username<input id="recipientUsername" autocomplete="username" required></label>
+          <label>Your name<input id="recipientName" required></label>
+          <label>Create a 6–12 digit private passcode<input id="recipientPasscode" type="password" inputmode="numeric" pattern="[0-9]{6,12}" autocomplete="new-password" required></label>
+          <button class="primary" type="submit">Create Face ID, Touch ID, or fingerprint access</button>
+        </form>
+        <div id="recipientMessage" class="message hidden"></div>
+      </section>
+    </section>
+
+    <section id="lockedView" class="view hidden">
+      <div class="hero"><p class="eyebrow">Private Creator Hub</p><h1>Family Access is locked</h1><p>Open Commerce Command with Face ID first, then return here to manage invitations.</p><a class="primary link-button" href="../provider-command/">Unlock Commerce Command</a></div>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

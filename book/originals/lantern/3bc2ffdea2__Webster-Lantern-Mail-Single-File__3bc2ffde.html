@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en" data-release="WEBSTER_LANTERN_MAIL_RC3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061020">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data: blob:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+
+
+<title>Webster Lantern Mail</title>
+<style>
+:root{--bg:#061020;--panel:#0b1931;--panel2:#102442;--line:#283f66;--gold:#e2b84e;--cream:#f7e8b4;--text:#f5f4ed;--muted:#9fb2ce;--ok:#65d8a5;--bad:#f18491;--warn:#f0bd67;--shadow:0 28px 78px rgba(0,0,0,.38)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 10% -10%,rgba(47,77,143,.32),transparent 37%),radial-gradient(circle at 100% 5%,rgba(226,184,78,.13),transparent 31%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+html.large-text{font-size:19px}html.reduced-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:env(safe-area-inset-top) 14px calc(98px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:13px;padding:17px 3px;position:sticky;top:0;z-index:8;background:linear-gradient(var(--bg) 76%,transparent)}
+.logo{width:49px;height:49px;border:1px solid rgba(226,184,78,.72);border-radius:17px;background:linear-gradient(145deg,#162c52,#0a1730);display:grid;place-items:center;font-size:23px;box-shadow:0 9px 35px rgba(226,184,78,.12)}
+.brand h1{margin:0;font-size:18px}.brand p{margin:2px 0;color:var(--muted);font-size:11px}.state{margin-left:auto;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}.state b{color:var(--ok)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(18,39,73,.97),rgba(8,19,40,.98));border:1px solid rgba(226,184,78,.27);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(226,184,78,.15);border-radius:50%;right:-130px;top:-150px;box-shadow:0 0 100px rgba(226,184,78,.08)}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}.hero h2{font-size:32px;line-height:1.05;margin:9px 0}.hero p{color:var(--muted);max-width:760px}.address{display:inline-flex;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:#07142b;color:var(--cream);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}.kpis div{background:rgba(5,15,32,.56);border:1px solid var(--line);border-radius:14px;padding:11px}.kpis b{display:block;font-size:21px}.kpis span{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
+.card{background:rgba(11,25,49,.91);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 16px 48px rgba(0,0,0,.18);margin-top:15px}.card h3{margin:0 0 4px;font-size:17px}.sub,.muted{color:var(--muted)}.sub{font-size:12px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:block;color:var(--muted);font-size:11px;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#061329;color:var(--text);outline:none}textarea{min-height:120px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.row,.actions{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.btn,.actions button,.message button{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#142a4a;color:var(--text);font-weight:750}.btn.primary{background:linear-gradient(145deg,#e7c15f,#b98526);color:#191305}.danger{color:#ffc0c8!important;border-color:rgba(241,132,145,.45)!important}.hidden{display:none!important}
+.view{display:none}.view.active{display:block}.tabs{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;max-width:calc(100vw - 18px);overflow:auto;background:rgba(5,14,30,.95);backdrop-filter:blur(18px);border:1px solid var(--line);padding:6px;border-radius:19px;box-shadow:var(--shadow)}.tab{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:12px;white-space:nowrap}.tab.active{background:#173050;color:var(--cream)}
+.message{background:#07152c;border:1px solid var(--line);border-radius:16px;padding:13px;margin:9px 0}.message h4{margin:5px 0}.message p{white-space:pre-wrap;color:#d8e0ed}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.badge{display:inline-block;background:#123a34;color:var(--ok);border-radius:999px;padding:4px 8px;font-size:9px;font-weight:900}.finger{font:9px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);word-break:break-all;margin:8px 0}.notice{padding:12px;border-left:3px solid var(--gold);background:rgba(226,184,78,.08);border-radius:0 12px 12px 0;color:#e7dfc5;font-size:12px}.attachment{display:flex;justify-content:space-between;gap:8px;background:#10213b;padding:8px;border-radius:9px;margin:5px 0;font-size:11px}
+.lens-wrap{display:grid;place-items:center;background:#fff;border-radius:18px;padding:12px;overflow:auto}.lens-wrap canvas{max-width:100%;height:auto;image-rendering:pixelated}.camera{width:100%;border-radius:16px;background:#000;max-height:440px}.proof{white-space:pre-wrap;background:#030b18;color:#aee7c9;border:1px solid #1c493e;border-radius:14px;padding:13px;max-height:430px;overflow:auto;font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.onboard{max-width:620px;margin:8vh auto}.onboard h2{font-size:34px;margin:9px 0}.seal{display:inline-flex;color:var(--gold);font-weight:900;letter-spacing:1px;font-size:10px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero h2,.onboard h2{font-size:27px}.state{display:none}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="logo">🏮</div><div class="brand"><h1>Webster Lantern Mail</h1><p>Sovereign messages • signed evidence • local-first identity</p></div><div class="state"><b>●</b> No external transport</div></header>
+
+<section id="onboarding" class="hero onboard">
+<div class="seal">PUBLIC INSTALLER · NO EMBEDDED OWNER</div>
+<h2>Light your own mailbox.</h2>
+<p>Keys are generated on this device and encrypted with your recovery phrase. Nothing is sent to Gmail, Supabase, analytics, or a remote identity provider.</p>
+<label>Display name</label><input id="setupName" placeholder="Your name">
+<label>Webster address</label><input id="setupAddress" placeholder="name@webster.mesh">
+<label>Recovery phrase</label><input id="setupPass" type="password" autocomplete="new-password" placeholder="At least 14 characters">
+<label>Confirm recovery phrase</label><input id="setupPass2" type="password" autocomplete="new-password">
+<div class="row" style="margin-top:13px"><button class="btn primary" onclick="createIdentity()">Create encrypted identity</button><button id="unlockExisting" class="btn hidden" onclick="unlockLocal()">Unlock local identity</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" onclick="document.getElementById('identityImport').click()">Restore identity file</button></div>
+<input class="hidden" id="identityImport" type="file" accept=".widentity,application/json" onchange="restoreIdentityFile()">
+<div id="setupStatus" class="sub"></div>
+</section>
+
+<div id="app" class="hidden">
+<section class="hero">
+<div class="eyebrow">Identity active · key version <span id="keyVersion">1</span></div>
+<h2 id="identityName"></h2><div id="identityAddress" class="address"></div>
+<div id="fingerprint" class="finger"></div>
+<div class="kpis"><div><b id="countInbox">0</b><span>INBOX</span></div><div><b id="countSent">0</b><span>SENT</span></div><div><b id="countDraft">0</b><span>DRAFTS</span></div><div><b id="countContact">0</b><span>CONTACTS</span></div></div>
+</section>
+
+<section id="inbox" class="view active"><div class="card"><h3>Inbox</h3><div class="sub">Verified imports addressed to this exact identity.</div><div class="row"><input id="search" placeholder="Search" oninput="renderAll()"><select id="folder" onchange="renderAll()"><option>INBOX</option><option>ARCHIVE</option><option>TRASH</option><option>SPAM</option></select></div><div id="inboxList"></div></div></section>
+
+<section id="compose" class="view"><div class="grid"><div class="card"><h3>Compose encrypted envelope</h3><label>Recipient</label><select id="composeTo"></select><label>Subject</label><input id="composeSubject" maxlength="160"><label>Message</label><textarea id="composeBody" maxlength="20000"></textarea><label>Expiry</label><select id="composeExpiry"><option value="">No expiry</option><option value="3600000">1 hour</option><option value="86400000">24 hours</option><option value="604800000">7 days</option></select><label>Attachments</label><input id="composeFiles" type="file" multiple><div class="notice">Maximum 2 MB per attachment and 5 MB total. Links remain plain text rather than opening automatically.</div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="sendMessage()">Seal and export</button><button class="btn" onclick="saveDraft()">Save draft</button></div><div id="composeStatus" class="sub"></div></div>
+<div class="card"><h3>Import received envelope</h3><div class="sub">Transfer occurs through Files, AirDrop, removable storage, or another channel you choose.</div><input id="messageImport" type="file" accept=".wmail,application/json"><button class="btn primary" style="width:100%;margin-top:10px" onclick="importMessage()">Verify and decrypt</button><div id="importStatus" class="sub"></div></div></div></section>
+
+<section id="sent" class="view"><div class="card"><h3>Sent</h3><div id="sentList"></div><h3 style="margin-top:20px">Drafts</h3><div id="draftList"></div></div></section>
+
+<section id="contacts" class="view"><div class="grid"><div class="card"><h3>Your Webster Lens Code</h3><div class="sub">Our own local visual contact code. No cloud QR generator.</div><div class="lens-wrap"><canvas id="lensCanvas"></canvas></div><div class="row" style="margin-top:10px"><button class="btn primary" onclick="downloadLens()">Download Lens image</button><button class="btn" onclick="downloadContact()">Download contact file</button><button class="btn" onclick="shareContact()">Share</button></div></div>
+<div class="card"><h3>Add contact</h3><textarea id="contactText" placeholder="Paste a Webster contact card"></textarea><div class="row"><button class="btn primary" onclick="addContactText()">Add pasted contact</button><button class="btn" onclick="document.getElementById('contactFile').click()">Import contact file</button></div><input class="hidden" id="contactFile" type="file" accept=".wcontact,application/json" onchange="addContactFile()"><hr style="border-color:var(--line);margin:18px 0"><h3>Scan Webster Lens</h3><div class="row"><button class="btn primary" onclick="startCamera()">Open camera</button><button class="btn" onclick="document.getElementById('lensImage').click()">Import Lens image</button></div><input class="hidden" id="lensImage" type="file" accept="image/*" onchange="decodeLensImageFile()"><div id="cameraPanel" class="hidden" style="margin-top:10px"><video id="camera" class="camera" playsinline muted></video><div class="row"><button class="btn primary" onclick="captureLens()">Capture and decode</button><button class="btn" onclick="stopCamera()">Close</button></div></div><div id="scanStatus" class="sub"></div><div id="contactList"></div></div></div></section>
+
+<section id="vault" class="view"><div class="grid"><div class="card"><h3>Recovery vault</h3><div class="notice">A complete recovery needs both the encrypted identity file, the encrypted mailbox backup, and the recovery phrase.</div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="exportIdentity()">Export identity</button><button class="btn" onclick="exportMailbox()">Export mailbox</button></div><button class="btn" style="width:100%;margin-top:9px" onclick="document.getElementById('mailboxImport').click()">Restore mailbox backup</button><input class="hidden" id="mailboxImport" type="file" accept=".wvault,application/json" onchange="restoreMailboxFile()"><button class="btn danger" style="width:100%;margin-top:9px" onclick="eraseLocal()">Erase local device copy</button></div><div class="card"><h3>Key lifecycle</h3><p class="muted">Rotation creates new signing and encryption keys, increments the key version, and records the prior fingerprint as revoked.</p><button class="btn danger" onclick="rotateKeys()">Rotate identity keys</button><div id="rotationList"></div></div></div></section>
+
+<section id="proof" class="view"><div class="grid"><div class="card"><h3>Built-in Proof Lab</h3><div class="sub">Creates two disposable identities and tests encryption, decryption, signing, tampering, replay rejection, recovery, rotation, Lens encoding, and release attestations.</div><button class="btn primary" style="width:100%" onclick="runProofLab()">Run full proof lab</button><pre id="proofOutput" class="proof">No proof run yet.</pre></div><div class="card"><h3>Physical evidence boundary</h3><div class="notice">The lab proves software behavior in this browser. It cannot invent a second physical device, an independent reviewer, or Sara's visual observation. Those events can be signed below when they actually occur.</div></div></div></section>
+
+<section id="attest" class="view"><div class="grid"><div class="card"><h3>Sign release evidence</h3><label>Entry type</label><select id="attestType"><option>EXACT_BUILD_DEVICE_TEST</option><option>ENCRYPTED_ROUNDTRIP_TEST</option><option>RECOVERY_DRILL</option><option>KEY_ROTATION_TEST</option><option>COMPATIBILITY_ACCESSIBILITY_TEST</option><option>INDEPENDENT_SECURITY_REVIEW</option><option>CONTROLLED_PILOT_RESULT</option><option>ARCHITECT_EXACT_BUILD_DECISION</option><option>PUBLICATION_RECEIPT</option></select><label>Exact release hash</label><input id="attestHash" placeholder="SHA-256"><label>Result</label><select id="attestResult"><option>PASS</option><option>CONDITIONAL</option><option>FAIL</option><option>APPROVED</option><option>DENIED</option></select><label>Statement</label><textarea id="attestStatement"></textarea><label>Evidence references, one per line</label><textarea id="attestEvidence"></textarea><button class="btn primary" style="width:100%" onclick="createAttestation()">Sign and export .wattest</button></div><div class="card"><h3>Verify an attestation</h3><input id="attestationImport" type="file" accept=".wattest,application/json" onchange="verifyAttestationFile()"><div id="verifyAttestStatus" class="sub"></div><h3>Signed locally</h3><div id="attestationList"></div></div></div></section>
+
+<section id="receipts" class="view"><div class="card"><h3>Local evidence receipts</h3><div id="receiptList"></div></div></section>
+
+<section id="settings" class="view"><div class="card"><h3>Settings and truthful boundary</h3><label><input id="largeText" type="checkbox" onchange="savePreferences()"> Large text</label><label><input id="reducedMotion" type="checkbox" onchange="savePreferences()"> Reduced motion</label><label>Auto-lock</label><select id="autoLock" onchange="savePreferences()"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select><div class="notice" style="margin-top:12px">Webster Lantern Mail is a sovereign portable-message system. It is not SMTP email and does not automatically deliver to Gmail, Outlook, or ordinary internet mailboxes.</div><button class="btn" style="margin-top:12px" onclick="lockApp()">Lock now</button></div></section>
+</div>
+</div>
+
+<nav id="tabs" class="tabs hidden"><button class="tab active" data-view="inbox">Inbox</button><button class="tab" data-view="compose">Compose</button><button class="tab" data-view="sent">Sent</button><button class="tab" data-view="contacts">Contacts</button><button class="tab" data-view="vault">Vault</button><button class="tab" data-view="proof">Proof Lab</button><button class="tab" data-view="attest">Attest</button><button class="tab" data-view="receipts">Receipts</button><button class="tab" data-view="settings">Settings</button></nav>
+
+<script>
+"use strict";
+const Lantern = (() => {
+  const te = new TextEncoder();
+  const td = new TextDecoder();
+
+  function b64u(data) {
+    const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    let s = "";
+    for (const b of bytes) s += String.fromCharCode(b);
+    return btoa(s).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  }
+  function unb64u(s) {
+    s = String(s).replaceAll("-", "+").replaceAll("_", "/");
+    while (s.length % 4) s += "=";
+    const raw = atob(s);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function stable(value) {
+    if (value === null || typeof value !== "object") return JSON.stringify(value);
+    if (Array.isArray(value)) return "[" + value.map(stable).join(",") + "]";
+    return "{" + Object.keys(value).sort().map(k => JSON.stringify(k) + ":" + stable(value[k])).join(",") + "}";
+  }
+  async function sha256Bytes(value) {
+    const bytes = typeof value === "string" ? te.encode(value) : value;
+    return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  }
+  async function sha256(value) {
+    return b64u(await sha256Bytes(value));
+  }
+  function now() { return new Date().toISOString(); }
+  function uuid() { return crypto.randomUUID(); }
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    }[c]));
+  }
+  function download(name, data, type="application/json") {
+    const blob = data instanceof Blob ? data : new Blob([data], {type});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  }
+
+  // ---------- IndexedDB ----------
+  const DB_NAME = "WEBSTER_LANTERN_MAIL";
+  const STORE = "encrypted_objects";
+  function openDb() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(STORE)) {
+          req.result.createObjectStore(STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function dbPut(key, value) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(value, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function dbGet(key) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly");
+      const req = tx.objectStore(STORE).get(key);
+      req.onsuccess = () => resolve(req.result ?? null);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function dbDelete(key) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function dbClear() {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).clear();
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  // ---------- Identity ----------
+  async function makeIdentity(displayName, address) {
+    const enc = await crypto.subtle.generateKey(
+      {name:"ECDH", namedCurve:"P-256"}, true, ["deriveBits"]
+    );
+    const sign = await crypto.subtle.generateKey(
+      {name:"ECDSA", namedCurve:"P-256"}, true, ["sign", "verify"]
+    );
+    const identity = {
+      version:"WEBSTER_LANTERN_IDENTITY_V3",
+      identity_id:uuid(),
+      display_name:displayName.trim(),
+      address:address.trim().toLowerCase(),
+      created_at:now(),
+      key_version:1,
+      status:"ACTIVE",
+      enc_private:await crypto.subtle.exportKey("jwk", enc.privateKey),
+      enc_public:await crypto.subtle.exportKey("jwk", enc.publicKey),
+      sign_private:await crypto.subtle.exportKey("jwk", sign.privateKey),
+      sign_public:await crypto.subtle.exportKey("jwk", sign.publicKey),
+      previous_fingerprints:[],
+      revocations:[]
+    };
+    identity.fingerprint = await fingerprint(identity);
+    return identity;
+  }
+  async function fingerprint(identity) {
+    return sha256(stable({
+      identity_id:identity.identity_id,
+      address:identity.address,
+      key_version:identity.key_version,
+      enc_public:identity.enc_public,
+      sign_public:identity.sign_public
+    }));
+  }
+  function publicCard(identity) {
+    return {
+      version:"WEBSTER_LANTERN_CONTACT_V3",
+      identity_id:identity.identity_id,
+      display_name:identity.display_name,
+      address:identity.address,
+      fingerprint:identity.fingerprint,
+      key_version:identity.key_version,
+      status:identity.status,
+      enc_pub:identity.enc_public,
+      sign_pub:identity.sign_public,
+      created_at:identity.created_at
+    };
+  }
+  function compactCard(identityOrCard) {
+    const c = identityOrCard.version === "WEBSTER_LANTERN_CONTACT_V3"
+      ? identityOrCard : publicCard(identityOrCard);
+    return {
+      v:3, i:c.identity_id, n:c.display_name, a:c.address, f:c.fingerprint,
+      k:c.key_version, ex:c.enc_pub.x, ey:c.enc_pub.y,
+      sx:c.sign_pub.x, sy:c.sign_pub.y
+    };
+  }
+  function expandCard(c) {
+    if (!c || c.v !== 3) throw new Error("Unsupported Lens contact");
+    return {
+      version:"WEBSTER_LANTERN_CONTACT_V3",
+      identity_id:c.i, display_name:c.n, address:c.a, fingerprint:c.f,
+      key_version:c.k, status:"ACTIVE",
+      enc_pub:{kty:"EC",crv:"P-256",x:c.ex,y:c.ey,ext:true,key_ops:[]},
+      sign_pub:{kty:"EC",crv:"P-256",x:c.sx,y:c.sy,ext:true,key_ops:["verify"]},
+      created_at:null
+    };
+  }
+  async function rotateIdentity(oldIdentity) {
+    const next = await makeIdentity(oldIdentity.display_name, oldIdentity.address);
+    next.identity_id = oldIdentity.identity_id;
+    next.key_version = oldIdentity.key_version + 1;
+    next.previous_fingerprints = [
+      ...(oldIdentity.previous_fingerprints || []),
+      oldIdentity.fingerprint
+    ];
+    next.revocations = [
+      ...(oldIdentity.revocations || []),
+      {
+        fingerprint:oldIdentity.fingerprint,
+        revoked_at:now(),
+        reason:"OWNER_KEY_ROTATION"
+      }
+    ];
+    next.fingerprint = await fingerprint(next);
+    return next;
+  }
+
+  // ---------- Vault encryption ----------
+  async function derivePassKey(passphrase, salt, iterations=350000) {
+    const base = await crypto.subtle.importKey(
+      "raw", te.encode(passphrase), "PBKDF2", false, ["deriveKey"]
+    );
+    return crypto.subtle.deriveKey(
+      {name:"PBKDF2", salt, iterations, hash:"SHA-256"},
+      base, {name:"AES-GCM", length:256}, false, ["encrypt", "decrypt"]
+    );
+  }
+  async function encryptJson(value, passphrase, aad) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const iterations = 350000;
+    const key = await derivePassKey(passphrase, salt, iterations);
+    const ciphertext = await crypto.subtle.encrypt(
+      {name:"AES-GCM", iv, additionalData:te.encode(aad)},
+      key, te.encode(JSON.stringify(value))
+    );
+    return {
+      version:"WEBSTER_ENCRYPTED_OBJECT_V3",
+      iterations, salt:b64u(salt), iv:b64u(iv), aad,
+      ciphertext:b64u(ciphertext)
+    };
+  }
+  async function decryptJson(box, passphrase) {
+    if (!box || box.version !== "WEBSTER_ENCRYPTED_OBJECT_V3") {
+      throw new Error("Unsupported encrypted object");
+    }
+    const key = await derivePassKey(
+      passphrase, unb64u(box.salt), box.iterations
+    );
+    const plain = await crypto.subtle.decrypt(
+      {
+        name:"AES-GCM",
+        iv:unb64u(box.iv),
+        additionalData:te.encode(box.aad)
+      },
+      key,
+      unb64u(box.ciphertext)
+    );
+    return JSON.parse(td.decode(plain));
+  }
+
+  // ---------- Message envelopes ----------
+  async function importPublic(jwk, kind) {
+    if (kind === "enc") {
+      return crypto.subtle.importKey(
+        "jwk", jwk, {name:"ECDH", namedCurve:"P-256"}, true, []
+      );
+    }
+    return crypto.subtle.importKey(
+      "jwk", jwk, {name:"ECDSA", namedCurve:"P-256"}, true, ["verify"]
+    );
+  }
+  async function importPrivate(jwk, kind) {
+    if (kind === "enc") {
+      return crypto.subtle.importKey(
+        "jwk", jwk, {name:"ECDH", namedCurve:"P-256"}, false, ["deriveBits"]
+      );
+    }
+    return crypto.subtle.importKey(
+      "jwk", jwk, {name:"ECDSA", namedCurve:"P-256"}, false, ["sign"]
+    );
+  }
+  async function deriveEnvelopeKey(privateKey, publicKey, salt) {
+    const bits = await crypto.subtle.deriveBits(
+      {name:"ECDH", public:publicKey}, privateKey, 256
+    );
+    const ikm = await crypto.subtle.importKey(
+      "raw", bits, "HKDF", false, ["deriveKey"]
+    );
+    return crypto.subtle.deriveKey(
+      {
+        name:"HKDF", hash:"SHA-256", salt,
+        info:te.encode("WEBSTER_LANTERN_ENVELOPE_V3")
+      },
+      ikm, {name:"AES-GCM", length:256}, false, ["encrypt", "decrypt"]
+    );
+  }
+  function envelopeCanonical(env) {
+    const copy = {...env};
+    delete copy.signature;
+    return stable(copy);
+  }
+  async function packFiles(files, limits={single:2_000_000,total:5_000_000}) {
+    const out = [];
+    let total = 0;
+    for (const file of files || []) {
+      if (file.size > limits.single) throw new Error("Attachment exceeds 2 MB limit");
+      total += file.size;
+      if (total > limits.total) throw new Error("Attachments exceed 5 MB total limit");
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      out.push({
+        name:file.name,
+        type:file.type || "application/octet-stream",
+        size:file.size,
+        sha256:await sha256(bytes),
+        data:b64u(bytes)
+      });
+    }
+    return out;
+  }
+  async function sealEnvelope(identity, recipient, payload, files=[]) {
+    if (recipient.status === "BLOCKED") throw new Error("Recipient is blocked");
+    const packed = await packFiles(files);
+    const eph = await crypto.subtle.generateKey(
+      {name:"ECDH",namedCurve:"P-256"}, true, ["deriveBits"]
+    );
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const recipientKey = await importPublic(recipient.enc_pub, "enc");
+    const key = await deriveEnvelopeKey(eph.privateKey, recipientKey, salt);
+    const body = {
+      subject:String(payload.subject || "").slice(0,160),
+      body:String(payload.body || "").slice(0,20000),
+      from:identity.address,
+      to:recipient.address,
+      created_at:payload.created_at || now(),
+      thread_id:payload.thread_id || uuid(),
+      parent_id:payload.parent_id || null,
+      attachments:packed
+    };
+    const ciphertext = await crypto.subtle.encrypt(
+      {
+        name:"AES-GCM", iv,
+        additionalData:te.encode("WEBSTER_LANTERN_BODY_V3")
+      },
+      key, te.encode(JSON.stringify(body))
+    );
+    const env = {
+      version:"WEBSTER_LANTERN_WMAIL_V3",
+      id:uuid(),
+      thread_id:body.thread_id,
+      parent_id:body.parent_id,
+      from:publicCard(identity),
+      to:recipient.address,
+      created_at:body.created_at,
+      expires_at:payload.expires_at || null,
+      ephemeral_pub:await crypto.subtle.exportKey("jwk", eph.publicKey),
+      salt:b64u(salt),
+      iv:b64u(iv),
+      ciphertext:b64u(ciphertext),
+      attachment_manifest:packed.map(x => ({
+        name:x.name,type:x.type,size:x.size,sha256:x.sha256
+      }))
+    };
+    const signKey = await importPrivate(identity.sign_private, "sign");
+    env.signature = b64u(await crypto.subtle.sign(
+      {name:"ECDSA",hash:"SHA-256"},
+      signKey,
+      te.encode(envelopeCanonical(env))
+    ));
+    return env;
+  }
+  async function openEnvelope(identity, env, seenIds=new Set()) {
+    if (!env || env.version !== "WEBSTER_LANTERN_WMAIL_V3") {
+      throw new Error("Unsupported envelope");
+    }
+    const serialized = JSON.stringify(env);
+    if (serialized.length > 8_000_000) throw new Error("Envelope exceeds size limit");
+    if (seenIds.has(env.id)) throw new Error("Duplicate or replayed envelope");
+    if (env.to !== identity.address) throw new Error("Envelope addressed to another identity");
+    if (env.expires_at && Date.now() > Date.parse(env.expires_at)) {
+      throw new Error("Envelope expired");
+    }
+    const verifyKey = await importPublic(env.from.sign_pub, "sign");
+    const valid = await crypto.subtle.verify(
+      {name:"ECDSA",hash:"SHA-256"},
+      verifyKey,
+      unb64u(env.signature),
+      te.encode(envelopeCanonical(env))
+    );
+    if (!valid) throw new Error("Signature verification failed");
+    const privateKey = await importPrivate(identity.enc_private, "enc");
+    const ephKey = await importPublic(env.ephemeral_pub, "enc");
+    const key = await deriveEnvelopeKey(
+      privateKey, ephKey, unb64u(env.salt)
+    );
+    const plain = await crypto.subtle.decrypt(
+      {
+        name:"AES-GCM",
+        iv:unb64u(env.iv),
+        additionalData:te.encode("WEBSTER_LANTERN_BODY_V3")
+      },
+      key, unb64u(env.ciphertext)
+    );
+    const body = JSON.parse(td.decode(plain));
+    for (const attachment of body.attachments || []) {
+      const actual = await sha256(unb64u(attachment.data));
+      if (actual !== attachment.sha256) {
+        throw new Error("Attachment integrity failed");
+      }
+    }
+    return body;
+  }
+
+  // ---------- Release attestations ----------
+  function attestationCanonical(attestation) {
+    return stable({
+      attestation_version:attestation.attestation_version,
+      entry:attestation.entry,
+      signer_contact:attestation.signer_contact,
+      signature_algorithm:attestation.signature_algorithm
+    });
+  }
+  async function signAttestation(identity, entry) {
+    const attestation = {
+      attestation_version:"WEBSTER_RELEASE_ATTESTATION_V1",
+      entry,
+      signer_contact:publicCard(identity),
+      signature_algorithm:"ECDSA-P256-SHA256"
+    };
+    const key = await importPrivate(identity.sign_private, "sign");
+    attestation.signature = b64u(await crypto.subtle.sign(
+      {name:"ECDSA",hash:"SHA-256"},
+      key, te.encode(attestationCanonical(attestation))
+    ));
+    return attestation;
+  }
+  async function verifyAttestation(attestation) {
+    if (attestation.attestation_version !== "WEBSTER_RELEASE_ATTESTATION_V1") {
+      throw new Error("Unsupported attestation");
+    }
+    const key = await importPublic(attestation.signer_contact.sign_pub, "sign");
+    return crypto.subtle.verify(
+      {name:"ECDSA",hash:"SHA-256"},
+      key,
+      unb64u(attestation.signature),
+      te.encode(attestationCanonical(attestation))
+    );
+  }
+
+  // ---------- Webster Lens Code ----------
+  // A local visual contact code. Not marketed as QR.
+  const LENS_SIZE = 79;
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let i=0;i<8;i++) {
+        crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+      }
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  function encodeLensBytes(card) {
+    const payload = te.encode(JSON.stringify(compactCard(card)));
+    const capacityBytes = Math.floor(((LENS_SIZE-2)*(LENS_SIZE-2))/8);
+    if (payload.length + 6 > capacityBytes) throw new Error("Contact is too large for Lens Code");
+    const out = new Uint8Array(payload.length + 6);
+    out[0] = (payload.length >>> 8) & 255;
+    out[1] = payload.length & 255;
+    out.set(payload, 2);
+    const crc = crc32(payload);
+    out[out.length-4] = (crc >>> 24) & 255;
+    out[out.length-3] = (crc >>> 16) & 255;
+    out[out.length-2] = (crc >>> 8) & 255;
+    out[out.length-1] = crc & 255;
+    return out;
+  }
+  function bytesToBits(bytes) {
+    const bits = [];
+    for (const byte of bytes) {
+      for (let i=7;i>=0;i--) bits.push((byte >>> i) & 1);
+    }
+    return bits;
+  }
+  function bitsToBytes(bits) {
+    const out = new Uint8Array(Math.floor(bits.length/8));
+    for (let i=0;i<out.length;i++) {
+      let v=0;
+      for (let b=0;b<8;b++) v=(v<<1)|(bits[i*8+b]||0);
+      out[i]=v;
+    }
+    return out;
+  }
+  function lensMatrix(card) {
+    const bytes = encodeLensBytes(card);
+    const bits = bytesToBits(bytes);
+    const m = Array.from({length:LENS_SIZE}, () => Array(LENS_SIZE).fill(0));
+    for (let i=0;i<LENS_SIZE;i++) {
+      m[0][i]=1;m[LENS_SIZE-1][i]=1;m[i][0]=1;m[i][LENS_SIZE-1]=1;
+    }
+    let k=0;
+    for (let y=1;y<LENS_SIZE-1;y++) {
+      for (let x=1;x<LENS_SIZE-1;x++) {
+        m[y][x] = k<bits.length ? bits[k++] : ((x*17+y*31)%11===0?1:0);
+      }
+    }
+    return m;
+  }
+  function drawLens(canvas, card, scale=5) {
+    const m = lensMatrix(card);
+    const quiet = 4;
+    canvas.width = (LENS_SIZE + quiet*2)*scale;
+    canvas.height = canvas.width;
+    const ctx = canvas.getContext("2d", {willReadFrequently:true});
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#000";
+    for(let y=0;y<LENS_SIZE;y++)for(let x=0;x<LENS_SIZE;x++){
+      if(m[y][x])ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
+    }
+    return m;
+  }
+  function decodeLensMatrix(m) {
+    if (!Array.isArray(m) || m.length !== LENS_SIZE) throw new Error("Invalid Lens matrix");
+    for(let i=0;i<LENS_SIZE;i++){
+      if(!m[0][i]||!m[LENS_SIZE-1][i]||!m[i][0]||!m[i][LENS_SIZE-1]){
+        throw new Error("Lens border verification failed");
+      }
+    }
+    const bits=[];
+    for(let y=1;y<LENS_SIZE-1;y++)for(let x=1;x<LENS_SIZE-1;x++)bits.push(m[y][x]);
+    const bytes=bitsToBytes(bits);
+    const len=(bytes[0]<<8)|bytes[1];
+    if(len<=0||len+6>bytes.length)throw new Error("Lens payload length invalid");
+    const payload=bytes.slice(2,2+len);
+    const offset=2+len;
+    const expected=((bytes[offset]<<24)>>>0)|(bytes[offset+1]<<16)|(bytes[offset+2]<<8)|bytes[offset+3];
+    const actual=crc32(payload);
+    if((expected>>>0)!==(actual>>>0))throw new Error("Lens checksum failed");
+    return expandCard(JSON.parse(td.decode(payload)));
+  }
+  function decodeLensCanvas(canvas) {
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});
+    const {width,height}=canvas;
+    const data=ctx.getImageData(0,0,width,height).data;
+    let minX=width,minY=height,maxX=-1,maxY=-1;
+    const dark=(x,y)=>{
+      const i=(Math.floor(y)*width+Math.floor(x))*4;
+      return (data[i]+data[i+1]+data[i+2])/3<115;
+    };
+    // Find dark bounding box. Works best with a straight-on, tightly framed code.
+    for(let y=0;y<height;y+=2)for(let x=0;x<width;x+=2){
+      if(dark(x,y)){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
+    }
+    if(maxX<0)throw new Error("No Lens Code found");
+    const box=Math.max(maxX-minX+1,maxY-minY+1);
+    const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+    minX=cx-box/2;minY=cy-box/2;
+    const cell=box/LENS_SIZE;
+    if(cell<1.4)throw new Error("Lens Code is too small");
+    const m=Array.from({length:LENS_SIZE},()=>Array(LENS_SIZE).fill(0));
+    for(let y=0;y<LENS_SIZE;y++)for(let x=0;x<LENS_SIZE;x++){
+      let darkVotes=0,total=0;
+      for(const oy of [0.35,0.5,0.65])for(const ox of [0.35,0.5,0.65]){
+        const sx=Math.max(0,Math.min(width-1,minX+(x+ox)*cell));
+        const sy=Math.max(0,Math.min(height-1,minY+(y+oy)*cell));
+        darkVotes+=dark(sx,sy)?1:0;total++;
+      }
+      m[y][x]=darkVotes>total/2?1:0;
+    }
+    return decodeLensMatrix(m);
+  }
+
+  return {
+    te,td,b64u,unb64u,stable,sha256,sha256Bytes,now,uuid,esc,download,
+    dbPut,dbGet,dbDelete,dbClear,
+    makeIdentity,fingerprint,publicCard,compactCard,expandCard,rotateIdentity,
+    encryptJson,decryptJson,
+    sealEnvelope,openEnvelope,
+    signAttestation,verifyAttestation,
+    LENS_SIZE,lensMatrix,drawLens,decodeLensMatrix,decodeLensCanvas
+  };
+})();
+</script>
+<script>
+"use strict";
+const APP = {
+  identity:null,
+  passphrase:null,
+  mailbox:{
+    inbox:[],sent:[],drafts:[],contacts:[],receipts:[],seen_ids:[],
+    folders:{},blocked_fingerprints:[],attestations:[]
+  },
+  preferences:{large_text:false,reduced_motion:false,auto_lock:15},
+  timer:null,
+  cameraStream:null
+};
+const KEYS={identity:"identity",mailbox:"mailbox",prefs:"preferences"};
+
+function emptyMailbox(){
+  return {
+    inbox:[],sent:[],drafts:[],contacts:[],receipts:[],seen_ids:[],
+    folders:{},blocked_fingerprints:[],attestations:[]
+  };
+}
+function validAddress(s){return /^[a-z0-9._-]{2,64}@webster\.mesh$/.test(String(s));}
+function receipt(action,decision,details={}){
+  APP.mailbox.receipts.unshift({
+    receipt_id:Lantern.uuid(),action,decision,details,created_at:Lantern.now()
+  });
+  APP.mailbox.receipts=APP.mailbox.receipts.slice(0,1000);
+  saveMailbox();
+}
+async function saveIdentity(){
+  if(!APP.identity||!APP.passphrase)return;
+  await Lantern.dbPut(KEYS.identity,await Lantern.encryptJson(
+    APP.identity,APP.passphrase,"WEBSTER_LANTERN_IDENTITY_V3"
+  ));
+}
+async function saveMailbox(){
+  if(!APP.identity||!APP.passphrase)return;
+  await Lantern.dbPut(KEYS.mailbox,await Lantern.encryptJson(
+    APP.mailbox,APP.passphrase,"WEBSTER_LANTERN_MAILBOX_V3"
+  ));
+}
+async function loadMailbox(){
+  const box=await Lantern.dbGet(KEYS.mailbox);
+  APP.mailbox=box?await Lantern.decryptJson(box,APP.passphrase):emptyMailbox();
+  const prefs=await Lantern.dbGet(KEYS.prefs);
+  if(prefs)APP.preferences=prefs;
+}
+async function savePreferences(){
+  APP.preferences={
+    large_text:document.getElementById("largeText").checked,
+    reduced_motion:document.getElementById("reducedMotion").checked,
+    auto_lock:Number(document.getElementById("autoLock").value)
+  };
+  await Lantern.dbPut(KEYS.prefs,APP.preferences);
+  applyPreferences();resetTimer();
+}
+function applyPreferences(){
+  document.documentElement.classList.toggle("large-text",APP.preferences.large_text);
+  document.documentElement.classList.toggle("reduced-motion",APP.preferences.reduced_motion);
+}
+function resetTimer(){
+  clearTimeout(APP.timer);
+  if(APP.identity)APP.timer=setTimeout(lockApp,(APP.preferences.auto_lock||15)*60000);
+}
+
+async function createIdentity(){
+  const name=document.getElementById("setupName").value.trim();
+  const address=document.getElementById("setupAddress").value.trim().toLowerCase();
+  const p=document.getElementById("setupPass").value;
+  const p2=document.getElementById("setupPass2").value;
+  const status=document.getElementById("setupStatus");
+  status.textContent="";
+  if(!name||!validAddress(address)){status.textContent="Use a name and an address ending in @webster.mesh.";return}
+  if(p.length<14||p!==p2){status.textContent="Recovery phrases must match and contain at least 14 characters.";return}
+  APP.identity=await Lantern.makeIdentity(name,address);
+  APP.passphrase=p;APP.mailbox=emptyMailbox();
+  receipt("CREATE_IDENTITY","PERMIT",{address,fingerprint:APP.identity.fingerprint});
+  await saveIdentity();await saveMailbox();activate();
+}
+async function unlockLocal(){
+  const box=await Lantern.dbGet(KEYS.identity);
+  if(!box){document.getElementById("setupStatus").textContent="No local identity exists yet.";return}
+  const p=prompt("Enter your Webster recovery phrase");
+  if(!p)return;
+  try{
+    APP.identity=await Lantern.decryptJson(box,p);
+    APP.passphrase=p;
+    await loadMailbox();
+    receipt("UNLOCK_LOCAL_IDENTITY","PERMIT",{});
+    activate();
+  }catch(e){alert("Unlock failed. The phrase did not decrypt this identity.")}
+}
+async function restoreIdentityFile(){
+  const file=document.getElementById("identityImport").files[0];if(!file)return;
+  const p=prompt("Enter the recovery phrase for this identity file");
+  if(!p)return;
+  try{
+    const box=JSON.parse(await file.text());
+    APP.identity=await Lantern.decryptJson(box,p);
+    APP.passphrase=p;
+    await Lantern.dbPut(KEYS.identity,box);
+    await loadMailbox();
+    receipt("RESTORE_IDENTITY","PERMIT",{fingerprint:APP.identity.fingerprint});
+    activate();
+  }catch(e){alert("Identity restore failed: "+e.message)}
+}
+function activate(){
+  document.getElementById("onboarding").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("tabs").classList.remove("hidden");
+  document.getElementById("identityName").textContent=APP.identity.display_name;
+  document.getElementById("identityAddress").textContent=APP.identity.address;
+  document.getElementById("fingerprint").textContent=APP.identity.fingerprint;
+  document.getElementById("largeText").checked=APP.preferences.large_text;
+  document.getElementById("reducedMotion").checked=APP.preferences.reduced_motion;
+  document.getElementById("autoLock").value=String(APP.preferences.auto_lock);
+  Lantern.drawLens(document.getElementById("lensCanvas"),APP.identity,5);
+  applyPreferences();renderAll();resetTimer();
+}
+function lockApp(){
+  stopCamera();
+  APP.identity=null;APP.passphrase=null;APP.mailbox=emptyMailbox();
+  document.getElementById("onboarding").classList.remove("hidden");
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("tabs").classList.add("hidden");
+  document.getElementById("setupStatus").textContent="Mailbox locked.";
+}
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+
+function folderOf(id){return APP.mailbox.folders[id]||"INBOX";}
+function findContact(address){return APP.mailbox.contacts.find(c=>c.address===address);}
+function clearCompose(){
+  document.getElementById("composeSubject").value="";
+  document.getElementById("composeBody").value="";
+  document.getElementById("composeFiles").value="";
+  document.getElementById("composeStatus").textContent="";
+}
+async function sendMessage(){
+  const address=document.getElementById("composeTo").value;
+  const contact=findContact(address);
+  const subject=document.getElementById("composeSubject").value.trim();
+  const body=document.getElementById("composeBody").value.trim();
+  const files=[...document.getElementById("composeFiles").files];
+  const status=document.getElementById("composeStatus");
+  if(!contact||!subject||!body){status.textContent="Recipient, subject, and message are required.";return}
+  if(APP.mailbox.blocked_fingerprints.includes(contact.fingerprint)){status.textContent="This contact is blocked.";return}
+  try{
+    const ttl=Number(document.getElementById("composeExpiry").value||0);
+    const env=await Lantern.sealEnvelope(APP.identity,contact,{
+      subject,body,created_at:Lantern.now(),
+      expires_at:ttl?new Date(Date.now()+ttl).toISOString():null
+    },files);
+    APP.mailbox.sent.unshift({
+      id:env.id,thread_id:env.thread_id,parent_id:env.parent_id,
+      subject,body,from:APP.identity.address,to:contact.address,
+      created_at:env.created_at,attachments:env.attachment_manifest,
+      signature_state:"SIGNED"
+    });
+    receipt("SEAL_ENVELOPE","PERMIT",{id:env.id,to:contact.address});
+    await saveMailbox();
+    Lantern.download(env.id+".wmail",JSON.stringify(env,null,2));
+    clearCompose();renderAll();status.textContent="Encrypted envelope exported.";
+  }catch(e){receipt("SEAL_ENVELOPE","DENY",{reason:e.message});status.textContent=e.message}
+}
+async function importMessage(){
+  const file=document.getElementById("messageImport").files[0];
+  const status=document.getElementById("importStatus");
+  if(!file){status.textContent="Choose a .wmail file.";return}
+  if(file.size>8_000_000){status.textContent="Envelope exceeds 8 MB import limit.";return}
+  try{
+    const env=JSON.parse(await file.text());
+    const body=await Lantern.openEnvelope(
+      APP.identity,env,new Set(APP.mailbox.seen_ids)
+    );
+    if(APP.mailbox.blocked_fingerprints.includes(env.from.fingerprint)) {
+      throw new Error("Sender is blocked");
+    }
+    APP.mailbox.seen_ids.push(env.id);
+    if(!APP.mailbox.contacts.some(c=>c.fingerprint===env.from.fingerprint)){
+      APP.mailbox.contacts.push(env.from);
+    }
+    APP.mailbox.inbox.unshift({
+      id:env.id,thread_id:env.thread_id,parent_id:env.parent_id,
+      subject:body.subject,body:body.body,from:body.from,to:body.to,
+      created_at:body.created_at,attachments:body.attachments||[],
+      signature_state:"VERIFIED",sender_fingerprint:env.from.fingerprint
+    });
+    receipt("OPEN_ENVELOPE","PERMIT",{
+      id:env.id,from:env.from.address,signature:"VERIFIED"
+    });
+    await saveMailbox();renderAll();status.textContent="Signature verified and message decrypted.";
+  }catch(e){
+    receipt("OPEN_ENVELOPE","DENY",{reason:e.message});
+    status.textContent=e.message;
+  }
+}
+function saveDraft(){
+  const draft={
+    id:Lantern.uuid(),
+    to:document.getElementById("composeTo").value,
+    subject:document.getElementById("composeSubject").value,
+    body:document.getElementById("composeBody").value,
+    updated_at:Lantern.now()
+  };
+  APP.mailbox.drafts.unshift(draft);
+  receipt("SAVE_DRAFT","PERMIT",{id:draft.id});
+  clearCompose();renderAll();
+}
+function useDraft(id){
+  const d=APP.mailbox.drafts.find(x=>x.id===id);if(!d)return;
+  showView("compose");
+  document.getElementById("composeTo").value=d.to;
+  document.getElementById("composeSubject").value=d.subject;
+  document.getElementById("composeBody").value=d.body;
+}
+function replyTo(id){
+  const m=APP.mailbox.inbox.find(x=>x.id===id);if(!m)return;
+  showView("compose");
+  document.getElementById("composeTo").value=m.from;
+  document.getElementById("composeSubject").value=m.subject.startsWith("Re:")?m.subject:"Re: "+m.subject;
+  document.getElementById("composeBody").value="\n\n--- Original ---\n"+m.body;
+}
+function forwardMessage(id){
+  const m=[...APP.mailbox.inbox,...APP.mailbox.sent].find(x=>x.id===id);if(!m)return;
+  showView("compose");
+  document.getElementById("composeSubject").value=m.subject.startsWith("Fwd:")?m.subject:"Fwd: "+m.subject;
+  document.getElementById("composeBody").value="\n\n--- Forwarded ---\nFrom: "+m.from+"\n"+m.body;
+}
+function setFolder(id,folder){
+  APP.mailbox.folders[id]=folder;
+  receipt("MOVE_MESSAGE","PERMIT",{id,folder});
+  renderAll();
+}
+function blockContact(fingerprint){
+  if(!APP.mailbox.blocked_fingerprints.includes(fingerprint)){
+    APP.mailbox.blocked_fingerprints.push(fingerprint);
+  }
+  const contact=APP.mailbox.contacts.find(c=>c.fingerprint===fingerprint);
+  if(contact)contact.status="BLOCKED";
+  receipt("BLOCK_CONTACT","PERMIT",{fingerprint});
+  renderAll();
+}
+function renderAttachment(a){
+  return `<div class="attachment"><span>${Lantern.esc(a.name)}</span><span>${Number(a.size||0).toLocaleString()} bytes</span></div>`;
+}
+function renderMessage(m){
+  const attachments=(m.attachments||[]).map(renderAttachment).join("");
+  return `<article class="message">
+    <div class="meta"><span>${Lantern.esc(m.from)} → ${Lantern.esc(m.to)}</span><span>${new Date(m.created_at).toLocaleString()}</span></div>
+    <h4>${Lantern.esc(m.subject)}</h4>
+    <p>${Lantern.esc(m.body)}</p>
+    ${attachments}
+    <div class="badge">${Lantern.esc(m.signature_state||"LOCAL")}</div>
+    <div class="actions">
+      ${APP.mailbox.inbox.some(x=>x.id===m.id)?`<button onclick="replyTo('${m.id}')">Reply</button>`:""}
+      <button onclick="forwardMessage('${m.id}')">Forward</button>
+      <button onclick="setFolder('${m.id}','ARCHIVE')">Archive</button>
+      <button class="danger" onclick="setFolder('${m.id}','TRASH')">Trash</button>
+    </div>
+  </article>`;
+}
+function renderAll(){
+  if(!APP.identity)return;
+  const query=(document.getElementById("search")?.value||"").toLowerCase();
+  const folder=document.getElementById("folder")?.value||"INBOX";
+  const inbox=APP.mailbox.inbox.filter(m=>{
+    const matchesFolder=folderOf(m.id)===folder;
+    const hay=(m.subject+" "+m.body+" "+m.from).toLowerCase();
+    return matchesFolder&&(!query||hay.includes(query));
+  });
+  document.getElementById("inboxList").innerHTML=inbox.length?inbox.map(renderMessage).join(""):`<p class="muted">Nothing in ${folder.toLowerCase()}.</p>`;
+  document.getElementById("sentList").innerHTML=APP.mailbox.sent.length?APP.mailbox.sent.map(renderMessage).join(""):'<p class="muted">No sent messages.</p>';
+  document.getElementById("draftList").innerHTML=APP.mailbox.drafts.length?APP.mailbox.drafts.map(d=>`<article class="message"><h4>${Lantern.esc(d.subject||"(No subject)")}</h4><p>${Lantern.esc(d.body)}</p><button onclick="useDraft('${d.id}')">Continue</button></article>`).join(""):'<p class="muted">No drafts.</p>';
+  const contacts=APP.mailbox.contacts;
+  document.getElementById("contactList").innerHTML=contacts.length?contacts.map(c=>`<article class="message"><h4>${Lantern.esc(c.display_name)}</h4><p>${Lantern.esc(c.address)}</p><div class="finger">${Lantern.esc(c.fingerprint)}</div><div class="badge">${Lantern.esc(c.status||"ACTIVE")}</div><button class="danger" onclick="blockContact('${c.fingerprint}')">Block</button></article>`).join(""):'<p class="muted">No contacts.</p>';
+  document.getElementById("composeTo").innerHTML=contacts.filter(c=>c.status!=="BLOCKED").map(c=>`<option value="${Lantern.esc(c.address)}">${Lantern.esc(c.display_name)} · ${Lantern.esc(c.address)}</option>`).join("")||'<option value="">No active contacts</option>';
+  document.getElementById("receiptList").innerHTML=APP.mailbox.receipts.slice(0,200).map(r=>`<article class="message"><div class="meta"><span>${Lantern.esc(r.action)}</span><span>${new Date(r.created_at).toLocaleString()}</span></div><p>${Lantern.esc(r.decision)}</p></article>`).join("");
+  document.getElementById("attestationList").innerHTML=APP.mailbox.attestations.map(a=>`<article class="message"><h4>${Lantern.esc(a.entry.entry_type)}</h4><p>${Lantern.esc(a.entry.release_hash||"")}</p><div class="badge">SIGNED</div></article>`).join("")||'<p class="muted">No signed attestations.</p>';
+  document.getElementById("rotationList").innerHTML=(APP.identity.revocations||[]).map(r=>`<article class="message"><p>${Lantern.esc(r.fingerprint)}</p><div class="meta"><span>REVOKED</span><span>${Lantern.esc(r.revoked_at)}</span></div></article>`).join("")||'<p class="muted">No revoked keys.</p>';
+  document.getElementById("countInbox").textContent=APP.mailbox.inbox.filter(m=>folderOf(m.id)==="INBOX").length;
+  document.getElementById("countSent").textContent=APP.mailbox.sent.length;
+  document.getElementById("countDraft").textContent=APP.mailbox.drafts.length;
+  document.getElementById("countContact").textContent=contacts.length;
+  saveMailbox();resetTimer();
+}
+
+function parseContact(text){
+  const value=String(text).trim();
+  if(value.startsWith("webster-lens:")){
+    return Lantern.expandCard(JSON.parse(Lantern.td.decode(Lantern.unb64u(value.slice(13)))));
+  }
+  const data=JSON.parse(value);
+  if(data.version==="WEBSTER_LANTERN_CONTACT_V3")return data;
+  if(data.v===3)return Lantern.expandCard(data);
+  throw new Error("Unsupported contact card");
+}
+async function addContact(card){
+  if(card.address===APP.identity.address)throw new Error("That is your own identity");
+  const old=APP.mailbox.contacts.find(c=>c.address===card.address);
+  if(old&&old.fingerprint!==card.fingerprint){
+    const accepted=confirm("Security warning: this contact's key changed. Replace the old key?");
+    receipt("CONTACT_KEY_CHANGE",accepted?"ACCEPT":"DENY",{
+      address:card.address,old:old.fingerprint,next:card.fingerprint
+    });
+    if(!accepted)return;
+  }
+  APP.mailbox.contacts=APP.mailbox.contacts.filter(c=>c.address!==card.address);
+  APP.mailbox.contacts.push({...card,status:"ACTIVE"});
+  receipt("ADD_CONTACT","PERMIT",{address:card.address,fingerprint:card.fingerprint});
+  renderAll();
+}
+async function addContactText(){
+  try{
+    await addContact(parseContact(document.getElementById("contactText").value));
+    document.getElementById("contactText").value="";
+  }catch(e){alert(e.message)}
+}
+async function addContactFile(){
+  const f=document.getElementById("contactFile").files[0];if(!f)return;
+  try{await addContact(parseContact(await f.text()))}catch(e){alert(e.message)}
+}
+function downloadContact(){
+  Lantern.download(
+    APP.identity.address.replace("@","-")+".wcontact",
+    JSON.stringify(Lantern.publicCard(APP.identity),null,2)
+  );
+}
+function downloadLens(){
+  document.getElementById("lensCanvas").toBlob(blob=>{
+    Lantern.download(APP.identity.address.replace("@","-")+"-lens.png",blob,"image/png");
+  });
+}
+async function shareContact(){
+  const file=new File(
+    [JSON.stringify(Lantern.publicCard(APP.identity),null,2)],
+    "webster-contact.wcontact",{type:"application/json"}
+  );
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+    await navigator.share({title:"Webster Lantern contact",files:[file]});
+  }else downloadContact();
+}
+async function decodeLensImageFile(){
+  const f=document.getElementById("lensImage").files[0];if(!f)return;
+  const img=new Image();
+  img.onload=async()=>{
+    const c=document.createElement("canvas");
+    c.width=img.naturalWidth;c.height=img.naturalHeight;
+    c.getContext("2d").drawImage(img,0,0);
+    try{
+      const card=Lantern.decodeLensCanvas(c);
+      await addContact(card);
+      document.getElementById("scanStatus").textContent="Lens contact decoded and added.";
+    }catch(e){document.getElementById("scanStatus").textContent=e.message}
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+}
+async function startCamera(){
+  const status=document.getElementById("scanStatus");
+  if(!navigator.mediaDevices?.getUserMedia){
+    status.textContent="Live camera is unavailable here. Use Import Lens image.";
+    return;
+  }
+  try{
+    APP.cameraStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"environment"}},audio:false
+    });
+    const video=document.getElementById("camera");
+    video.srcObject=APP.cameraStream;await video.play();
+    document.getElementById("cameraPanel").classList.remove("hidden");
+    status.textContent="Center the Lens Code straight-on and tap Capture.";
+  }catch(e){status.textContent="Camera permission was not granted. Use image import."}
+}
+function stopCamera(){
+  if(APP.cameraStream){
+    APP.cameraStream.getTracks().forEach(t=>t.stop());
+    APP.cameraStream=null;
+  }
+  document.getElementById("cameraPanel")?.classList.add("hidden");
+}
+async function captureLens(){
+  const video=document.getElementById("camera");
+  const c=document.createElement("canvas");
+  c.width=video.videoWidth;c.height=video.videoHeight;
+  c.getContext("2d").drawImage(video,0,0);
+  try{
+    await addContact(Lantern.decodeLensCanvas(c));
+    document.getElementById("scanStatus").textContent="Camera Lens scan succeeded.";
+    stopCamera();
+  }catch(e){document.getElementById("scanStatus").textContent=e.message+" Move closer and keep the code square."}
+}
+
+async function exportIdentity(){
+  Lantern.download(
+    APP.identity.address.replace("@","-")+".widentity",
+    JSON.stringify(await Lantern.dbGet(KEYS.identity),null,2)
+  );
+}
+async function exportMailbox(){
+  receipt("EXPORT_MAILBOX","PERMIT",{});
+  Lantern.download(
+    APP.identity.address.replace("@","-")+".wvault",
+    JSON.stringify({
+      version:"WEBSTER_LANTERN_BACKUP_V3",
+      identity_fingerprint:APP.identity.fingerprint,
+      encrypted_mailbox:await Lantern.dbGet(KEYS.mailbox),
+      exported_at:Lantern.now()
+    },null,2)
+  );
+}
+async function restoreMailboxFile(){
+  const file=document.getElementById("mailboxImport").files[0];if(!file)return;
+  try{
+    const backup=JSON.parse(await file.text());
+    if(backup.version!=="WEBSTER_LANTERN_BACKUP_V3")throw new Error("Unsupported backup");
+    if(backup.identity_fingerprint!==APP.identity.fingerprint)throw new Error("Backup identity mismatch");
+    APP.mailbox=await Lantern.decryptJson(backup.encrypted_mailbox,APP.passphrase);
+    await Lantern.dbPut(KEYS.mailbox,backup.encrypted_mailbox);
+    receipt("RESTORE_MAILBOX","PERMIT",{});
+    renderAll();alert("Mailbox restored.");
+  }catch(e){alert("Restore failed: "+e.message)}
+}
+async function rotateKeys(){
+  if(!confirm("Rotate signing and encryption keys? Contacts must import your new card."))return;
+  APP.identity=await Lantern.rotateIdentity(APP.identity);
+  await saveIdentity();
+  receipt("ROTATE_KEYS","PERMIT",{key_version:APP.identity.key_version});
+  document.getElementById("fingerprint").textContent=APP.identity.fingerprint;
+  Lantern.drawLens(document.getElementById("lensCanvas"),APP.identity,5);
+  renderAll();
+}
+async function eraseLocal(){
+  if(!confirm("Erase this device's local identity and mailbox? Export backups first."))return;
+  await Lantern.dbClear();location.reload();
+}
+
+async function createAttestation(){
+  const type=document.getElementById("attestType").value;
+  const releaseHash=document.getElementById("attestHash").value.trim();
+  const result=document.getElementById("attestResult").value;
+  const statement=document.getElementById("attestStatement").value.trim();
+  if(!releaseHash||releaseHash.length<32){alert("Enter the exact release hash.");return}
+  const entry={
+    entry_type:type,release_hash:releaseHash,result,
+    statement,timestamp:Lantern.now(),
+    evidence_refs:document.getElementById("attestEvidence").value.split("\n").map(x=>x.trim()).filter(Boolean)
+  };
+  const att=await Lantern.signAttestation(APP.identity,entry);
+  const valid=await Lantern.verifyAttestation(att);
+  if(!valid)throw new Error("Self-verification failed");
+  APP.mailbox.attestations.unshift(att);
+  receipt("SIGN_RELEASE_ATTESTATION","PERMIT",{entry_type:type,release_hash:releaseHash});
+  await saveMailbox();
+  Lantern.download(type.toLowerCase()+"-"+Date.now()+".wattest",JSON.stringify(att,null,2));
+  renderAll();
+}
+async function verifyAttestationFile(){
+  const f=document.getElementById("attestationImport").files[0];if(!f)return;
+  try{
+    const a=JSON.parse(await f.text());
+    const ok=await Lantern.verifyAttestation(a);
+    document.getElementById("verifyAttestStatus").textContent=ok?"Signature valid.":"Signature invalid.";
+  }catch(e){document.getElementById("verifyAttestStatus").textContent=e.message}
+}
+
+async function runProofLab(){
+  const output=document.getElementById("proofOutput");
+  output.textContent="Running cryptographic proof lab…";
+  const checks=[];
+  async function check(name,fn){
+    try{await fn();checks.push({name,result:"PASS"});}
+    catch(e){checks.push({name,result:"FAIL",detail:e.message});}
+  }
+  let alice,bob,env,bobCard,lens;
+  await check("Create two independent identities",async()=>{
+    alice=await Lantern.makeIdentity("Alice Test","alice@webster.mesh");
+    bob=await Lantern.makeIdentity("Bob Test","bob@webster.mesh");
+    if(alice.fingerprint===bob.fingerprint)throw new Error("Fingerprint collision");
+  });
+  await check("Lens Code encode and decode",async()=>{
+    lens=Lantern.lensMatrix(Lantern.publicCard(bob));
+    bobCard=Lantern.decodeLensMatrix(lens);
+    if(bobCard.fingerprint!==bob.fingerprint)throw new Error("Lens fingerprint mismatch");
+  });
+  await check("Encrypt, sign, decrypt",async()=>{
+    env=await Lantern.sealEnvelope(alice,bobCard,{subject:"Proof",body:"Lantern round trip"});
+    const opened=await Lantern.openEnvelope(bob,env,new Set());
+    if(opened.body!=="Lantern round trip")throw new Error("Plaintext mismatch");
+  });
+  await check("Replay rejection",async()=>{
+    let rejected=false;
+    try{await Lantern.openEnvelope(bob,env,new Set([env.id]));}
+    catch(e){rejected=/replay|Duplicate/i.test(e.message);}
+    if(!rejected)throw new Error("Replay was not rejected");
+  });
+  await check("Tamper rejection",async()=>{
+    const bad=JSON.parse(JSON.stringify(env));
+    bad.ciphertext=bad.ciphertext.slice(0,-2)+(bad.ciphertext.endsWith("A")?"B":"A");
+    let rejected=false;
+    try{await Lantern.openEnvelope(bob,bad,new Set());}
+    catch(e){rejected=true;}
+    if(!rejected)throw new Error("Tampered envelope was accepted");
+  });
+  await check("Identity backup and restore",async()=>{
+    const box=await Lantern.encryptJson(alice,"proof-lab-recovery-phrase","WEBSTER_LANTERN_IDENTITY_V3");
+    const restored=await Lantern.decryptJson(box,"proof-lab-recovery-phrase");
+    if(restored.fingerprint!==alice.fingerprint)throw new Error("Restored fingerprint mismatch");
+  });
+  await check("Wrong recovery phrase rejection",async()=>{
+    const box=await Lantern.encryptJson(alice,"correct-proof-phrase","WEBSTER_LANTERN_IDENTITY_V3");
+    let rejected=false;
+    try{await Lantern.decryptJson(box,"incorrect-proof-phrase");}catch(e){rejected=true}
+    if(!rejected)throw new Error("Wrong phrase was accepted");
+  });
+  await check("Key rotation records revocation",async()=>{
+    const rotated=await Lantern.rotateIdentity(alice);
+    if(rotated.key_version!==2)throw new Error("Key version did not advance");
+    if(!rotated.revocations.some(r=>r.fingerprint===alice.fingerprint))throw new Error("Old fingerprint not revoked");
+  });
+  await check("Release attestation sign and verify",async()=>{
+    const a=await Lantern.signAttestation(alice,{
+      entry_type:"AUTOMATED_PROOF_LAB",release_hash:"TEST_HASH",
+      result:"PASS",timestamp:Lantern.now(),evidence_refs:[]
+    });
+    if(!await Lantern.verifyAttestation(a))throw new Error("Attestation signature invalid");
+    a.entry.result="FAIL";
+    if(await Lantern.verifyAttestation(a))throw new Error("Altered attestation verified");
+  });
+  await check("No external transport configured",async()=>{
+    const policy=document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content||"";
+    if(!policy.includes("connect-src 'none'"))throw new Error("Network boundary missing");
+  });
+  const receiptData={
+    proof_version:"WEBSTER_LANTERN_PROOF_LAB_V1",
+    release_id:document.documentElement.dataset.release,
+    created_at:Lantern.now(),
+    environment:{user_agent:navigator.userAgent,secure_context:isSecureContext,protocol:location.protocol},
+    checks,
+    passed:checks.filter(x=>x.result==="PASS").length,
+    total:checks.length,
+    result:checks.every(x=>x.result==="PASS")?"PASS":"FAIL"
+  };
+  output.textContent=JSON.stringify(receiptData,null,2);
+  Lantern.download("webster-proof-lab-"+Date.now()+".json",JSON.stringify(receiptData,null,2));
+}
+
+document.addEventListener("DOMContentLoaded",async()=>{
+  for(const e of ["click","keydown","touchstart"])document.addEventListener(e,resetTimer,{passive:true});
+  const existing=await Lantern.dbGet(KEYS.identity);
+  document.getElementById("unlockExisting").classList.toggle("hidden",!existing);
+});
+</script>
+</body>
+</html>

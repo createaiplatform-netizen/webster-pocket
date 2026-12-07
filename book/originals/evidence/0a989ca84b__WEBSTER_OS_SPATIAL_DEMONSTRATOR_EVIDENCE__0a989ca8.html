@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1628" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>WEBSTER OS — Spatial Demonstrator Evidence-First</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a1628;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;color:#f0e8d8;user-select:none;-webkit-tap-highlight-color:transparent}
+#canvas-container{position:fixed;inset:0;z-index:0}
+#ui-overlay{position:fixed;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 54px;background:radial-gradient(ellipse at 50% 80%,rgba(10,22,40,.12) 0%,rgba(10,22,40,.84) 100%);opacity:0;transition:opacity 1.4s ease}
+#ui-overlay.visible{opacity:1}
+#ui-overlay *{pointer-events:auto}
+.title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.15rem,10vw,4.8rem);font-weight:400;letter-spacing:.06em;color:#f0e8d8;text-shadow:0 0 60px rgba(212,175,55,.28);line-height:1.05;margin-bottom:8px}
+.title em{font-style:normal;color:#d4af37}
+.subtitle{font-size:clamp(.78rem,2.4vw,1.1rem);color:rgba(240,232,216,.62);letter-spacing:.15em;margin-bottom:20px;text-transform:uppercase}
+.status-bar{display:flex;gap:14px;flex-wrap:wrap;font-size:.68rem;font-weight:650;letter-spacing:.08em;color:rgba(240,232,216,.48);margin-bottom:16px;border-top:1px solid rgba(212,175,55,.16);padding-top:14px}
+.status-bar span{display:flex;align-items:center}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#57ce9e;margin-right:6px;box-shadow:0 0 12px rgba(87,206,158,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.48;transform:scale(.85)}}
+button{font-family:inherit}
+.btn-install,.btn-evidence{border:none;border-radius:40px;cursor:pointer;transition:all .28s ease;width:100%;max-width:520px;margin:0 auto;display:block;font-weight:800;letter-spacing:.04em}
+.btn-install{background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-size:1.06rem;padding:18px 30px;box-shadow:0 0 60px rgba(212,175,55,.22)}
+.btn-evidence{margin-top:10px;background:linear-gradient(135deg,#57ce9e,#2d8f6a);color:#07141f;font-size:.95rem;padding:14px 28px;box-shadow:0 0 38px rgba(87,206,158,.18)}
+.btn-install:active,.btn-evidence:active,.btn-sm:active{transform:scale(.98)}
+.switch-container{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;background:rgba(10,22,40,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:40px;border:1px solid rgba(212,175,55,.22)}
+.switch-label{font-size:.82rem;font-weight:700;color:#f0e8d8;letter-spacing:.04em}
+.switch{position:relative;width:58px;height:32px;background:#273148;border-radius:34px;cursor:pointer;transition:.35s;flex-shrink:0}
+.switch.active{background:linear-gradient(135deg,#d4af37,#b8860b);box-shadow:0 0 38px rgba(212,175,55,.36)}
+.knob{position:absolute;top:3px;left:3px;width:26px;height:26px;background:#f0e8d8;border-radius:50%;transition:.35s;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.switch.active .knob{left:29px}
+.switch-status{font-size:.68rem;font-weight:800;letter-spacing:.08em;color:rgba(240,232,216,.44)}
+.switch-status.live{color:#d4af37;text-shadow:0 0 20px rgba(212,175,55,.34)}
+#deploymentStatus{display:block;margin-top:8px;font-size:.72rem;color:rgba(240,232,216,.38);text-align:center}
+.evidence-badge{font-size:.62rem;color:rgba(240,232,216,.45);text-align:center;margin-top:8px;line-height:1.55}
+.verified{color:#57ce9e}.conceptual{color:#ffaa44}.blocked{color:#ff7777}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+.btn-sm{padding:9px 16px;font-size:.72rem;border:1px solid rgba(212,175,55,.22);border-radius:40px;background:rgba(10,22,40,.52);color:rgba(240,232,216,.62);cursor:pointer;transition:.25s}
+.btn-sm:hover{background:rgba(212,175,55,.1);color:#f0e8d8}
+.footer-text{margin-top:16px;font-size:.6rem;color:rgba(240,232,216,.18);text-align:center;letter-spacing:.08em}
+.footer-text em{color:rgba(212,175,55,.36);font-style:normal}
+#auditPanel{position:fixed;inset:16px;z-index:50;background:rgba(0,0,0,.92);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;display:none;color:#88ddff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;line-height:1.6;overflow:auto;box-shadow:0 0 80px rgba(0,0,0,.6)}
+#auditPanel h2{font-family:Georgia,serif;color:#d4af37;font-size:1.05rem;margin-bottom:10px}
+#auditPanel pre{white-space:pre-wrap;word-break:break-word}
+#auditPanel button{margin-top:12px;padding:9px 18px;background:#d4af37;color:#0a1628;border:0;border-radius:28px;font-weight:800}
+@media(max-width:480px){#ui-overlay{padding:20px 16px 38px}.btn-install{font-size:.98rem;padding:16px 24px}.switch-container{gap:9px}.switch-label{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="canvas-container"></div>
+<div id="ui-overlay">
+  <div class="title">WEBSTER <em>OS</em></div>
+  <div class="subtitle">Spatial Demonstrator · Evidence-First</div>
+  <div class="status-bar">
+    <span><span class="dot"></span>LOCAL INTERFACE</span>
+    <span>⚜️ 14 SURFACES · 12 ADAPTERS</span>
+    <span>🔗 LOCAL EVIDENCE LEDGER</span>
+    <span>🧬 FAIL-CLOSED LABELS</span>
+  </div>
+  <button class="btn-install" onclick="deployAndLock()">📲 DEPLOY & LOCK — LOCAL DEVICE</button>
+  <button class="btn-evidence" onclick="generateEvidence()">📦 GENERATE EVIDENCE PACKAGE</button>
+  <div class="switch-container">
+    <span class="switch-label">⚜️ SOVEREIGN MODE</span>
+    <div class="switch" id="modeSwitch" onclick="toggleSovereignMode()"><div class="knob"></div></div>
+    <span class="switch-status" id="switchStatus">🔒 OFFLINE</span>
+  </div>
+  <span id="deploymentStatus">System is local/offline. Scan and lock device first.</span>
+  <div class="evidence-badge">
+    <span class="verified">✅ VERIFIED:</span> canvas rendering, localStorage, JSON export, device scan<br>
+    <span class="conceptual">🔄 CONCEPTUAL:</span> public network, sovereignty network, governance mesh<br>
+    <span class="blocked">⛔ BLOCKED:</span> public URL, biometric identity, neural interface, permanent deletion-proof lock
+  </div>
+  <div class="btn-group">
+    <button class="btn-sm" onclick="showAudit()">⚜️ AUDIT GLASS</button>
+    <button class="btn-sm" onclick="scanDevice()">📱 SCAN DEVICE</button>
+    <button class="btn-sm" onclick="recordManualCheck()">🧾 RECORD CHECK</button>
+    <button class="btn-sm" onclick="exportPackage()">📤 EXPORT LEDGER</button>
+    <button class="btn-sm" onclick="clearLocalState()">🧹 CLEAR LOCAL</button>
+  </div>
+  <div class="footer-text">⚜️ <em>EVIDENCE-FIRST · VERIFIABLE · INSPECTABLE</em></div>
+</div>
+
+<div id="auditPanel">
+  <h2>⚜️ AUDIT GLASS — VERIFIABLE EVIDENCE</h2>
+  <pre id="auditText"></pre>
+  <button onclick="hideAudit()">↻ EXIT AUDIT GLASS</button>
+</div>
+
+<script>
+const canvas = document.createElement('canvas');
+const container = document.getElementById('canvas-container');
+container.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+let w = 0, h = 0, rotation = 0, rotX = 0, rotY = 0;
+let isLocked = localStorage.getItem('webster_locked') === 'true';
+let isSovereign = localStorage.getItem('webster_sovereign_mode') === 'true';
+let deviceFingerprint = localStorage.getItem('webster_fingerprint') || '';
+let evidenceLedger = [];
+try { evidenceLedger = JSON.parse(localStorage.getItem('webster_evidence_ledger') || '[]'); } catch(e) { evidenceLedger = []; }
+
+function resize(){
+  w = window.innerWidth; h = window.innerHeight;
+  canvas.width = Math.floor(w * Math.min(devicePixelRatio || 1, 2));
+  canvas.height = Math.floor(h * Math.min(devicePixelRatio || 1, 2));
+  canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+  ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+}
+window.addEventListener('resize', resize); resize();
+
+function simpleHash(str){
+  let h = 2166136261;
+  for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16).padStart(8,'0');
+}
+async function sha256(text){
+  if(crypto && crypto.subtle){
+    const enc = new TextEncoder().encode(text);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  return 'FNV1A-' + simpleHash(text);
+}
+function now(){ return new Date().toISOString(); }
+async function recordEvidence(event, data={}){
+  const timestamp = now();
+  const base = { event, data, timestamp, fingerprint: deviceFingerprint || 'UNSCANNED' };
+  const hash = await sha256(JSON.stringify(base));
+  const record = { id:'EVD-' + Date.now().toString(36).toUpperCase(), ...base, hash };
+  evidenceLedger.push(record);
+  localStorage.setItem('webster_evidence_ledger', JSON.stringify(evidenceLedger));
+  return record;
+}
+function setStatus(text, color='rgba(240,232,216,.38)'){
+  const el = document.getElementById('deploymentStatus');
+  el.textContent = text; el.style.color = color;
+}
+function buzz(ms=30){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+const particles = Array.from({length:240},()=>({
+  x:(Math.random()-.5)*12, y:(Math.random()-.5)*12, z:(Math.random()-.5)*12,
+  vx:(Math.random()-.5)*.006, vy:(Math.random()-.5)*.006, vz:(Math.random()-.5)*.006,
+  s:.7+Math.random()*1.8
+}));
+const rings = Array.from({length:26},(_,i)=>({
+  r:1.9+Math.random()*.65, color:i<14?'#d4af37':'#4488ff',
+  a:Math.random()*Math.PI*2, t:(Math.random()-.5)*.02, o:.22+Math.random()*.26
+}));
+
+const phi = (1 + Math.sqrt(5)) / 2;
+const vertices = [
+ [-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],
+ [0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]
+];
+const edges = [[0,1],[0,5],[0,7],[0,10],[0,11],[1,5],[1,7],[1,8],[1,9],[2,3],[2,4],[2,6],[2,10],[2,11],[3,4],[3,6],[3,8],[3,9],[4,5],[4,9],[4,11],[5,9],[5,11],[6,7],[6,8],[6,10],[7,8],[7,10],[8,9],[10,11]];
+
+function project(v, scale){
+  let [x,y,z] = v.map(n=>n*scale);
+  const cx = Math.cos(rotX), sx = Math.sin(rotX), cy = Math.cos(rotY), sy = Math.sin(rotY);
+  let px = x*cy - z*sy;
+  let pz = x*sy + z*cy;
+  let py = y*cx - pz*sx;
+  pz = y*sx + pz*cx;
+  const k = 1 / (1 + pz * .0017);
+  return {x:px*k, y:py*k, k};
+}
+function draw(){
+  const cx = w/2, cy = h/2, scale = Math.min(w,h)*.22;
+  ctx.clearRect(0,0,w,h);
+  let bg = ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h));
+  bg.addColorStop(0,'#1a2a4a'); bg.addColorStop(.42,'#0a1628'); bg.addColorStop(1,'#050b14');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,w,h);
+
+  rings.forEach((ring,i)=>{
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(ring.a + rotation*(.45+i*.012));
+    ctx.globalAlpha = ring.o + Math.sin(rotation+i)*.08;
+    ctx.beginPath(); ctx.ellipse(0,0,ring.r*scale,ring.r*scale*.45,Math.sin(rotation+i)*.8,0,Math.PI*2);
+    ctx.strokeStyle = ring.color; ctx.lineWidth = i<14?1.4:1.1; ctx.shadowColor = ring.color; ctx.shadowBlur = 12; ctx.stroke(); ctx.restore();
+  });
+
+  ctx.save(); ctx.translate(cx,cy);
+  const glow = ctx.createRadialGradient(0,0,0,0,0,scale*1.8);
+  glow.addColorStop(0,'rgba(212,175,55,.15)'); glow.addColorStop(.38,'rgba(212,175,55,.035)'); glow.addColorStop(1,'rgba(212,175,55,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0,0,scale*1.8,0,Math.PI*2); ctx.fill();
+
+  ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.1; ctx.globalAlpha = .42; ctx.shadowColor = '#d4af37'; ctx.shadowBlur = 10;
+  edges.forEach(([a,b])=>{ const p1=project(vertices[a],scale*.62), p2=project(vertices[b],scale*.62); ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); });
+  vertices.forEach(v=>{ const p=project(v,scale*.62); ctx.globalAlpha=.72; ctx.fillStyle='#d4af37'; ctx.beginPath(); ctx.arc(p.x,p.y,2.4*p.k,0,Math.PI*2); ctx.fill(); });
+  ctx.restore();
+
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.z+=p.vz;
+    if(Math.abs(p.x)>6)p.x*=-.9; if(Math.abs(p.y)>6)p.y*=-.9; if(Math.abs(p.z)>6)p.z*=-.9;
+    const px = cx + p.x*scale*.32 + Math.sin(rotation+p.z)*7;
+    const py = cy + p.y*scale*.32 + Math.cos(rotation+p.x)*7;
+    ctx.globalAlpha = .18 + Math.max(0, (p.z+6)/12)*.35;
+    ctx.fillStyle = '#d4af37'; ctx.shadowColor='#d4af37'; ctx.shadowBlur=8;
+    ctx.beginPath(); ctx.arc(px,py,p.s,0,Math.PI*2); ctx.fill();
+  });
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  rotation += .011; rotX += .004; rotY += .007;
+  requestAnimationFrame(draw);
+}
+draw();
+
+async function scanDevice(){
+  const data = {
+    userAgent:navigator.userAgent,
+    screen:screen.width + 'x' + screen.height,
+    language:navigator.language,
+    cores:navigator.hardwareConcurrency || 'unknown',
+    touch:'ontouchstart' in window,
+    timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,
+    localTime:new Date().toString()
+  };
+  deviceFingerprint = 'DEV-' + simpleHash(JSON.stringify(data));
+  localStorage.setItem('webster_fingerprint', deviceFingerprint);
+  await recordEvidence('DEVICE_SCAN', data);
+  setStatus('Device scanned: ' + deviceFingerprint, '#57ce9e');
+  buzz(35);
+  alert('📱 DEVICE SCAN COMPLETE\n\nFingerprint: ' + deviceFingerprint + '\nThis is a local device fingerprint, not legal identity proof.');
+}
+async function deployAndLock(){
+  if(!deviceFingerprint) await scanDevice();
+  if(isLocked){ alert('Already locked locally. Local data can still be deleted by the device owner.'); return; }
+  if(!confirm('Deploy & Lock locally?\n\nThis stores a local lock receipt in browser storage. It is not deletion-proof.')) return;
+  isLocked = true;
+  localStorage.setItem('webster_locked','true');
+  await recordEvidence('LOCAL_LOCK_CREATED', { deletionProof:false, publicUrl:false });
+  setStatus('Locked locally to this browser/device storage.', '#57ce9e');
+  buzz(90);
+}
+async function toggleSovereignMode(){
+  if(!isLocked){ alert('Lock locally first.'); return; }
+  isSovereign = !isSovereign;
+  localStorage.setItem('webster_sovereign_mode', String(isSovereign));
+  document.getElementById('modeSwitch').classList.toggle('active', isSovereign);
+  const status = document.getElementById('switchStatus');
+  status.textContent = isSovereign ? '⚜️ LOCAL' : '🔒 OFFLINE';
+  status.className = isSovereign ? 'switch-status live' : 'switch-status';
+  await recordEvidence('SOVEREIGN_MODE_TOGGLED', { localMode:isSovereign, publicNetwork:false });
+  setStatus(isSovereign ? 'Sovereign Mode active locally. No public network connected.' : 'Offline mode.', isSovereign ? '#d4af37' : 'rgba(240,232,216,.38)');
+  buzz(55);
+}
+async function recordManualCheck(){
+  const note = prompt('Record a manual evidence note/check:');
+  if(!note) return;
+  await recordEvidence('MANUAL_CHECK', { note });
+  setStatus('Manual check recorded.', '#57ce9e');
+}
+async function generateEvidence(){
+  if(!deviceFingerprint) await scanDevice();
+  await recordEvidence('EVIDENCE_PACKAGE_GENERATED', { version:'RC12-SPATIAL-DEMONSTRATOR' });
+  const pkg = {
+    package_id:'EVP-' + Date.now().toString(36).toUpperCase(),
+    generated_at:now(),
+    classification:'LOCAL_SPATIAL_DEMONSTRATOR',
+    truth_boundary:{
+      public_url:false,
+      third_party_hosting:false,
+      biometric_identity:false,
+      neural_interface:false,
+      local_storage:true,
+      canvas_rendering:true,
+      json_export:true
+    },
+    device_fingerprint:deviceFingerprint,
+    locked_local:isLocked,
+    sovereign_mode_local:isSovereign,
+    ledger:evidenceLedger
+  };
+  downloadJSON(pkg, 'webster-evidence-' + pkg.package_id + '.json');
+  setStatus('Evidence package exported: ' + pkg.package_id, '#57ce9e');
+}
+function exportPackage(){
+  const pkg = { exported_at:now(), version:'RC12-SPATIAL-DEMONSTRATOR', device_fingerprint:deviceFingerprint || 'UNSCANNED', ledger:evidenceLedger };
+  downloadJSON(pkg, 'webster-ledger-export-' + Date.now().toString(36).toUpperCase() + '.json');
+}
+function downloadJSON(obj, filename){
+  const blob = new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  buzz(45);
+}
+function showAudit(){
+  const audit = {
+    classification:'WEBSTER_OS_SPATIAL_DEMONSTRATOR',
+    verified_features:['canvas_rendering','localStorage_persistence','device_scan','json_export','audit_glass'],
+    conceptual_features:['public_sovereignty_network','governance_mesh','external_witnessing'],
+    blocked_or_not_implemented:['public_url','biometric_identity_verification','neural_interface','deletion_proof_lock'],
+    state:{ deviceFingerprint:deviceFingerprint || 'UNSCANNED', isLocked, isSovereign, evidenceRecords:evidenceLedger.length },
+    recentEvidence:evidenceLedger.slice(-5)
+  };
+  document.getElementById('auditText').textContent = JSON.stringify(audit,null,2);
+  document.getElementById('auditPanel').style.display='block';
+}
+function hideAudit(){ document.getElementById('auditPanel').style.display='none'; }
+function clearLocalState(){
+  if(!confirm('Clear local Webster OS state from this browser?')) return;
+  ['webster_locked','webster_sovereign_mode','webster_fingerprint','webster_evidence_ledger'].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+document.getElementById('modeSwitch').classList.toggle('active', isSovereign);
+document.getElementById('switchStatus').textContent = isSovereign ? '⚜️ LOCAL' : '🔒 OFFLINE';
+document.getElementById('switchStatus').className = isSovereign ? 'switch-status live' : 'switch-status';
+setTimeout(()=>document.getElementById('ui-overlay').classList.add('visible'),500);
+if(isLocked) setStatus('Previously locked locally on this browser/device.', '#57ce9e');
+console.log('%c⚜️ WEBSTER OS — SPATIAL DEMONSTRATOR', 'font-size:20px;color:#d4af37;font-weight:bold;');
+console.log('Truth boundary: local demonstrator only. Public URL / biometric identity / neural interface are not claimed.');
+</script>
+</body>
+</html>
