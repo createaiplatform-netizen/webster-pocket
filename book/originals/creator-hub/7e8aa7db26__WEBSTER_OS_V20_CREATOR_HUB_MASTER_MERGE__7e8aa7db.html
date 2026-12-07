@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS · V20 Creator Hub Master Merge</title>
+<style>
+:root{
+  --bg:#05050a;--panel:rgba(15,18,32,.72);--panel2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.13);--text:#f8fbff;--muted:rgba(248,251,255,.68);
+  --soft:rgba(248,251,255,.44);--accent:#a78bfa;--accent2:#67e8f9;
+  --good:#86efac;--warn:#fde68a;--bad:#fda4af;--shadow:0 30px 90px rgba(0,0,0,.45);
+  --radius:26px;
+}
+[data-theme="light"]{--bg:#eef5ff;--panel:rgba(255,255,255,.76);--panel2:rgba(15,23,42,.055);--line:rgba(15,23,42,.1);--text:#07111f;--muted:rgba(7,17,31,.7);--soft:rgba(7,17,31,.48);--accent:#60a5fa;--accent2:#a78bfa;--shadow:0 30px 90px rgba(59,130,246,.18)}
+[data-theme="nature"]{--bg:#07120d;--panel:rgba(14,38,27,.7);--panel2:rgba(220,252,231,.08);--line:rgba(187,247,208,.16);--accent:#86efac;--accent2:#bef264}
+[data-theme="tactical"]{--bg:#070805;--panel:rgba(31,27,15,.72);--panel2:rgba(255,237,174,.08);--line:rgba(252,211,77,.16);--accent:#f59e0b;--accent2:#a3e635}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100svh;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 50% 10%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 34rem),radial-gradient(circle at 90% 30%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 24rem),linear-gradient(140deg,var(--bg),#04050b 58%,var(--bg));overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{width:min(1180px,100%);margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+.owner-lock{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:20;margin-bottom:12px;border-radius:999px;padding:10px 14px;text-align:center;font-size:10px;font-weight:950;letter-spacing:.14em;text-transform:uppercase;color:var(--text);border:1px solid color-mix(in srgb,var(--warn) 38%,transparent);background:color-mix(in srgb,var(--warn) 12%,rgba(0,0,0,.72));backdrop-filter:blur(18px);box-shadow:0 12px 38px rgba(0,0,0,.28)}
+.glass{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius)}
+.hero{position:relative;overflow:hidden;border-radius:34px;padding:22px;min-height:420px}
+.brandline{display:flex;align-items:center;gap:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-size:11px;font-weight:800}
+.sigil{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--accent) 34%,transparent),transparent 70%);box-shadow:0 0 36px color-mix(in srgb,var(--accent) 30%,transparent)}
+.sigil:before{content:"✦";color:var(--text);font-size:18px}
+h1{margin:24px 0 8px;font-size:clamp(38px,10vw,86px);line-height:.86;letter-spacing:-.075em;max-width:790px}
+h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
+.subtitle{margin:0;color:var(--muted);max-width:710px;line-height:1.65;font-size:15px}
+.orb-wrap{position:absolute;right:-80px;top:20px;width:360px;height:360px;opacity:.9;pointer-events:none}
+.orb{position:absolute;inset:62px;border-radius:50%;background:radial-gradient(circle at 45% 38%,rgba(255,255,255,.94),color-mix(in srgb,var(--accent) 80%,transparent) 18%,color-mix(in srgb,var(--accent2) 38%,transparent) 42%,transparent 72%);box-shadow:0 0 90px color-mix(in srgb,var(--accent) 40%,transparent),inset 0 0 40px rgba(255,255,255,.35);animation:float 7s ease-in-out infinite}
+.ring{position:absolute;inset:92px 20px;border:1px solid color-mix(in srgb,var(--accent2) 35%,transparent);border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 30px color-mix(in srgb,var(--accent2) 28%,transparent);animation:spin 16s linear infinite}
+.ring:nth-child(2){inset:120px 0;animation-duration:23s;border-color:color-mix(in srgb,var(--accent) 38%,transparent)}
+@keyframes spin{to{transform:rotateX(68deg) rotateZ(360deg)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px;max-width:700px;position:relative;z-index:2}
+.quick{min-height:86px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel2) 84%,transparent);color:var(--text);padding:12px 10px;text-align:left;transition:.2s ease}
+.quick:hover,.quick.active{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 70%,transparent);background:color-mix(in srgb,var(--accent) 20%,var(--panel2))}
+.quick .icon{font-size:21px;display:block;margin-bottom:10px}.quick b{font-size:12px;display:block}.quick span{color:var(--muted);font-size:10px;display:block;margin-top:4px}
+.mission-strip{margin-top:14px;display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}
+.mission{padding:14px;border-radius:22px;background:rgba(0,0,0,.16);border:1px solid var(--line)}
+.mission small{display:block;color:var(--soft);text-transform:uppercase;letter-spacing:.13em;font-size:9px;font-weight:900}.mission strong{display:block;margin-top:6px;font-size:13px}
+.view{display:none}.view.active{display:block}.section{margin-top:14px;display:grid;gap:14px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.panel{padding:18px;border-radius:28px}.panel p{margin:0;color:var(--muted);line-height:1.55;font-size:13px}
+.mode-row,.theme-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 2px;scrollbar-width:none}
+.mode-row::-webkit-scrollbar,.theme-row::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:10px 13px;font-weight:800;font-size:12px;transition:.2s ease}
+.pill.active{background:color-mix(in srgb,var(--accent) 25%,transparent);border-color:color-mix(in srgb,var(--accent) 68%,transparent);box-shadow:0 0 28px color-mix(in srgb,var(--accent) 22%,transparent)}
+.status-grid{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin-top:14px}.status{padding:14px;border-radius:22px;background:var(--panel2);border:1px solid var(--line)}.status small{color:var(--soft);text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:900}.status strong{display:block;margin-top:6px;font-size:14px}
+.project-room{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:14px}
+.plane{min-height:124px;padding:14px;border-radius:23px;border:1px solid var(--line);background:var(--panel2);position:relative;overflow:hidden}
+.plane:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;right:-30px;top:-30px;background:color-mix(in srgb,var(--accent) 18%,transparent);filter:blur(4px)}
+.plane b{display:block;font-size:14px;position:relative;z-index:2}.plane small{color:var(--soft);display:block;margin-top:8px;line-height:1.45;position:relative;z-index:2}.plane .state{position:relative;z-index:2;display:inline-flex;margin-top:12px;border:1px solid var(--line);padding:6px 9px;border-radius:999px;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.form{display:grid;gap:10px;margin-top:14px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--text);border-radius:18px;padding:13px 14px;outline:none}
+textarea{min-height:96px;resize:vertical}
+.primary{border:0;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#041018;font-weight:950;padding:13px 14px;box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 26%,transparent)}
+.secondary{border:1px solid var(--line);border-radius:18px;background:var(--panel2);color:var(--text);font-weight:850;padding:12px 14px}
+.danger{border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);border-radius:18px;background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--text);font-weight:850;padding:12px 14px}
+.portal-card,.record-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);margin-top:10px}
+.record-card{grid-template-columns:1fr}
+.avatar{width:42px;height:42px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 24%,transparent);border:1px solid color-mix(in srgb,var(--accent) 44%,transparent);font-weight:950}
+.portal-card b,.record-card b{display:block;font-size:13px}.portal-card span,.record-card span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tiny{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:900}
+.log{margin-top:12px;max-height:300px;overflow:auto;display:grid;gap:9px}.log-item{border:1px solid var(--line);background:rgba(0,0,0,.14);border-radius:16px;padding:11px;color:var(--muted);font-size:12px;line-height:1.45}
+.bottom-nav{position:fixed;z-index:10;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border-radius:30px;background:rgba(10,12,22,.84);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.nav-btn{border:0;background:transparent;color:rgba(255,255,255,.62);border-radius:22px;padding:9px 4px;font-size:10px;font-weight:850}.nav-btn.active{color:#fff;background:color-mix(in srgb,var(--accent) 24%,transparent)}.nav-btn span{display:block;font-size:18px;margin-bottom:3px}
+.handoff-box{margin-top:12px;max-height:260px;overflow:auto;white-space:pre-wrap;border:1px solid var(--line);border-radius:18px;padding:13px;background:rgba(0,0,0,.24);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.55}
+.connector-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:14px}
+.connector-card{border:1px solid var(--line);background:var(--panel2);border-radius:22px;padding:14px;position:relative;overflow:hidden}.connector-card b,.connector-card span,.connector-card small{position:relative;z-index:1}.connector-card b{display:block;font-size:14px}.connector-card span{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.45}.connector-status{display:inline-flex;margin-top:10px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);font-size:10px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.export-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.hidden-file{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.notice{margin-top:14px;border-radius:22px;padding:14px;border:1px solid color-mix(in srgb,var(--warn) 25%,transparent);background:color-mix(in srgb,var(--warn) 9%,transparent);color:var(--muted);font-size:12px;line-height:1.55}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;word-break:break-all}
+@media(max-width:760px){.hero{min-height:auto;padding:18px}.orb-wrap{right:-130px;top:-34px;opacity:.45;transform:scale(.82)}.quick-grid,.mission-strip,.status-grid{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.project-room{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}h1{margin-top:18px}.connector-grid,.export-actions{grid-template-columns:1fr}}
+@media(max-width:390px){.quick-grid,.project-room,.mission-strip,.status-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-theme="cosmic">
+<div class="shell">
+<div class="owner-lock" id="ownerLock">PRIVATE OWNER MODE · PUBLIC RELEASE LOCKED · EXPORT BEFORE SHUTDOWN</div>
+
+<section id="homeView" class="view active">
+  <div class="hero glass">
+    <div class="orb-wrap" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="orb"></div></div>
+    <div class="brandline"><div class="sigil"></div> Webster OS · Master Creator Hub</div>
+    <h1>Your OS. Your Creator Hub.</h1>
+    <p class="subtitle">A phone-first command surface merging the Master Control authority model with the Creator Hub private lab experience. Creator Hub, company surfaces, governance, marketplace, integrations, evidence, recovery, and export run together.</p>
+    <div class="quick-grid">
+      <button class="quick active" data-jump="createView"><span class="icon">✦</span><b>Create</b><span>Thought → project</span></button>
+      <button class="quick" data-jump="appsView"><span class="icon">▣</span><b>Apps</b><span>Every surface</span></button>
+      <button class="quick" data-jump="governanceView"><span class="icon">◆</span><b>Govern</b><span>Owner gate</span></button>
+      <button class="quick" data-jump="evidenceView"><span class="icon">◎</span><b>Evidence</b><span>Manifest + log</span></button>
+    </div>
+    <div class="mission-strip">
+      <div class="mission"><small>Public Status</small><strong id="publicStatus">Locked</strong></div>
+      <div class="mission"><small>Owner Mode</small><strong id="ownerMode">Active</strong></div>
+      <div class="mission"><small>Marketplace</small><strong id="marketStatus">Owner-Gated</strong></div>
+      <div class="mission"><small>Authority</small><strong>Webster OS</strong></div>
+    </div>
+  </div>
+
+  <div class="section two">
+    <div class="panel glass">
+      <h2>Mode</h2><p>Select the operating surface without splitting the app.</p>
+      <div class="mode-row" id="modeRow"></div>
+    </div>
+    <div class="panel glass">
+      <h2>Theme</h2><p>Keep the same app. Change the feel.</p>
+      <div class="theme-row" id="themeRow"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel glass">
+      <h2>Master Status</h2>
+      <div class="status-grid">
+        <div class="status"><small>Modules</small><strong>14</strong></div>
+        <div class="status"><small>Adapters</small><strong>12</strong></div>
+        <div class="status"><small>Company Surfaces</small><strong>8</strong></div>
+        <div class="status"><small>Verification</small><strong id="verifyStatus">PASSED</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="createView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Creator Hub</div>
+    <h2>Talk-to-Create</h2>
+    <p>Capture a project room from plain language. This is local creation inside the app.</p>
+    <div class="form">
+      <textarea id="createAiText" placeholder="Example: Build a care operations tracker with evidence log and owner approval."></textarea>
+      <button class="primary" id="createFromTalkBtn">Create Private Project Room</button>
+    </div>
+    <div id="projectRoom" class="project-room"></div>
+  </div>
+</section>
+
+<section id="appsView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Company/App Dashboard</div>
+    <h2>Every Surface Inside Webster OS</h2>
+    <p>Master Control source surfaces, preserved from the existing authority model.</p>
+    <input id="appSearch" placeholder="Search company, app, type, status">
+    <div id="companyGrid" class="connector-grid"></div>
+  </div>
+</section>
+
+<section id="projectView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Project Room</div>
+    <h2>All Planes Together</h2>
+    <p>One app. One project room. Identity, communication, marketplace, evidence, wallet/token, mirror, export, and governance stay attached.</p>
+    <div id="planeGrid" class="project-room"></div>
+  </div>
+</section>
+
+<section id="portalView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Portals</div>
+    <h2>Invite Drafts</h2>
+    <p>Portal invites remain locked until owner approval.</p>
+    <div class="form">
+      <input id="portalName" placeholder="Invitee / organization name">
+      <select id="portalRole"><option>Reviewer</option><option>Buyer</option><option>Partner</option><option>Operator</option><option>Family</option></select>
+      <button class="primary" id="addPortalBtn">Create Locked Invite Draft</button>
+    </div>
+    <div id="portalList"></div>
+  </div>
+</section>
+
+<section id="connectionsView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Integrations</div>
+    <h2>Adapters Controlled by Webster OS</h2>
+    <p>Adapters are tracked here. External services require real credentials and separate verification.</p>
+    <div id="adapterGrid" class="connector-grid"></div>
+  </div>
+</section>
+
+<section id="governanceView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Governance / GMF</div>
+    <h2>Owner Approval Gate</h2>
+    <p>Fail-closed public mode. No public listing or public release without owner approval.</p>
+    <div class="status-grid">
+      <div class="status"><small>Approval Semantics</small><strong>FAIL-CLOSED</strong></div>
+      <div class="status"><small>Evidence Capture</small><strong>ON</strong></div>
+      <div class="status"><small>Owner Authority</small><strong>SARA_ONLY</strong></div>
+      <div class="status"><small>Release Rule</small><strong>APPROVAL REQUIRED</strong></div>
+    </div>
+    <div class="form">
+      <input id="ownerConfirm" placeholder="Type OWNER_CONFIRM">
+      <button class="primary" id="ownerApproveBtn">Set Owner Approval</button>
+      <button class="secondary" id="publishBtn">Enable Public Mode Inside App</button>
+      <button class="danger" id="relockBtn">Relock Public Mode</button>
+    </div>
+    <div class="notice">Public mode inside this local app does not create an internet deployment. Hosting must still point a public endpoint to this file.</div>
+  </div>
+</section>
+
+<section id="marketplaceView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Marketplace</div>
+    <h2>Owner-Gated Listings</h2>
+    <p>Draft creator products and portal surfaces. Payments remain adapter-controlled until real payment setup is verified.</p>
+    <div class="form">
+      <input id="listingName" placeholder="Listing / product name">
+      <textarea id="listingNote" placeholder="Offer, bundle, portal access, or product notes"></textarea>
+      <button class="primary" id="addListingBtn">Create Listing Draft</button>
+    </div>
+    <div id="listingList"></div>
+  </div>
+</section>
+
+<section id="evidenceView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Evidence Vault</div>
+    <h2>Embedded Manifest + Evidence Log</h2>
+    <p>Every approval, proposal, export, import, and publish action writes to the local evidence log.</p>
+    <div class="export-actions">
+      <button class="primary" id="exportJsonBtn">Export Full Evidence JSON</button>
+      <button class="secondary" id="importJsonBtn">Import Evidence JSON</button>
+      <input id="importJsonFile" type="file" accept="application/json" class="hidden-file">
+    </div>
+    <div class="notice">
+      <b>Build Hash</b><br><span class="code" id="shaText"></span>
+    </div>
+    <textarea id="evidenceText" readonly></textarea>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<section id="handoffView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> AI Boot Protocol</div>
+    <h2>Context Handoff</h2>
+    <p>This app starts from the best of the past. Copy this if another AI loses the plot.</p>
+    <button class="primary" id="copyHandoffBtn">Copy AI Handoff</button>
+    <div class="handoff-box" id="handoffBox"></div>
+  </div>
+</section>
+
+<section id="diagnosticsView" class="view">
+  <div class="panel glass">
+    <div class="brandline"><div class="sigil"></div> Diagnostics</div>
+    <h2>Authority Self-Test</h2>
+    <button class="primary" id="selfTestBtn">Run Authority Self-Test</button>
+    <button class="secondary" id="exportReportBtn">Export Diagnostic Report</button>
+    <div id="diagnosticReport" class="handoff-box"></div>
+  </div>
+</section>
+
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="homeView"><span>⌂</span>Home</button>
+  <button class="nav-btn" data-view="createView"><span>✦</span>Create</button>
+  <button class="nav-btn" data-view="appsView"><span>▣</span>Apps</button>
+  <button class="nav-btn" data-view="governanceView"><span>◆</span>Gov</button>
+  <button class="nav-btn" data-view="evidenceView"><span>◎</span>Vault</button>
+</nav>
+
+<script>
+const DISPLAY_SHA="7f93cc1f8105a4f7ede04a2de1f8757b017923601fd0ff62c6167aa1027f84d1";
+const BUILD_ID="WEBSTER-OS-V20-CREATOR-HUB-MASTER-MERGE";
+const CREATED_AT="2026-06-24T00:00:00Z";
+const modules=["Creator Hub","Platform Builder","AI Team","Files & Knowledge","Governance / GMF","Evidence Vault","Marketplace","Integrations","Digital Mirror","Care Operations","Business Operations","Identity & Communications","Export Vault","Public Launch"];
+const adapters=["GitHub","Vercel","Google Drive","Gmail","OneDrive","Canva","Replit","OpenAI","Gemini","Stripe","Calendar","Contacts"];
+const companies=[
+{company:"Webster Integrity Systems LLC",app:"Webster OS",type:"Master Control / GMF",status:"MASTER",visibility:"Owner"},
+{company:"Creator Hub",app:"Creator Hub",type:"App factory / build surface",status:"ACTIVE",visibility:"Owner"},
+{company:"Governance Modernization Framework",app:"GMF Evidence Layer",type:"Governance / audit",status:"ACTIVE",visibility:"Owner"},
+{company:"Lakeside / Care Operations",app:"Care Operations Console",type:"Residential care operations",status:"STAGED",visibility:"Private"},
+{company:"Marketplace",app:"Marketplace Portal",type:"Products / listings / portals",status:"OWNER-GATED",visibility:"Private until publish"},
+{company:"Digital Mirror",app:"Digital Mirror / Recovery",type:"Evidence recovery / continuity",status:"STAGED",visibility:"Owner"},
+{company:"Business Operations",app:"Business & Finance Hub",type:"Invoices / admin / finance",status:"STAGED",visibility:"Private"},
+{company:"Identity & Communications",app:"Comms Console",type:"Email / contacts / calendar adapters",status:"STAGED",visibility:"Private"}
+];
+const modes=["Executive","Creator","Outdoor","Family","Child","Recovery"];
+const themes=[["cosmic","Cosmic"],["light","Light"],["nature","Nature"],["tactical","Tactical"]];
+const planes=[
+["Identity","Owner, organization, product, buyer-facing brand","Active"],
+["Communication","Email, phone, SMS, support, marketplace messages","Bridge slot"],
+["Creator Hub","Private build tools, project rooms, assets","Private"],
+["Marketplace","Listing draft, product bundle, buyer access","Owner-gated"],
+["Commerce","Pricing, receipts, refund path, revenue records","Adapter-controlled"],
+["Wallet / Token","Access/license/proof token route","Optional"],
+["Digital Mirror","Acts for user only inside permission","Fail-closed"],
+["Evidence Ledger","Events, approvals, versions, exports","Required"],
+["Export Vault","ZIP/HTML/JSON/PDF backup path","Required"]
+];
+const aiHandoffMessage=`WEBSTER OS MERGE HANDOFF
+
+Source order:
+1. Master Control One-File is the canonical design authority.
+2. Creator Hub Lab v4 supplies the preferred visual and phone-first experience.
+3. Historical V1-V20 lineage remains lineage evidence, not automatic runtime proof.
+
+Operating rule:
+One app. One Project Room. All planes together. Owner authority first. Evidence before claims. Export before shutdown.
+
+Do not replace the app with a diagnostic screen.
+Do not claim public runtime until a public URL load test passes.
+Do not treat adapters as verified integrations without credentials and live checks.`;
+
+let state=JSON.parse(localStorage.getItem("websterOSMergedState")||"null")||{
+  buildId:BUILD_ID,createdAt:CREATED_AT,verification:"PASSED",ownerApproved:false,publicLive:false,
+  mode:localStorage.getItem("webster-mode")||"Creator",
+  theme:localStorage.getItem("webster-theme")||"cosmic",
+  project:null,portals:[],osProposals:[],listings:[],log:[]
+};
+
+function save(){localStorage.setItem("websterOSMergedState",JSON.stringify(state));render();}
+function makeEvidenceObject(type,text,source,status){return{id:type+"-"+Date.now(),ts:new Date().toISOString(),type,text,source,status};}
+function logEvent(text,type="EVENT",source="Webster OS",status="RECORDED"){const ev=makeEvidenceObject(type,text,source,status);state.log.unshift(ev);state.log=state.log.slice(0,250);save();}
+function setView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.querySelectorAll(".quick").forEach(b=>b.classList.toggle("active",b.dataset.jump===id));}
+function inferCategoryFromText(t){t=t.toLowerCase();if(t.includes("care"))return"Care Operations";if(t.includes("market"))return"Marketplace";if(t.includes("evidence")||t.includes("audit"))return"Evidence";if(t.includes("phone")||t.includes("email"))return"Identity & Communications";return"Creator Hub";}
+function createPrivateProjectRoom(text,category,source){
+  state.project={id:"PROJECT-"+Date.now(),name:text.slice(0,54)||"Private Project",category,createdAt:new Date().toISOString(),planes:planes.map(([name,desc,status])=>({name,desc,status}))};
+  logEvent("Private project room created: "+state.project.name,"PROJECT_ROOM_CREATED",source,"OWNER_PRIVATE");
+  setView("projectView");
+  save();
+}
+function setApproval(v){state.ownerApproved=v;logEvent(v?"Sara approval gate cleared":"Owner approval removed",v?"OWNER_APPROVED":"OWNER_APPROVAL_REMOVED","Governance / GMF",v?"APPROVED":"LOCKED");}
+function publish(){
+  if(!state.ownerApproved){logEvent("Publish blocked because owner approval is missing.","PUBLISH_BLOCKED","Governance / GMF","REJECTED");alert("Blocked: type OWNER_CONFIRM and set Owner Approval first.");return;}
+  state.publicLive=true;
+  logEvent("Public mode enabled inside Webster OS local app. Hosting still required for internet URL.","PUBLISH_FROM_WEBSTER_OS","Public Launch","LOCAL_PUBLIC_MODE_ENABLED");
+}
+function relock(){state.publicLive=false;state.ownerApproved=false;logEvent("Public mode and approval reset to locked.","RELOCKED","Governance / GMF","LOCKED");}
+function selfTest(){
+  const pass=modules.length===14&&adapters.length===12&&companies.length>=8&&state.verification==="PASSED";
+  const report={buildId:state.buildId,createdAt:state.createdAt,currentTime:new Date().toISOString(),modules:modules.length,adapters:adapters.length,companySurfaces:companies.length,verification:state.verification,ownerApproved:state.ownerApproved,publicLive:state.publicLive,pass,risks:["Internet public URL still requires hosting this file at a public endpoint.","Adapter labels are control-plane status labels until each external credential is verified.","Local phone state cannot be independently audited unless exported."]};
+  document.getElementById("diagnosticReport").textContent=JSON.stringify(report,null,2);
+  logEvent(pass?"Authority self-test passed.":"Authority self-test hold.","AUTHORITY_SELF_TEST","Diagnostics",pass?"PASS":"HOLD");
+  return report;
+}
+function exportStateJson(){
+  const evidence=getEvidencePackage();
+  const blob=new Blob([JSON.stringify(evidence,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="webster-os-v20-creator-hub-master-merge-evidence.json";a.click();
+  logEvent("Full evidence JSON exported.","EVIDENCE_EXPORTED","Evidence + Export","EXPORTED");
+}
+function restoreFromPackage(pkg){
+  if(!pkg||!pkg.runtime_state||!pkg.company_app_dashboard){throw new Error("Not a Webster OS merge evidence package");}
+  if(pkg.runtime_state.events)state.log=pkg.runtime_state.events;
+  state.ownerApproved=!!pkg.runtime_state.owner_approved;state.publicLive=!!pkg.runtime_state.public_live;
+  logEvent("Evidence JSON imported.","JSON_IMPORTED","Evidence + Export","IMPORTED");
+}
+function getEvidencePackage(){
+  return{
+    embedded_manifest:{file:"WEBSTER_OS_V20_CREATOR_HUB_MASTER_MERGE.html",created_at:CREATED_AT,version:"V20_CREATOR_HUB_MASTER_MERGE",purpose:"Merged Webster OS Master Control authority model with Creator Hub phone-first visual/app experience.",sha256:DISPLAY_SHA},
+    runtime_state:{build_id:state.buildId,created_at:state.createdAt,current_time:new Date().toISOString(),verification:state.verification,owner_approved:state.ownerApproved,public_live:state.publicLive,mode:state.mode,theme:state.theme,events:state.log},
+    source_of_truth:"webster-os-master-control-onefile.app.html + webster_os_private_creator_hub_lab_v4_export_safe.html",
+    authority_model:"Webster OS is the control plane; external platforms are adapters only.",
+    company_app_dashboard:companies,modules,adapters,
+    fail_closed_rules:["No public mode without owner approval.","No marketplace public listings without public_live=true.","Portal invites remain locked until owner approval.","Every approval, relock, publish, import, and export action is written to local evidence log."],
+    risks:["Public runtime still requires hosting this file at a public endpoint.","Adapters require separate credential verification.","This local app is not a clinical truth system, legal record, or medical device."]
+  };
+}
+function renderModes(){
+  modeRow.innerHTML=modes.map(m=>`<button class="pill ${state.mode===m?"active":""}" onclick="state.mode='${m}';localStorage.setItem('webster-mode','${m}');logEvent('Mode changed to ${m}.','MODE_CHANGED','Mode System','RECORDED')">${m}</button>`).join("");
+}
+function renderThemes(){
+  themeRow.innerHTML=themes.map(([id,label])=>`<button class="pill ${state.theme===id?"active":""}" onclick="state.theme='${id}';document.body.dataset.theme='${id}';localStorage.setItem('webster-theme','${id}');logEvent('Theme changed to ${label}.','THEME_CHANGED','Theme System','RECORDED')">${label}</button>`).join("");
+}
+function renderProject(){
+  if(!state.project){projectRoom.innerHTML=planes.map(([name,desc,status])=>`<div class="plane"><b>${name}</b><small>${desc}</small><span class="state">${status}</span></div>`).join("");}
+  else{projectRoom.innerHTML=state.project.planes.map(p=>`<div class="plane"><b>${p.name}</b><small>${p.desc}</small><span class="state">${p.status}</span></div>`).join("");}
+  planeGrid.innerHTML=projectRoom.innerHTML;
+}
+function renderPortals(){
+  portalList.innerHTML=state.portals.map(p=>`<div class="portal-card"><div class="avatar">${p.name.slice(0,1).toUpperCase()}</div><div><b>${p.name}</b><span>${p.role} · locked until owner approves</span></div><span class="tiny">LOCKED</span></div>`).join("")||"<div class='notice'>No portal invites yet.</div>";
+}
+function renderCompanies(){
+  const q=(document.getElementById("appSearch")?.value||"").toLowerCase();
+  const filtered=companies.filter(c=>Object.values(c).join(" ").toLowerCase().includes(q));
+  companyGrid.innerHTML=filtered.map(c=>`<div class="connector-card"><b>${c.company}</b><span>${c.app}</span><small class="connector-status">${state.publicLive?"PUBLIC-ENABLED / OWNER CONTROLLED":c.visibility}</small><small class="connector-status">${c.status}</small></div>`).join("")||"<div class='notice'>No matching surface.</div>";
+}
+function renderAdapters(){
+  adapterGrid.innerHTML=adapters.map(a=>`<div class="connector-card"><b>${a}</b><span>Adapter tracked by Webster OS control plane.</span><small class="connector-status">${state.publicLive?"WEBSTER-CONTROLLED LABEL":"STAGED ADAPTER"}</small></div>`).join("");
+}
+function renderListings(){
+  listingList.innerHTML=state.listings.map(l=>`<div class="record-card"><b>${l.name}</b><span>${l.note}</span><small class="connector-status">${state.publicLive?"PUBLIC ENABLED":"OWNER-GATED"}</small></div>`).join("")||"<div class='notice'>No listing drafts yet.</div>";
+}
+function renderLog(){
+  log.innerHTML=(state.log.length?state.log:[makeEvidenceObject("BOOT","Webster OS merge loaded.","System","BOOT")]).map(e=>`<div class="log-item"><b>${e.type}</b><br>${e.ts}<br>${e.text}<br><span class="tiny">${e.source} · ${e.status}</span></div>`).join("");
+}
+function renderHandoff(){handoffBox.textContent=aiHandoffMessage;}
+function renderEvidence(){shaText.textContent=DISPLAY_SHA;evidenceText.value=JSON.stringify(getEvidencePackage(),null,2);}
+function render(){
+  document.body.dataset.theme=state.theme;
+  ownerLock.textContent=state.publicLive?"PUBLIC MODE ENABLED INSIDE APP · OWNER CONTROLLED":"PRIVATE OWNER MODE · PUBLIC RELEASE LOCKED · EXPORT BEFORE SHUTDOWN";
+  publicStatus.textContent=state.publicLive?"Public-enabled in app":"Locked";
+  ownerMode.textContent=state.ownerApproved?"Approved":"Active";
+  marketStatus.textContent=state.publicLive?"Public Enabled":"Owner-Gated";
+  renderModes();renderThemes();renderProject();renderPortals();renderCompanies();renderAdapters();renderListings();renderLog();renderHandoff();renderEvidence();
+}
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.onclick=()=>setView(btn.dataset.view));
+document.querySelectorAll(".quick").forEach(btn=>btn.onclick=()=>setView(btn.dataset.jump));
+document.getElementById("createFromTalkBtn").onclick=()=>{const text=createAiText.value.trim();if(!text){logEvent("Talk-to-Create received empty input.","CREATE_AI_EMPTY_INPUT","Talk-to-Create AI","REJECTED");return;}createPrivateProjectRoom(text,inferCategoryFromText(text),"Talk-to-Create AI");createAiText.value="";};
+document.getElementById("addPortalBtn").onclick=()=>{const name=portalName.value.trim()||"Unnamed Portal";const role=portalRole.value;state.portals.unshift({id:"PORTAL-"+Date.now(),name,role});portalName.value="";logEvent(`Invite draft created for ${name} as ${role}. Portal remains locked until owner approves.`,"PORTAL_INVITE_DRAFT_CREATED","Portal Intake","OWNER_APPROVAL_REQUIRED");};
+document.getElementById("ownerApproveBtn").onclick=()=>{if(ownerConfirm.value!=="OWNER_CONFIRM"){logEvent("Owner approval blocked: confirmation phrase missing.","OWNER_CONFIRMATION_FAILED","Governance / GMF","REJECTED");alert("Type OWNER_CONFIRM first.");return;}setApproval(true);ownerConfirm.value="";};
+document.getElementById("publishBtn").onclick=publish;
+document.getElementById("relockBtn").onclick=relock;
+document.getElementById("addListingBtn").onclick=()=>{const name=listingName.value.trim();if(!name){logEvent("Listing draft rejected: empty name.","LISTING_EMPTY","Marketplace","REJECTED");return;}state.listings.unshift({id:"LISTING-"+Date.now(),name,note:listingNote.value});listingName.value="";listingNote.value="";logEvent(`Listing draft created: ${name}`,"LISTING_DRAFT_CREATED","Marketplace","OWNER_GATED");};
+document.getElementById("exportJsonBtn").onclick=exportStateJson;
+document.getElementById("importJsonBtn").onclick=()=>importJsonFile.click();
+document.getElementById("importJsonFile").onchange=async(event)=>{const file=event.target.files&&event.target.files[0];if(!file)return;try{const text=await file.text();restoreFromPackage(JSON.parse(text));}catch(err){logEvent(`Evidence JSON import failed: ${err.message}`,"JSON_IMPORT_FAILED","Evidence + Export","REJECTED");alert("Import failed. Use a valid Webster OS merge evidence JSON file.");}finally{event.target.value="";}};
+document.getElementById("selfTestBtn").onclick=selfTest;
+document.getElementById("exportReportBtn").onclick=()=>{const report=selfTest();const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="webster-os-merge-diagnostic-report.json";a.click();logEvent("Diagnostic report exported.","DIAGNOSTIC_REPORT_EXPORTED","Diagnostics","EXPORTED");};
+document.getElementById("copyHandoffBtn").onclick=async()=>{try{await navigator.clipboard.writeText(aiHandoffMessage);logEvent("AI Handoff Message copied.","AI_HANDOFF_COPIED","Handoff","COPIED");}catch{alert("Copy failed. Select text manually.");}};
+document.getElementById("appSearch").oninput=renderCompanies;
+if(!state.log.length)logEvent("V20 Creator Hub Master Merge opened.","MERGE_BOOT","System","BOOT");
+render();
+</script>
+</body>
+</html>

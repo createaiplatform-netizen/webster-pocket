@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Northstar Genesis · Black Crown</title>
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#e5c36f;
+  --warm:#fff8e5;
+  --ink:#000;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:white;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+button{font:inherit}
+#app{position:fixed;inset:0;overflow:hidden;touch-action:none;background:#000}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    radial-gradient(circle at 50% 48%,transparent 33%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.72) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.52),transparent 17%,transparent 78%,rgba(0,0,0,.72));
+}
+.topbar{
+  position:absolute;z-index:10;
+  top:calc(12px + var(--safe-top));left:16px;right:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  pointer-events:none;
+}
+.brand{pointer-events:auto}
+.brand b{display:block;font-size:9px;letter-spacing:.22em;color:rgba(255,255,255,.88)}
+.brand small{display:block;margin-top:4px;font-size:6px;letter-spacing:.16em;color:rgba(229,195,111,.66)}
+.controls{display:flex;gap:8px;pointer-events:auto}
+.control{
+  width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.52);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+.control.on{color:#171005;background:linear-gradient(135deg,#c59e47,#f2d995);border-color:transparent}
+.mode-labels{
+  position:absolute;z-index:8;inset:0;pointer-events:none;
+}
+.mode-button{
+  position:absolute;pointer-events:auto;
+  appearance:none;border:0;background:transparent;padding:16px;
+  color:rgba(229,195,111,.18);
+  font:600 7px/1 ui-serif,Georgia,serif;letter-spacing:.26em;
+  transition:color .4s ease,text-shadow .4s ease,transform .4s ease;
+}
+.mode-button.active{
+  color:var(--mode-color,#fff);
+  text-shadow:0 0 22px var(--mode-color,#fff);
+  transform:scale(1.08);
+}
+.mode-button[data-mode="nexus"]{left:4px;top:calc(70px + var(--safe-top))}
+.mode-button[data-mode="eden"]{right:4px;top:calc(70px + var(--safe-top))}
+.mode-button[data-mode="source"]{left:4px;bottom:calc(76px + var(--safe-bottom))}
+.mode-button[data-mode="vault"]{right:4px;bottom:calc(76px + var(--safe-bottom))}
+.center-title{
+  position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(88vw,620px);text-align:center;pointer-events:none;
+  transition:opacity .5s ease,filter .5s ease;
+}
+.center-title h1{
+  margin:0;color:var(--mode-color,#fff);
+  font:600 clamp(56px,17vw,118px)/.82 ui-serif,Georgia,serif;
+  letter-spacing:.15em;text-indent:.15em;
+  text-shadow:0 0 45px color-mix(in srgb,var(--mode-color) 45%,transparent);
+}
+.center-title .script{
+  margin-top:16px;color:var(--gold);
+  font:italic 500 clamp(22px,7vw,48px)/1 ui-serif,Georgia,serif;
+}
+.center-title .status{
+  margin-top:18px;color:rgba(255,255,255,.42);
+  font-size:7px;font-weight:850;letter-spacing:.17em;
+}
+.hint{
+  position:absolute;z-index:9;left:50%;bottom:calc(22px + var(--safe-bottom));
+  transform:translateX(-50%);width:min(88vw,560px);
+  text-align:center;color:rgba(255,255,255,.42);
+  font-size:7px;line-height:1.55;letter-spacing:.13em;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+.touch-status{
+  position:absolute;z-index:9;right:18px;bottom:calc(52px + var(--safe-bottom));
+  color:rgba(229,195,111,.58);font-size:6px;letter-spacing:.12em;
+  pointer-events:none;text-align:right;
+}
+.flash{
+  position:absolute;z-index:4;width:24px;height:24px;border-radius:50%;
+  pointer-events:none;border:1px solid var(--mode-color,#fff);
+  transform:translate(-50%,-50%) scale(.2);opacity:0;
+}
+.flash.run{animation:flash .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes flash{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(8)}
+}
+.permission{
+  position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:24px;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+}
+.permission.open{display:grid}
+.permission-card{
+  width:min(520px,100%);border:1px solid rgba(229,195,111,.25);border-radius:28px;padding:25px;
+  background:linear-gradient(150deg,rgba(14,12,9,.98),rgba(0,0,0,.99));text-align:center
+}
+.permission-card h2{margin:0 0 12px;font:500 31px/1 ui-serif,Georgia,serif}
+.permission-card p{color:rgba(255,255,255,.58);font-size:12px;line-height:1.55}
+.permission-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.permission-actions button{min-height:49px;border-radius:16px;font-weight:800}
+.permission-actions .allow{border:0;color:#171005;background:linear-gradient(135deg,#c59e47,#f2d995)}
+.permission-actions .later{color:#fff;border:1px solid rgba(255,255,255,.18);background:transparent}
+@media(prefers-reduced-motion:reduce){
+  .center-title,.mode-button{transition:none}
+}
+
+.crown-control{
+  color:#171005!important;
+  border-color:transparent!important;
+  background:linear-gradient(135deg,#9e7623,#efd48a)!important;
+  box-shadow:0 0 28px rgba(229,195,111,.16)
+}
+.crown-halo{
+  position:absolute;left:50%;top:50%;width:min(72vw,330px);aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:-1;
+}
+.crown-halo i{
+  position:absolute;inset:0;border:1px solid rgba(229,195,111,.10);
+  border-radius:50%;box-shadow:0 0 70px rgba(229,195,111,.035) inset;
+  animation:crown-breathe 9s ease-in-out infinite
+}
+.crown-halo i:nth-child(2){inset:12%;animation-delay:-3s;border-color:rgba(255,255,255,.06)}
+.crown-halo i:nth-child(3){inset:27%;animation-delay:-6s;border-color:rgba(229,195,111,.17)}
+@keyframes crown-breathe{
+  0%,100%{transform:scale(.96);opacity:.36}
+  50%{transform:scale(1.04);opacity:.9}
+}
+.prayer-whisper{
+  max-width:330px;
+  color:rgba(229,195,111,.70)!important;
+  font:italic 500 12px/1.45 ui-serif,Georgia,serif!important;
+  letter-spacing:.04em!important;
+  text-shadow:0 0 24px rgba(229,195,111,.15);
+}
+.sanctuary{
+  position:absolute;z-index:30;inset:0;display:none;align-items:flex-end;
+  background:rgba(0,0,0,.36);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)
+}
+.sanctuary.open{display:flex}
+.sanctuary-sheet{
+  width:100%;height:min(72svh,720px);border-radius:30px 30px 0 0;
+  border:1px solid rgba(229,195,111,.20);border-bottom:0;
+  background:
+    radial-gradient(circle at 82% 0%,rgba(229,195,111,.09),transparent 30%),
+    linear-gradient(160deg,rgba(13,11,7,.985),rgba(0,0,0,.995));
+  box-shadow:0 -26px 90px rgba(0,0,0,.72);overflow:hidden;
+  padding-bottom:var(--safe-bottom)
+}
+.sanctuary-head{
+  min-height:78px;padding:16px 18px 12px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.08)
+}
+.sanctuary-head b{display:block;font-size:9px;letter-spacing:.20em}
+.sanctuary-head small{display:block;margin-top:5px;color:rgba(229,195,111,.57);font-size:6px;letter-spacing:.13em}
+.sanctuary-close{
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.03);color:#fff;font-size:20px
+}
+.sanctuary-tabs{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;
+  border-bottom:1px solid rgba(255,255,255,.07)
+}
+.sanctuary-tab{
+  min-height:44px;border:1px solid rgba(255,255,255,.08);border-radius:13px;
+  background:rgba(255,255,255,.02);color:rgba(255,255,255,.55);
+  font-size:6px;font-weight:900;letter-spacing:.09em
+}
+.sanctuary-tab.active{
+  color:#171005;border-color:transparent;background:linear-gradient(135deg,#a47a28,#efd38a)
+}
+.sanctuary-body{height:calc(100% - 133px);overflow:auto;padding:15px}
+.sanctuary-view{display:none}
+.sanctuary-view.active{display:block}
+.sanctuary-view h2{margin:0;font:500 31px/1 ui-serif,Georgia,serif}
+.sanctuary-view .lead{margin:10px 0 15px;color:rgba(255,255,255,.48);font-size:10px;line-height:1.55}
+.sanctuary input,.sanctuary textarea,.sanctuary select{
+  width:100%;margin-top:9px;border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  background:#050403;color:#fff;padding:13px;font:12px/1.35 ui-sans-serif,system-ui
+}
+.sanctuary textarea{min-height:88px;resize:vertical}
+.sanctuary-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sanctuary-action{
+  width:100%;min-height:49px;margin-top:9px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);
+  color:#fff;font-size:8px;font-weight:900;letter-spacing:.08em
+}
+.sanctuary-action.gold{
+  color:#171005;border:0;background:linear-gradient(135deg,#a47a28,#efd38a)
+}
+.sanctuary-action.danger{border-color:#6e332d;background:#160504;color:#f6c8bf}
+.sanctuary-card{
+  margin-top:11px;padding:14px;border:1px solid rgba(229,195,111,.13);
+  border-radius:17px;background:rgba(255,255,255,.02)
+}
+.sanctuary-card b{display:block;color:var(--gold);font-size:7px;letter-spacing:.12em}
+.sanctuary-card p,.sanctuary-card pre{
+  margin:8px 0 0;color:#c9c1b3;font-size:10px;line-height:1.48;white-space:pre-wrap;word-break:break-word
+}
+.oracle-copy{
+  font:italic 500 21px/1.35 ui-serif,Georgia,serif!important;color:#fff5d8!important;
+  text-shadow:0 0 25px rgba(229,195,111,.14)
+}
+.record-list{display:grid;gap:8px;margin-top:10px}
+.record{
+  padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:14px;
+  background:#070604;color:#fff;text-align:left
+}
+.record b{display:block;font-size:10px}.record small{display:block;margin-top:4px;color:#827b70;font-size:8px}
+.sanctuary-note{margin-top:8px;color:#736d63;font-size:8px;line-height:1.5}
+.black-crown-toast{
+  position:absolute;z-index:50;left:50%;bottom:calc(90px + var(--safe-bottom));
+  transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  width:min(88vw,440px);padding:13px 15px;border:1px solid rgba(229,195,111,.18);
+  border-radius:15px;background:rgba(8,7,4,.94);color:#fff;text-align:center;font-size:9px;
+  transition:.3s ease
+}
+.black-crown-toast.show{transform:translate(-50%,0);opacity:1}
+.frozen-mark{
+  position:absolute;z-index:22;left:50%;top:calc(64px + var(--safe-top));
+  transform:translateX(-50%);display:none;color:#f0c6bd;font-size:7px;letter-spacing:.15em
+}
+.frozen-mark.show{display:block}
+@media(max-width:500px){
+  .sanctuary-sheet{height:76svh}.sanctuary-row{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="world" aria-label="Interactive March 28 tactile universe"></canvas>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <div class="brand"><b>NORTHSTAR · GENESIS</b><small>BLACK CROWN · MARCH 28 TOUCH ENGINE</small></div>
+    <div class="controls">
+      <button class="control" id="sound" aria-label="Toggle sound">♪</button>
+      <button class="control" id="motion" aria-label="Enable device motion">◎</button>
+      <button class="control crown-control" id="sanctuary" aria-label="Open sanctuary">✦</button>
+    </div>
+  </header>
+
+  <div class="mode-labels" aria-label="Worlds">
+    <button class="mode-button active" data-mode="nexus">NEXUS</button>
+    <button class="mode-button" data-mode="eden">EDEN</button>
+    <button class="mode-button" data-mode="source">SOURCE</button>
+    <button class="mode-button" data-mode="vault">VAULT</button>
+  </div>
+
+  <main class="center-title" id="title">
+    <div class="crown-halo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1 id="modeTitle">NEXUS</h1>
+    <div class="script" id="modeScript">Network Sync</div>
+    <div class="status" id="modeStatus">DRAG · FLICK · HOLD · TILT</div>
+  </main>
+
+  <div class="hint prayer-whisper" id="hint">The forgotten are remembered here.</div>
+  <div class="touch-status" id="touchStatus">TOUCH LEDGER · 0</div>
+  <div class="flash" id="flash"></div>
+
+  <section class="permission" id="permission">
+    <div class="permission-card">
+      <h2>Let the world follow the phone?</h2>
+      <p>Motion access is used only on this device to tilt particles, scatter coins, and bend the mesh. Nothing is transmitted.</p>
+      <div class="permission-actions">
+        <button class="later" id="motionLater">Not now</button>
+        <button class="allow" id="motionAllow">Enable motion</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="frozen-mark" id="frozenMark">EMERGENCY FREEZE · DATA PRESERVED</div>
+  <div class="black-crown-toast" id="crownToast"></div>
+
+  <section class="sanctuary" id="sanctuaryPanel" aria-hidden="true">
+    <div class="sanctuary-sheet">
+      <div class="sanctuary-head">
+        <div><b>BLACK CROWN SANCTUARY</b><small>WITNESS · LANTERN · GATE · ARCHIVE</small></div>
+        <button class="sanctuary-close" id="sanctuaryClose" aria-label="Close sanctuary">×</button>
+      </div>
+      <div class="sanctuary-tabs">
+        <button class="sanctuary-tab active" data-view="vaultView">VAULT</button>
+        <button class="sanctuary-tab" data-view="ledgerView">LEDGER</button>
+        <button class="sanctuary-tab" data-view="oracleView">ORACLE</button>
+        <button class="sanctuary-tab" data-view="peerView">PEER</button>
+        <button class="sanctuary-tab" data-view="exitView">EXIT</button>
+      </div>
+      <div class="sanctuary-body">
+        <section class="sanctuary-view active" id="vaultView">
+          <h2>Memory Vault</h2>
+          <p class="lead">Encrypted records remain local. The passphrase is never stored.</p>
+          <input id="vaultTitle" placeholder="Record title">
+          <select id="vaultClass"><option>PRIVATE</option><option>CONFIDENTIAL</option><option>PROTECTED_CARE</option><option>INTERNAL</option></select>
+          <textarea id="vaultText" placeholder="Write a memory, declaration, or evidence description…"></textarea>
+          <input id="vaultPass" type="password" placeholder="Passphrase, 14 characters minimum">
+          <button class="sanctuary-action gold" id="vaultSave">ENCRYPT AND SAVE</button>
+          <div class="record-list" id="vaultList"></div>
+          <div class="sanctuary-card" id="vaultOutput"><b>OPENED RECORD</b><p>Nothing opened.</p></div>
+        </section>
+
+        <section class="sanctuary-view" id="ledgerView">
+          <h2>Declaration Ledger</h2>
+          <p class="lead">Append-only local declarations with a verifiable SHA-256 chain.</p>
+          <input id="ledgerAction" value="DECLARATION" placeholder="Action">
+          <input id="ledgerTarget" value="HUMANITY" placeholder="Target">
+          <textarea id="ledgerPayload" placeholder="Record what must not be forgotten…"></textarea>
+          <button class="sanctuary-action gold" id="ledgerAdd">APPEND DECLARATION</button>
+          <button class="sanctuary-action" id="ledgerVerify">VERIFY CHAIN</button>
+          <div class="sanctuary-card"><b>CHAIN STATUS</b><pre id="ledgerStatus">Not yet verified.</pre></div>
+          <div class="record-list" id="ledgerList"></div>
+        </section>
+
+        <section class="sanctuary-view" id="oracleView">
+          <h2>Oracle</h2>
+          <p class="lead">A local poetic reflection drawn from the Prayer-Code, Northstar principles, and declarations you choose to preserve.</p>
+          <textarea id="oracleInput" placeholder="Offer a question, memory, or name…"></textarea>
+          <div class="sanctuary-row">
+            <button class="sanctuary-action gold" id="oracleAsk">REFLECT</button>
+            <button class="sanctuary-action" id="oracleSpeak">SPEAK</button>
+          </div>
+          <div class="sanctuary-card"><b>THE ORACLE REFLECTS</b><p class="oracle-copy" id="oracleOutput">The guardians remain servants of consent, never masters of it.</p></div>
+          <div class="sanctuary-note">This is a transparent poetry engine, not a general intelligence or supernatural authority.</div>
+        </section>
+
+        <section class="sanctuary-view" id="peerView">
+          <h2>Peer Link</h2>
+          <p class="lead">Manual WebRTC invitation. Nothing connects automatically and remote connectivity is not guaranteed without owner-operated network support.</p>
+          <div class="sanctuary-row">
+            <button class="sanctuary-action gold" id="hostOffer">CREATE OFFER</button>
+            <button class="sanctuary-action" id="joinOffer">JOIN OFFER</button>
+          </div>
+          <textarea id="signalBox" placeholder="Offer or answer JSON"></textarea>
+          <button class="sanctuary-action" id="acceptAnswer">HOST: ACCEPT ANSWER</button>
+          <input id="peerMessage" placeholder="Message to invited peer">
+          <button class="sanctuary-action gold" id="sendPeer">SEND MESSAGE</button>
+          <div class="sanctuary-card"><b>CONNECTION</b><pre id="peerStatus">Disconnected.</pre></div>
+          <div class="record-list" id="peerInbox"></div>
+        </section>
+
+        <section class="sanctuary-view" id="exitView">
+          <h2>Owner Exit</h2>
+          <p class="lead">Export, freeze, or reset. These are separate actions because stopping authority must not erase evidence.</p>
+          <button class="sanctuary-action gold" id="exportAll">EXPORT OWNER PACKAGE</button>
+          <button class="sanctuary-action" id="shareSeed">SHARE THIS SEED FILE</button>
+          <button class="sanctuary-action danger" id="freezeSystem">EMERGENCY FREEZE</button>
+          <input id="erasePhrase" placeholder="Type: ERASE NORTHSTAR">
+          <button class="sanctuary-action danger" id="factoryReset">FACTORY RESET</button>
+          <div class="sanctuary-card"><b>RUNTIME</b><pre id="runtimeStatus">LOCAL · PRIVATE · NO CLOUD REQUIRED</pre></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+(() => {
+'use strict';
+
+const canvas = document.getElementById('world');
+const ctx = canvas.getContext('2d', {alpha:false, desynchronized:true});
+const app = document.getElementById('app');
+const title = document.getElementById('title');
+const modeTitle = document.getElementById('modeTitle');
+const modeScript = document.getElementById('modeScript');
+const modeStatus = document.getElementById('modeStatus');
+const hint = document.getElementById('hint');
+const touchStatus = document.getElementById('touchStatus');
+const flash = document.getElementById('flash');
+const soundButton = document.getElementById('sound');
+const motionButton = document.getElementById('motion');
+const permission = document.getElementById('permission');
+const motionAllow = document.getElementById('motionAllow');
+const motionLater = document.getElementById('motionLater');
+const buttons = [...document.querySelectorAll('.mode-button')];
+
+const memoryStorage = new Map();
+const storage = (()=>{
+  try{
+    const probe='__northstar_probe__';
+    window.localStorage.setItem(probe,'1');
+    window.localStorage.removeItem(probe);
+    return window.localStorage;
+  }catch{
+    return {
+      getItem:key=>memoryStorage.has(key)?memoryStorage.get(key):null,
+      setItem:(key,value)=>memoryStorage.set(key,String(value)),
+      removeItem:key=>memoryStorage.delete(key)
+    };
+  }
+})();
+
+
+const sanctuaryButton = document.getElementById('sanctuary');
+const sanctuaryPanel = document.getElementById('sanctuaryPanel');
+const sanctuaryClose = document.getElementById('sanctuaryClose');
+const crownToast = document.getElementById('crownToast');
+const frozenMark = document.getElementById('frozenMark');
+
+
+const MODES = {
+  nexus: {
+    color:'#38e8ff', secondary:'#165bff', bg:'#00030a',
+    title:'NEXUS', script:'Network Sync',
+    status:'DRAG TO STEER · FLICK TO LAUNCH',
+    hint:'Drag through the field. Your velocity becomes direction. Flick to launch a stream through the Nexus.'
+  },
+  eden: {
+    color:'#37ef78', secondary:'#d7b769', bg:'#000603',
+    title:'EDEN', script:'Living Geometry',
+    status:'HOLD TO GROW · DRAW TO CULTIVATE',
+    hint:'Hold anywhere to grow a living ring. Drag slowly and the geometry follows your path.'
+  },
+  source: {
+    color:'#f5f4f0', secondary:'#9b76ff', bg:'#020104',
+    title:'SOURCE', script:'Sovereign Mesh',
+    status:'PULL THE FIELD · RELEASE TO RESONATE',
+    hint:'Touch the mesh and pull. Release it and the whole field remembers the movement.'
+  },
+  vault: {
+    color:'#e5c36f', secondary:'#fff2bd', bg:'#080601',
+    title:'VAULT', script:'Evidence Gravity',
+    status:'DRAG COINS · FLICK · SHAKE TO SCATTER',
+    hint:'Catch a coin, move it, then flick. Double-tap to mint another. Tilt or shake the phone to scatter.'
+  }
+};
+
+let mode = 'nexus';
+let width = 0, height = 0, dpr = 1;
+let time = 0, last = performance.now();
+let audioCtx = null, soundOn = false;
+let touchCount = Number(storage.getItem('northstar_march28_touch_count') || 0);
+let tilt = {x:0,y:0,shake:0};
+let pointer = {
+  x:innerWidth/2,y:innerHeight/2,px:innerWidth/2,py:innerHeight/2,
+  vx:0,vy:0,down:false,start:0,lastTap:0,id:null
+};
+let nexus = [], eden = [], nodes = [], coins = [], trails = [], ripples = [];
+
+let frozen = storage.getItem('northstar_black_crown_frozen') === 'true';
+let peerConnection = null, peerChannel = null, oracleLast = '';
+const PRAYER = [
+  'The forgotten are remembered here.',
+  'What you give in love is written where no power can erase it.',
+  'You are not alone.',
+  'The guardians are awake.',
+  'The fire is already moving.'
+];
+const CORE_TRUTHS = [
+  'Care is evidence that a human life was seen.',
+  'A living network grows by invitation, not force.',
+  'No guardian may become a ruler.',
+  'The right to leave is part of the right to belong.',
+  'The future is safest when power remains visible.',
+  'Let the record carry what exhaustion can no longer hold alone.',
+  'What is preserved with consent can outlive fear.'
+];
+function toast(message){
+  crownToast.textContent = message;
+  crownToast.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(()=>crownToast.classList.remove('show'),2400);
+}
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function canonical(value){
+  if(value===null || typeof value!=='object') return JSON.stringify(value);
+  if(Array.isArray(value)) return '['+value.map(canonical).join(',')+']';
+  return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';
+}
+async function sha(value){
+  const bytes = typeof value==='string' ? new TextEncoder().encode(value) : value;
+  const digest = await crypto.subtle.digest('SHA-256',bytes);
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function readJSON(key,fallback){
+  try{return JSON.parse(storage.getItem(key)) ?? fallback}catch{return fallback}
+}
+function writeJSON(key,value){storage.setItem(key,JSON.stringify(value))}
+function download(name,text,type='application/json'){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  width = innerWidth; height = innerHeight;
+  canvas.width = Math.round(width*dpr);
+  canvas.height = Math.round(height*dpr);
+  canvas.style.width = width+'px';
+  canvas.style.height = height+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  initializeMode(true);
+}
+addEventListener('resize',resize,{passive:true});
+
+function rand(a,b){ return a + Math.random()*(b-a); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function dist(ax,ay,bx,by){ return Math.hypot(ax-bx,ay-by); }
+
+function initializeMode(reset=false){
+  const m = MODES[mode];
+  app.style.setProperty('--mode-color',m.color);
+  modeTitle.textContent = m.title;
+  modeScript.textContent = m.script;
+  modeStatus.textContent = m.status;
+  hint.textContent = m.hint;
+  buttons.forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode===mode);
+    b.style.setProperty('--mode-color', MODES[b.dataset.mode].color);
+  });
+
+  if(mode==='nexus' && (!nexus.length || reset)){
+    nexus = Array.from({length:220},()=>({
+      x:rand(0,width),y:rand(0,height),vx:rand(-1.2,1.2),vy:rand(1.2,5.4),
+      life:rand(.25,1),size:rand(.6,2.2),hue:Math.random()
+    }));
+  }
+  if(mode==='eden' && (!eden.length || reset)){
+    eden = Array.from({length:28},(_,i)=>({
+      x:width/2 + Math.cos(i*.82)*rand(20,width*.28),
+      y:height/2 + Math.sin(i*.82)*rand(20,height*.24),
+      r:rand(16,76),phase:rand(0,Math.PI*2),growth:rand(.12,.42)
+    }));
+  }
+  if(mode==='source' && (!nodes.length || reset)){
+    nodes = Array.from({length:92},()=>({
+      x:rand(-20,width+20),y:rand(-20,height+20),
+      ox:0,oy:0,vx:0,vy:0
+    }));
+    nodes.forEach(n=>{n.ox=n.x;n.oy=n.y});
+  }
+  if(mode==='vault' && (!coins.length || reset)){
+    coins = Array.from({length:46},()=>makeCoin(rand(0,width),rand(-height*.2,height)));
+  }
+  toneForMode();
+}
+
+function makeCoin(x,y){
+  return {x,y,vx:rand(-.6,.6),vy:rand(-.4,1.2),r:rand(4,28),mass:rand(.6,1.8),held:false,glow:rand(.3,1)};
+}
+
+function setMode(next){
+  if(!MODES[next] || next===mode)return;
+  mode = next;
+  title.style.opacity='0'; title.style.filter='blur(10px)';
+  setTimeout(()=>{
+    initializeMode(false);
+    title.style.opacity='1'; title.style.filter='none';
+  },210);
+  pulse(pointer.x,pointer.y,1.1);
+  registerTouch('mode:'+next);
+}
+
+buttons.forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  setMode(b.dataset.mode);
+}));
+
+function ensureAudio(){
+  const A = window.AudioContext || window.webkitAudioContext;
+  if(!A)return null;
+  if(!audioCtx)audioCtx=new A();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,duration=.12,gain=.035,type='sine',delay=0){
+  if(!soundOn)return;
+  const ac=ensureAudio(); if(!ac)return;
+  const o=ac.createOscillator(), g=ac.createGain(), now=ac.currentTime+delay;
+  o.type=type;o.frequency.setValueAtTime(freq,now);
+  g.gain.setValueAtTime(.0001,now);
+  g.gain.exponentialRampToValueAtTime(gain,now+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  o.connect(g).connect(ac.destination);o.start(now);o.stop(now+duration+.04);
+}
+function toneForMode(){
+  if(!soundOn)return;
+  const sets={
+    nexus:[[220,.18,.035,'sine',0],[440,.22,.025,'triangle',.08],[880,.18,.014,'sine',.18]],
+    eden:[[196,.28,.032,'sine',0],[294,.34,.024,'sine',.11],[392,.36,.016,'triangle',.24]],
+    source:[[164,.25,.034,'triangle',0],[328,.32,.02,'sine',.12],[492,.28,.014,'sine',.26]],
+    vault:[[246,.15,.04,'triangle',0],[369,.18,.025,'sine',.1],[738,.12,.014,'sine',.22]]
+  };
+  sets[mode].forEach(x=>tone(...x));
+}
+soundButton.addEventListener('click',async e=>{
+  e.stopPropagation();soundOn=!soundOn;
+  if(soundOn){ensureAudio();toneForMode()}
+  soundButton.classList.toggle('on',soundOn);
+});
+
+function haptic(pattern){
+  if(navigator.vibrate){
+    try{navigator.vibrate(pattern)}catch{}
+  }
+}
+function pulse(x,y,strength=1){
+  flash.style.left=x+'px';flash.style.top=y+'px';
+  flash.classList.remove('run');void flash.offsetWidth;flash.classList.add('run');
+  ripples.push({x,y,r:2,a:.85,s:5*strength,color:MODES[mode].color});
+  if(soundOn){
+    const f={nexus:580,eden:330,source:220,vault:740}[mode];
+    tone(f,.09,.025*strength,mode==='source'?'triangle':'sine');
+  }
+  haptic(strength>1?[18,12,26]:[12]);
+}
+function registerTouch(kind){
+  touchCount++;
+  storage.setItem('northstar_march28_touch_count',String(touchCount));
+  storage.setItem('northstar_march28_last_touch',JSON.stringify({
+    time:new Date().toISOString(),mode,kind
+  }));
+  touchStatus.textContent='TOUCH LEDGER · '+touchCount;
+}
+touchStatus.textContent='TOUCH LEDGER · '+touchCount;
+
+function pointerPoint(e){
+  return {x:e.clientX,y:e.clientY};
+}
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);
+  const p=pointerPoint(e);
+  pointer.id=e.pointerId;pointer.down=true;pointer.start=performance.now();
+  pointer.px=pointer.x=p.x;pointer.py=pointer.y=p.y;pointer.vx=pointer.vy=0;
+  const now=performance.now();
+  if(now-pointer.lastTap<300){
+    if(mode==='vault')coins.push(makeCoin(p.x,p.y-20));
+    if(mode==='eden')for(let i=0;i<5;i++)eden.push({x:p.x,y:p.y,r:4+i*5,phase:i,growth:.5+i*.08});
+    pulse(p.x,p.y,1.4);registerTouch('double-tap');
+  } else {
+    pulse(p.x,p.y,.8);registerTouch('down');
+  }
+  pointer.lastTap=now;
+  if(mode==='vault'){
+    let best=null,bestD=Infinity;
+    for(const c of coins){const d=dist(c.x,c.y,p.x,p.y);if(d<c.r+28&&d<bestD){best=c;bestD=d}}
+    if(best){best.held=true;pointer.coin=best}
+  }
+});
+canvas.addEventListener('pointermove',e=>{
+  if(pointer.id!==e.pointerId && pointer.id!==null)return;
+  const p=pointerPoint(e);
+  pointer.vx=p.x-pointer.x;pointer.vy=p.y-pointer.y;
+  pointer.px=pointer.x;pointer.py=pointer.y;pointer.x=p.x;pointer.y=p.y;
+  if(pointer.down){
+    trails.push({x:p.x,y:p.y,px:pointer.px,py:pointer.py,a:1,color:MODES[mode].color});
+    if(mode==='eden' && dist(p.x,p.y,pointer.px,pointer.py)>8){
+      eden.push({x:p.x,y:p.y,r:rand(3,10),phase:rand(0,6.28),growth:rand(.2,.6)});
+    }
+    if(mode==='vault' && pointer.coin){
+      const c=pointer.coin;c.x=p.x;c.y=p.y;c.vx=pointer.vx;c.vy=pointer.vy;
+    }
+  }
+});
+function endPointer(e){
+  if(pointer.id!==e.pointerId)return;
+  pointer.down=false;
+  if(pointer.coin){pointer.coin.held=false;pointer.coin.vx=pointer.vx*1.7;pointer.coin.vy=pointer.vy*1.7;pointer.coin=null}
+  const speed=Math.hypot(pointer.vx,pointer.vy);
+  if(speed>8){pulse(pointer.x,pointer.y,1.2);registerTouch('flick')}
+  pointer.id=null;
+}
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
+
+function requestMotion(){
+  permission.classList.add('open');
+}
+motionButton.addEventListener('click',e=>{e.stopPropagation();requestMotion()});
+motionLater.addEventListener('click',()=>permission.classList.remove('open'));
+motionAllow.addEventListener('click',async()=>{
+  try{
+    if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function'){
+      const result=await DeviceMotionEvent.requestPermission();
+      if(result!=='granted')throw new Error('not granted');
+    }
+    addEventListener('devicemotion',onMotion,{passive:true});
+    motionButton.classList.add('on');
+    permission.classList.remove('open');
+  }catch{
+    permission.classList.remove('open');
+    motionButton.textContent='×';
+  }
+});
+let lastAcceleration={x:0,y:0,z:0};
+function onMotion(e){
+  const g=e.accelerationIncludingGravity||{};
+  tilt.x=clamp((g.x||0)/9,-1,1);
+  tilt.y=clamp((g.y||0)/9,-1,1);
+  const dx=(g.x||0)-lastAcceleration.x,dy=(g.y||0)-lastAcceleration.y,dz=(g.z||0)-lastAcceleration.z;
+  const magnitude=Math.hypot(dx,dy,dz);
+  tilt.shake=magnitude;
+  if(magnitude>14 && mode==='vault'){
+    coins.forEach(c=>{c.vx+=rand(-8,8);c.vy+=rand(-10,2)});
+    pulse(width/2,height/2,1.6);registerTouch('shake');
+  }
+  lastAcceleration={x:g.x||0,y:g.y||0,z:g.z||0};
+}
+
+function background(color){
+  ctx.fillStyle=color;ctx.fillRect(0,0,width,height);
+}
+
+function drawNexus(dt){
+  const m=MODES.nexus;background(m.bg);
+  const speedBoost=pointer.down?1.7:1;
+  for(const p of nexus){
+    const dx=pointer.x-p.x,dy=pointer.y-p.y,d=Math.hypot(dx,dy)||1;
+    if(pointer.down && d<260){
+      const force=(1-d/260)*.08;
+      p.vx+=dx/d*force+pointer.vx*.012;
+      p.vy+=dy/d*force+pointer.vy*.012;
+    }
+    p.vx += tilt.x*.014;
+    p.vy += tilt.y*.008 + .015;
+    p.x += p.vx*dt*.055*speedBoost;
+    p.y += p.vy*dt*.055*speedBoost;
+    p.vx*=.993;p.vy*=.997;
+    if(p.x<-40)p.x=width+40;if(p.x>width+40)p.x=-40;
+    if(p.y>height+60){p.y=-50;p.x=rand(0,width);p.vy=rand(1.5,5)}
+    if(p.y<-60)p.y=height+40;
+    const color=p.hue<.25?'#ff375f':p.hue<.5?'#2bff70':p.hue<.75?'#4c7dff':'#d56cff';
+    ctx.strokeStyle=color;ctx.globalAlpha=.3+p.life*.7;ctx.lineWidth=p.size;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*5,p.y-p.vy*5);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawEden(dt){
+  const m=MODES.eden;background(m.bg);
+  ctx.globalCompositeOperation='lighter';
+  for(const r of eden){
+    if(pointer.down){
+      const d=dist(r.x,r.y,pointer.x,pointer.y);
+      if(d<220){r.r+=dt*.012*(1-d/220);r.x+=(pointer.x-r.x)*.0008*dt;r.y+=(pointer.y-r.y)*.0008*dt}
+    }
+    r.phase+=dt*.0008;r.r+=r.growth*dt*.016;
+    if(r.r>Math.max(width,height)*.34){r.r=rand(4,18);r.x=rand(width*.15,width*.85);r.y=rand(height*.18,height*.82)}
+    ctx.strokeStyle=`rgba(55,239,120,${.12+.18*Math.sin(r.phase)**2})`;
+    ctx.lineWidth=1.1+Math.sin(r.phase)*.5;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle='rgba(229,195,111,.08)';
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r*.48,0,Math.PI*2);ctx.stroke();
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+function nearestNodes(node,count=5){
+  return nodes
+    .filter(n=>n!==node)
+    .map(n=>({n,d:(n.x-node.x)**2+(n.y-node.y)**2}))
+    .sort((a,b)=>a.d-b.d).slice(0,count);
+}
+function drawSource(dt){
+  const m=MODES.source;background(m.bg);
+  for(const n of nodes){
+    const dx=pointer.x-n.x,dy=pointer.y-n.y,d=Math.hypot(dx,dy)||1;
+    if(pointer.down && d<260){
+      const force=(1-d/260)*.045;
+      n.vx+=dx/d*force*dt;n.vy+=dy/d*force*dt;
+    }
+    n.vx+=(n.ox-n.x)*.00018*dt + tilt.x*.0015*dt;
+    n.vy+=(n.oy-n.y)*.00018*dt + tilt.y*.0015*dt;
+    n.vx*=.94;n.vy*=.94;n.x+=n.vx;n.y+=n.vy;
+  }
+  ctx.globalCompositeOperation='lighter';
+  for(const n of nodes){
+    for(const {n:o,d} of nearestNodes(n,4)){
+      const distance=Math.sqrt(d);if(distance>170)continue;
+      ctx.strokeStyle=`rgba(255,255,255,${(1-distance/170)*.17})`;
+      ctx.lineWidth=.65;
+      ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(o.x,o.y);ctx.stroke();
+    }
+    ctx.fillStyle='rgba(255,255,255,.72)';
+    ctx.beginPath();ctx.arc(n.x,n.y,1.6,0,6.28);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+function drawVault(dt){
+  const m=MODES.vault;background(m.bg);
+  for(let i=0;i<coins.length;i++){
+    const c=coins[i];
+    if(!c.held){
+      c.vx += tilt.x*.018*dt;
+      c.vy += (.012*c.mass + tilt.y*.006)*dt;
+      c.x += c.vx*dt*.06;c.y += c.vy*dt*.06;
+      c.vx*=.996;c.vy*=.998;
+    }
+    if(c.x<c.r){c.x=c.r;c.vx=Math.abs(c.vx)*.72}
+    if(c.x>width-c.r){c.x=width-c.r;c.vx=-Math.abs(c.vx)*.72}
+    if(c.y>height-c.r-40){c.y=height-c.r-40;c.vy=-Math.abs(c.vy)*.72;c.vx*=.96}
+    if(c.y<-120){c.y=-20;c.x=rand(0,width);c.vy=rand(0,2)}
+    for(let j=i+1;j<coins.length;j++){
+      const o=coins[j],dx=o.x-c.x,dy=o.y-c.y,d=Math.hypot(dx,dy)||1,min=c.r+o.r;
+      if(d<min){
+        const overlap=(min-d)*.5,nx=dx/d,ny=dy/d;
+        if(!c.held){c.x-=nx*overlap;c.y-=ny*overlap;c.vx-=nx*.12;c.vy-=ny*.12}
+        if(!o.held){o.x+=nx*overlap;o.y+=ny*overlap;o.vx+=nx*.12;o.vy+=ny*.12}
+      }
+    }
+    const grad=ctx.createRadialGradient(c.x-c.r*.3,c.y-c.r*.35,c.r*.12,c.x,c.y,c.r);
+    grad.addColorStop(0,'#fff5c9');grad.addColorStop(.28,'#e8c75f');grad.addColorStop(1,'#7d5a05');
+    ctx.globalAlpha=.45+c.glow*.45;ctx.fillStyle=grad;
+    ctx.shadowColor='#e5c36f';ctx.shadowBlur=c.held?28:8;
+    ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,6.28);ctx.fill();
+    ctx.shadowBlur=0;
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawEffects(dt){
+  for(let i=trails.length-1;i>=0;i--){
+    const t=trails[i];t.a-=dt*.0025;
+    if(t.a<=0){trails.splice(i,1);continue}
+    ctx.strokeStyle=t.color;ctx.globalAlpha=t.a*.5;ctx.lineWidth=1+t.a*3;
+    ctx.beginPath();ctx.moveTo(t.px,t.py);ctx.lineTo(t.x,t.y);ctx.stroke();
+  }
+  for(let i=ripples.length-1;i>=0;i--){
+    const r=ripples[i];r.r+=r.s*dt*.06;r.a-=dt*.0017;
+    if(r.a<=0){ripples.splice(i,1);continue}
+    ctx.globalAlpha=r.a;ctx.strokeStyle=r.color;ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.28);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+
+function frame(now){
+  const dt=Math.min(34,now-last);last=now;time+=dt;
+  if(mode==='nexus')drawNexus(dt);
+  else if(mode==='eden')drawEden(dt);
+  else if(mode==='source')drawSource(dt);
+  else drawVault(dt);
+  drawEffects(dt);
+  if(pointer.down && performance.now()-pointer.start>650){
+    if(Math.random()<.15)pulse(pointer.x,pointer.y,.45);
+  }
+  requestAnimationFrame(frame);
+}
+
+
+sanctuaryButton.addEventListener('click',e=>{
+  e.stopPropagation();
+  sanctuaryPanel.classList.add('open');
+  sanctuaryPanel.setAttribute('aria-hidden','false');
+  renderVault();renderLedger();renderPeerInbox();
+});
+sanctuaryClose.addEventListener('click',()=>{
+  sanctuaryPanel.classList.remove('open');
+  sanctuaryPanel.setAttribute('aria-hidden','true');
+});
+sanctuaryPanel.addEventListener('click',e=>{
+  if(e.target===sanctuaryPanel)sanctuaryClose.click();
+});
+document.querySelectorAll('.sanctuary-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.sanctuary-tab').forEach(x=>x.classList.toggle('active',x===tab));
+  document.querySelectorAll('.sanctuary-view').forEach(view=>view.classList.toggle('active',view.id===tab.dataset.view));
+}));
+
+const DB_NAME='northstar_genesis_black_crown_v03';
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded=()=>{
+      const db=request.result;
+      if(!db.objectStoreNames.contains('vault'))db.createObjectStore('vault',{keyPath:'id'});
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function vaultAll(){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+    const request=db.transaction('vault').objectStore('vault').getAll();
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function vaultPut(record){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('vault','readwrite');tx.objectStore('vault').put(record);
+    tx.oncomplete=()=>resolve(record);tx.onerror=()=>reject(tx.error);
+  });
+}
+const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const unb64=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+async function deriveKey(passphrase,salt){
+  if((passphrase||'').length<14)throw new Error('Passphrase must contain at least 14 characters.');
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(text,passphrase,aad){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveKey(passphrase,salt);
+  const ciphertext=await crypto.subtle.encrypt(
+    {name:'AES-GCM',iv,additionalData:new TextEncoder().encode(canonical(aad))},
+    key,new TextEncoder().encode(text)
+  );
+  return {salt:b64(salt),iv:b64(iv),ciphertext:b64(ciphertext)};
+}
+async function openSealed(record,passphrase){
+  const aad={id:record.id,title:record.title,classification:record.classification,createdAt:record.createdAt};
+  const key=await deriveKey(passphrase,unb64(record.salt));
+  const plain=await crypto.subtle.decrypt(
+    {name:'AES-GCM',iv:unb64(record.iv),additionalData:new TextEncoder().encode(canonical(aad))},
+    key,unb64(record.ciphertext)
+  );
+  return new TextDecoder().decode(plain);
+}
+async function renderVault(){
+  const records=(await vaultAll()).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  document.getElementById('vaultList').innerHTML=records.map(r=>`
+    <button class="record" data-vault-id="${r.id}">
+      <b>${escapeHTML(r.title)}</b><small>${r.classification} · ${r.createdAt}</small>
+    </button>`).join('')||'<div class="record"><small>No encrypted records.</small></div>';
+  document.querySelectorAll('[data-vault-id]').forEach(button=>button.addEventListener('click',async()=>{
+    const record=records.find(r=>r.id===button.dataset.vaultId);
+    const passphrase=prompt('Enter the passphrase for this record.');
+    if(passphrase===null)return;
+    try{
+      const text=await openSealed(record,passphrase);
+      document.getElementById('vaultOutput').innerHTML=`<b>${escapeHTML(record.title)}</b><p>${escapeHTML(text)}</p>`;
+      await appendLedger('VAULT_RECORD_OPENED',record.id,{classification:record.classification});
+    }catch{toast('Unable to decrypt this record.')}
+  }));
+}
+document.getElementById('vaultSave').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  try{
+    const id=crypto.randomUUID(),createdAt=new Date().toISOString();
+    const titleValue=document.getElementById('vaultTitle').value.trim();
+    const classification=document.getElementById('vaultClass').value;
+    const text=document.getElementById('vaultText').value.trim();
+    const passphrase=document.getElementById('vaultPass').value;
+    if(!titleValue||!text)throw new Error('Title and record content are required.');
+    const sealed=await seal(text,passphrase,{id,title:titleValue,classification,createdAt});
+    await vaultPut({id,title:titleValue,classification,createdAt,...sealed,algorithm:'AES-256-GCM'});
+    await appendLedger('VAULT_RECORD_CREATED',id,{title:titleValue,classification});
+    document.getElementById('vaultText').value='';
+    document.getElementById('vaultPass').value='';
+    await renderVault();toast('Encrypted locally.');
+  }catch(error){toast(error.message)}
+});
+
+async function appendLedger(action,target,payload){
+  const ledger=readJSON('northstar_black_crown_ledger',[]);
+  const previous=ledger.at(-1)?.hash||'0'.repeat(64);
+  const body={
+    sequence:ledger.length+1,id:crypto.randomUUID(),timestamp:new Date().toISOString(),
+    actor:'OWNER_LOCAL',action,target,payloadHash:await sha(canonical(payload??null)),previous
+  };
+  const entry={...body,hash:await sha(canonical(body))};
+  ledger.push(entry);writeJSON('northstar_black_crown_ledger',ledger);renderLedger();return entry;
+}
+async function verifyLedger(entries=readJSON('northstar_black_crown_ledger',[])){
+  let previous='0'.repeat(64);
+  for(let i=0;i<entries.length;i++){
+    const entry=entries[i];
+    if(entry.sequence!==i+1)return {valid:false,error:`Sequence break at ${entry.sequence}.`};
+    if(entry.previous!==previous)return {valid:false,error:`Previous-hash mismatch at ${entry.sequence}.`};
+    const {hash,...body}=entry;
+    if(await sha(canonical(body))!==hash)return {valid:false,error:`Hash mismatch at ${entry.sequence}.`};
+    previous=hash;
+  }
+  return {valid:true,count:entries.length,head:previous};
+}
+function renderLedger(){
+  const entries=readJSON('northstar_black_crown_ledger',[]).slice().reverse();
+  document.getElementById('ledgerList').innerHTML=entries.slice(0,30).map(e=>`
+    <div class="record"><b>${e.sequence}. ${escapeHTML(e.action)}</b><small>${escapeHTML(e.target)} · ${e.hash.slice(0,11)}</small></div>
+  `).join('')||'<div class="record"><small>No declarations.</small></div>';
+}
+document.getElementById('ledgerAdd').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  const action=document.getElementById('ledgerAction').value.trim();
+  const target=document.getElementById('ledgerTarget').value.trim();
+  const payload=document.getElementById('ledgerPayload').value.trim();
+  if(!action||!target)return toast('Action and target are required.');
+  await appendLedger(action,target,{description:payload});
+  if(payload){
+    const pool=readJSON('northstar_black_crown_oracle_pool',[]);
+    pool.push(payload.slice(0,420));writeJSON('northstar_black_crown_oracle_pool',pool.slice(-100));
+  }
+  document.getElementById('ledgerPayload').value='';
+  toast('Declaration appended.');
+});
+document.getElementById('ledgerVerify').addEventListener('click',async()=>{
+  const result=await verifyLedger();
+  document.getElementById('ledgerStatus').textContent=result.valid
+    ?`VALID\nEntries: ${result.count}\nHead: ${result.head}`
+    :`INVALID\n${result.error}`;
+});
+
+function seededRandom(seedText){
+  let state=2166136261>>>0;
+  for(const char of seedText){state^=char.charCodeAt(0);state=Math.imul(state,16777619)}
+  return ()=>((state=Math.imul(1664525,state)+1013904223>>>0)/4294967296);
+}
+function oracleReflection(question=''){
+  const ledger=readJSON('northstar_black_crown_ledger',[]);
+  const pool=[...PRAYER,...CORE_TRUTHS,...readJSON('northstar_black_crown_oracle_pool',[])].filter(Boolean);
+  const random=seededRandom(question+'|'+(ledger.at(-1)?.hash||'genesis')+'|'+new Date().toISOString().slice(0,13));
+  const pick=list=>list[Math.floor(random()*list.length)];
+  const openings=['The Witness remembers:','The Lantern answers:','At the Gate:','The Archive reflects:','The living field answers:'];
+  const endings=[
+    'Let the next step protect both the person and the trail.',
+    'You do not have to become harder in order to become unbreakable.',
+    'No honest gift disappears merely because power failed to count it.',
+    'The guardians remain servants of consent, never masters of it.',
+    'What exhaustion cannot carry alone, the record may carry faithfully.'
+  ];
+  const first=pick(pool),second=pick(pool.filter(x=>x!==first));
+  return `${pick(openings)} ${first} ${second} ${pick(endings)}`;
+}
+document.getElementById('oracleAsk').addEventListener('click',()=>{
+  oracleLast=oracleReflection(document.getElementById('oracleInput').value.trim());
+  document.getElementById('oracleOutput').textContent=oracleLast;
+  pulse(width/2,height/2,1.2);
+});
+document.getElementById('oracleSpeak').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window))return toast('Device speech is unavailable.');
+  oracleLast=oracleLast||document.getElementById('oracleOutput').textContent;
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(oracleLast);
+  const voices=speechSynthesis.getVoices();
+  utterance.voice=voices.find(v=>/samantha|serena|ava/i.test(v.name))||voices.find(v=>v.lang?.startsWith('en'))||null;
+  utterance.rate=.78;utterance.pitch=.88;utterance.volume=.9;speechSynthesis.speak(utterance);
+});
+
+function setupPeer(){
+  try{peerChannel?.close();peerConnection?.close()}catch{}
+  peerConnection=new RTCPeerConnection({iceServers:[]});
+  peerConnection.ondatachannel=e=>setupChannel(e.channel);
+  peerConnection.onconnectionstatechange=()=>document.getElementById('peerStatus').textContent=`State: ${peerConnection.connectionState}`;
+}
+function setupChannel(channel){
+  peerChannel=channel;
+  channel.onopen=()=>document.getElementById('peerStatus').textContent='Connected to an invited peer.';
+  channel.onclose=()=>document.getElementById('peerStatus').textContent='Disconnected.';
+  channel.onmessage=e=>{
+    let message;try{message=JSON.parse(e.data)}catch{return}
+    const inbox=readJSON('northstar_black_crown_peer_inbox',[]);
+    inbox.push({id:crypto.randomUUID(),receivedAt:new Date().toISOString(),message});
+    writeJSON('northstar_black_crown_peer_inbox',inbox.slice(-100));renderPeerInbox();
+  };
+}
+async function waitForIce(){
+  if(peerConnection.iceGatheringState==='complete')return;
+  await new Promise(resolve=>{
+    const timer=setTimeout(resolve,8000);
+    peerConnection.addEventListener('icegatheringstatechange',()=>{
+      if(peerConnection.iceGatheringState==='complete'){clearTimeout(timer);resolve()}
+    });
+  });
+}
+document.getElementById('hostOffer').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  setupPeer();setupChannel(peerConnection.createDataChannel('northstar-black-crown'));
+  await peerConnection.setLocalDescription(await peerConnection.createOffer());await waitForIce();
+  document.getElementById('signalBox').value=JSON.stringify(peerConnection.localDescription);
+  document.getElementById('peerStatus').textContent='Offer ready. Share it with the intended peer.';
+});
+document.getElementById('joinOffer').addEventListener('click',async()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  try{
+    const offer=JSON.parse(document.getElementById('signalBox').value);
+    setupPeer();await peerConnection.setRemoteDescription(offer);
+    await peerConnection.setLocalDescription(await peerConnection.createAnswer());await waitForIce();
+    document.getElementById('signalBox').value=JSON.stringify(peerConnection.localDescription);
+    document.getElementById('peerStatus').textContent='Answer ready. Return it to the host.';
+  }catch(error){toast('Invalid offer: '+error.message)}
+});
+document.getElementById('acceptAnswer').addEventListener('click',async()=>{
+  try{
+    await peerConnection.setRemoteDescription(JSON.parse(document.getElementById('signalBox').value));
+    document.getElementById('peerStatus').textContent='Answer accepted. Waiting for connection.';
+  }catch(error){toast('Unable to accept answer: '+error.message)}
+});
+document.getElementById('sendPeer').addEventListener('click',()=>{
+  if(frozen)return toast('Northstar is frozen.');
+  if(peerChannel?.readyState!=='open')return toast('No invited peer is connected.');
+  const text=document.getElementById('peerMessage').value.trim();if(!text)return;
+  peerChannel.send(JSON.stringify({type:'message',text,sentAt:new Date().toISOString()}));
+  document.getElementById('peerMessage').value='';
+});
+function renderPeerInbox(){
+  const inbox=readJSON('northstar_black_crown_peer_inbox',[]).slice().reverse();
+  document.getElementById('peerInbox').innerHTML=inbox.map(item=>`
+    <div class="record"><b>${escapeHTML(item.message?.type||'message')}</b>
+    <small>${item.receivedAt}</small><small>${escapeHTML(item.message?.text||'Pending owner review')}</small></div>
+  `).join('')||'<div class="record"><small>No peer messages.</small></div>';
+}
+
+document.getElementById('exportAll').addEventListener('click',async()=>{
+  const vault=await vaultAll(),ledger=readJSON('northstar_black_crown_ledger',[]),inbox=readJSON('northstar_black_crown_peer_inbox',[]);
+  const body={schema:'webster.northstar.black-crown-export.v1',createdAt:new Date().toISOString(),vault,ledger,inbox};
+  const bundle={...body,packageHash:await sha(canonical(body))};
+  download('northstar-black-crown-owner-export.json',JSON.stringify(bundle,null,2));
+  await appendLedger('OWNER_PACKAGE_EXPORTED','local-export',{packageHash:bundle.packageHash});
+});
+document.getElementById('shareSeed').addEventListener('click',async()=>{
+  const source='<!doctype html>\n'+document.documentElement.outerHTML;
+  const file=new File([source],'northstar-genesis-black-crown.html',{type:'text/html'});
+  if(navigator.canShare?.({files:[file]})){
+    try{await navigator.share({title:'Northstar Genesis Black Crown',files:[file]});return}catch{}
+  }
+  download(file.name,source,'text/html');
+});
+document.getElementById('freezeSystem').addEventListener('click',async()=>{
+  frozen=true;storage.setItem('northstar_black_crown_frozen','true');
+  try{peerChannel?.close();peerConnection?.close()}catch{}
+  frozenMark.classList.add('show');
+  await appendLedger('EMERGENCY_FREEZE','runtime',{dataPreserved:true});
+  document.getElementById('runtimeStatus').textContent='EMERGENCY FREEZE · DATA PRESERVED';
+  toast('External and write actions frozen. Data preserved.');
+});
+document.getElementById('factoryReset').addEventListener('click',async()=>{
+  if(document.getElementById('erasePhrase').value!=='ERASE NORTHSTAR')return toast('Exact confirmation phrase required.');
+  indexedDB.deleteDatabase(DB_NAME);
+  ['northstar_black_crown_ledger','northstar_black_crown_oracle_pool','northstar_black_crown_peer_inbox','northstar_black_crown_frozen'].forEach(key=>storage.removeItem(key));
+  toast('Local Northstar data erased.');setTimeout(()=>location.reload(),700);
+});
+if(frozen){
+  frozenMark.classList.add('show');
+  document.getElementById('runtimeStatus').textContent='EMERGENCY FREEZE · DATA PRESERVED';
+}
+
+let prayerIndex=0;
+setInterval(()=>{
+  prayerIndex=(prayerIndex+1)%PRAYER.length;
+  hint.style.opacity='0';
+  setTimeout(()=>{hint.textContent=PRAYER[prayerIndex];hint.style.opacity='.72'},420);
+},5200);
+document.getElementById('oracleOutput').textContent=oracleReflection('opening');
+
+resize();
+initializeMode(true);
+requestAnimationFrame(frame);
+setTimeout(()=>hint.style.opacity='.48',5000);
+})();
+</script>
+</body>
+</html>

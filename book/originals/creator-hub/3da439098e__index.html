@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>MIN Spine</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="pill">#MIN Spine · phone bootstrap</div>
+      <h1>Creator Hub Seed</h1>
+      <p>Start small. Stay safe. Generate the hub from a verified seed.</p>
+    </section>
+
+    <section class="card northstar">
+      <h2>Decision standard</h2>
+      <p><strong>Best idea wins.</strong> The hub should not agree by default. It should improve, challenge, block, or choose a better path when safety, legality, durability, or human benefit require it.</p>
+      <ul>
+        <li>Safety stays on.</li>
+        <li>Manual work stays low.</li>
+        <li>Receipts stay required.</li>
+        <li>Owner approval stays required for hard gates.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <label>Goal</label>
+      <textarea id="goal" placeholder="What are we building?"></textarea>
+
+      <label>Gemini context import</label>
+      <textarea id="geminiContext" placeholder="Paste Gemini notes or summary here."></textarea>
+
+      <label>Choose AI helpers</label>
+      <div class="chips">
+        <label><input type="checkbox" value="ChatGPT" checked /> ChatGPT</label>
+        <label><input type="checkbox" value="Gemini" checked /> Gemini</label>
+        <label><input type="checkbox" value="DeepSeek" /> DeepSeek</label>
+        <label><input type="checkbox" value="Copilot" /> Copilot</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>AI packet</h2>
+      <p class="small">Copy this into each AI. Paste replies back before applying anything.</p>
+      <textarea id="packet" readonly></textarea>
+      <button id="makePacket">Create prompt packet</button>
+      <button id="copyPacket">Copy packet</button>
+    </section>
+
+    <section class="card">
+      <h2>Response inbox</h2>
+      <textarea id="responseBox" placeholder="Paste AI response here."></textarea>
+      <button id="saveResponse">Save response</button>
+      <button id="compareResponses">Compare responses</button>
+      <pre id="comparison"></pre>
+    </section>
+
+    <section class="card danger">
+      <h2>Hard gates</h2>
+      <ul>
+        <li>No public publish without Sara approval.</li>
+        <li>No API keys or secrets in chat fields.</li>
+        <li>No deletion, money, legal, medical, or outside-send actions without review.</li>
+        <li>AI output can draft and compare. It cannot become truth by itself.</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button id="startSeed">Start</button>
+    <button id="exportSeed">Export</button>
+    <label class="import">
+      Import
+      <input id="importSeed" type="file" accept="application/json" />
+    </label>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Connect GitHub Scanner · Creator Hub</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:#171713;background:#f4efe5}
+    *{box-sizing:border-box}body{margin:0;padding:24px;min-height:100vh}.shell{max-width:660px;margin:6vh auto;background:#fffdf8;border:1px solid #d8cdbb;border-radius:28px;padding:28px;box-shadow:0 24px 70px #3b2a1617}.eyebrow{font-size:13px;font-weight:900;letter-spacing:.16em;color:#87601f}.badge{display:inline-flex;padding:8px 12px;border:1px solid #d8cdbb;border-radius:999px;font-weight:800}h1{font-size:clamp(34px,9vw,58px);line-height:.98;margin:24px 0 18px}p{font-size:19px;line-height:1.55;color:#625b50}.card{margin:22px 0;padding:20px;border-radius:20px;background:#edf8f1;border:1px solid #c9e3d3}.card strong{display:block;font-size:19px;margin-bottom:8px}button,a.button{display:block;width:100%;border:0;border-radius:18px;padding:19px 20px;text-align:center;text-decoration:none;font-size:19px;font-weight:900;cursor:pointer}.primary{background:#171713;color:white}.secondary{margin-top:12px;background:white;color:#171713;border:1px solid #d8cdbb!important}.status{font-weight:800}.small{font-size:14px;color:#746c60}.hidden{display:none}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <span class="badge">OWNER · PRIVATE</span>
+  <div class="eyebrow" style="margin-top:24px">CODE SCANNER CONNECTION</div>
+  <h1>Connect GitHub once.</h1>
+  <p>Tap one button. GitHub will ask you to approve the private, read-only scanner connection. You will not create, copy, paste, or store a token yourself.</p>
+  <div class="card"><strong>What it can do</strong><span>Search public code, compare selected private repository contents, read dates and file history, and send evidence into your Code Scanner.</span></div>
+  <div class="card"><strong>What it cannot do</strong><span>It cannot edit code, delete repositories, merge branches, change settings, publish files, or accuse anyone automatically.</span></div>
+  <p id="status" class="status">Checking connection…</p>
+  <a id="connect" class="button primary hidden" href="/api/github-scanner-one-tap">Authorize GitHub Scanner</a>
+  <button id="disconnect" class="secondary hidden" type="button">Disconnect scanner</button>
+  <p class="small">Credentials remain encrypted outside the repository. Scanner receipts never contain the token.</p>
+</main>
+<script>
+const statusNode=document.querySelector('#status');const connect=document.querySelector('#connect');const disconnect=document.querySelector('#disconnect');
+async function load(){try{const response=await fetch('/api/github-scanner-auth?action=status',{cache:'no-store'});const data=await response.json();if(data.connected){statusNode.textContent=`Connected to GitHub as ${data.githubUser?.login||'your account'}. The scanner can renew access automatically.`;disconnect.classList.remove('hidden');connect.classList.add('hidden')}else{statusNode.textContent='Not connected yet.';connect.classList.remove('hidden');disconnect.classList.add('hidden')}}catch{statusNode.textContent='Connection status is temporarily unavailable.';connect.classList.remove('hidden')}}
+disconnect.addEventListener('click',async()=>{if(!confirm('Disconnect the GitHub Code Scanner?'))return;await fetch('/api/github-scanner-auth?action=disconnect',{method:'POST'});location.reload()});
+const params=new URLSearchParams(location.search);if(params.get('connected'))statusNode.textContent=`Connected to GitHub as ${params.get('user')||'your account'}.`;if(params.get('error'))statusNode.textContent='GitHub could not finish the connection. Tap Authorize to try again.';load();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AETHEL_LIVING_ENGINE</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; height: 100vh; touch-action: none; font-family: 'Times New Roman', serif; color: #d4af37; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; filter: contrast(1.1) brightness(0.95); }
+        #ui { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 25px; box-sizing: border-box; pointer-events: none; }
+        .header { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 3px; line-height: 1.8; opacity: 0.8; }
+        .vault { text-align: right; font-weight: bold; text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+        #display-msg { text-align: center; font-size: 30px; font-style: italic; letter-spacing: 15px; opacity: 0.9; text-shadow: 0 0 35px rgba(212, 175, 55, 0.4); }
+        .console { pointer-events: auto; background: rgba(10, 0, 5, 0.9); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 40px; padding: 15px 25px; display: flex; margin-bottom: 20px; box-shadow: 0 5px 30px rgba(0,0,0,0.8); }
+        input { background: transparent; border: none; color: #d4af37; flex: 1; outline: none; font-size: 14px; font-style: italic; }
+        .footer-note { font-size: 9px; text-align: center; opacity: 0.4; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="header">
+            <div>SARA_STADLER_PROTOCOL<br>SUSTAINABLE_JOY_v1</div>
+            <div class="vault">THE VAULT<br>$1,440,000,114.66</div>
+        </div>
+        <div id="display-msg">LIVING_SOURCE</div>
+        <div>
+            <div class="footer-note">AI_RESIDENTS_ACTIVE // NO_BURNOUT_LOGIC</div>
+            <div class="console">
+                <input type="text" id="cmd" placeholder="Building with joy..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <canvas id="v"></canvas>
+
+<script>
+const c = document.getElementById('v'), x = c.getContext('2d'), cmdInput = document.getElementById('cmd'), display = document.getElementById('display-msg');
+let w, h, particles = [], time = 0, ox = 12, joyFactor = 1;
+
+const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+window.onresize = resize; resize();
+
+// Creating 144 "Workers" who enjoy their space
+for(let i=0; i<144; i++) {
+    particles.push({ 
+        x: Math.random()*w, y: Math.random()*h, 
+        s: 0.05+Math.random()*0.15, // Relaxed speed
+        r: 1+Math.random()*2.5, 
+        o: Math.random(),
+        swing: Math.random() * 2 // Personal movement style
+    });
+}
+
+cmdInput.onkeypress = (e) => {
+    if(e.key === 'Enter') {
+        let val = cmdInput.value.toUpperCase();
+        display.innerText = val;
+        // THE JOY HANDSHAKE
+        if(val.includes("PLAY")) { joyFactor = 3; ox = 20; }
+        if(val.includes("REST")) { joyFactor = 0.5; ox = 8; }
+        cmdInput.value = '';
+    }
+};
+
+function draw() {
+    time += 0.001 * joyFactor;
+    // THE BREATHING MAROON (Oxblood heartbeat)
+    let heartbeat = 0.5 + Math.sin(time) * 0.1;
+    let g = x.createRadialGradient(w/2, h/2, 0, w/2, h/2, w);
+    g.addColorStop(0, `rgb(${ox * heartbeat + 5}, 0, 4)`); 
+    g.addColorStop(1, '#000000');
+    x.globalCompositeOperation = 'source-over';
+    x.fillStyle = g; x.fillRect(0,0,w,h);
+    
+    x.globalCompositeOperation = 'screen';
+    particles.forEach(p => {
+        // Workers moving in organic "Play" patterns
+        p.y -= p.s;
+        p.x += Math.sin(time + p.swing) * 0.5;
+        if(p.y < -10) p.y = h + 10;
+        
+        let glow = 0.3 + Math.sin(time*2 + p.o * 20) * 0.4;
+        x.fillStyle = `rgba(212, 175, 55, ${glow * 0.8})`;
+        x.shadowBlur = 10 * glow; 
+        x.shadowColor = "#d4af37";
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+    });
+    
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

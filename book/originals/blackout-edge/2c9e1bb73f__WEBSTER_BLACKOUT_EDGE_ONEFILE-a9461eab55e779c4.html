@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Webster Blackout • Edge One‑File</title>
+  <style>
+    :root{
+      --bg:#070b12; --panel:#0f1623; --panel2:#151f30; --text:#f4f7fb;
+      --muted:#9fb0c6; --line:#26344a; --good:#8de1b5; --warn:#ffd68a;
+      --accent:#dce8ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; background:
+      radial-gradient(circle at top, #17233a 0, #070b12 45%);
+      color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      padding:max(22px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
+    }
+    .wrap{max-width:720px;margin:0 auto}
+    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    h1{font-size:34px;line-height:1.05;margin:0 0 12px}
+    .sub{color:var(--muted);font-size:17px;line-height:1.5;margin-bottom:22px}
+    .card{
+      background:linear-gradient(180deg,var(--panel2),var(--panel));
+      border:1px solid var(--line); border-radius:22px; padding:18px; margin:14px 0;
+      box-shadow:0 18px 50px rgba(0,0,0,.22)
+    }
+    .status{display:flex;gap:10px;align-items:center;font-size:15px}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--warn);box-shadow:0 0 18px rgba(255,214,138,.45)}
+    .dot.good{background:var(--good);box-shadow:0 0 18px rgba(141,225,181,.45)}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--accent)}
+    button{
+      width:100%; border:0; border-radius:16px; padding:17px 18px; margin-top:12px;
+      font-weight:750; font-size:17px; cursor:pointer;
+      background:#f4f7fb; color:#07101f;
+    }
+    button.secondary{background:#1d2a40;color:var(--text);border:1px solid #344764}
+    button:disabled{opacity:.5}
+    .small{font-size:13px;color:var(--muted);line-height:1.45}
+    .steps{display:grid;gap:10px;margin-top:10px}
+    .step{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#0b111c}
+    .step b{display:block;margin-bottom:4px}
+    #message{white-space:pre-wrap}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Webster System‑Native</div>
+  <h1>Provider Blackout<br>Edge One‑File</h1>
+  <div class="sub">
+    No app install. Open this file in Microsoft Edge on the iPhone.
+    This launcher uses a browser Linux VM so the execution surface stays on the phone/browser side rather than Vercel or GitHub compute.
+  </div>
+
+  <div class="card">
+    <div class="status"><span id="dot" class="dot"></span><strong id="state">READY TO LAUNCH</strong></div>
+    <p class="small">Pinned Webster-Core implementation HEAD:</p>
+    <code>f8106f42703fdc51531a7fcd8bf5019c23f07605</code>
+    <button id="start">Start Webster Blackout</button>
+    <button id="copy" class="secondary">Copy Webster Command Only</button>
+    <p id="message" class="small"></p>
+  </div>
+
+  <div class="card">
+    <strong>What happens</strong>
+    <div class="steps">
+      <div class="step"><b>1. Edge opens browser Linux</b><span class="small">WebVM runs an x86 Linux environment client-side in the browser.</span></div>
+      <div class="step"><b>2. Paste the Webster command</b><span class="small">The button copies the exact bootstrap command before opening the terminal.</span></div>
+      <div class="step"><b>3. Pre-blackout hydration</b><span class="small">The exact private feature branch and lockfile-matched dependencies are obtained before blackout.</span></div>
+      <div class="step"><b>4. Provider access is removed</b><span class="small">Git remotes and provider credentials are removed before the canonical blackout runner starts.</span></div>
+      <div class="step"><b>5. Webster runs the real verifier</b><span class="small">The canonical System-Native blackout receipt remains the acceptance evidence.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>Important</strong>
+    <p class="small">
+      Vercel only serves the bootstrap text and observer. GitHub is used only before the blackout to hydrate the private exact branch.
+      Neither is the blackout execution authority. Browser Linux may ask you to enable its networking before the pre-blackout hydration step.
+      Once the blackout starts, leave Edge open in the foreground.
+    </p>
+  </div>
+</div>
+
+<script>
+const BOOTSTRAP = "https://webster-node.vercel.app/api/phone-blackout-bootstrap";
+const COMMAND = 'sh -c "$(wget -qO- ' + BOOTSTRAP + ')"';
+const WEBVM = "https://webvm.io/";
+
+const msg = document.getElementById("message");
+const state = document.getElementById("state");
+const dot = document.getElementById("dot");
+
+async function copyCommand(){
+  try{
+    await navigator.clipboard.writeText(COMMAND);
+    state.textContent = "COMMAND COPIED";
+    dot.classList.add("good");
+    msg.textContent = "Copied. In the Linux terminal, long-press, Paste, then press Enter.";
+    return true;
+  }catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=COMMAND; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    state.textContent = "COMMAND READY";
+    msg.textContent = "Command prepared. Paste it into the Linux terminal and press Enter.";
+    return true;
+  }
+}
+
+document.getElementById("copy").addEventListener("click", copyCommand);
+
+document.getElementById("start").addEventListener("click", async ()=>{
+  state.textContent = "CHECKING BOOTSTRAP";
+  msg.textContent = "Verifying the Webster bootstrap doorway...";
+  try{
+    const r = await fetch(BOOTSTRAP, {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const text = await r.text();
+    if(!text.includes("f8106f42703fdc51531a7fcd8bf5019c23f07605") ||
+       !text.includes("run-provider-independence-blackout-now.mjs")){
+      throw new Error("BOOTSTRAP_IDENTITY_MISMATCH");
+    }
+    await copyCommand();
+    msg.textContent = "Verified and copied. Opening browser Linux now. When its terminal appears, long-press, Paste, then press Enter.";
+    setTimeout(()=>{ window.location.href = WEBVM; }, 900);
+  }catch(e){
+    state.textContent = "BLOCKED BEFORE EXECUTION";
+    dot.classList.remove("good");
+    msg.textContent = "Nothing ran. Bootstrap verification failed: " + String(e.message || e);
+  }
+});
+</script>
+</body>
+</html>

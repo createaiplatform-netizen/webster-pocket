@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1713">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Installable, local-first phone app for code-reuse comparison, semantic capability provenance, evidence receipts, and governed worldwide scan handoffs.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Reuse Scanner">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./capability.css">
+  <title>Worldwide Code-Reuse Scanner</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to scanner</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Return to CreateAI Digital">
+      <span class="brand-mark" aria-hidden="true">⌁</span>
+      <span><strong>Worldwide Code-Reuse Scanner</strong><small>Phone Totality · Powered by Webster OS</small></span>
+    </a>
+    <button id="installButton" class="install-button" type="button">Install app</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Private phone investigation workspace</p>
+        <h1 id="title">Compare code without sending your files away.</h1>
+        <p class="lead">Now also prove when capabilities first appeared. Choose source files, candidate files, documents, recovered artifacts, folders, and ZIP archives from your phone. The app compares code locally, detects semantic capability evidence, saves receipt-bound reports on this device, and prepares governed requests for connected worldwide discovery.</p>
+      </div>
+      <div class="truth-card">
+        <span class="pulse" aria-hidden="true"></span>
+        <div><strong>Local-only by default</strong><p>No source contents are uploaded. Similarity and capability overlap remain investigation evidence, not accusations or legal conclusions.</p></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Scanner areas" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab-target="compare">Compare</button>
+      <button type="button" role="tab" aria-selected="false" data-tab-target="capability">Capability proof</button>
+      <button type="button" role="tab" aria-selected="false" data-tab-target="reports">Reports</button>
+      <button type="button" role="tab" aria-selected="false" data-tab-target="worldwide">Worldwide handoff</button>
+      <button type="button" role="tab" aria-selected="false" data-tab-target="install">Install</button>
+    </nav>
+
+    <section data-tab="compare" class="panel" aria-labelledby="compare-title">
+      <div class="section-heading">
+        <div><p class="kicker">On-device comparison</p><h2 id="compare-title">Choose both sides of the question.</h2></div>
+        <button id="clearButton" class="quiet-button" type="button">Clear session</button>
+      </div>
+
+      <div class="picker-grid">
+        <article class="picker-card">
+          <div class="picker-top"><span class="number">01</span><span id="sourceCount" class="count">0 files</span></div>
+          <h3>Your source set</h3>
+          <p>Code you own or are authorized to inspect.</p>
+          <label class="file-button" for="sourceFiles">Choose source files</label>
+          <input id="sourceFiles" type="file" multiple accept=".js,.mjs,.cjs,.jsx,.ts,.mts,.cts,.tsx,.py,.rs,.go,.java,.cs,.php,.rb,.swift,.kt,.kts,.scala,.sh,.bash,.zsh,.sql,.vue,.svelte,.html,.css,.json,.yaml,.yml">
+          <div id="sourceInventory" class="inventory" aria-live="polite"></div>
+        </article>
+
+        <article class="picker-card">
+          <div class="picker-top"><span class="number">02</span><span id="candidateCount" class="count">0 files</span></div>
+          <h3>Candidate set</h3>
+          <p>Files you want technically compared against your source.</p>
+          <label class="file-button secondary" for="candidateFiles">Choose candidate files</label>
+          <input id="candidateFiles" type="file" multiple accept=".js,.mjs,.cjs,.jsx,.ts,.mts,.cts,.tsx,.py,.rs,.go,.java,.cs,.php,.rb,.swift,.kt,.kts,.scala,.sh,.bash,.zsh,.sql,.vue,.svelte,.html,.css,.json,.yaml,.yml">
+          <div id="candidateInventory" class="inventory" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <div class="action-dock">
+        <div><strong>Bounded phone run</strong><span>Up to 40 files per side, 4 MB each, and 500 pair comparisons.</span></div>
+        <button id="scanButton" class="primary-button" type="button">Run local scan</button>
+      </div>
+
+      <div id="progress" class="progress" hidden aria-label="Scan progress"><span id="progressBar"></span></div>
+      <p id="status" class="status" data-tone="neutral" aria-live="polite">Choose files to begin.</p>
+
+      <div class="result-toolbar">
+        <div><p class="kicker">Ranked review candidates</p><h2>Technical similarity results</h2></div>
+        <div class="button-row"><button id="exportReport" class="quiet-button" type="button" disabled>Download report</button><button id="shareReport" class="quiet-button" type="button" disabled>Share report</button></div>
+      </div>
+      <div id="results" class="results"></div>
+    </section>
+
+    <section data-tab="capability" class="panel" hidden aria-labelledby="capability-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Invention provenance and capability overlap engine</p>
+          <h2 id="capability-title">Find where an idea became working architecture.</h2>
+          <p>Scan code, tests, documents, generated files, recovered source, chat-derived artifacts, folders, and ZIP archives for objective evidence of conversational intent understanding and eleven related autonomous AI capabilities.</p>
+        </div>
+        <button id="clearCapabilityFiles" class="quiet-button" type="button">Clear workspace</button>
+      </div>
+
+      <div class="capability-intro">
+        <div class="capability-callout">
+          <strong>Current investigation</strong>
+          <p>Did Sara document or implement an AI layer that understands imperfect, indirect human language, infers what the person means, and converts it into executable system intent before later public descriptions appeared?</p>
+        </div>
+      </div>
+
+      <div class="capability-layout">
+        <article class="capability-card">
+          <div class="picker-top"><span class="number">01</span><span id="capabilityFileCount" class="count">0 files</span></div>
+          <h3>Add the evidence estate</h3>
+          <p>Select files, exported repositories, documents, generated artifacts, or ZIP archives. On compatible devices, folder selection preserves paths.</p>
+          <div class="button-row">
+            <label class="file-button" for="capabilityFiles">Choose files or ZIPs</label>
+            <label class="file-button secondary" for="capabilityFolder">Choose folder</label>
+          </div>
+          <input id="capabilityFiles" type="file" multiple accept=".zip,.js,.mjs,.cjs,.jsx,.ts,.mts,.cts,.tsx,.py,.rs,.go,.java,.cs,.php,.rb,.swift,.kt,.kts,.scala,.sh,.bash,.zsh,.sql,.vue,.svelte,.html,.css,.json,.yaml,.yml,.xml,.md,.mdx,.txt,.csv,.log,.toml,.ini">
+          <input id="capabilityFolder" type="file" multiple webkitdirectory directory>
+          <div id="capabilityInventory" class="inventory" aria-live="polite"></div>
+        </article>
+
+        <article class="capability-card">
+          <div class="picker-top"><span class="number">02</span><span class="count">12 signals</span></div>
+          <h3>Choose capability signals</h3>
+          <p>All twelve are selected by default. Turn off unrelated signals for a narrower investigation.</p>
+          <div id="capabilityCatalog" class="capability-catalog"></div>
+        </article>
+
+        <article class="capability-card wide">
+          <div class="picker-top"><span class="number">03</span><span class="count">Later comparison</span></div>
+          <h3>Add the later public statement</h3>
+          <p>The statement is compared for conceptual, architectural, and functional overlap. Code-level overlap is never inferred from words alone.</p>
+          <div class="capability-fields">
+            <label>Investigation question
+              <input id="capabilityQuestion" type="text" value="Where was conversational intent interpretation first documented and implemented, and what later public descriptions materially overlap?">
+            </label>
+            <label>Public statement or product description
+              <textarea id="publicStatementText" rows="6" placeholder="Paste the later public statement here. Example: people will not need to write prompts because the system will understand what they mean."></textarea>
+            </label>
+            <label>Statement date
+              <input id="publicStatementDate" type="date">
+            </label>
+            <label>Public source name or URL label
+              <input id="publicStatementSource" type="text" placeholder="Publisher, event, product, article, or source label">
+            </label>
+          </div>
+        </article>
+      </div>
+
+      <div class="capability-actions">
+        <div><strong>Run the provenance scan on this phone</strong><p>Text and ZIP contents are processed locally. The report stores hashes, paths, dates, line ranges, and evidence signals without embedding source contents.</p></div>
+        <button id="runCapabilityScan" class="primary-button" type="button">Run capability provenance scan</button>
+      </div>
+      <p id="capabilityStatus" class="status" data-tone="neutral" aria-live="polite">Choose evidence files, folders, or ZIP archives to begin.</p>
+
+      <div class="result-toolbar">
+        <div><p class="kicker">Capability evidence</p><h2>First implementation and overlap results</h2></div>
+        <div class="button-row">
+          <button id="downloadCapabilityReport" class="quiet-button" type="button" disabled>Download report</button>
+          <button id="shareCapabilityReport" class="quiet-button" type="button" disabled>Share report</button>
+        </div>
+      </div>
+      <div id="capabilityResults" class="capability-results"></div>
+
+      <div class="result-toolbar">
+        <div><p class="kicker">Connected totality handoff</p><h2>Search repositories, history, agents, and recovered evidence</h2></div>
+      </div>
+      <label class="field-label" for="capabilityPublicAnchors">Public-safe capability anchors, one per line</label>
+      <textarea id="capabilityPublicAnchors" rows="5" placeholder="Examples: intent normalization, tool router, context inference, no prompt required"></textarea>
+      <label class="capability-authorization"><input id="capabilityOwnerAuthorization" type="checkbox"><span>I authorize the connected Worldwide Code Scanner to use these public-safe anchors and the receipt-bound capability summary to search connected repositories, branches, commits, recovered artifacts, and public sources. Source contents remain excluded from the request package.</span></label>
+      <button id="downloadCapabilityRequest" class="primary-button wide" type="button" disabled>Download connected worldwide capability request</button>
+
+      <div class="result-toolbar">
+        <div><p class="kicker">Phone evidence vault</p><h2>Saved capability receipts</h2></div>
+      </div>
+      <div id="savedCapabilityReports" class="saved-reports"></div>
+
+      <aside class="boundary"><strong>Critical truth boundary</strong><p>The engine may verify earlier documentation, earlier implementation, objective architecture, chronology, and meaningful functional overlap. It does not establish that another person or company saw, accessed, used, or copied the work without separate access, communication, telemetry, disclosure, repository, or chain-of-custody evidence.</p></aside>
+    </section>
+
+    <section data-tab="reports" class="panel" hidden aria-labelledby="reports-title">
+      <div class="section-heading"><div><p class="kicker">Evidence vault</p><h2 id="reports-title">Reports saved on this phone.</h2><p>Tap a report to download its JSON receipt. Saved reports remain inside this browser profile until you remove site data.</p></div></div>
+      <div id="savedReports" class="saved-reports"></div>
+    </section>
+
+    <section data-tab="worldwide" class="panel" hidden aria-labelledby="worldwide-title">
+      <div class="section-heading"><div><p class="kicker">Owner-gated discovery</p><h2 id="worldwide-title">Prepare a worldwide scan request without exposing source contents.</h2><p>This phone app does not search the public internet automatically. It creates a fingerprint-only request package for the existing Totality scanner.</p></div></div>
+      <div class="handoff-grid">
+        <article class="handoff-card">
+          <span class="number">01</span><h3>Run a local scan</h3><p>The source fingerprints are created on the phone. File contents are excluded from the request.</p>
+        </article>
+        <article class="handoff-card">
+          <span class="number">02</span><h3>Add public-safe anchors</h3><p>Use only words, routes, or literals you have approved for public searching.</p>
+        </article>
+        <article class="handoff-card">
+          <span class="number">03</span><h3>Export for separate execution</h3><p>The package remains network-disabled and requires a governed execution handoff.</p>
+        </article>
+      </div>
+      <label class="field-label" for="anchors">Public-safe anchors, one per line</label>
+      <textarea id="anchors" rows="7" placeholder="Example: a distinctive public route or public error phrase"></textarea>
+      <label class="approval"><input id="anchorApproval" type="checkbox"><span>I confirm these anchors are approved for public searching and do not contain secrets, private data, PHI, credentials, or private proprietary literals.</span></label>
+      <button id="exportRequest" class="primary-button wide" type="button">Download worldwide request package</button>
+      <aside class="boundary"><strong>Truth boundary</strong><p>A similarity match is an investigation candidate. It is not proof of copying, ownership, infringement, intent, or unlawful conduct. License, chronology, generated code, independent creation, and lawful reuse still require review.</p></aside>
+    </section>
+
+    <section id="installPanel" data-tab="install" class="panel" hidden aria-labelledby="install-title">
+      <div class="install-layout">
+        <div><p class="kicker">Phone installation</p><h2 id="install-title">Keep the scanner on your Home Screen.</h2><p id="installMessage" class="install-message"></p><button class="primary-button" type="button" onclick="document.getElementById('installButton').click()">Install or show instructions</button></div>
+        <div class="phone-frame" aria-hidden="true"><div class="phone-screen"><span class="app-icon">⌁</span><strong>Reuse Scanner</strong><small>Local · Offline · Receipt bound</small><div class="phone-meter"><span></span></div><div class="phone-lines"><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="install-notes">
+        <article><strong>Offline after first load</strong><p>The service worker stores the application shell so the scanner can reopen without a connection.</p></article>
+        <article><strong>No app-store fee</strong><p>It installs as a Progressive Web App through Safari, Chrome, or another compatible browser.</p></article>
+        <article><strong>Owner-controlled exports</strong><p>Reports and worldwide request packages leave the app only when you deliberately download or share them.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span><strong>Worldwide Code-Reuse Scanner Totality</strong> · Phase 231 semantic capability provenance</span><a href="/trust">Privacy and proof</a></footer>
+  <noscript>This app requires JavaScript for local fingerprinting and capability provenance. No code is uploaded by the page.</noscript>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./capability-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHEL_DEEP_SOVEREIGN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&display=swap');
+        :root { --gold: #f3cf8a; --void: #000; --sovereign: #ffffff; }
+        body, html { margin: 0; padding: 0; background: var(--void); color: var(--gold); font-family: 'Cinzel', serif; overflow: hidden; height: 100svh; display: flex; align-items: center; justify-content: center; }
+        
+        #sovereign-frame { width: 90%; height: 80%; border: 4px double var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: space-around; background: linear-gradient(180deg, rgba(243, 207, 138, 0.05) 0%, transparent 100%); }
+        .lock-indicator { font-size: 100px; font-weight: 900; color: var(--sovereign); text-shadow: 0 0 60px var(--gold); }
+        .status-line { font-size: 14px; letter-spacing: 20px; color: var(--gold); text-transform: uppercase; }
+        
+        #live-ledger { font-size: 32px; font-weight: 400; letter-spacing: 5px; background: rgba(255,255,255,0.05); padding: 20px 40px; border-radius: 5px; }
+        .node-grid { font-size: 8px; letter-spacing: 12px; opacity: 0.4; }
+    </style>
+</head>
+<body>
+    <div id="sovereign-frame">
+        <div class="status-line">SOVEREIGN_LATTICE_ACTIVE</div>
+        <div class="lock-indicator">100%</div>
+        <div id="live-ledger">$1,440,000,105,120.00</div>
+        <div class="node-grid">NODES_1_THRU_144 // STABLE // 1440% SYNC</div>
+    </div>
+<script>
+    let res = 1440000105120.00;
+    setInterval(() => {
+        res += 144.00;
+        document.getElementById('live-ledger').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

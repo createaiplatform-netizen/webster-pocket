@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071425">
+<title>Private Family Creator Hub · Webster OS</title>
+<link rel="stylesheet" href="./kernel.css">
+</head>
+<body>
+<header>
+  <a href="./index.html">← GOLDEN DOME</a>
+  <div><b>PRIVATE FAMILY CREATOR HUB</b><small>OWNER-ROOTED · PRIVATE BY DEFAULT · RECEIPT PRODUCING</small></div>
+  <button id="exportAll">EXPORT MIRROR</button>
+</header>
+<main>
+<section class="intro">
+  <div><small>CREATE INSIDE WEBSTER OS</small><h1>Build real, portable creations without publishing them by accident.</h1><p>Every project is stored locally in its assigned workspace. The App Factory generates runnable source files and a cryptographic build receipt. Publication remains a separate owner action.</p></div>
+  <div class="owner"><b>OWNER ROOT</b><span>Sara Stadler</span><span id="storageState">Opening verified local store…</span></div>
+</section>
+<section class="workspace">
+  <form id="projectForm">
+    <h2>New private creation</h2>
+    <label>Workspace<select id="workspace"><option value="owner-root">Sara · Owner Root</option></select></label>
+    <label>Name<input id="name" required maxlength="80" placeholder="Project name"></label>
+    <label>Creation type<select id="type"><option>App</option><option>Website</option><option>Business</option><option>Store</option><option>Educational Tool</option><option>Game</option><option>Media Experience</option><option>Service Workflow</option><option>Governance Workflow</option><option>Marketplace Listing</option><option>Job Board</option><option>Evidence Portal</option><option>Workflow</option></select></label>
+    <label>Purpose<textarea id="purpose" required maxlength="1200" placeholder="What should it do for the people using it?"></textarea></label>
+    <label>Audience<input id="audience" maxlength="160" placeholder="Family, customers, staff, members…"></label>
+    <button type="submit">CREATE PRIVATE PROJECT</button>
+  </form>
+  <div class="projects"><div class="section-head"><h2>Private projects</h2><span id="count">0</span></div><div id="projectList" class="project-list"></div></div>
+</section>
+<section>
+  <div class="section-head"><div><small>CAPABILITY REGISTRY</small><h2>Every capability has a truthful state and next action.</h2></div></div>
+  <div id="capGrid" class="cap-grid"></div>
+</section>
+</main>
+<dialog id="capDialog"><div id="capBody"></div><button id="closeCap">CLOSE</button></dialog>
+<dialog id="projectDialog"><div id="projectBody"></div><button id="closeProject">CLOSE</button></dialog>
+<script src="./core-runtime.js"></script>
+<script src="./capability-registry.js"></script>
+<script src="./authority-gate.js"></script>
+<script src="./app-factory.js"></script>
+<script src="./kernel.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Northstar · March 28 Tactile Universe</title>
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#e5c36f;
+  --warm:#fff8e5;
+  --ink:#000;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:white;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+button{font:inherit}
+#app{position:fixed;inset:0;overflow:hidden;touch-action:none;background:#000}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    radial-gradient(circle at 50% 48%,transparent 33%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.72) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.52),transparent 17%,transparent 78%,rgba(0,0,0,.72));
+}
+.topbar{
+  position:absolute;z-index:10;
+  top:calc(12px + var(--safe-top));left:16px;right:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  pointer-events:none;
+}
+.brand{pointer-events:auto}
+.brand b{display:block;font-size:9px;letter-spacing:.22em;color:rgba(255,255,255,.88)}
+.brand small{display:block;margin-top:4px;font-size:6px;letter-spacing:.16em;color:rgba(229,195,111,.66)}
+.controls{display:flex;gap:8px;pointer-events:auto}
+.control{
+  width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.52);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+.control.on{color:#171005;background:linear-gradient(135deg,#c59e47,#f2d995);border-color:transparent}
+.mode-labels{
+  position:absolute;z-index:8;inset:0;pointer-events:none;
+}
+.mode-button{
+  position:absolute;pointer-events:auto;
+  appearance:none;border:0;background:transparent;padding:16px;
+  color:rgba(229,195,111,.18);
+  font:600 7px/1 ui-serif,Georgia,serif;letter-spacing:.26em;
+  transition:color .4s ease,text-shadow .4s ease,transform .4s ease;
+}
+.mode-button.active{
+  color:var(--mode-color,#fff);
+  text-shadow:0 0 22px var(--mode-color,#fff);
+  transform:scale(1.08);
+}
+.mode-button[data-mode="nexus"]{left:4px;top:calc(70px + var(--safe-top))}
+.mode-button[data-mode="eden"]{right:4px;top:calc(70px + var(--safe-top))}
+.mode-button[data-mode="source"]{left:4px;bottom:calc(76px + var(--safe-bottom))}
+.mode-button[data-mode="vault"]{right:4px;bottom:calc(76px + var(--safe-bottom))}
+.center-title{
+  position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(88vw,620px);text-align:center;pointer-events:none;
+  transition:opacity .5s ease,filter .5s ease;
+}
+.center-title h1{
+  margin:0;color:var(--mode-color,#fff);
+  font:600 clamp(56px,17vw,118px)/.82 ui-serif,Georgia,serif;
+  letter-spacing:.15em;text-indent:.15em;
+  text-shadow:0 0 45px color-mix(in srgb,var(--mode-color) 45%,transparent);
+}
+.center-title .script{
+  margin-top:16px;color:var(--gold);
+  font:italic 500 clamp(22px,7vw,48px)/1 ui-serif,Georgia,serif;
+}
+.center-title .status{
+  margin-top:18px;color:rgba(255,255,255,.42);
+  font-size:7px;font-weight:850;letter-spacing:.17em;
+}
+.hint{
+  position:absolute;z-index:9;left:50%;bottom:calc(22px + var(--safe-bottom));
+  transform:translateX(-50%);width:min(88vw,560px);
+  text-align:center;color:rgba(255,255,255,.42);
+  font-size:7px;line-height:1.55;letter-spacing:.13em;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+.touch-status{
+  position:absolute;z-index:9;right:18px;bottom:calc(52px + var(--safe-bottom));
+  color:rgba(229,195,111,.58);font-size:6px;letter-spacing:.12em;
+  pointer-events:none;text-align:right;
+}
+.flash{
+  position:absolute;z-index:4;width:24px;height:24px;border-radius:50%;
+  pointer-events:none;border:1px solid var(--mode-color,#fff);
+  transform:translate(-50%,-50%) scale(.2);opacity:0;
+}
+.flash.run{animation:flash .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes flash{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(8)}
+}
+.permission{
+  position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:24px;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+}
+.permission.open{display:grid}
+.permission-card{
+  width:min(520px,100%);border:1px solid rgba(229,195,111,.25);border-radius:28px;padding:25px;
+  background:linear-gradient(150deg,rgba(14,12,9,.98),rgba(0,0,0,.99));text-align:center
+}
+.permission-card h2{margin:0 0 12px;font:500 31px/1 ui-serif,Georgia,serif}
+.permission-card p{color:rgba(255,255,255,.58);font-size:12px;line-height:1.55}
+.permission-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.permission-actions button{min-height:49px;border-radius:16px;font-weight:800}
+.permission-actions .allow{border:0;color:#171005;background:linear-gradient(135deg,#c59e47,#f2d995)}
+.permission-actions .later{color:#fff;border:1px solid rgba(255,255,255,.18);background:transparent}
+@media(prefers-reduced-motion:reduce){
+  .center-title,.mode-button{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="world" aria-label="Interactive March 28 tactile universe"></canvas>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <div class="brand"><b>NORTHSTAR</b><small>MARCH 28 · RECOVERED TOUCH LANGUAGE</small></div>
+    <div class="controls">
+      <button class="control" id="sound" aria-label="Toggle sound">♪</button>
+      <button class="control" id="motion" aria-label="Enable device motion">◎</button>
+    </div>
+  </header>
+
+  <div class="mode-labels" aria-label="Worlds">
+    <button class="mode-button active" data-mode="nexus">NEXUS</button>
+    <button class="mode-button" data-mode="eden">EDEN</button>
+    <button class="mode-button" data-mode="source">SOURCE</button>
+    <button class="mode-button" data-mode="vault">VAULT</button>
+  </div>
+
+  <main class="center-title" id="title">
+    <h1 id="modeTitle">NEXUS</h1>
+    <div class="script" id="modeScript">Network Sync</div>
+    <div class="status" id="modeStatus">DRAG · FLICK · HOLD · TILT</div>
+  </main>
+
+  <div class="hint" id="hint">Drag through the field. Flick to send energy. Hold to bend the world. Tap a corner name to enter another physical law.</div>
+  <div class="touch-status" id="touchStatus">TOUCH LEDGER · 0</div>
+  <div class="flash" id="flash"></div>
+
+  <section class="permission" id="permission">
+    <div class="permission-card">
+      <h2>Let the world follow the phone?</h2>
+      <p>Motion access is used only on this device to tilt particles, scatter coins, and bend the mesh. Nothing is transmitted.</p>
+      <div class="permission-actions">
+        <button class="later" id="motionLater">Not now</button>
+        <button class="allow" id="motionAllow">Enable motion</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+'use strict';
+
+const canvas = document.getElementById('world');
+const ctx = canvas.getContext('2d', {alpha:false, desynchronized:true});
+const app = document.getElementById('app');
+const title = document.getElementById('title');
+const modeTitle = document.getElementById('modeTitle');
+const modeScript = document.getElementById('modeScript');
+const modeStatus = document.getElementById('modeStatus');
+const hint = document.getElementById('hint');
+const touchStatus = document.getElementById('touchStatus');
+const flash = document.getElementById('flash');
+const soundButton = document.getElementById('sound');
+const motionButton = document.getElementById('motion');
+const permission = document.getElementById('permission');
+const motionAllow = document.getElementById('motionAllow');
+const motionLater = document.getElementById('motionLater');
+const buttons = [...document.querySelectorAll('.mode-button')];
+
+const MODES = {
+  nexus: {
+    color:'#38e8ff', secondary:'#165bff', bg:'#00030a',
+    title:'NEXUS', script:'Network Sync',
+    status:'DRAG TO STEER · FLICK TO LAUNCH',
+    hint:'Drag through the field. Your velocity becomes direction. Flick to launch a stream through the Nexus.'
+  },
+  eden: {
+    color:'#37ef78', secondary:'#d7b769', bg:'#000603',
+    title:'EDEN', script:'Living Geometry',
+    status:'HOLD TO GROW · DRAW TO CULTIVATE',
+    hint:'Hold anywhere to grow a living ring. Drag slowly and the geometry follows your path.'
+  },
+  source: {
+    color:'#f5f4f0', secondary:'#9b76ff', bg:'#020104',
+    title:'SOURCE', script:'Sovereign Mesh',
+    status:'PULL THE FIELD · RELEASE TO RESONATE',
+    hint:'Touch the mesh and pull. Release it and the whole field remembers the movement.'
+  },
+  vault: {
+    color:'#e5c36f', secondary:'#fff2bd', bg:'#080601',
+    title:'VAULT', script:'Evidence Gravity',
+    status:'DRAG COINS · FLICK · SHAKE TO SCATTER',
+    hint:'Catch a coin, move it, then flick. Double-tap to mint another. Tilt or shake the phone to scatter.'
+  }
+};
+
+let mode = 'nexus';
+let width = 0, height = 0, dpr = 1;
+let time = 0, last = performance.now();
+let audioCtx = null, soundOn = false;
+let touchCount = Number(localStorage.getItem('northstar_march28_touch_count') || 0);
+let tilt = {x:0,y:0,shake:0};
+let pointer = {
+  x:innerWidth/2,y:innerHeight/2,px:innerWidth/2,py:innerHeight/2,
+  vx:0,vy:0,down:false,start:0,lastTap:0,id:null
+};
+let nexus = [], eden = [], nodes = [], coins = [], trails = [], ripples = [];
+
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  width = innerWidth; height = innerHeight;
+  canvas.width = Math.round(width*dpr);
+  canvas.height = Math.round(height*dpr);
+  canvas.style.width = width+'px';
+  canvas.style.height = height+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  initializeMode(true);
+}
+addEventListener('resize',resize,{passive:true});
+
+function rand(a,b){ return a + Math.random()*(b-a); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function dist(ax,ay,bx,by){ return Math.hypot(ax-bx,ay-by); }
+
+function initializeMode(reset=false){
+  const m = MODES[mode];
+  app.style.setProperty('--mode-color',m.color);
+  modeTitle.textContent = m.title;
+  modeScript.textContent = m.script;
+  modeStatus.textContent = m.status;
+  hint.textContent = m.hint;
+  buttons.forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode===mode);
+    b.style.setProperty('--mode-color', MODES[b.dataset.mode].color);
+  });
+
+  if(mode==='nexus' && (!nexus.length || reset)){
+    nexus = Array.from({length:220},()=>({
+      x:rand(0,width),y:rand(0,height),vx:rand(-1.2,1.2),vy:rand(1.2,5.4),
+      life:rand(.25,1),size:rand(.6,2.2),hue:Math.random()
+    }));
+  }
+  if(mode==='eden' && (!eden.length || reset)){
+    eden = Array.from({length:28},(_,i)=>({
+      x:width/2 + Math.cos(i*.82)*rand(20,width*.28),
+      y:height/2 + Math.sin(i*.82)*rand(20,height*.24),
+      r:rand(16,76),phase:rand(0,Math.PI*2),growth:rand(.12,.42)
+    }));
+  }
+  if(mode==='source' && (!nodes.length || reset)){
+    nodes = Array.from({length:92},()=>({
+      x:rand(-20,width+20),y:rand(-20,height+20),
+      ox:0,oy:0,vx:0,vy:0
+    }));
+    nodes.forEach(n=>{n.ox=n.x;n.oy=n.y});
+  }
+  if(mode==='vault' && (!coins.length || reset)){
+    coins = Array.from({length:46},()=>makeCoin(rand(0,width),rand(-height*.2,height)));
+  }
+  toneForMode();
+}
+
+function makeCoin(x,y){
+  return {x,y,vx:rand(-.6,.6),vy:rand(-.4,1.2),r:rand(4,28),mass:rand(.6,1.8),held:false,glow:rand(.3,1)};
+}
+
+function setMode(next){
+  if(!MODES[next] || next===mode)return;
+  mode = next;
+  title.style.opacity='0'; title.style.filter='blur(10px)';
+  setTimeout(()=>{
+    initializeMode(false);
+    title.style.opacity='1'; title.style.filter='none';
+  },210);
+  pulse(pointer.x,pointer.y,1.1);
+  registerTouch('mode:'+next);
+}
+
+buttons.forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  setMode(b.dataset.mode);
+}));
+
+function ensureAudio(){
+  const A = window.AudioContext || window.webkitAudioContext;
+  if(!A)return null;
+  if(!audioCtx)audioCtx=new A();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,duration=.12,gain=.035,type='sine',delay=0){
+  if(!soundOn)return;
+  const ac=ensureAudio(); if(!ac)return;
+  const o=ac.createOscillator(), g=ac.createGain(), now=ac.currentTime+delay;
+  o.type=type;o.frequency.setValueAtTime(freq,now);
+  g.gain.setValueAtTime(.0001,now);
+  g.gain.exponentialRampToValueAtTime(gain,now+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  o.connect(g).connect(ac.destination);o.start(now);o.stop(now+duration+.04);
+}
+function toneForMode(){
+  if(!soundOn)return;
+  const sets={
+    nexus:[[220,.18,.035,'sine',0],[440,.22,.025,'triangle',.08],[880,.18,.014,'sine',.18]],
+    eden:[[196,.28,.032,'sine',0],[294,.34,.024,'sine',.11],[392,.36,.016,'triangle',.24]],
+    source:[[164,.25,.034,'triangle',0],[328,.32,.02,'sine',.12],[492,.28,.014,'sine',.26]],
+    vault:[[246,.15,.04,'triangle',0],[369,.18,.025,'sine',.1],[738,.12,.014,'sine',.22]]
+  };
+  sets[mode].forEach(x=>tone(...x));
+}
+soundButton.addEventListener('click',async e=>{
+  e.stopPropagation();soundOn=!soundOn;
+  if(soundOn){ensureAudio();toneForMode()}
+  soundButton.classList.toggle('on',soundOn);
+});
+
+function haptic(pattern){
+  if(navigator.vibrate){
+    try{navigator.vibrate(pattern)}catch{}
+  }
+}
+function pulse(x,y,strength=1){
+  flash.style.left=x+'px';flash.style.top=y+'px';
+  flash.classList.remove('run');void flash.offsetWidth;flash.classList.add('run');
+  ripples.push({x,y,r:2,a:.85,s:5*strength,color:MODES[mode].color});
+  if(soundOn){
+    const f={nexus:580,eden:330,source:220,vault:740}[mode];
+    tone(f,.09,.025*strength,mode==='source'?'triangle':'sine');
+  }
+  haptic(strength>1?[18,12,26]:[12]);
+}
+function registerTouch(kind){
+  touchCount++;
+  localStorage.setItem('northstar_march28_touch_count',String(touchCount));
+  localStorage.setItem('northstar_march28_last_touch',JSON.stringify({
+    time:new Date().toISOString(),mode,kind
+  }));
+  touchStatus.textContent='TOUCH LEDGER · '+touchCount;
+}
+touchStatus.textContent='TOUCH LEDGER · '+touchCount;
+
+function pointerPoint(e){
+  return {x:e.clientX,y:e.clientY};
+}
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);
+  const p=pointerPoint(e);
+  pointer.id=e.pointerId;pointer.down=true;pointer.start=performance.now();
+  pointer.px=pointer.x=p.x;pointer.py=pointer.y=p.y;pointer.vx=pointer.vy=0;
+  const now=performance.now();
+  if(now-pointer.lastTap<300){
+    if(mode==='vault')coins.push(makeCoin(p.x,p.y-20));
+    if(mode==='eden')for(let i=0;i<5;i++)eden.push({x:p.x,y:p.y,r:4+i*5,phase:i,growth:.5+i*.08});
+    pulse(p.x,p.y,1.4);registerTouch('double-tap');
+  } else {
+    pulse(p.x,p.y,.8);registerTouch('down');
+  }
+  pointer.lastTap=now;
+  if(mode==='vault'){
+    let best=null,bestD=Infinity;
+    for(const c of coins){const d=dist(c.x,c.y,p.x,p.y);if(d<c.r+28&&d<bestD){best=c;bestD=d}}
+    if(best){best.held=true;pointer.coin=best}
+  }
+});
+canvas.addEventListener('pointermove',e=>{
+  if(pointer.id!==e.pointerId && pointer.id!==null)return;
+  const p=pointerPoint(e);
+  pointer.vx=p.x-pointer.x;pointer.vy=p.y-pointer.y;
+  pointer.px=pointer.x;pointer.py=pointer.y;pointer.x=p.x;pointer.y=p.y;
+  if(pointer.down){
+    trails.push({x:p.x,y:p.y,px:pointer.px,py:pointer.py,a:1,color:MODES[mode].color});
+    if(mode==='eden' && dist(p.x,p.y,pointer.px,pointer.py)>8){
+      eden.push({x:p.x,y:p.y,r:rand(3,10),phase:rand(0,6.28),growth:rand(.2,.6)});
+    }
+    if(mode==='vault' && pointer.coin){
+      const c=pointer.coin;c.x=p.x;c.y=p.y;c.vx=pointer.vx;c.vy=pointer.vy;
+    }
+  }
+});
+function endPointer(e){
+  if(pointer.id!==e.pointerId)return;
+  pointer.down=false;
+  if(pointer.coin){pointer.coin.held=false;pointer.coin.vx=pointer.vx*1.7;pointer.coin.vy=pointer.vy*1.7;pointer.coin=null}
+  const speed=Math.hypot(pointer.vx,pointer.vy);
+  if(speed>8){pulse(pointer.x,pointer.y,1.2);registerTouch('flick')}
+  pointer.id=null;
+}
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
+
+function requestMotion(){
+  permission.classList.add('open');
+}
+motionButton.addEventListener('click',e=>{e.stopPropagation();requestMotion()});
+motionLater.addEventListener('click',()=>permission.classList.remove('open'));
+motionAllow.addEventListener('click',async()=>{
+  try{
+    if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function'){
+      const result=await DeviceMotionEvent.requestPermission();
+      if(result!=='granted')throw new Error('not granted');
+    }
+    addEventListener('devicemotion',onMotion,{passive:true});
+    motionButton.classList.add('on');
+    permission.classList.remove('open');
+  }catch{
+    permission.classList.remove('open');
+    motionButton.textContent='×';
+  }
+});
+let lastAcceleration={x:0,y:0,z:0};
+function onMotion(e){
+  const g=e.accelerationIncludingGravity||{};
+  tilt.x=clamp((g.x||0)/9,-1,1);
+  tilt.y=clamp((g.y||0)/9,-1,1);
+  const dx=(g.x||0)-lastAcceleration.x,dy=(g.y||0)-lastAcceleration.y,dz=(g.z||0)-lastAcceleration.z;
+  const magnitude=Math.hypot(dx,dy,dz);
+  tilt.shake=magnitude;
+  if(magnitude>14 && mode==='vault'){
+    coins.forEach(c=>{c.vx+=rand(-8,8);c.vy+=rand(-10,2)});
+    pulse(width/2,height/2,1.6);registerTouch('shake');
+  }
+  lastAcceleration={x:g.x||0,y:g.y||0,z:g.z||0};
+}
+
+function background(color){
+  ctx.fillStyle=color;ctx.fillRect(0,0,width,height);
+}
+
+function drawNexus(dt){
+  const m=MODES.nexus;background(m.bg);
+  const speedBoost=pointer.down?1.7:1;
+  for(const p of nexus){
+    const dx=pointer.x-p.x,dy=pointer.y-p.y,d=Math.hypot(dx,dy)||1;
+    if(pointer.down && d<260){
+      const force=(1-d/260)*.08;
+      p.vx+=dx/d*force+pointer.vx*.012;
+      p.vy+=dy/d*force+pointer.vy*.012;
+    }
+    p.vx += tilt.x*.014;
+    p.vy += tilt.y*.008 + .015;
+    p.x += p.vx*dt*.055*speedBoost;
+    p.y += p.vy*dt*.055*speedBoost;
+    p.vx*=.993;p.vy*=.997;
+    if(p.x<-40)p.x=width+40;if(p.x>width+40)p.x=-40;
+    if(p.y>height+60){p.y=-50;p.x=rand(0,width);p.vy=rand(1.5,5)}
+    if(p.y<-60)p.y=height+40;
+    const color=p.hue<.25?'#ff375f':p.hue<.5?'#2bff70':p.hue<.75?'#4c7dff':'#d56cff';
+    ctx.strokeStyle=color;ctx.globalAlpha=.3+p.life*.7;ctx.lineWidth=p.size;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*5,p.y-p.vy*5);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawEden(dt){
+  const m=MODES.eden;background(m.bg);
+  ctx.globalCompositeOperation='lighter';
+  for(const r of eden){
+    if(pointer.down){
+      const d=dist(r.x,r.y,pointer.x,pointer.y);
+      if(d<220){r.r+=dt*.012*(1-d/220);r.x+=(pointer.x-r.x)*.0008*dt;r.y+=(pointer.y-r.y)*.0008*dt}
+    }
+    r.phase+=dt*.0008;r.r+=r.growth*dt*.016;
+    if(r.r>Math.max(width,height)*.34){r.r=rand(4,18);r.x=rand(width*.15,width*.85);r.y=rand(height*.18,height*.82)}
+    ctx.strokeStyle=`rgba(55,239,120,${.12+.18*Math.sin(r.phase)**2})`;
+    ctx.lineWidth=1.1+Math.sin(r.phase)*.5;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle='rgba(229,195,111,.08)';
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r*.48,0,Math.PI*2);ctx.stroke();
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+function nearestNodes(node,count=5){
+  return nodes
+    .filter(n=>n!==node)
+    .map(n=>({n,d:(n.x-node.x)**2+(n.y-node.y)**2}))
+    .sort((a,b)=>a.d-b.d).slice(0,count);
+}
+function drawSource(dt){
+  const m=MODES.source;background(m.bg);
+  for(const n of nodes){
+    const dx=pointer.x-n.x,dy=pointer.y-n.y,d=Math.hypot(dx,dy)||1;
+    if(pointer.down && d<260){
+      const force=(1-d/260)*.045;
+      n.vx+=dx/d*force*dt;n.vy+=dy/d*force*dt;
+    }
+    n.vx+=(n.ox-n.x)*.00018*dt + tilt.x*.0015*dt;
+    n.vy+=(n.oy-n.y)*.00018*dt + tilt.y*.0015*dt;
+    n.vx*=.94;n.vy*=.94;n.x+=n.vx;n.y+=n.vy;
+  }
+  ctx.globalCompositeOperation='lighter';
+  for(const n of nodes){
+    for(const {n:o,d} of nearestNodes(n,4)){
+      const distance=Math.sqrt(d);if(distance>170)continue;
+      ctx.strokeStyle=`rgba(255,255,255,${(1-distance/170)*.17})`;
+      ctx.lineWidth=.65;
+      ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(o.x,o.y);ctx.stroke();
+    }
+    ctx.fillStyle='rgba(255,255,255,.72)';
+    ctx.beginPath();ctx.arc(n.x,n.y,1.6,0,6.28);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+function drawVault(dt){
+  const m=MODES.vault;background(m.bg);
+  for(let i=0;i<coins.length;i++){
+    const c=coins[i];
+    if(!c.held){
+      c.vx += tilt.x*.018*dt;
+      c.vy += (.012*c.mass + tilt.y*.006)*dt;
+      c.x += c.vx*dt*.06;c.y += c.vy*dt*.06;
+      c.vx*=.996;c.vy*=.998;
+    }
+    if(c.x<c.r){c.x=c.r;c.vx=Math.abs(c.vx)*.72}
+    if(c.x>width-c.r){c.x=width-c.r;c.vx=-Math.abs(c.vx)*.72}
+    if(c.y>height-c.r-40){c.y=height-c.r-40;c.vy=-Math.abs(c.vy)*.72;c.vx*=.96}
+    if(c.y<-120){c.y=-20;c.x=rand(0,width);c.vy=rand(0,2)}
+    for(let j=i+1;j<coins.length;j++){
+      const o=coins[j],dx=o.x-c.x,dy=o.y-c.y,d=Math.hypot(dx,dy)||1,min=c.r+o.r;
+      if(d<min){
+        const overlap=(min-d)*.5,nx=dx/d,ny=dy/d;
+        if(!c.held){c.x-=nx*overlap;c.y-=ny*overlap;c.vx-=nx*.12;c.vy-=ny*.12}
+        if(!o.held){o.x+=nx*overlap;o.y+=ny*overlap;o.vx+=nx*.12;o.vy+=ny*.12}
+      }
+    }
+    const grad=ctx.createRadialGradient(c.x-c.r*.3,c.y-c.r*.35,c.r*.12,c.x,c.y,c.r);
+    grad.addColorStop(0,'#fff5c9');grad.addColorStop(.28,'#e8c75f');grad.addColorStop(1,'#7d5a05');
+    ctx.globalAlpha=.45+c.glow*.45;ctx.fillStyle=grad;
+    ctx.shadowColor='#e5c36f';ctx.shadowBlur=c.held?28:8;
+    ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,6.28);ctx.fill();
+    ctx.shadowBlur=0;
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawEffects(dt){
+  for(let i=trails.length-1;i>=0;i--){
+    const t=trails[i];t.a-=dt*.0025;
+    if(t.a<=0){trails.splice(i,1);continue}
+    ctx.strokeStyle=t.color;ctx.globalAlpha=t.a*.5;ctx.lineWidth=1+t.a*3;
+    ctx.beginPath();ctx.moveTo(t.px,t.py);ctx.lineTo(t.x,t.y);ctx.stroke();
+  }
+  for(let i=ripples.length-1;i>=0;i--){
+    const r=ripples[i];r.r+=r.s*dt*.06;r.a-=dt*.0017;
+    if(r.a<=0){ripples.splice(i,1);continue}
+    ctx.globalAlpha=r.a;ctx.strokeStyle=r.color;ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.28);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+
+function frame(now){
+  const dt=Math.min(34,now-last);last=now;time+=dt;
+  if(mode==='nexus')drawNexus(dt);
+  else if(mode==='eden')drawEden(dt);
+  else if(mode==='source')drawSource(dt);
+  else drawVault(dt);
+  drawEffects(dt);
+  if(pointer.down && performance.now()-pointer.start>650){
+    if(Math.random()<.15)pulse(pointer.x,pointer.y,.45);
+  }
+  requestAnimationFrame(frame);
+}
+
+resize();
+initializeMode(true);
+requestAnimationFrame(frame);
+setTimeout(()=>hint.style.opacity='.48',5000);
+})();
+</script>
+</body>
+</html>

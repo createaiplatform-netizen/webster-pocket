@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Creator Hub">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>Creator Hub · Private Owner App</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#181715;background:#f4f0e8;--paper:#fffefa;--ink:#181715;--muted:#686159;--line:#d8d0c3;--soft:#eee8de;--good:#185a42;--warn:#885b15;--bad:#8a2929}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 7% 0,#fff 0,#f4f0e8 48%,#e7e0d5 100%)}button,input,textarea,select{font:inherit}.shell{min-height:100vh;display:grid;grid-template-rows:auto 1fr}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 12px;background:#fffef9e8;border-bottom:1px solid #ddd5c8;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em;font-size:clamp(21px,5vw,32px)}.brand img{width:34px;height:34px;border-radius:10px}.owner{font-size:11px;font-weight:850;padding:7px 10px;border-radius:999px;border:1px solid #cfc5b7;background:#fff}.layout{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:14px;padding:14px;min-height:0}.panel{background:#fffefbe8;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 70px #4b41331a;min-height:0;overflow:hidden}.left{display:flex;flex-direction:column}.tabs{display:flex;gap:6px;padding:12px 12px 0;overflow:auto}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;color:#554f48}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}.pane{display:none;padding:14px;overflow:auto}.pane.active{display:block}.hero h1{font-size:clamp(30px,7vw,54px);line-height:.96;letter-spacing:-.06em;margin:8px 0 12px}.hero p{color:var(--muted);line-height:1.55;margin:0 0 16px}.composer{display:grid;gap:10px}.composer textarea{min-height:170px;resize:vertical;border:1px solid #cfc6b8;border-radius:18px;padding:15px;background:#fff;font-size:16px;line-height:1.45}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.button{border:1px solid #cfc6b8;background:#fff;border-radius:15px;padding:12px 14px;font-weight:850;cursor:pointer}.button.primary{background:var(--ink);color:#fff;border-color:var(--ink);flex:1}.button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:12px;border-radius:16px;padding:12px 13px;background:var(--soft);font-size:13px;line-height:1.45}.status[data-tone="good"]{background:#e2f1e9;color:var(--good)}.status[data-tone="warn"]{background:#f6ead5;color:var(--warn)}.status[data-tone="bad"]{background:#f7dfdf;color:var(--bad)}.cards{display:grid;gap:9px}.card{border:1px solid var(--line);border-radius:17px;padding:13px;background:#fff}.card strong{display:block}.card small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}.card button{margin-top:10px}.code-list{display:grid;gap:7px}.file{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}.file small{color:var(--muted)}.schema{padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:9px}.schema h3{margin:0 0 8px;font-size:15px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:11px;padding:6px 8px;border-radius:999px;background:var(--soft)}.preview-panel{display:grid;grid-template-rows:auto 1fr}.preview-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}.preview-title{min-width:0}.preview-title strong,.preview-title small{display:block}.preview-title small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.preview-actions{display:flex;gap:7px}.preview-actions button{padding:8px 10px;border-radius:11px}.frame-wrap{padding:12px;min-height:0}.frame{width:100%;height:100%;min-height:680px;border:1px solid #cfc7ba;border-radius:18px;background:#fff}.empty{padding:25px;color:var(--muted);text-align:center}.gate{display:none;min-height:100vh;place-items:center;padding:24px}.gate article{width:min(680px,100%);background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 24px 90px #33291c26}.gate h1{font-size:clamp(36px,9vw,70px);line-height:.95;letter-spacing:-.06em;margin:0 0 16px}.gate p{line-height:1.6;color:var(--muted)}.gate a{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;padding:13px 17px;border-radius:14px;text-decoration:none;font-weight:850}@media(max-width:900px){.layout{grid-template-columns:1fr;grid-template-rows:auto minmax(680px,75vh)}.frame{min-height:620px}.topbar{position:relative}}@media(max-width:560px){.layout{padding:9px;gap:9px}.panel{border-radius:20px}.frame-wrap{padding:7px}.frame{border-radius:14px}.preview-head{align-items:flex-start}.preview-actions{flex-wrap:wrap;justify-content:flex-end}.hero h1{font-size:42px}}
+  </style>
+</head>
+<body>
+  <section id="publicGate" class="gate"><article><h1>Private Creator Hub</h1><p id="gateMessage">Unlock private Webster access with your owner passkey. Face ID, Touch ID, or your device passcode stays on your device. Hosting provider identity is not accepted as owner identity.</p><a id="ownerLink" href="./provider-command/">Unlock Webster</a></article></section>
+  <main id="app" class="shell" hidden>
+    <header class="topbar"><div class="brand"><img src="./icon.svg" alt=""><span>Creator Hub</span></div><div class="owner">OWNER · PRIVATE</div></header>
+    <section class="layout">
+      <article class="panel left">
+        <nav class="tabs" aria-label="Creator Hub sections">
+          <button class="tab active" data-pane="create">Create</button>
+          <button class="tab" data-pane="projects">Projects</button>
+          <button class="tab" data-pane="tools">All Tools</button>
+          <button class="tab" data-pane="files">Files</button>
+          <button class="tab" data-pane="backend">Backend</button>
+          <button class="tab" data-pane="versions">Versions</button>
+        </nav>
+        <section id="pane-create" class="pane active">
+          <div class="hero"><h1>Say it.<br>See it work.</h1><p>Describe the result once. Creator Hub reconciles the current project, builds the frontend and governed backend, saves a new version, and refreshes the preview.</p></div>
+          <div class="composer"><textarea id="instruction" placeholder="Finish the veterinary intake app. Add resident and animal records, make the phone dashboard easier to use, and keep evidence receipts for every saved version."></textarea><div class="row"><button id="build" class="button primary">Build and preview</button><button id="install" class="button">Install app</button></div></div>
+          <div id="status" class="status">Checking private Webster access…</div>
+        </section>
+        <section id="pane-projects" class="pane"><div id="projects" class="cards"><div class="empty">No projects loaded.</div></div></section>
+        <section id="pane-tools" class="pane"><div class="hero"><h1>All your tools.<br>One Creator Hub.</h1><p>Factories, original Webster Workspace, development tools and creation systems in one place. Existing original components remain the source of truth.</p></div><label for="toolFilter">Find a capability</label><input id="toolFilter" type="search" placeholder="Search factories, workspace, AI, media…" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;margin:10px 0"><div id="toolSummary" class="status">Loading verified registry…</div><div id="allTools" class="cards" aria-live="polite"></div></section>
+        <section id="pane-files" class="pane"><div id="files" class="code-list"><div class="empty">Build or open a project to inspect its files.</div></div></section>
+        <section id="pane-backend" class="pane"><div id="backend"><div class="empty">No backend model loaded.</div></div></section>
+        <section id="pane-versions" class="pane"><div class="row" style="margin-bottom:10px"><button id="rollback" class="button">Rollback one version</button><button id="export" class="button">Export project</button></div><div id="versions" class="cards"><div class="empty">No versions loaded.</div></div></section>
+      </article>
+      <article class="panel preview-panel">
+        <header class="preview-head"><div class="preview-title"><strong id="previewName">Live preview</strong><small id="previewMeta">No project loaded</small></div><div class="preview-actions"><button id="refresh" class="button">Refresh</button><button id="share" class="button">Share</button></div></header>
+        <div class="frame-wrap"><iframe id="preview" class="frame" title="Creator Hub live preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

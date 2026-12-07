@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS Mirror</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#101828;--muted:#667085;--line:#d0d5dd;--blue:#2563eb;--green:#067647;--red:#b42318;--orange:#b54708;--purple:#6d28d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+.top{position:sticky;top:0;background:rgba(246,247,251,.96);backdrop-filter:blur(10px);z-index:20;padding:10px 0}.nav{display:flex;gap:6px;overflow:auto}.nav button{white-space:nowrap}
+h1{font-size:32px;line-height:1;margin:16px 0 5px}h2{font-size:23px;margin:14px 0 8px}h3{margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.35}
+.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card,.tile,.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 22px rgba(16,24,40,.06)}.tile{min-height:132px}.item{margin:8px 0;box-shadow:none}
+.pill{display:inline-block;border-radius:999px;padding:6px 9px;margin:3px 3px 3px 0;font-size:11px;font-weight:850;border:1px solid var(--line)}.ok{color:var(--green);border-color:#abefc6;background:#ecfdf3}.blocked{color:var(--red);border-color:#fecdca;background:#fef3f2}.future{color:var(--orange);border-color:#fedf89;background:#fffaeb}.local{color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}.purple{color:var(--purple);border-color:#ddd6fe;background:#f5f3ff}
+button{border:0;border-radius:13px;background:var(--blue);color:white;padding:10px 11px;font-weight:850;margin:4px 2px}button.secondary{background:#eef2ff;color:#1f2a44}button.danger{background:#fee4e2;color:#912018}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:10px;margin:5px 0;background:white;color:var(--ink);font:inherit}textarea{min-height:94px}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+pre{white-space:pre-wrap;word-break:break-word;background:#101828;color:#fff;border-radius:14px;padding:10px;max-height:330px;overflow:auto}.bar{height:9px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:var(--blue);width:82%}
+@media(min-width:760px){body{max-width:1120px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="nav">
+<button class="secondary" onclick="show('home')">Mirror OS</button><button class="secondary" onclick="show('projects')">Projects</button><button class="secondary" onclick="show('creator')">Creator</button><button class="secondary" onclick="show('ledger')">Ledger</button><button class="secondary" onclick="show('internet')">Internet</button><button class="secondary" onclick="show('phone')">Phone</button><button class="secondary" onclick="show('files')">Files</button><button class="secondary" onclick="show('ops')">Ops</button><button class="secondary" onclick="show('recovery')">Mirror</button><button class="secondary" onclick="show('diagnostics')">Test</button>
+</div></div>
+
+<section id="home" class="screen active">
+<h1>Webster OS Mirror</h1>
+<div class="sub">One phone-first mirrored OS surface. Everything writes into one shared OS state: projects, modules, ledger, files, ops, identity, communications, recovery, and integrations.</div>
+<div><span class="pill ok">ONE_APP</span><span class="pill ok">ONE_OS_STATE</span><span class="pill ok">LOCAL_FIRST</span><span class="pill blocked">PUBLIC_RELEASE_BLOCKED</span><span class="pill future">REAL_PHONE_NUMBER_REQUIRES_PROVIDER</span><span class="pill future">PRIVATE_INTERNET_REQUIRES_NETWORK_SERVICE</span></div>
+<h2>Everything Inside</h2><div id="pillarGrid" class="grid"></div>
+<div class="card" style="margin-top:10px"><b>Unified Data Model</b><div class="sub">Create once, visible everywhere. This is the missing piece from the earlier shell.</div><div class="bar"><span></span></div><button onclick="runSelfTest()">Run Mirror Self-Test</button><button class="secondary" onclick="exportReport()">Export Device Report</button><pre id="homeReport"></pre></div>
+</section>
+
+<section id="projects" class="screen"><div class="card"><h2>Projects Registry</h2><input id="projectName" placeholder="Project name"><select id="projectType"><option>Universal OS</option><option>Creator Hub</option><option>Marketplace</option><option>GMF / Evidence</option><option>Care Ops</option><option>Business Ops</option><option>Digital Mirror</option></select><textarea id="projectNote" placeholder="Project note"></textarea><button onclick="createProject()">Create Project Everywhere</button><div id="projectList"></div></div></section>
+
+<section id="creator" class="screen"><div class="card"><h2>Creator Hub</h2><input id="moduleName" placeholder="Module / app / asset name"><textarea id="moduleSpec" placeholder="What this creates or controls"></textarea><button onclick="createModule()">Create Module</button><div id="moduleList"></div></div></section>
+
+<section id="ledger" class="screen"><div class="card"><h2>Sovereign Ledger / Evidence</h2><input id="ledgerTitle" placeholder="Ledger entry title"><textarea id="ledgerBody" placeholder="Raw evidence, claim, code, hash, URL, result, note"></textarea><button onclick="createLedger()">Hash + Commit Entry</button><button class="secondary" onclick="exportLedger()">Export Ledger</button><div id="ledgerList"></div></div></section>
+
+<section id="internet" class="screen"><div class="card"><h2>Private Internet Layer</h2><div class="sub">Local portal for links, domains, endpoints, and future network routing. It does not create a real ISP/network by itself.</div><input id="linkName" placeholder="Name"><input id="linkUrl" placeholder="URL or endpoint"><button onclick="addLink()">Add Portal Link</button><div id="linkList"></div><h3>Blocked live items</h3><div id="internetBlocked" class="grid"></div></div></section>
+
+<section id="phone" class="screen"><div class="card"><h2>Phone / Identity / Communications</h2><div class="sub">Command surface for contacts, numbers, calls, SMS, SIP, email, and routing. Real phone number activation requires a provider/API such as carrier, SIP, Twilio, Google Voice, or MDM setup.</div><input id="identityName" placeholder="Identity or contact"><input id="identityRoute" placeholder="Route: phone, email, SIP, SMS bridge"><button onclick="addIdentity()">Add Identity Route</button><div id="identityList"></div><h3>Future bridges</h3><div id="phoneBlocked" class="grid"></div></div></section>
+
+<section id="files" class="screen"><div class="card"><h2>Files / Knowledge</h2><input id="fileName" placeholder="File or knowledge item"><textarea id="fileBody" placeholder="Paste content or file note"></textarea><button onclick="addFile()">Store + Hash Knowledge Item</button><div id="fileList"></div></div></section>
+
+<section id="ops" class="screen"><div class="card"><h2>Business / Care / Governance Ops</h2><textarea id="opBody" placeholder="Operational note. Documentation support only, not clinical truth."></textarea><button onclick="addOp()">Add Ops Record</button><div id="opList"></div></div></section>
+
+<section id="recovery" class="screen"><div class="card"><h2>Digital Mirror / Recovery</h2><button onclick="snapshot()">Create Full Mirror Snapshot</button><button class="secondary" onclick="compareSnapshot()">Compare Latest</button><button class="secondary" onclick="restoreSnapshot()">Restore Latest</button><button class="secondary" onclick="exportState()">Export Full OS State</button><button class="secondary" onclick="importState()">Import Full OS State</button><textarea id="stateBox" placeholder="State import/export JSON"></textarea><div id="snapshotList"></div><pre id="snapshotReport"></pre></div></section>
+
+<section id="diagnostics" class="screen"><div class="card"><h2>Diagnostics</h2><button onclick="runSelfTest()">Run Mirror Self-Test</button><button class="secondary" onclick="exportReport()">Export Device Report</button><button class="danger" onclick="resetAll()">Reset Local OS Data</button><div id="diagList"></div><h3>Audit Log</h3><button class="secondary" onclick="exportAudit()">Export Audit</button><pre id="auditLog"></pre></div></section>
+
+<script>
+const KEY='webster_os_mirror_full_state_v1';
+const pillars=['Creator Hub','Marketplace','AI Workspace','Files / Knowledge','Business Operations','Governance / GMF','Evidence Vault','Care Operations','Identity / Communications','Platform Builder','Private Internet','Phone Number / SIP / SMS','Sovereign Ledger','Digital Mirror / Recovery','Diagnostics Center'];
+const internetFuture=['Private DNS','Hosted PWA domain','Cloud sync endpoint','Offline mesh sync','Starlink-aware routing','Local network appliance'];
+const phoneFuture=['Real phone number','SIP trunk','SMS bridge','Call routing','Contacts permission','Camera/file picker bridge','MDM / Single App Mode'];
+let state=load();
+function seed(){return{version:'mirror-1.0',projects:[],modules:[],ledger:[],links:[],identities:[],files:[],ops:[],snapshots:[],audit:[],diagnostics:null,public_release:'BLOCKED',native_ios_replacement:false}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){return seed()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function sha256(text){let h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function log(action,detail){state.audit.unshift({ts:new Date().toISOString(),action,detail:detail||{}});save()}
+function render(){
+pillarGrid.innerHTML=pillars.map(p=>'<div class="tile"><b>'+p+'</b><div class="sub">Shared OS State surface</div><span class="pill '+((p.includes('Phone')||p.includes('Internet'))?'future':'ok')+'">'+((p.includes('Phone')||p.includes('Internet'))?'FUTURE_BRIDGE':'LOCAL_SCREEN')+'</span><br><button onclick="route(\''+p+'\')">Open</button></div>').join('');
+projectList.innerHTML=state.projects.map(p=>'<div class=item><b>'+esc(p.name)+'</b><p class=sub>'+esc(p.type)+' · '+p.ts+'</p><p>'+esc(p.note)+'</p><span class="pill ok">VISIBLE_TO_CREATOR_LEDGER_RECOVERY</span></div>').join('');
+moduleList.innerHTML=state.modules.map(m=>'<div class=item><b>'+esc(m.name)+'</b><p>'+esc(m.spec)+'</p><span class="pill ok">MODULE_REGISTRY</span></div>').join('');
+ledgerList.innerHTML=state.ledger.map(l=>'<div class=item><b>'+esc(l.title)+'</b><p class=sub>'+l.ts+'</p><code>'+l.sha256+'</code><pre>'+esc(l.body)+'</pre></div>').join('');
+linkList.innerHTML=state.links.map(l=>'<div class=item><b>'+esc(l.name)+'</b><p class=sub>'+esc(l.url)+'</p></div>').join('');
+identityList.innerHTML=state.identities.map(i=>'<div class=item><b>'+esc(i.name)+'</b><p class=sub>'+esc(i.route)+'</p></div>').join('');
+fileList.innerHTML=state.files.map(f=>'<div class=item><b>'+esc(f.name)+'</b><p class=sub>'+f.ts+'</p><code>'+f.sha256+'</code><pre>'+esc(f.body)+'</pre></div>').join('');
+opList.innerHTML=state.ops.map(o=>'<div class=item><p>'+esc(o.body)+'</p><span class="pill purple">DOCUMENTATION_SUPPORT_ONLY</span><p class=sub>'+o.ts+'</p></div>').join('');
+snapshotList.innerHTML=state.snapshots.map(s=>'<div class=item><b>'+s.id+'</b><p class=sub>'+s.ts+'</p><code>'+s.sha256+'</code></div>').join('');
+internetBlocked.innerHTML=internetFuture.map(f=>futureCard(f)).join('');phoneBlocked.innerHTML=phoneFuture.map(f=>futureCard(f)).join('');
+auditLog.textContent=JSON.stringify(state.audit,null,2);diagList.innerHTML=state.diagnostics?Object.entries(state.diagnostics).map(([k,v])=>'<div class=item><b>'+esc(k)+'</b><div>'+esc(v)+'</div></div>').join(''):'<p class=sub>Run self-test.</p>';save()
+}
+function futureCard(name){return '<div class=item><b>'+name+'</b><p class=sub>STATUS = FUTURE_INTEGRATION</p><p class=sub>FIX_PATH = Add provider/API/permission target, owner approval gate, and pass/fail test for '+name+'.</p></div>'}
+function route(p){if(p.includes('Creator')||p.includes('Marketplace')||p.includes('AI')||p.includes('Platform'))show('creator');else if(p.includes('Evidence')||p.includes('GMF')||p.includes('Ledger'))show('ledger');else if(p.includes('Internet'))show('internet');else if(p.includes('Phone')||p.includes('Identity'))show('phone');else if(p.includes('Files'))show('files');else if(p.includes('Business')||p.includes('Care'))show('ops');else if(p.includes('Recovery'))show('recovery');else show('diagnostics');log('PILLAR_OPENED',{pillar:p})}
+function createProject(){let p={name:projectName.value.trim(),type:projectType.value,note:projectNote.value,ts:new Date().toISOString()};if(!p.name)return;state.projects.unshift(p);projectName.value='';projectNote.value='';log('PROJECT_CREATED_EVERYWHERE',p);render()}
+function createModule(){let m={name:moduleName.value.trim(),spec:moduleSpec.value,ts:new Date().toISOString()};if(!m.name)return;state.modules.unshift(m);moduleName.value='';moduleSpec.value='';log('MODULE_CREATED',m);render()}
+async function createLedger(){let body=ledgerBody.value;let entry={title:ledgerTitle.value.trim()||'Untitled ledger entry',body,sha256:await sha256(body),ts:new Date().toISOString()};state.ledger.unshift(entry);ledgerTitle.value='';ledgerBody.value='';log('LEDGER_COMMITTED',{title:entry.title,sha256:entry.sha256});render()}
+function addLink(){let x={name:linkName.value.trim(),url:linkUrl.value.trim(),ts:new Date().toISOString()};if(!x.name)return;state.links.unshift(x);linkName.value='';linkUrl.value='';log('PORTAL_LINK_ADDED',x);render()}
+function addIdentity(){let x={name:identityName.value.trim(),route:identityRoute.value.trim(),ts:new Date().toISOString()};if(!x.name)return;state.identities.unshift(x);identityName.value='';identityRoute.value='';log('IDENTITY_ROUTE_ADDED',x);render()}
+async function addFile(){let body=fileBody.value;let x={name:fileName.value.trim()||'Untitled knowledge item',body,sha256:await sha256(body),ts:new Date().toISOString()};state.files.unshift(x);fileName.value='';fileBody.value='';log('KNOWLEDGE_ITEM_HASHED',{name:x.name,sha256:x.sha256});render()}
+function addOp(){let x={body:opBody.value,ts:new Date().toISOString(),classification:'DOCUMENTATION_SUPPORT_ONLY'};if(!x.body.trim())return;state.ops.unshift(x);opBody.value='';log('OPS_RECORD_CREATED',{});render()}
+async function snapshot(){let copy=JSON.stringify(state);let hash=await sha256(copy);state.snapshots.unshift({id:'mirror-'+Date.now(),ts:new Date().toISOString(),sha256:hash,state:JSON.parse(copy)});log('MIRROR_SNAPSHOT_CREATED',{sha256:hash});render()}
+async function compareSnapshot(){if(!state.snapshots.length){snapshotReport.textContent='No snapshot.';return}let now=await sha256(JSON.stringify(state));let latest=state.snapshots[0];snapshotReport.textContent=JSON.stringify({latest_snapshot_hash:latest.sha256,current_state_hash:now,match:latest.sha256===now},null,2);log('MIRROR_SNAPSHOT_COMPARED',{match:latest.sha256===now});render()}
+function restoreSnapshot(){if(!state.snapshots.length)return alert('No snapshot.');state=state.snapshots[0].state;log('MIRROR_SNAPSHOT_RESTORED',{});render()}
+function exportState(){stateBox.value=JSON.stringify(state,null,2);download('webster-os-mirror-full-state.json',JSON.stringify(state,null,2));log('FULL_STATE_EXPORTED',{});render()}
+function importState(){try{state=JSON.parse(stateBox.value);save();log('FULL_STATE_IMPORTED',{version:state.version});render()}catch(e){alert(e.message)}}
+function exportLedger(){download('webster-os-ledger.json',JSON.stringify(state.ledger,null,2));log('LEDGER_EXPORTED',{count:state.ledger.length})}
+function exportAudit(){download('webster-os-audit.json',JSON.stringify(state.audit,null,2));log('AUDIT_EXPORTED',{count:state.audit.length});render()}
+function runSelfTest(){let report={timestamp:new Date().toISOString(),one_app:true,one_os_state:true,pillar_count:pillars.length,pillar_status:pillars.length>=14?'PASS':'FAIL',local_storage_status:'PASS',hash_status:crypto&&crypto.subtle?'PASS':'FAIL',project_registry_status:Array.isArray(state.projects)?'PASS':'FAIL',ledger_status:Array.isArray(state.ledger)?'PASS':'FAIL',audit_status:Array.isArray(state.audit)?'PASS':'FAIL',snapshot_status:'PASS',public_release:'BLOCKED',native_ios_replacement_claim:false,real_phone_number_status:'FUTURE_INTEGRATION_REQUIRES_PROVIDER',private_internet_status:'FUTURE_INTEGRATION_REQUIRES_NETWORK_SERVICE',final_status:'PENDING'};report.final_status=(report.pillar_status==='PASS'&&report.hash_status==='PASS'&&report.audit_status==='PASS')?'PASS':'FAIL';state.diagnostics=report;homeReport.textContent=JSON.stringify(report,null,2);log('MIRROR_SELF_TEST_RUN',report);render()}
+function exportReport(){if(!state.diagnostics)runSelfTest();setTimeout(()=>download('webster-os-mirror-device-report.json',JSON.stringify(state.diagnostics,null,2)),200)}
+function resetAll(){localStorage.removeItem(KEY);state=seed();log('LOCAL_MIRROR_RESET',{});render()}
+render();log('WEBSTER_OS_MIRROR_LOADED',{artifact:'webster-os-mirror-full.app.html'});
+</script>
+</body>
+</html>

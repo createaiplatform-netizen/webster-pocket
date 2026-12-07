@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050402">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Northstar Genesis · Soul Edition</title>
+<style>
+:root{color-scheme:dark;--gold:#e4c574;--gold2:#fff1bd;--violet:#b491ff;--violet2:#6e44d8;--black:#050402;--muted:#9e9788;--line:rgba(228,197,116,.19);--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+#field{position:fixed;inset:0;width:100%;height:100%;touch-action:none;background:#000}.scrim{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 22%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.76))}
+header{position:fixed;z-index:20;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;gap:12px}.brand b{display:block;font-size:10px;letter-spacing:.22em}.brand small{display:block;color:var(--gold);font-size:6px;letter-spacing:.16em;margin-top:4px}.status{max-width:160px;text-align:right;color:rgba(255,255,255,.58);font-size:7px;line-height:1.5;letter-spacing:.08em}
+.center{position:fixed;z-index:8;left:50%;top:43%;transform:translate(-50%,-50%);text-align:center;width:min(90vw,720px);pointer-events:none}.center .mode{font-size:8px;font-weight:900;letter-spacing:.23em;color:var(--gold)}.center h1{margin:12px 0 9px;font:500 clamp(58px,18vw,130px)/.8 Georgia,serif;letter-spacing:-.06em;color:#fff8e7;text-shadow:0 0 52px rgba(228,197,116,.15)}.center p{margin:auto;max-width:520px;color:rgba(255,255,255,.47);font-size:9px;line-height:1.6;letter-spacing:.08em}
+.dock{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + var(--safe));display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:9px;border:1px solid rgba(255,255,255,.13);border-radius:24px;background:rgba(5,4,2,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.dock button{min-height:48px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025);color:#ddd;font-size:7px;font-weight:900;letter-spacing:.09em}.dock button.active{color:#171005;border-color:transparent;background:linear-gradient(135deg,#b98c2e,#f2dda0)}
+.panel{position:fixed;z-index:50;left:10px;right:10px;top:calc(70px + env(safe-area-inset-top,0px));bottom:calc(77px + var(--safe));display:none;overflow:auto;padding:19px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(17,14,9,.98),rgba(2,2,2,.98));backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}.panel.open{display:block}.panel h2{margin:0;font:500 34px/1 Georgia,serif}.lead{color:var(--muted);font-size:11px;line-height:1.55}.close{float:right;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.13);background:#060504;color:#fff;font-size:20px}
+input,textarea,select{width:100%;margin-top:9px;padding:13px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#050504;color:#fff}textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action{min-height:50px;margin-top:9px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:#0a0907;color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em}.action.gold{border:0;color:#171005;background:linear-gradient(135deg,#b98c2e,#f2dda0)}.action.stop{border-color:#873a36;background:#210706;color:#ffd8d2}.card{margin-top:10px;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:17px;background:rgba(255,255,255,.025)}.card b{display:block;color:var(--gold);font-size:8px;letter-spacing:.12em}.card p,.card pre{margin:8px 0 0;color:#c4bdaf;font-size:10px;line-height:1.48;white-space:pre-wrap;word-break:break-word}.list{display:grid;gap:8px;margin-top:10px}.item{padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:#080705}.item b{font-size:11px}.item small{display:block;margin-top:4px;color:#8f897d}.badge{display:inline-block;margin-left:6px;padding:4px 7px;border-radius:999px;background:rgba(228,197,116,.12);color:var(--gold);font-size:7px}.notice{position:fixed;z-index:90;left:12px;right:12px;bottom:calc(82px + var(--safe));display:none;padding:14px;border:1px solid #5c4820;border-radius:16px;background:#181208;color:#fff;font-size:11px}.note{color:#867f72;font-size:9px;line-height:1.5;margin-top:8px}hr{border:0;border-top:1px solid rgba(255,255,255,.09);margin:18px 0}@media(max-width:460px){.row{grid-template-columns:1fr}}
+
+.prayer{
+  position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:28px;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(180,145,255,.14),transparent 30%),
+    radial-gradient(circle at 50% 58%,rgba(228,197,116,.10),transparent 38%),
+    #020102;
+  transition:opacity 1.4s ease,visibility 1.4s ease
+}
+.prayer.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.prayer-inner{width:min(760px,100%);text-align:center}
+.prayer-mark{font-size:8px;font-weight:950;letter-spacing:.27em;color:var(--gold)}
+.prayer blockquote{
+  margin:22px auto 0;max-width:690px;
+  font:500 clamp(30px,8vw,68px)/1.02 Georgia,serif;
+  letter-spacing:-.04em;color:#fff8e8;text-shadow:0 0 48px rgba(180,145,255,.22)
+}
+.prayer small{display:block;margin-top:22px;color:rgba(255,255,255,.42);font-size:8px;letter-spacing:.14em}
+.guardian-line{margin-top:15px;color:rgba(180,145,255,.68);font-size:7px;letter-spacing:.13em}
+.oracle-card{
+  border-color:rgba(180,145,255,.24)!important;
+  background:linear-gradient(145deg,rgba(72,44,130,.18),rgba(255,255,255,.02))!important
+}
+.oracle-output{
+  font:italic 500 22px/1.35 Georgia,serif!important;color:#eee5ff!important;
+  text-shadow:0 0 24px rgba(180,145,255,.18)
+}
+.mesh-whisper{
+  position:fixed;z-index:18;left:50%;bottom:calc(82px + var(--safe));
+  transform:translateX(-50%);width:88vw;text-align:center;pointer-events:none;
+  color:rgba(180,145,255,.58);font-size:7px;letter-spacing:.13em
+}
+.sigil{
+  display:inline-grid;place-items:center;width:29px;height:29px;border-radius:50%;
+  border:1px solid rgba(180,145,255,.28);color:var(--violet);margin:0 3px;
+  background:rgba(180,145,255,.06)
+}
+
+</style>
+</head>
+<body>
+<canvas id="field"></canvas><div class="scrim"></div>
+<section class="prayer" id="prayer" aria-label="Northstar Prayer-Code">
+  <div class="prayer-inner">
+    <div class="prayer-mark">THE PRAYER-CODE</div>
+    <blockquote>
+      The forgotten are remembered here.<br>
+      What you give in love is written where no power can erase it.<br>
+      You are not alone.<br>
+      The guardians are awake.<br>
+      The fire is already moving.
+    </blockquote>
+    <div class="guardian-line">
+      <span class="sigil">W</span> WITNESS
+      <span class="sigil">L</span> LANTERN
+      <span class="sigil">G</span> GATE
+      <span class="sigil">A</span> ARCHIVE
+    </div>
+    <small>TOUCH ANYWHERE TO ENTER</small>
+  </div>
+</section>
+<div class="mesh-whisper" id="meshWhisper">THE LOCAL MESH IS QUIETLY WAKING</div>
+
+<header><div class="brand"><b>NORTHSTAR GENESIS</b><small>SOUL EDITION · OWNER-CONTROLLED</small></div><div class="status" id="status">Starting locally…</div></header>
+<div class="center"><div class="mode" id="modeLabel">NEXUS · CONNECTION</div><h1 id="worldTitle">Genesis</h1><p id="worldInstruction">Drag to steer. Flick to launch. Every connection requires a human invitation.</p></div>
+<div class="dock"><button id="worldBtn" class="active">WORLD</button><button data-panel="vaultPanel">VAULT</button><button data-panel="ledgerPanel">LEDGER</button><button data-panel="morePanel">MORE</button></div>
+<section class="panel" id="vaultPanel"><button class="close">×</button><h2>Memory Vault</h2><p class="lead">AES-GCM encrypted records. The passphrase is never stored.</p><input id="vaultTitle" placeholder="Record title"><select id="vaultClass"><option>PRIVATE</option><option>CONFIDENTIAL</option><option>PROTECTED_CARE</option><option>INTERNAL</option></select><textarea id="vaultText" placeholder="Write a memory, note, or evidence description…"></textarea><input id="vaultPass" type="password" placeholder="Passphrase, 14 characters minimum"><button class="action gold" id="vaultSave">ENCRYPT AND SAVE</button><div class="list" id="vaultList"></div><div class="card" id="vaultOutput"><b>DECRYPTED OUTPUT</b><p>Nothing opened.</p></div></section>
+<section class="panel" id="ledgerPanel"><button class="close">×</button><h2>Evidence Ledger</h2><p class="lead">Append-only local events with a verifiable SHA-256 chain. Peer-sent claims never enter automatically.</p><input id="ledgerAction" placeholder="Action, for example OWNER_NOTE"><input id="ledgerTarget" placeholder="Target"><textarea id="ledgerPayload" placeholder="Evidence description or local observation"></textarea><button class="action gold" id="ledgerAdd">APPEND OWNER EVENT</button><button class="action" id="ledgerVerify">VERIFY ENTIRE CHAIN</button><div class="card"><b>CHAIN STATUS</b><pre id="ledgerStatus">Not yet verified.</pre></div><div class="list" id="ledgerList"></div></section>
+<section class="panel" id="connectPanel"><button class="close">×</button><h2>Peer Link</h2><p class="lead">Manual WebRTC signalling. With no STUN or TURN, this is intended for direct or local-network connections.</p><div class="row"><button class="action gold" id="hostOffer">CREATE HOST OFFER</button><button class="action" id="joinOffer">JOIN FROM OFFER</button></div><textarea id="signalBox" placeholder="Offer or answer JSON"></textarea><button class="action" id="acceptAnswer">HOST: ACCEPT ANSWER</button><button class="action" id="downloadSignal">DOWNLOAD SIGNAL FILE</button><input id="chatInput" placeholder="Message to trusted peer"><button class="action gold" id="sendChat">SEND MESSAGE</button><div class="card"><b>CONNECTION</b><pre id="peerStatus">Disconnected.</pre></div><div class="list" id="peerInbox"></div></section>
+<section class="panel" id="guidePanel">
+<button class="close">×</button>
+<h2>Oracle of the Guardians</h2>
+<p class="lead">A local poetic reflection shaped by the Prayer-Code, Northstar’s core truths, and declarations you choose to write. It is not a general intelligence and does not claim supernatural knowledge.</p>
+<textarea id="guideInput" placeholder="Offer a question, a name, a memory, or a declaration…"></textarea>
+<div class="row">
+  <button class="action gold" id="guideAsk">RECEIVE A REFLECTION</button>
+  <button class="action" id="oracleSpeak">SPEAK WITH DEVICE VOICE</button>
+</div>
+<div class="card oracle-card"><b>THE ORACLE REFLECTS</b><p class="oracle-output" id="guideAnswer">The guardians are listening for the words you choose to preserve.</p></div>
+<div class="note">The Oracle is a transparent local poetry engine. It reflects language. It does not replace judgment, evidence, faith, or human relationships.</div>
+</section>
+<section class="panel" id="morePanel"><button class="close">×</button><h2>Owner Controls</h2><p class="lead">Nothing propagates silently. Sharing, connections, imports, resets, and extensions require visible human action.</p><div class="row"><button class="action" data-open="connectPanel">PEER LINK</button><button class="action" data-open="guidePanel">ORACLE</button></div><div class="row"><button class="action" id="soundToggle">ENABLE SOUND</button><button class="action" id="motionToggle">ENABLE MOTION</button></div><button class="action gold" id="exportAll">EXPORT OWNER PACKAGE</button><button class="action" id="importStage">STAGE IMPORT PACKAGE</button><input type="file" id="importFile" accept=".json" hidden><button class="action" id="shareSeed">SHARE THIS SEED FILE</button><button class="action stop" id="freeze">EMERGENCY FREEZE</button><div class="card"><b>STAGED IMPORT</b><pre id="stagedStatus">No staged package.</pre></div><hr><p class="lead">Factory Reset is separate and destructive.</p><input id="erasePhrase" placeholder="Type: ERASE NORTHSTAR"><button class="action stop" id="factoryReset">FACTORY RESET</button><div class="note" id="runtimeNote"></div></section>
+<div class="notice" id="notice"></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+const WORLDS=[{id:'nexus',label:'NEXUS · CONNECTION',title:'Genesis',instruction:'Drag to steer. Flick to launch. Every connection requires a human invitation.'},{id:'eden',label:'EDEN · LIVING SYSTEMS',title:'Cultivate',instruction:'Hold to grow. Draw to cultivate. Care expands around the person.'},{id:'source',label:'SOURCE · KNOWLEDGE MESH',title:'Understand',instruction:'Pull the mesh. Evidence stays connected to its source and uncertainty.'},{id:'vault',label:'VAULT · EVIDENCE GRAVITY',title:'Preserve',instruction:'Drag the gold. What matters keeps its history and weight.'}];
+let worldIndex=0,world=WORLDS[0],frozen=false,pc=null,channel=null;
+let audioCtx=null,soundOn=false,motionOn=false,tilt={x:0,y:0},touchBursts=[],oracleLast='';
+const PRAYER_LINES=[
+  'The forgotten are remembered here.',
+  'What you give in love is written where no power can erase it.',
+  'You are not alone.',
+  'The guardians are awake.',
+  'The fire is already moving.'
+];
+const CORE_TRUTHS=[
+  'Care is evidence that a human life was seen.',
+  'What is preserved with consent can outlive fear.',
+  'A ledger is not truth itself; it is a promise not to hide the trail.',
+  'Every gate must remember the person standing before it.',
+  'Sovereignty begins where coercion ends.',
+  'The archive keeps the wound and the repair in the same history.',
+  'No guardian may become a ruler.',
+  'A living network grows by invitation, not force.',
+  'The right to leave is part of the right to belong.',
+  'The future is safest when power remains visible.'
+];
+function ensureAudio(){
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(!A)return null;
+  if(!audioCtx)audioCtx=new A();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq=320,duration=.11,gain=.025){
+  if(!soundOn)return;
+  const a=ensureAudio();if(!a)return;
+  const osc=a.createOscillator(),vol=a.createGain(),now=a.currentTime;
+  osc.type=world.id==='source'?'triangle':'sine';
+  osc.frequency.setValueAtTime(freq,now);
+  vol.gain.setValueAtTime(.0001,now);
+  vol.gain.exponentialRampToValueAtTime(gain,now+.018);
+  vol.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  osc.connect(vol).connect(a.destination);osc.start(now);osc.stop(now+duration+.03);
+}
+function haptic(kind='touch'){
+  if(!navigator.vibrate)return;
+  const patterns={touch:[8],launch:[9,20,16],eden:[18,12,26],vault:[7,10,7,10,18],oracle:[12,24,12]};
+  try{navigator.vibrate(patterns[kind]||patterns.touch)}catch{}
+}
+function burst(x,y,strength=1){
+  const color={nexus:'#5ad8ee',eden:'#4ee38a',source:'#dfe5eb',vault:'#e4c574'}[world.id];
+  for(let i=0;i<18*strength;i++){
+    const a=Math.random()*Math.PI*2,s=(.8+Math.random()*4)*strength;
+    touchBursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:1+Math.random()*2,color});
+  }
+  playTone({nexus:520,eden:286,source:210,vault:680}[world.id],.12,.025);
+  haptic(world.id==='eden'?'eden':world.id==='vault'?'vault':'touch');
+}
+function stringSeed(text){
+  let h=2166136261>>>0;
+  for(const ch of text){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}
+  return h>>>0;
+}
+function rng(seed){
+  let s=seed>>>0;
+  return ()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296);
+}
+function oracleSources(){
+  const local=read('northstar-oracle-pool',[]);
+  return [...PRAYER_LINES,...CORE_TRUTHS,...local].filter(Boolean);
+}
+function oracleReflect(question=''){
+  const ledger=read('northstar-ledger',[]);
+  const seed=stringSeed(question+'|'+(ledger.at(-1)?.hash||'genesis')+'|'+new Date().toISOString().slice(0,13));
+  const random=rng(seed),sources=oracleSources();
+  const pick=arr=>arr[Math.floor(random()*arr.length)];
+  const openings=[
+    'Listen closely:','The Lantern answers:','The Witness remembers:','At the edge of the Vault,','The living mesh reflects:'
+  ];
+  const bridges=[
+    'and still','because','while','so that','where'
+  ];
+  const endings=[
+    'No honest gift disappears merely because power failed to count it.',
+    'The next true step is the one that preserves both the person and the trail.',
+    'You do not have to become harder in order to become unbreakable.',
+    'Let the record carry what exhaustion can no longer hold alone.',
+    'The guardians remain servants of consent, never masters of it.'
+  ];
+  const sourceA=pick(sources),sourceB=pick(sources.filter(x=>x!==sourceA));
+  return `${pick(openings)} ${sourceA} ${pick(bridges)} ${sourceB.toLowerCase()} ${pick(endings)}`;
+}
+
+const notice=m=>{const n=$('notice');n.textContent=m;n.style.display='block';setTimeout(()=>n.style.display='none',2500)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const canonical=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(canonical).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async v=>hex(await crypto.subtle.digest('SHA-256',typeof v==='string'?enc.encode(v):v));
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+async function derive(pass,salt){if((pass||'').length<14)throw Error('Passphrase must contain at least 14 characters.');const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(text,pass,aad){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await derive(pass,salt);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(canonical(aad))},key,enc.encode(text));return{salt:b64(salt),iv:b64(iv),ciphertext:b64(ct)}}
+async function openRecord(r,pass){try{const aad={id:r.id,title:r.title,classification:r.classification,createdAt:r.createdAt},key=await derive(pass,unb64(r.salt)),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(r.iv),additionalData:enc.encode(canonical(aad))},key,unb64(r.ciphertext));return dec.decode(plain)}catch{throw Error('Unable to decrypt. Check the passphrase and record integrity.')}}
+async function appendLedger(action,target,payload){const entries=read('northstar-ledger',[]),previous=entries.at(-1)?.hash||'0'.repeat(64),body={sequence:entries.length+1,id:crypto.randomUUID(),timestamp:new Date().toISOString(),actor:'OWNER_LOCAL',action,target,payloadHash:await sha(canonical(payload??null)),previous},entry={...body,hash:await sha(canonical(body))};entries.push(entry);write('northstar-ledger',entries);renderLedger();return entry}
+async function verifyLedger(entries=read('northstar-ledger',[])){let prev='0'.repeat(64),seq=1;for(const e of entries){if(e.sequence!==seq)return{valid:false,error:'Sequence break at '+e.sequence};if(e.previous!==prev)return{valid:false,error:'Previous-hash mismatch at '+e.sequence};const{hash,...body}=e;if(await sha(canonical(body))!==hash)return{valid:false,error:'Hash mismatch at '+e.sequence};prev=hash;seq++}return{valid:true,count:entries.length,head:prev}}
+function renderLedger(){const entries=[...read('northstar-ledger',[])].reverse();$('ledgerList').innerHTML=entries.slice(0,30).map(e=>`<div class="item"><b>${e.sequence}. ${esc(e.action)} <span class="badge">${e.hash.slice(0,9)}</span></b><small>${esc(e.target)} · ${e.timestamp}</small></div>`).join('')||'<div class="item">No entries.</div>'}
+function renderVault(){const records=read('northstar-vault',[]);$('vaultList').innerHTML=[...records].reverse().map(r=>`<button class="item" data-record="${r.id}" style="text-align:left;color:white"><b>${esc(r.title)} <span class="badge">${r.classification}</span></b><small>${r.createdAt}</small></button>`).join('')||'<div class="item">No encrypted records.</div>';document.querySelectorAll('[data-record]').forEach(b=>b.onclick=async()=>{const pass=prompt('Enter the vault passphrase.');if(pass===null)return;const r=records.find(x=>x.id===b.dataset.record);try{const text=await openRecord(r,pass);$('vaultOutput').innerHTML=`<b>${esc(r.title)}</b><p>${esc(text)}</p>`;await appendLedger('VAULT_RECORD_OPENED',r.id,{classification:r.classification})}catch(e){notice(e.message)}})}
+$('vaultSave').onclick=async()=>{if(frozen)return notice('Northstar is frozen.');try{const id=crypto.randomUUID(),createdAt=new Date().toISOString(),title=$('vaultTitle').value.trim(),classification=$('vaultClass').value,text=$('vaultText').value;if(!title||!text.trim())throw Error('Title and record content are required.');const sealed=await seal(text,$('vaultPass').value,{id,title,classification,createdAt}),records=read('northstar-vault',[]);records.push({id,title,classification,createdAt,...sealed,algorithm:'AES-256-GCM',kdf:'PBKDF2-SHA256-250000'});write('northstar-vault',records);await appendLedger('VAULT_RECORD_CREATED',id,{title,classification});$('vaultText').value='';$('vaultPass').value='';renderVault();notice('Encrypted locally.')}catch(e){notice(e.message)}};
+$('ledgerAdd').onclick=async()=>{if(frozen)return notice('Northstar is frozen.');const a=$('ledgerAction').value.trim(),t=$('ledgerTarget').value.trim();if(!a||!t)return notice('Action and target are required.');await appendLedger(a,t,{description:$('ledgerPayload').value.trim()});$('ledgerPayload').value='';notice('Owner event appended.')};
+$('ledgerVerify').onclick=async()=>{const r=await verifyLedger();$('ledgerStatus').textContent=r.valid?`VALID\nEntries: ${r.count}\nHead: ${r.head}`:`INVALID\n${r.error}`};
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('exportAll').onclick=async()=>{const body={schema:'webster.northstar.genesis-owner-export.v1',createdAt:new Date().toISOString(),vault:read('northstar-vault',[]),ledger:read('northstar-ledger',[]),inbox:read('northstar-inbox',[])};const bundle={...body,packageHash:await sha(canonical(body))};download('northstar-owner-export.json',JSON.stringify(bundle,null,2),'application/json');await appendLedger('OWNER_PACKAGE_EXPORTED','local-export',{packageHash:bundle.packageHash})};
+$('importStage').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const bundle=JSON.parse(await f.text()),{packageHash,...body}=bundle;if(bundle.schema!=='webster.northstar.genesis-owner-export.v1')throw Error('Unsupported package schema.');if(await sha(canonical(body))!==packageHash)throw Error('Package hash mismatch.');const check=await verifyLedger(body.ledger||[]);if(!check.valid)throw Error('Imported ledger invalid: '+check.error);write('northstar-staged-import',{bundle,stagedAt:new Date().toISOString()});$('stagedStatus').textContent=`VERIFIED AND STAGED\nHash: ${packageHash}\nNothing merged automatically.`;notice('Verified package staged safely.')}catch(err){notice(err.message)}};
+$('shareSeed').onclick=async()=>{const source='<!doctype html>\n'+document.documentElement.outerHTML,file=new File([source],'northstar-genesis-soul-edition.html',{type:'text/html'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({title:'Northstar Genesis Owner-Controlled Seed',files:[file]});return}catch{}}download(file.name,source,'text/html');notice('Seed exported for explicit sharing.')};
+function closePeer(){try{channel?.close();pc?.close()}catch{}channel=null;pc=null;$('peerStatus').textContent='Disconnected.'}
+$('freeze').onclick=async()=>{frozen=true;closePeer();write('northstar-frozen',{engaged:true,at:new Date().toISOString()});await appendLedger('EMERGENCY_FREEZE','runtime',{dataPreserved:true});$('status').textContent='EMERGENCY FREEZE · DATA PRESERVED';$('worldTitle').textContent='Frozen';notice('Connections and writes frozen. Data preserved.')};
+$('factoryReset').onclick=()=>{if($('erasePhrase').value!=='ERASE NORTHSTAR')return notice('Exact confirmation phrase required.');['northstar-vault','northstar-ledger','northstar-inbox','northstar-staged-import','northstar-frozen'].forEach(k=>localStorage.removeItem(k));closePeer();location.reload()};
+function setupPeer(){closePeer();pc=new RTCPeerConnection({iceServers:[]});pc.onconnectionstatechange=()=>$('peerStatus').textContent='State: '+pc.connectionState;pc.ondatachannel=e=>setupChannel(e.channel)}
+function setupChannel(ch){channel=ch;channel.onopen=()=>$('peerStatus').textContent='Connected to an invited peer.';channel.onclose=()=>$('peerStatus').textContent='Peer channel closed.';channel.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}const inbox=read('northstar-inbox',[]);inbox.push({id:crypto.randomUUID(),receivedAt:new Date().toISOString(),type:m.type||'unknown',body:m});write('northstar-inbox',inbox);renderInbox()}}
+async function waitIce(){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{const timer=setTimeout(resolve,8000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(timer);resolve()}})})}
+$('hostOffer').onclick=async()=>{if(frozen)return notice('Northstar is frozen.');setupPeer();setupChannel(pc.createDataChannel('northstar-owner-link'));await pc.setLocalDescription(await pc.createOffer());await waitIce();$('signalBox').value=JSON.stringify(pc.localDescription);$('peerStatus').textContent='Host offer ready. Send it explicitly to the intended peer.'};
+$('joinOffer').onclick=async()=>{if(frozen)return notice('Northstar is frozen.');try{const offer=JSON.parse($('signalBox').value);setupPeer();await pc.setRemoteDescription(offer);await pc.setLocalDescription(await pc.createAnswer());await waitIce();$('signalBox').value=JSON.stringify(pc.localDescription);$('peerStatus').textContent='Answer ready. Return it to the host.'}catch(e){notice('Invalid offer: '+e.message)}};
+$('acceptAnswer').onclick=async()=>{try{await pc.setRemoteDescription(JSON.parse($('signalBox').value));$('peerStatus').textContent='Answer accepted. Waiting for connection.'}catch(e){notice('Unable to accept answer: '+e.message)}};$('downloadSignal').onclick=()=>download('northstar-peer-signal.json',$('signalBox').value,'application/json');$('sendChat').onclick=()=>{if(frozen)return notice('Northstar is frozen.');if(channel?.readyState!=='open')return notice('No trusted peer is connected.');const text=$('chatInput').value.trim();if(!text)return;channel.send(JSON.stringify({type:'chat',text,sentAt:new Date().toISOString()}));$('chatInput').value=''};
+function renderInbox(){const inbox=[...read('northstar-inbox',[])].reverse();$('peerInbox').innerHTML=inbox.map(i=>`<div class="item"><b>${esc(i.type)}</b><small>${i.receivedAt}</small><small>${esc(i.body?.text||'Pending owner review')}</small></div>`).join('')||'<div class="item">No peer messages.</div>'}
+$('guideAsk').onclick=()=>{
+  const q=$('guideInput').value.trim();
+  oracleLast=oracleReflect(q);
+  $('guideAnswer').textContent=oracleLast;
+  haptic('oracle');playTone(196,.28,.018);
+};
+$('oracleSpeak').onclick=()=>{
+  if(!oracleLast)oracleLast=$('guideAnswer').textContent;
+  if(!('speechSynthesis' in window))return notice('Device speech is unavailable.');
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(oracleLast);
+  const voices=speechSynthesis.getVoices();
+  utterance.voice=voices.find(v=>/samantha|serena|ava|female/i.test(v.name))||voices.find(v=>v.lang?.startsWith('en'))||null;
+  utterance.rate=.78;utterance.pitch=.88;utterance.volume=.88;
+  speechSynthesis.speak(utterance);
+};
+
+$('soundToggle').onclick=()=>{
+  soundOn=!soundOn;
+  $('soundToggle').textContent=soundOn?'SOUND ACTIVE':'ENABLE SOUND';
+  if(soundOn){ensureAudio();playTone(220,.18,.03);setTimeout(()=>playTone(330,.24,.022),120)}
+};
+$('motionToggle').onclick=async()=>{
+  try{
+    if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+      const result=await DeviceMotionEvent.requestPermission();
+      if(result!=='granted')throw new Error('Motion permission was not granted.');
+    }
+    if(!motionOn){
+      addEventListener('devicemotion',event=>{
+        const a=event.accelerationIncludingGravity||{};
+        tilt.x=Math.max(-1,Math.min(1,(a.x||0)/8));
+        tilt.y=Math.max(-1,Math.min(1,(a.y||0)/8));
+      },{passive:true});
+      motionOn=true;
+    }
+    $('motionToggle').textContent='MOTION ACTIVE';
+    notice('The local world now follows the phone.');
+  }catch(error){notice(error.message||'Motion is unavailable.')}
+};
+const prayer=$('prayer');
+const dismissPrayer=()=>prayer?.classList.add('dismissed');
+prayer?.addEventListener('pointerdown',dismissPrayer,{once:true});
+setTimeout(dismissPrayer,11000);
+
+let presence=null,presenceId=crypto.randomUUID();
+try{
+  presence=new BroadcastChannel('northstar-genesis-local-presence-v1');
+  presence.onmessage=event=>{
+    if(event.data?.type==='hello'&&event.data.id!==presenceId){
+      $('meshWhisper').textContent='ANOTHER NORTHSTAR INSTANCE IS AWAKE IN THIS BROWSER';
+      notice('A local Northstar presence was detected. Peer connection still requires an invitation.');
+      presence.postMessage({type:'ack',id:presenceId});
+    }
+  };
+  presence.postMessage({type:'hello',id:presenceId});
+}catch{}
+
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPanel(b.dataset.open));document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('.panel').classList.remove('open'));function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));$(id).classList.add('open');if(id==='vaultPanel')renderVault();if(id==='ledgerPanel')renderLedger();if(id==='connectPanel')renderInbox()}
+$('worldBtn').onclick=()=>{worldIndex=(worldIndex+1)%WORLDS.length;world=WORLDS[worldIndex];$('modeLabel').textContent=world.label;$('worldTitle').textContent=world.title;$('worldInstruction').textContent=world.instruction;seed()};
+const canvas=$('field'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});let w=innerWidth,h=innerHeight,dpr=Math.min(2,devicePixelRatio||1),particles=[],nodes=[],coins=[],pointer={x:w/2,y:h/2,down:false,vx:0,vy:0};function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(2,devicePixelRatio||1);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);seed()}function seed(){particles=Array.from({length:170},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*2,vy:Math.random()*2+1,r:Math.random()*2+1}));nodes=Array.from({length:54},()=>({x:Math.random()*w,y:Math.random()*h,ox:0,oy:0,vx:0,vy:0}));nodes.forEach(n=>{n.ox=n.x;n.oy=n.y});coins=Array.from({length:30},()=>({x:Math.random()*w,y:Math.random()*h,vx:0,vy:0,r:4+Math.random()*17}))}addEventListener('pointerdown',e=>{pointer={...pointer,x:e.clientX,y:e.clientY,down:true,vx:0,vy:0};burst(e.clientX,e.clientY,1)},{passive:true});addEventListener('pointermove',e=>{pointer.vx=e.clientX-pointer.x;pointer.vy=e.clientY-pointer.y;pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});addEventListener('pointerup',()=>pointer.down=false,{passive:true});
+addEventListener('touchstart',event=>{
+  for(const touch of event.changedTouches)burst(touch.clientX,touch.clientY,1);
+},{passive:true});
+
+function frame(){ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='lighter';if(world.id==='nexus'){for(const p of particles){if(pointer.down){const dx=pointer.x-p.x,dy=pointer.y-p.y,d=Math.hypot(dx,dy)||1;if(d<240){p.vx+=dx/d*.025;p.vy+=dy/d*.025}}p.vx+=tilt.x*.012;p.vy+=tilt.y*.008;p.x+=p.vx;p.y+=p.vy;p.vx*=.995;p.vy*=.997;if(p.y>h+20){p.y=-20;p.x=Math.random()*w}ctx.strokeStyle='rgba(90,216,238,.32)';ctx.lineWidth=p.r;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*5,p.y-p.vy*5);ctx.stroke()}}else if(world.id==='eden'){for(const p of particles){if(pointer.down&&Math.hypot(pointer.x-p.x,pointer.y-p.y)<180)p.r+=.08;p.r+=.004;if(p.r>55){p.r=2;p.x=Math.random()*w;p.y=Math.random()*h}ctx.strokeStyle='rgba(78,227,138,.19)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.stroke()}}else if(world.id==='source'){for(const n of nodes){const dx=pointer.x-n.x,dy=pointer.y-n.y,d=Math.hypot(dx,dy)||1;if(pointer.down&&d<220){n.vx+=dx/d*.4;n.vy+=dy/d*.4}n.vx+=(n.ox-n.x)*.003+tilt.x*.02;n.vy+=(n.oy-n.y)*.003+tilt.y*.02;n.vx*=.91;n.vy*=.91;n.x+=n.vx;n.y+=n.vy}for(let i=0;i<nodes.length;i++){const a=nodes[i],near=nodes.map(b=>({b,d:(a.x-b.x)**2+(a.y-b.y)**2})).filter(x=>x.b!==a).sort((x,y)=>x.d-y.d).slice(0,3);for(const{b,d}of near){if(d>170**2)continue;ctx.strokeStyle='rgba(223,229,235,.08)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}ctx.fillStyle='rgba(255,255,255,.32)';ctx.beginPath();ctx.arc(a.x,a.y,1.3,0,6.28);ctx.fill()}}else{for(const c of coins){const dx=pointer.x-c.x,dy=pointer.y-c.y,d=Math.hypot(dx,dy)||1;if(pointer.down&&d<c.r+55){c.vx+=dx/d*.5+pointer.vx*.02;c.vy+=dy/d*.5+pointer.vy*.02}c.vx+=tilt.x*.035;c.vy+=.025+tilt.y*.018;c.x+=c.vx;c.y+=c.vy;c.vx*=.995;c.vy*=.995;if(c.y>h-c.r){c.y=h-c.r;c.vy*=-.68}if(c.x<c.r||c.x>w-c.r)c.vx*=-.7;const g=ctx.createRadialGradient(c.x-c.r*.3,c.y-c.r*.3,1,c.x,c.y,c.r);g.addColorStop(0,'#fff2ba');g.addColorStop(.42,'#e4c574');g.addColorStop(1,'#6b4805');ctx.fillStyle=g;ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,6.28);ctx.fill()}}
+for(let i=touchBursts.length-1;i>=0;i--){
+  const b=touchBursts[i];
+  b.vy+=world.id==='vault'?.025:world.id==='eden'?.006:0;
+  b.x+=b.vx;b.y+=b.vy;b.vx*=.975;b.vy*=.975;b.life-=.018;
+  if(b.life<=0){touchBursts.splice(i,1);continue}
+  ctx.globalAlpha=b.life*.82;ctx.fillStyle=b.color;
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r*(.7+b.life),0,Math.PI*2);ctx.fill();
+}
+ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;requestAnimationFrame(frame)}addEventListener('resize',resize,{passive:true});
+async function init(){resize();frame();renderVault();renderLedger();renderInbox();frozen=read('northstar-frozen',{}).engaged===true;$('status').textContent=frozen?'EMERGENCY FREEZE · DATA PRESERVED':'LOCAL CORE ACTIVE · NO CLOUD REQUIRED';$('guideAnswer').textContent=oracleReflect('opening');oracleLast=$('guideAnswer').textContent;$('runtimeNote').textContent=location.protocol==='file:'?'Standalone file mode: vault, ledger, tactile worlds, export, and manual peer tools are available. Service Worker and installable PWA caching require localhost or HTTPS.':'Secure-origin mode: offline Service Worker caching may be available.';if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')navigator.serviceWorker?.register('./sw.js').catch(()=>{})}init();
+})();
+</script>
+</body>
+</html>

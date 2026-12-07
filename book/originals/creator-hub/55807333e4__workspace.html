@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <title>Universal Creator Hub Workspace</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./foundry.css" />
+  <link rel="stylesheet" href="./simple-shell.css" />
+  <link rel="stylesheet" href="./ai-room.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Creator Hub navigation">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">U</div><div><strong>Universal</strong><span>Creator Hub</span></div></div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="create" type="button"><span>＋</span>Create</button>
+        <button class="nav-item" data-view="ai-room" type="button"><span>✦</span>AI Room</button>
+        <button class="nav-item" data-view="templates" type="button"><span>◇</span>Templates</button>
+        <button class="nav-item" data-view="contacts" type="button"><span>◎</span>Contacts</button>
+        <button class="nav-item" data-view="more" type="button"><span>•••</span>More</button>
+        <button class="nav-item" data-view="settings" type="button"><span>⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-note"><span class="status-dot"></span><div><strong>Simple outside. Powerful underneath.</strong><small>Recovery, repair, source, proof and build systems stay behind More.</small></div></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search projects" aria-label="Search projects" autocomplete="off" /></label><div class="phase-chip">Universal Creator Hub</div></header>
+      <section class="view active" id="view-create" data-view-panel="create">
+        <div class="hero"><p class="eyebrow">CREATE</p><h1>What do you want to make?</h1><p class="hero-copy">Type it or say it naturally. Creator Hub keeps the complicated factories, recovery, repair and proof systems underneath the surface.</p></div>
+        <form id="create-form" class="composer"><textarea id="create-prompt" rows="5" placeholder="Create a scheduling app for a home-care agency…" aria-label="Describe what you want to create"></textarea><div class="composer-footer"><div class="composer-tools"><button id="voice-button" class="icon-button" type="button" aria-label="Speak your idea" title="Speak your idea">◉</button><span id="voice-status" class="muted">Type or speak</span></div><button class="primary-button" type="submit">Create <span>→</span></button></div></form>
+        <p class="truth-note"><strong>Current truth:</strong> normal Project creation now requires the first-party canonical core runtime and records Project Work, Creation Brain, Capability Map and Gap Closure state. Source & Builds remains local/private. Factory execution, worker execution, deployment, payment and external publication remain separately evidence-gated.</p>
+      </section>
+      <section class="view" id="view-ai-room" data-view-panel="ai-room">
+        <div class="page-heading"><div><p class="eyebrow">AI ROOM</p><h1>Build with your AI team</h1><p class="page-copy">One Project conversation over the existing Creation Brain, Capability Map, Gap Closure, factories and Wingman boundaries. No duplicate project system.</p></div><button id="ai-room-refresh" class="secondary-button" type="button">Refresh status</button></div>
+        <div id="ai-room-empty" class="empty-state"><div class="empty-icon">✦</div><h2>Create a Project first</h2><p>The AI Room binds to an existing canonical Creator Hub Project instead of creating a second one.</p><button id="ai-room-create-project" class="secondary-button" type="button">Create a Project</button></div>
+        <div id="ai-room-layout" class="ai-room-layout" hidden>
+          <aside class="ai-room-card"><p class="eyebrow">PROJECTS</p><h2>Choose the room</h2><p class="page-copy">Each conversation stays attached to one Creator Hub Project.</p><div id="ai-room-project-list" class="ai-room-projects"></div></aside>
+          <section>
+            <div class="ai-room-hero">
+              <p class="eyebrow" style="color:#d8c58f">CURRENT PROJECT</p>
+              <h2 id="ai-room-project-name">—</h2>
+              <div class="ai-room-participants" aria-label="AI Room participants">
+                <span class="ai-room-chip" data-state="NATIVE_ROUTING" data-live="true"><span class="ai-room-dot"></span>Creator AI</span>
+                <span class="ai-room-chip" data-state="MODEL_BRIDGE_REQUIRED" data-live="false"><span class="ai-room-dot"></span>ChatGPT · bridge required</span>
+                <span class="ai-room-chip" data-state="CONTROLLED_BOUNDARY" data-live="true"><span class="ai-room-dot"></span>Wingman</span>
+              </div>
+              <div class="ai-room-status">
+                <article><span>Project</span><strong id="ai-room-project-state">—</strong></article>
+                <article><span>Wingman</span><strong id="ai-room-wingman-state">NOT CHECKED</strong></article>
+                <article><span>ChatGPT</span><strong id="ai-room-chatgpt-state">MODEL BRIDGE REQUIRED</strong></article>
+                <article><span>Judge</span><strong id="ai-room-project-proof">—</strong></article>
+                <article><span>Remaining gates</span><strong id="ai-room-gates">—</strong></article>
+              </div>
+            </div>
+            <div class="ai-room-card" style="margin-top:16px">
+              <div id="ai-room-chat" class="ai-room-chat" aria-live="polite"></div>
+              <div class="ai-room-composer">
+                <textarea id="ai-room-input" placeholder="Try: Change the front end. Fix what failed. Make this easier on my phone. What should we work on next?" aria-label="Message your Creator Hub AI Room"></textarea>
+                <button id="ai-room-send" class="primary-button" type="button">Send</button>
+              </div>
+              <p class="ai-room-truth"><strong>Truth boundary:</strong> Creator AI can read and route the selected Project context now. Wingman is queried through its existing controlled endpoint. ChatGPT is shown as a participant but is not labeled live until a real separately configured model bridge exists. No synthetic ChatGPT reply is created.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="view" id="view-templates" data-view-panel="templates">
+        <div class="page-heading"><div><p class="eyebrow">TEMPLATES</p><h1>Start with a shape</h1><p class="page-copy">Pick a starting point, then tell Creator Hub what you want changed.</p></div></div>
+        <div class="template-grid" id="template-grid">
+          <button class="template-card" type="button" data-view="create" data-template="Create a website"><span>◎</span><strong>Website</strong><small>Site, landing page, portal</small></button>
+          <button class="template-card" type="button" data-view="create" data-template="Create an app"><span>▣</span><strong>App / Software</strong><small>Web, mobile, SaaS, tool</small></button>
+          <button class="template-card" type="button" data-view="create" data-template="Create a brochure"><span>◇</span><strong>Document</strong><small>Brochure, PDF, book, deck</small></button>
+          <button class="template-card" type="button" data-view="create" data-template="Create an AI assistant"><span>✦</span><strong>AI</strong><small>Assistant, agent, workflow</small></button>
+          <button class="template-card" type="button" data-view="create" data-template="Create a digital product"><span>□</span><strong>Digital Product</strong><small>Course, template, media, data</small></button>
+          <button class="template-card" type="button" data-view="create" data-template="Create something new that does not fit an existing product type"><span>∞</span><strong>Something New</strong><small>Use universal primitives</small></button>
+        </div>
+      </section>
+      <section class="view" id="view-contacts" data-view-panel="contacts"><div class="page-heading"><div><p class="eyebrow">CONTACTS</p><h1>Your people, in one place</h1><p class="page-copy">Contacts will be the simple people layer for Creator Hub projects, customers, collaborators and recipients.</p></div></div><div class="empty-state"><div class="empty-icon">◎</div><h2>No Creator Hub contacts admitted yet</h2><p>Contact storage and sync stay private and evidence-gated until the contact authority is connected.</p></div></section>
+      <section class="view" id="view-more" data-view-panel="more"><div class="page-heading"><div><p class="eyebrow">MORE</p><h1>The engine room</h1><p class="page-copy">Everything powerful is still here. It just does not crowd the everyday menu.</p></div></div><div class="more-grid"><button class="more-card" type="button" data-view="projects"><span>▦</span><strong>Projects</strong><small>Everything you are making</small></button><button class="more-card" type="button" data-view="ai-room"><span>✦</span><strong>AI Room</strong><small>Talk with Creator AI, ChatGPT bridge and Wingman around one Project</small></button><button class="more-card" type="button" data-view="import"><span>⇩</span><strong>Recover & Harvest</strong><small>Existing Total Estate Recovery Conductor</small></button><button class="more-card" type="button" data-view="source"><span>⌘</span><strong>Source & Builds</strong><small>Private source, versions, branches and builds</small></button><button class="more-card" type="button" data-view="universe"><span>◉</span><strong>My Universe</strong><small>Product types, primitives and capabilities</small></button><button class="more-card" type="button" data-view="health"><span>✓</span><strong>Health & Proof</strong><small>Truth, tests and evidence</small></button></div></section>
+      <section class="view" id="view-settings" data-view-panel="settings"><div class="page-heading"><div><p class="eyebrow">SETTINGS</p><h1>Keep the rules simple</h1><p class="page-copy">These are the current safety defaults.</p></div></div><div class="settings-grid"><article class="setting-card"><div><strong>External cost ceiling</strong><small>Stop instead of creating surprise paid usage.</small></div><span>$0 default</span></article><article class="setting-card"><div><strong>Recovered code</strong><small>Repair and test before normal Project admission.</small></div><span>Quarantine first</span></article><article class="setting-card"><div><strong>GitHub / Replit / providers</strong><small>Adapters and mirrors, not Creator Hub authority.</small></div><span>Optional</span></article><article class="setting-card"><div><strong>Missing bytes</strong><small>Never call inaccessible evidence absent.</small></div><span>Unresolved</span></article></div></section>
+      <section class="view" id="view-projects" data-view-panel="projects"><div class="subview-back"><button class="secondary-button" data-view="more" type="button">← More</button></div><div class="page-heading"><div><p class="eyebrow">PROJECTS</p><h1>Everything you are making</h1></div><button class="primary-button compact" data-go-create type="button">＋ New</button></div><div id="projects-empty" class="empty-state"><div class="empty-icon">▦</div><h2>No local projects yet</h2><p>Create your first project and it will appear here with its Creator Hub identity and truth state.</p><button class="secondary-button" data-go-create type="button">Create something</button></div><div id="project-list" class="project-list" aria-live="polite"></div></section>
+      <section class="view" id="view-source" data-view-panel="source"><div class="subview-back"><button class="secondary-button" data-view="more" type="button">← More</button></div><div class="page-heading"><div><p class="eyebrow">SOURCE & BUILDS</p><h1>Your private code workspace</h1><p class="page-copy">Each admitted Creator Hub project has its own local source workspace, branches, hash-bound versions, deterministic build checks and private browser release.</p></div></div><div id="foundry-empty" class="empty-state"><div class="empty-icon">⌘</div><h2>Create a project first</h2><p>Creator Hub will automatically create its private source workspace.</p><button class="secondary-button" data-go-create type="button">Create something</button></div><div id="foundry-layout" class="foundry-layout" hidden><aside class="foundry-panel"><p class="eyebrow">SOURCE VAULT</p><h2>Projects</h2><p class="page-copy">Choose a project to edit its owner-controlled source.</p><div id="source-project-list" class="foundry-projects"></div></aside><section class="foundry-panel"><div class="page-heading" style="margin-bottom:12px"><div><p class="eyebrow">ACTIVE WORKSPACE</p><h2 id="source-project-name">—</h2></div></div><div class="foundry-meta"><span class="badge" id="source-branch">main</span><span class="badge" id="source-version-count">0 versions</span><span class="badge" id="source-build-count">0 builds</span><span class="badge unverified" id="source-truth">LOCAL_SOURCE_WORKSPACE</span></div><label for="source-editor" class="eyebrow">INDEX.HTML</label><textarea id="source-editor" class="foundry-editor" spellcheck="false" aria-label="Project source editor"></textarea><div class="foundry-toolbar"><button id="source-save" class="secondary-button" type="button">Save source</button><button id="source-commit" class="secondary-button" type="button">Commit version</button><button id="source-branch-button" class="secondary-button" type="button">New branch</button><button id="source-build" class="primary-button compact" type="button">Build</button><button id="source-preview" class="secondary-button" type="button">Preview</button><button id="source-release" class="secondary-button" type="button">Private release</button><button id="source-export" class="secondary-button" type="button">Export project</button></div><div class="foundry-history"><div class="foundry-history-list"><strong>Versions</strong><div id="source-versions"></div></div><div class="foundry-history-list"><strong>Builds</strong><div id="source-builds"></div></div></div><p class="foundry-truth"><strong>Truth boundary:</strong> source, commits, branches and local static builds are first-party. A private browser release is not a public internet deployment.</p></section></div></section>
+      <section class="view" id="view-universe" data-view-panel="universe"><div class="subview-back"><button class="secondary-button" data-view="more" type="button">← More</button></div><div class="page-heading"><div><p class="eyebrow">MY UNIVERSE</p><h1>What Creator Hub understands</h1><p class="page-copy">These counts come from machine-readable Creator Hub registries when they can be loaded.</p></div></div><div class="metric-grid"><article class="metric-card"><span id="metric-families">—</span><small>Product families</small></article><article class="metric-card"><span id="metric-types">—</span><small>Named product types</small></article><article class="metric-card"><span id="metric-primitives">—</span><small>Universal primitives</small></article><article class="metric-card"><span id="metric-completion">—</span><small>Completion modules</small></article></div><div class="content-card"><div><p class="eyebrow">OPEN ENDED</p><h2>Not on the list? It can still be described.</h2><p>The product model supports custom future product types when they can be expressed through the universal primitives.</p></div><div class="infinity-mark">∞</div></div></section>
+      <section class="view" id="view-import" data-view-panel="import">
+        <div class="subview-back"><button class="secondary-button" data-view="more" type="button">← More</button></div>
+        <div class="page-heading"><div><p class="eyebrow">RECOVER & HARVEST</p><h1>Your existing Recovery Conductor</h1><p class="page-copy">Creator Hub does not duplicate Recovery. This page reads the sanitized status produced by WEBSTER-RECOVERY-QUARANTINE while that system continues to own intake, inventory, reconciliation, dedupe, version families, repair, quality admission and downstream routing.</p></div><button id="recovery-refresh" class="secondary-button" type="button">Refresh status</button></div>
+        <div id="recovery-live-panel">
+          <div class="content-card"><div><p class="eyebrow">RECOVERY ENGINE</p><h2 id="recovery-state">BRIDGE READY</h2><p id="recovery-headline">Waiting for the first-party recovery status service.</p><p class="page-copy">Run <strong id="recovery-run-id">—</strong> · Updated <strong id="recovery-updated-at">—</strong></p></div><div class="infinity-mark">↻</div></div>
+          <div class="section-heading"><div><p class="eyebrow">ESTATE</p><h2>What Recovery is seeing</h2></div></div>
+          <div class="metric-grid"><article class="metric-card"><span id="recovery-sources">—</span><small>Source lanes</small></article><article class="metric-card"><span id="recovery-files">—</span><small>Files inventoried</small></article><article class="metric-card"><span id="recovery-duplicates">—</span><small>Duplicate groups</small></article><article class="metric-card"><span id="recovery-versions">—</span><small>Version families</small></article></div>
+          <div class="metric-grid"><article class="metric-card"><span id="recovery-issues">—</span><small>Recovery issues</small></article><article class="metric-card"><span id="recovery-unresolved">—</span><small>Unresolved</small></article><article class="metric-card"><span id="recovery-admissions">—</span><small>Early quality admissions</small></article><article class="metric-card"><span id="recovery-remediation">—</span><small>Creator Hub remediation</small></article></div>
+          <div class="metric-grid"><article class="metric-card"><span id="recovery-completed-apps">—</span><small>Completed apps cataloged</small></article><article class="metric-card"><span id="recovery-marketplace-ready">—</span><small>Marketplace ready</small></article></div>
+          <div class="section-heading"><div><p class="eyebrow">GATES</p><h2>Where recovered work goes next</h2></div></div>
+          <div class="settings-grid"><article class="setting-card"><div><strong>Self-Heal / Repair</strong><small>Owned by the existing Recovery Conductor and canonical repair authorities.</small></div><span id="recovery-gate-heal">—</span></article><article class="setting-card"><div><strong>Quality Judge</strong><small>Pre-admission quality and hard-blocker gate.</small></div><span id="recovery-gate-judge">—</span></article><article class="setting-card"><div><strong>World Code Scanner</strong><small>Separate downstream software inspection gate.</small></div><span id="recovery-gate-scanner">—</span></article><article class="setting-card"><div><strong>Patent Hub</strong><small>Only applicable invention candidates proceed.</small></div><span id="recovery-gate-patent">—</span></article><article class="setting-card"><div><strong>Creator Hub Project</strong><small>Raw recovery never becomes a normal Project.</small></div><span id="recovery-gate-project">—</span></article></div>
+          <div class="notice-card"><strong>Recovery stays on its side of the house.</strong><p id="recovery-truth">No recovery status is invented. The dashboard stays fail-closed until it receives the sanitized Recovery Conductor packet.</p></div>
+        </div>
+      </section>
+      <section class="view" id="view-health" data-view-panel="health"><div class="subview-back"><button class="secondary-button" data-view="more" type="button">← More</button></div><div class="page-heading"><div><p class="eyebrow">HEALTH & PROOF</p><h1>What is actually true</h1><p class="page-copy">Green means evidence exists for the declared scope. Gray means available but not runtime proof. Amber means still unverified.</p></div></div><div class="health-list" id="health-list"></div><div class="evidence-card"><div><strong>Proof philosophy</strong><p>A component cannot become <code>TESTED</code> because documentation says it works. Current execution evidence is required.</p></div><span>✓</span></div></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./ai-room-ui.mjs"></script>
+  <script type="module" src="./recovery-bridge-ui.mjs"></script>
+</body>
+</html>

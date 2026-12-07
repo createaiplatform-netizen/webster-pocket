@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071425">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+<title>Webster OS · Golden Dome Nexus</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="dome" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<header class="topbar">
+  <div class="brand"><span class="seal">W</span><div><b>WEBSTER OS</b><small>GOLDEN DOME NEXUS · RC1</small></div></div>
+  <button class="audit-link" id="openAudit">AUDIT GLASS</button>
+</header>
+<main class="hero">
+  <div class="eyebrow"><i></i> OWNER-ROOTED CONTROL PLANE</div>
+  <h1>Everything enters through one <em>provable</em> doorway.</h1>
+  <p>Private creation, evidence, governance, recovery, marketplace publishing, and future hardware or provider connections live inside one phone-first operating surface.</p>
+  <div class="proof-row">
+    <span><b class="green"></b> SELF-HOSTABLE PWA CORE</span>
+    <span><b class="green"></b> LOCAL EVIDENCE LEDGER</span>
+    <span><b class="amber"></b> EXTERNAL CAPABILITIES REQUIRE THEIR OWN PROOF</span>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="./os.html">ENTER WEBSTER OS</a>
+    <a class="btn" href="./kernel.html">OPEN CREATOR HUB</a>
+    <button class="btn" id="installBtn">INSTALL ON IPHONE</button>
+    <a class="btn" href="./deploy.html">DEPLOY FROM THIS BUILD</a>
+  </div>
+  <section class="status-grid" aria-label="Runtime status">
+    <article><small>PLATFORM SURFACES</small><strong>14</strong><p>Unified inside the verified local runtime.</p></article>
+    <article><small>SELF-HOST NODE</small><strong>INCLUDED</strong><p>Standard-library server, build verifier, and append-only deployment receipts.</p></article>
+    <article><small>CAPABILITY ADAPTERS</small><strong>12</strong><p>Each adapter has a real next action, authority gate, and receipt.</p></article>
+    <article><small>BASE REFERENCES</small><strong>3</strong><p>Canonical transaction links preserved in the evidence package.</p></article>
+    <article><small>PHYSICAL MESH</small><strong>0 / 6</strong><p>Proof level begins only when hardware signs fresh challenges.</p></article>
+  </section>
+</main>
+<div class="ticker" aria-live="polite"><span id="tickerText">BOOT RECEIPT · GOLDEN DOME NEXUS LOADED · PUBLIC RELEASE CONTROLLED BY OWNER</span></div>
+
+<dialog id="auditDialog">
+  <div class="dialog-head"><div><small>AUDIT GLASS</small><h2>Raw state, no theater.</h2></div><button id="closeAudit">CLOSE</button></div>
+  <div class="audit-grid">
+    <article><b>Golden Dome shell</b><span class="ok">ACTIVE</span><p>Canvas runtime rendered locally without an external 3D library.</p></article>
+    <article><b>Webster OS runtime</b><span class="ok">HASHED ARTIFACT</span><p>Golden Totality phone runtime is included as <code>os.html</code>.</p></article>
+    <article><b>Creator Hub</b><span class="ok">ACTIVE LOCAL</span><p>Private projects can be created, stored, exported, and promoted through explicit gates.</p></article>
+    <article><b>Base evidence</b><span class="warn">LINK + SCREENSHOT EVIDENCE</span><p>Three immutable transaction references are preserved. Explorer verification remains independently repeatable.</p></article>
+    <article><b>Physical DePIN</b><span class="warn">PROOF NOT CAPTURED</span><p>No node is displayed online until signed hardware evidence is imported.</p></article>
+    <article><b>Money movement</b><span class="lock">DISABLED</span><p>No wallet signing, custody, token minting, staking, or transfers occur in this release.</p></article>
+  </div>
+  <div class="dialog-actions"><a class="btn primary" href="./evidence/EVP-BASE-2026-03-29-001.json">OPEN EVIDENCE PACKAGE</a><a class="btn" href="./mesh.html">OPEN MESH PROOF LAB</a></div>
+</dialog>
+
+<dialog id="installDialog">
+  <div class="dialog-head"><div><small>IPHONE INSTALL</small><h2>Add Webster OS to Home Screen.</h2></div><button id="closeInstall">CLOSE</button></div>
+  <ol class="install-steps"><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Keep the name <b>Webster OS</b> and tap Add.</li></ol>
+  <p class="note">iOS requires this owner gesture. A web page cannot silently install itself.</p>
+</dialog>
+<script src="./core-runtime.js"></script><script src="./app.js" defer></script>
+</body>
+</html>

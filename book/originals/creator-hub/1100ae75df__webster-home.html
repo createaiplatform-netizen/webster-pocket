@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="theme-color" content="#f7f5ef" />
+  <title>Webster Home</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172235;background:#f7f5ef;--paper:#fffdf8;--line:#ded8ca;--muted:#6b7280;--ink:#172235;--navy:#17324f;--soft:#eef2ef;--gold:#c79b4a}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0%,#fff 0,#f7f5ef 42%,#f1eee7 100%);padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+    main{width:min(920px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.brand{display:flex;gap:11px;align-items:center}.mark{width:38px;height:38px;border-radius:15px;background:conic-gradient(from 210deg,#17324f,#2e6f9e,#c79b4a,#6f856d,#17324f);box-shadow:inset 0 0 0 7px rgba(255,255,255,.82)}.brand strong{display:block}.brand small{display:block;color:var(--muted)}a{color:inherit}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);text-decoration:none;font-weight:800}.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick a{white-space:nowrap}.hero{padding:24px 2px 20px}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#647263}.hero h1{font-size:clamp(38px,8vw,68px);letter-spacing:-.055em;line-height:.98;margin:12px 0}.hero p{font-size:18px;line-height:1.55;color:#566176;max-width:720px}.plan{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#edf3ec;font-weight:850;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}.card{min-height:166px;border:1px solid var(--line);background:rgba(255,253,248,.88);border-radius:22px;padding:19px;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 8px 26px rgba(31,45,61,.06)}a.card.live{cursor:pointer}a.card.live:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(31,45,61,.1)}a.card.live:focus-visible{outline:3px solid rgba(23,50,79,.2);outline-offset:3px}.card .icon{font-size:25px}.card strong{font-size:18px;margin-top:14px}.card small{color:var(--muted);line-height:1.45;margin-top:6px}.state{margin-top:auto;padding-top:14px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#6f856d}.state.gated{color:#8a6d38}.section{margin-top:30px}.section h2{font-size:25px;margin:0 0 6px}.section p{color:var(--muted);line-height:1.5;margin:0 0 14px}.actions{display:flex;flex-wrap:wrap;gap:9px}.primary{background:var(--navy);color:white;border-color:var(--navy)}.truth{margin-top:26px;padding:16px;border-radius:18px;background:var(--soft);color:#4d5a53;font-size:13px;line-height:1.55}.truth strong{color:var(--ink)}
+    .owner-details{border:1px solid var(--line);background:rgba(255,253,248,.92);border-radius:20px;padding:15px 18px}.owner-details summary{cursor:pointer;font-size:16px;font-weight:850;min-height:32px}.owner-details summary:focus-visible{outline:3px solid var(--navy);outline-offset:4px}.owner-details[open] summary{margin-bottom:14px}
+    .owner-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}.owner-index a{border:1px solid var(--line);background:#fffdf8;border-radius:13px;min-height:62px;padding:14px;text-decoration:none;font-weight:800}.owner-index a small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:5px}.owner-index a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}@media(max-width:700px){.owner-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.top{align-items:flex-start}.grid{grid-template-columns:1fr}.hero{padding-top:10px}.card{min-height:145px}}
+    .owner-search{margin:6px 0 20px;padding:19px;border:1px solid var(--line);background:var(--paper);border-radius:22px;box-shadow:0 8px 26px rgba(31,45,61,.04)}.owner-search label{display:block;font-weight:900;font-size:16px;margin-bottom:8px}.owner-search .search-line{display:flex;gap:8px}.owner-search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:14px;font:inherit;background:#fff;color:var(--ink)}.owner-search button{border:0;border-radius:13px;background:var(--navy);color:white;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}.owner-search p{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.4}@media(max-width:520px){.owner-search .search-line{flex-direction:column}.owner-search button{min-height:44px}}
+  </style>
+  <style id="owner-session-pending">html{visibility:hidden!important}</style>
+  <script>
+    (async()=>{try{const r=await fetch('/api/uch/webster/owner-session',{method:'GET',credentials:'include',cache:'no-store',headers:{accept:'application/json'}});const b=await r.json().catch(()=>null);if(r.ok&&b&&b.authorized===true&&b.role==='owner'){window.__WEBSTER_OWNER_SESSION_VERIFIED__=true;document.getElementById('owner-session-pending')?.remove();return}}catch{}location.replace('./secure-entry.html?reason=owner-session-required')})();
+  </script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><div><strong>Webster</strong><small>Your everyday operating space</small></div></div>
+    <a class="button" href="/owner-console">Owner</a>
+  </div>
+  <nav class="quick" aria-label="Webster owner home areas">
+    <a class="button primary" href="/home" aria-current="page">Home</a>
+    <a class="button" href="/creator-hub?tab=business">Business &amp; Money</a>
+    <a class="button" href="/creator-hub?tab=overview">Library &amp; Search</a>
+    <a class="button" href="/creator-studio">Create &amp; Products</a>
+    <a class="button" href="/creator-hub?tab=health">Owner Controls</a>
+    <a class="button" href="https://www.createai.digital/">App Store</a>
+  </nav>
+
+  <section class="hero">
+    <span class="plan">Your Webster OS · Private owner home</span>
+    <h1>Everything you need.<br>Nothing you have to manage.</h1>
+    <p>Webster keeps daily life simple. Open only what you need. Your identity, apps, files, network, Vault and AI remain Webster-controlled underneath.</p>
+  </section>
+
+  <form class="owner-search" method="get" action="/creator-hub" role="search" aria-label="Find something in your Webster Library" autocomplete="off">
+    <label for="webster-home-search">Find anything in your Webster Library</label>
+    <div class="search-line">
+      <input id="webster-home-search" type="search" maxlength="120" placeholder="Apps, inventions, engines, AI teams…" autocomplete="off" required />
+      <input type="hidden" name="tab" value="overview" />
+      <button type="submit">Search my Webster</button>
+    </div>
+    <p>Searches Webster's existing owner-only catalog. Historical archives and unverified rooms remain labeled; this isn't a claim that every app is running.</p>
+  </form>
+
+  <section class="grid" aria-label="Webster Essentials">
+    <a class="card live" href="/creator-studio#ai-room"><span class="icon">✦</span><strong>Webster AI</strong><small>Ask, plan, learn, write, organize and get help using Webster.</small><span class="state">Open AI Room →</span></a>
+    <article class="card"><span class="icon">☎</span><strong>Phone & Messages</strong><small>Calls, messages, contacts, voicemail and communication continuity through Webster identity.</small><span class="state gated">Opens when first-party runtime is admitted</span></article>
+    <article class="card"><span class="icon">◎</span><strong>Internet</strong><small>One understandable connection surface over Webster Network and Living Internet.</small><span class="state gated">Transport remains evidence-gated</span></article>
+    <a class="card live" href="./vault-custody.html"><span class="icon">▣</span><strong>Files & Vault</strong><small>Your private sovereign Vault is available now. General daily file storage remains a separate convergence lane.</small><span class="state">Open private Vault →</span></a>
+    <article class="card"><span class="icon">□</span><strong>Calendar & Tasks</strong><small>Appointments, reminders, routines, lists and everyday planning.</small><span class="state gated">Opens when first-party runtime is admitted</span></article>
+    <article class="card"><span class="icon">≡</span><strong>Notes & Documents</strong><small>Notes, forms, simple documents, scanning, organizing and sharing.</small><span class="state gated">Opens when first-party runtime is admitted</span></article>
+    <article class="card"><span class="icon">$</span><strong>Money & Budget</strong><small>Bills, budgets, spending records and household money views without trading authority.</small><span class="state gated">No financial execution</span></article>
+    <article class="card"><span class="icon">⌖</span><strong>Maps & Travel</strong><small>Places, directions, saved locations, trips and local discovery.</small><span class="state gated">Opens when first-party runtime is admitted</span></article>
+    <article class="card"><span class="icon">⌂</span><strong>Home, Family & Safety</strong><small>Household information, family coordination, emergency information and important records.</small><span class="state gated">Opens when first-party runtime is admitted</span></article>
+  </section>
+
+  <section class="section">
+    <h2>Apps when you need more</h2>
+    <p>The larger verified app library is separate from Essentials. Specialized business, professional, care, finance, crypto, education, legal and industry tools belong there instead of crowding daily life.</p>
+    <div class="actions">
+      <a class="button primary" href="./apps.html">Browse Apps</a>
+      <a class="button" href="/creator-studio">Open Creator Hub</a>
+      <a class="button" href="./products.html">Open Marketplace</a>
+      <a class="button" href="/owner-console">Open Owner Console</a>
+    </div>
+  </section>
+
+  <section class="section" id="webster-owner-library" aria-label="Owner Library and original Webster systems">
+    <h2>Your Library, Atlas &amp; original systems</h2>
+    <p>Open the rest of what you've built without crowding Home. These are protected doors into Webster's existing owner workroom, not new copies of your archives. Preserved source records are not automatically live apps.</p>
+    <details class="owner-details"><summary>Explore everything you built</summary>
+    <nav class="owner-index" aria-label="Private owner systems">
+      <a href="/creator-hub?tab=files">Library &amp; Files<small>Find original assets and owned storage</small></a>
+      <a href="/creator-hub?tab=map">Atlas<small>Explore what connects to what</small></a>
+      <a href="/creator-hub?tab=workforce">AI Room &amp; Workforce<small>Specialists, Academy and jobs</small></a>
+      <a href="/creator-hub?tab=tools">Factories &amp; Engines<small>Your original building machinery</small></a>
+      <a href="/creator-hub?tab=evidence">Evidence &amp; History<small>Receipts, releases and recovery</small></a>
+      <a href="/creator-hub?tab=business">Business &amp; Products<small>Projects and marketplace preparation</small></a>
+    </nav>
+    </details>
+  </section>
+
+  <div class="truth"><strong>Webster rule:</strong> no outside cloud, phone, storage, AI, domain, or app provider is allowed to become required authority. Third parties may adapt to Webster only as optional compatibility edges that can be removed without breaking Webster core.</div>
+<script>
+  // One-time same-origin owner search handoff, without a query in URLs or server logs.
+  (() => {
+    const form=document.querySelector('.owner-search');
+    form?.addEventListener('submit',event=>{
+      event.preventDefault();
+      const term=String(document.getElementById('webster-home-search')?.value||'').trim().slice(0,120);
+      if(!term)return;
+      try {
+        sessionStorage.setItem('webster.private-library-search.v1',term);
+        location.assign('/creator-hub?tab=overview');
+      } catch {
+        const help=form.querySelector('p');
+        if(help)help.textContent='Private search is unavailable in this browser session. Open Library & Search above instead.';
+      }
+    });
+  })();
+</script>
+</main>
+</body>
+</html>

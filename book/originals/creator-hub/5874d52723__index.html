@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Commerce Command · Private Creator Hub</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="app-frame">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">W</div>
+        <div>
+          <p class="eyebrow">Private Creator Hub</p>
+          <h1>Commerce Command</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="privacy-pill"><span class="privacy-dot"></span>Private</span>
+        <button id="installButton" class="ghost-button hidden" type="button">Install</button>
+        <button id="familyButton" class="ghost-button hidden" type="button">Family</button>
+        <button id="logoutButton" class="ghost-button hidden" type="button">Lock</button>
+      </div>
+    </header>
+
+    <section id="lockedView" class="locked-view">
+      <div class="lock-card">
+        <div class="lock-orbit" aria-hidden="true"><span>✦</span></div>
+        <p class="eyebrow">Owner and invited family only</p>
+        <h2>Your 38-provider command center</h2>
+        <p class="lead">Use Face ID, Touch ID, your device passcode, or an invited-family passcode. Webster never receives your fingerprint, face, or eye scan.</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-auth-tab="owner" type="button">Owner</button>
+          <button class="auth-tab" data-auth-tab="family" type="button">Family</button>
+          <button class="auth-tab" data-auth-tab="invite" type="button">Accept invite</button>
+        </div>
+
+        <form id="ownerLoginForm" class="auth-panel active" data-auth-panel="owner">
+          <label>Owner name
+            <input id="ownerUsername" autocomplete="username webauthn" value="sara" required>
+          </label>
+          <button class="primary-button" type="submit">Unlock with Face ID or Touch ID</button>
+          <button id="showSetupButton" class="text-button" type="button">First-time owner setup</button>
+          <div id="ownerSetupPanel" class="setup-panel hidden">
+            <label>Existing Webster owner setup code
+              <input id="ownerSetupCode" type="password" autocomplete="off" placeholder="Used once, never stored on this phone">
+            </label>
+            <label>Display name
+              <input id="ownerDisplayName" value="Sara">
+            </label>
+            <button id="enrollOwnerButton" class="secondary-button" type="button">Create owner passkey</button>
+            <p class="microcopy">The first passkey requires an existing Webster owner authorization so a stranger cannot enroll first.</p>
+          </div>
+        </form>
+
+        <form id="familyLoginForm" class="auth-panel" data-auth-panel="family">
+          <label>Family username
+            <input id="familyUsername" autocomplete="username" required>
+          </label>
+          <label>Family passcode
+            <input id="familyPasscode" type="password" inputmode="numeric" pattern="[0-9]{6,12}" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button" type="submit">Open family view</button>
+          <p class="microcopy">Family permissions are separate, limited, and revocable. They do not inherit owner approval powers.</p>
+        </form>
+
+        <form id="familyInviteForm" class="auth-panel" data-auth-panel="invite">
+          <label>Private invite code
+            <input id="inviteCode" autocomplete="one-time-code" required>
+          </label>
+          <label>Your username
+            <input id="inviteUsername" autocomplete="username" required>
+          </label>
+          <label>Your name
+            <input id="inviteDisplayName" required>
+          </label>
+          <label>Create a 6–12 digit passcode
+            <input id="invitePasscode" type="password" inputmode="numeric" pattern="[0-9]{6,12}" autocomplete="new-password" required>
+          </label>
+          <button class="primary-button" type="submit">Accept private invitation</button>
+        </form>
+
+        <div id="authMessage" class="message hidden" role="status"></div>
+        <div class="privacy-note">
+          <strong>Nothing behind this lock is public.</strong>
+          <span>An unknown visitor receives no provider names, progress, evidence, projects, or credentials.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden" aria-live="polite">
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">AI Mirror daily brief</p>
+          <h2 id="briefHeadline">Loading your provider command…</h2>
+          <p id="briefSummary" class="lead compact"></p>
+        </div>
+        <div class="mirror-orb" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="stat-grid" aria-label="Provider progress">
+        <article class="stat-card"><span>Approved & live</span><strong id="completeCount">0</strong><small>of 38</small></article>
+        <article class="stat-card"><span>Needs you</span><strong id="ownerCount">0</strong><small>owner actions</small></article>
+        <article class="stat-card"><span>AI can prepare</span><strong id="aiCount">0</strong><small>packages</small></article>
+        <article class="stat-card"><span>Waiting</span><strong id="waitingCount">0</strong><small>provider steps</small></article>
+      </section>
+
+      <nav class="view-nav" aria-label="Commerce Command sections">
+        <button class="view-tab active" data-view="today" type="button">Today</button>
+        <button class="view-tab" data-view="all" type="button">All 38</button>
+        <button class="view-tab" data-view="mirror" type="button">AI Mirror</button>
+        <button class="view-tab" data-view="risk" type="button">Risk & fallback</button>
+        <button class="view-tab" data-view="proof" type="button">Proof</button>
+      </nav>
+
+      <section id="todayView" class="content-view active" data-content-view="today">
+        <div class="section-heading"><div><p class="eyebrow">Smallest next step</p><h3>What needs attention now</h3></div><button id="refreshButton" class="ghost-button" type="button">Refresh</button></div>
+        <div id="todayList" class="card-list"></div>
+      </section>
+
+      <section id="allView" class="content-view" data-content-view="all">
+        <div class="section-heading"><div><p class="eyebrow">Complete provider map</p><h3>All 38 channels</h3></div></div>
+        <div class="filter-row">
+          <input id="providerSearch" type="search" placeholder="Search providers">
+          <select id="providerFilter" aria-label="Filter providers">
+            <option value="all">All</option>
+            <option value="owner">Needs owner</option>
+            <option value="ai">AI can prepare</option>
+            <option value="waiting">Waiting</option>
+            <option value="complete">Approved & live</option>
+          </select>
+        </div>
+        <div id="providerList" class="provider-grid"></div>
+      </section>
+
+      <section id="mirrorView" class="content-view" data-content-view="mirror">
+        <div class="section-heading"><div><p class="eyebrow">Evidence-grounded assistant</p><h3>Ask AI Mirror</h3></div></div>
+        <div id="mirrorConversation" class="conversation">
+          <div class="assistant-bubble">Ask “What should I do first?”, “What does Shopify need?”, or “Which fees are still unknown?”</div>
+        </div>
+        <form id="mirrorForm" class="composer">
+          <input id="mirrorQuestion" placeholder="Ask about any provider or next step" autocomplete="off" required>
+          <button class="primary-button compact-button" type="submit">Ask</button>
+        </form>
+      </section>
+
+      <section id="riskView" class="content-view" data-content-view="risk">
+        <div class="section-heading"><div><p class="eyebrow">Complexity folded underneath</p><h3>Risk, fallback & provider intelligence</h3></div></div>
+        <p class="section-intro">These advanced systems run beneath the simple dashboard. Open a provider to inspect only what matters for that relationship.</p>
+        <div id="riskGrid" class="feature-grid"></div>
+      </section>
+
+      <section id="proofView" class="content-view" data-content-view="proof">
+        <div class="section-heading"><div><p class="eyebrow">Evidence before claims</p><h3>Provider proof ledger</h3></div></div>
+        <div id="proofList" class="card-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="actionDialog" class="sheet-dialog">
+    <form method="dialog" class="sheet-shell" id="actionForm">
+      <div class="sheet-handle"></div>
+      <div class="sheet-heading">
+        <div><p class="eyebrow" id="actionStep">Provider action</p><h3 id="actionTitle">Review</h3></div>
+        <button class="icon-button" value="cancel" aria-label="Close" type="submit">×</button>
+      </div>
+      <p id="actionDescription" class="lead compact"></p>
+      <div id="actionFee" class="fee-box hidden"></div>
+      <div id="actionSources" class="source-list"></div>
+      <label>Acknowledgement
+        <textarea id="actionAcknowledgement" rows="3" placeholder="I reviewed this exact provider step and understand what my approval authorizes."></textarea>
+      </label>
+      <label>Optional note
+        <textarea id="actionReason" rows="2" placeholder="Add a private note for the evidence thread"></textarea>
+      </label>
+      <div id="signaturePanel" class="signature-panel hidden">
+        <div class="signature-heading"><strong>Sign with your finger</strong><button id="clearSignatureButton" class="text-button" type="button">Clear</button></div>
+        <canvas id="signatureCanvas" width="700" height="240" aria-label="Signature pad"></canvas>
+        <p class="microcopy">Only a SHA-256 hash of the strokes is retained. The drawing itself is not uploaded.</p>
+      </div>
+      <div class="decision-row">
+        <button id="declineActionButton" class="danger-button" type="button">Do not approve</button>
+        <button id="approveActionButton" class="primary-button" type="button">Approve</button>
+      </div>
+      <button id="openProviderButton" class="secondary-button hidden" type="button">Open official provider</button>
+      <button id="prepareButton" class="secondary-button hidden" type="button">Have AI Mirror prepare it</button>
+      <div id="actionMessage" class="message hidden" role="status"></div>
+    </form>
+  </dialog>
+
+  <dialog id="familyDialog" class="sheet-dialog">
+    <div class="sheet-shell">
+      <div class="sheet-handle"></div>
+      <div class="sheet-heading"><div><p class="eyebrow">Private family access</p><h3>Invite a family member</h3></div><button id="closeFamilyButton" class="icon-button" type="button">×</button></div>
+      <p class="lead compact">Family can view progress and help prepare provider work. They cannot approve fees, terms, submissions, or provider-account changes.</p>
+      <label>Name
+        <input id="newFamilyName" placeholder="Family member name">
+      </label>
+      <button id="createInviteButton" class="primary-button" type="button">Create private invite</button>
+      <div id="inviteResult" class="invite-result hidden"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

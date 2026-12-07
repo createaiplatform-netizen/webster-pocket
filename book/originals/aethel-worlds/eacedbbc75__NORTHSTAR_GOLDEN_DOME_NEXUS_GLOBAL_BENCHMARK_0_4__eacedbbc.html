@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en" data-sensory="full" data-sound="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Northstar Gold">
+<title>Northstar Golden Dome Nexus · Global Benchmark 0.4</title>
+<style>
+:root{
+  --bg:#000000;--ink:#fcf8ef;--muted:#9ca6b2;--gold:#f4cf72;--aqua:#73eee1;
+  --panel:rgba(1,3,5,.94);--line:rgba(244,207,114,.24);--soft:rgba(255,255,255,.032);
+  --ease:cubic-bezier(.22,1,.36,1);--safe-top:max(12px,env(safe-area-inset-top));
+  --safe-bottom:max(14px,env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+button,input,textarea{font:inherit}button{color:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#nexus{z-index:3}
+.world{
+  position:relative;z-index:1;width:100%;height:100svh;min-height:720px;overflow:hidden;isolation:isolate;
+  background:
+   radial-gradient(circle at 50% 43%,rgba(244,207,114,.075),transparent 25%),
+   radial-gradient(circle at 12% 12%,rgba(115,238,225,.028),transparent 28%),
+   radial-gradient(circle at 88% 74%,rgba(25,53,65,.12),transparent 34%),
+   linear-gradient(155deg,#000000 0%,#010407 51%,#000000 100%);
+}
+.world:before{
+  content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 180deg,transparent,rgba(244,207,114,.025),transparent 28%,rgba(115,238,225,.02),transparent 57%);
+  filter:blur(58px);animation:aurora 28s linear infinite;
+}
+@keyframes aurora{to{transform:rotate(360deg) scale(1.04)}}
+.header{
+  position:absolute;z-index:20;top:var(--safe-top);left:14px;right:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:9px;
+}
+.identity{display:flex;align-items:center;gap:9px;min-width:0}
+.mark{
+  width:42px;height:42px;flex:0 0 42px;border-radius:15px;display:grid;place-items:center;
+  font:700 24px Georgia;background:radial-gradient(circle at 28% 20%,#fff 0 4%,rgba(255,255,255,.3) 5% 10%,transparent 11%),linear-gradient(145deg,#092636,#1b5d70 54%,#9c7627);
+  box-shadow:0 10px 32px rgba(0,0,0,.4),0 0 30px rgba(242,204,112,.08);overflow:hidden;position:relative
+}
+.mark:after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 48%,transparent 65%);transform:translateX(-140%) rotate(12deg);animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%,63%{transform:translateX(-140%) rotate(12deg)}80%,100%{transform:translateX(140%) rotate(12deg)}}
+.identity b{display:block;font-size:8px;letter-spacing:.13em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.identity small{display:block;color:var(--muted);font-size:6px;letter-spacing:.1em;margin-top:3px}
+.states{display:flex;gap:6px;align-items:center}
+.state{
+  border:1px solid var(--line);border-radius:999px;background:rgba(2,9,13,.6);backdrop-filter:blur(18px);
+  padding:8px 10px;color:var(--gold);font-size:6px;font-weight:950;letter-spacing:.11em;white-space:nowrap
+}
+.state.live{color:var(--aqua)}.state.live:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua);margin-right:6px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.65)}}
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px}
+.dome{position:relative;width:min(96vw,650px);aspect-ratio:1;transform:translateY(-1vh);transform-style:preserve-3d}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(242,204,112,.13);pointer-events:none}
+.ring.r1{inset:2%;animation:spin 38s linear infinite}
+.ring.r2{inset:13%;border-color:rgba(114,226,215,.14);animation:spinR 47s linear infinite}
+.ring.r3{inset:25%;border-color:rgba(169,147,255,.13);animation:spin 59s linear infinite}
+.ring.r4{inset:37%;border-color:rgba(242,204,112,.24);animation:spinR 25s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
+.core{
+  position:absolute;z-index:8;left:50%;top:50%;width:128px;height:128px;transform:translate(-50%,-50%);
+  border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(circle at 37% 27%,#fff 0 4%,rgba(255,255,255,.48) 5% 11%,transparent 12%),radial-gradient(circle at 46% 45%,#fffad8 0 6%,#f2cc70 21%,#214a59 55%,#030709 78%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.24),0 0 65px rgba(242,204,112,.35),0 0 160px rgba(114,226,215,.09),inset -20px -18px 38px rgba(0,0,0,.62);
+  animation:coreFloat 5.4s ease-in-out infinite,coreGlow 3.7s ease-in-out infinite
+}
+.core:before,.core:after{content:"";position:absolute;inset:-19px;border-radius:50%;border:1px solid rgba(255,255,255,.17);animation:halo 2.5s ease-out infinite}
+.core:after{inset:-42px;border-color:rgba(242,204,112,.13);animation-delay:1.25s}
+@keyframes halo{0%{transform:scale(.82);opacity:.8}100%{transform:scale(1.28);opacity:0}}
+@keyframes coreFloat{50%{transform:translate(-50%,calc(-50% - 7px)) rotate(1deg)}}
+@keyframes coreGlow{50%{box-shadow:0 0 0 1px rgba(255,255,255,.34),0 0 95px rgba(242,204,112,.46),0 0 180px rgba(114,226,215,.14),inset -16px -14px 34px rgba(0,0,0,.55)}}
+.core .star{font-size:40px;text-shadow:0 0 25px white;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.18) rotate(4deg);filter:brightness(1.4)}}
+.core .label{position:absolute;top:calc(100% + 14px);font-size:7px;font-weight:950;letter-spacing:.17em;color:var(--gold);white-space:nowrap}
+
+.sigil{
+  position:absolute;z-index:7;left:50%;top:50%;width:88px;height:88px;margin:-44px;
+  border:0;background:transparent;padding:0;cursor:pointer;touch-action:none;
+  transform-origin:center;will-change:transform,filter;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.36));
+}
+.sigil .halo{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,rgba(var(--rgb),.13),transparent 68%);opacity:.72;animation:haloBreathe 3.2s ease-in-out infinite}
+@keyframes haloBreathe{50%{transform:scale(1.18);opacity:.32}}
+.sigil svg{position:absolute;inset:10px;width:68px;height:68px;overflow:visible}
+.sigil .touch-name{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font-size:6px;letter-spacing:.13em;font-weight:950;color:var(--muted);white-space:nowrap}
+.sigil .status-dot{position:absolute;right:10px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--color);box-shadow:0 0 12px var(--color)}
+.sigil.pressed{filter:drop-shadow(0 0 26px rgba(var(--rgb),.55));z-index:10}
+.sigil.pressed svg{animation:pressPop .48s var(--ease)}
+@keyframes pressPop{0%{transform:scale(.88)}45%{transform:scale(1.17)}100%{transform:scale(1)}}
+.sigil.care svg{animation:careBreathe 3.4s ease-in-out infinite}
+@keyframes careBreathe{50%{transform:scale(1.06)}}
+.sigil.creation svg{animation:creationTurn 9s linear infinite}
+@keyframes creationTurn{to{transform:rotate(360deg)}}
+.sigil.evidence svg{animation:crystalTilt 4.4s ease-in-out infinite}
+@keyframes crystalTilt{50%{transform:rotateY(24deg) rotateZ(4deg)}}
+.sigil.governance svg{animation:shieldSet 4s ease-in-out infinite}
+@keyframes shieldSet{50%{transform:translateY(-3px);filter:brightness(1.25)}}
+.sigil.community svg{animation:linksPulse 3s ease-in-out infinite}
+@keyframes linksPulse{50%{transform:scale(1.07) rotate(2deg)}}
+.sigil.infrastructure svg{animation:latticeAssemble 5s ease-in-out infinite}
+@keyframes latticeAssemble{50%{transform:scale(.96) rotate(-3deg);filter:brightness(1.3)}}
+.sigil.recovery svg{animation:reverse 8s linear infinite}
+@keyframes reverse{to{transform:rotate(-360deg)}}
+.sigil.enterprise svg{animation:align 4.6s ease-in-out infinite}
+@keyframes align{50%{transform:translateY(-3px) scale(1.03)}}
+svg .stroke{fill:none;stroke:var(--color);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+svg .fill{fill:rgba(var(--rgb),.12);stroke:var(--color);stroke-width:1.7}
+svg .glow{filter:drop-shadow(0 0 7px var(--color))}
+svg .dash{stroke-dasharray:8 8;animation:dash 5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+
+.horizon{position:absolute;z-index:12;left:18px;right:18px;bottom:calc(14px + var(--safe-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+.prompt{max-width:250px;pointer-events:auto}.prompt small{color:var(--gold);font-size:7px;letter-spacing:.15em;font-weight:950}.prompt h1{font:500 clamp(26px,7vw,40px)/.98 Georgia,serif;letter-spacing:-.04em;margin:8px 0 9px}.prompt p{margin:0;color:var(--muted);font-size:9px;line-height:1.5}
+.tools{display:flex;gap:7px;pointer-events:auto}
+.tool{width:45px;height:45px;border-radius:16px;border:1px solid var(--line);background:rgba(3,11,15,.68);backdrop-filter:blur(17px);display:grid;place-items:center;font-size:16px;cursor:pointer;transition:transform .28s var(--ease),border-color .25s}
+.tool:active{transform:scale(.9)}.tool.on{border-color:var(--aqua);box-shadow:0 0 26px rgba(114,226,215,.11)}
+.touch-cursor{position:fixed;z-index:80;width:44px;height:44px;margin:-22px;border-radius:50%;border:1px solid rgba(255,255,255,.32);pointer-events:none;opacity:0;transform:scale(.7);transition:opacity .18s,transform .22s var(--ease)}
+.touch-cursor.show{opacity:1;transform:scale(1)}.touch-cursor:after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid var(--gold);animation:cursorPulse 1s ease-out infinite}
+@keyframes cursorPulse{to{transform:scale(1.8);opacity:0}}
+.effect-layer{position:fixed;inset:0;z-index:65;pointer-events:none;overflow:hidden}
+.fx{position:absolute;left:var(--x);top:var(--y);width:12px;height:12px;margin:-6px;pointer-events:none}
+.fx.ring{border:1px solid var(--color);border-radius:50%;animation:fxRing .75s var(--ease) forwards}
+@keyframes fxRing{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(10)}}
+.fx.spark{background:var(--color);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:fxSpark .75s var(--ease) forwards}
+@keyframes fxSpark{from{opacity:1;transform:translate(0,0) scale(.3) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(160deg)}}
+.fx.shard{border:1px solid var(--color);transform:rotate(var(--rot));animation:fxShard .7s var(--ease) forwards}
+@keyframes fxShard{from{opacity:1;scale:.3}to{opacity:0;translate:var(--dx) var(--dy);scale:1.3}}
+.fx.grid{border:1px solid var(--color);animation:fxGrid .8s var(--ease) forwards}
+@keyframes fxGrid{from{opacity:1;transform:scale(.2) rotate(0)}to{opacity:0;transform:scale(7) rotate(90deg)}}
+
+.panel{position:fixed;z-index:60;inset:0;display:flex;align-items:flex-end;background:rgba(0,4,6,.58);opacity:0;pointer-events:none;transition:opacity .35s}
+.panel.open{opacity:1;pointer-events:auto}
+.panel-card{width:100%;max-height:90svh;overflow:auto;border-radius:34px 34px 0 0;border:1px solid var(--line);border-bottom:0;background:radial-gradient(circle at 84% 0,rgba(var(--domain-rgb),.12),transparent 28rem),linear-gradient(155deg,rgba(7,17,23,.985),rgba(2,8,11,.995));box-shadow:0 -34px 120px rgba(0,0,0,.66);transform:translateY(105%);transition:transform .58s var(--ease);padding:21px 18px calc(28px + var(--safe-bottom))}
+.panel.open .panel-card{transform:none}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.domain-id{display:flex;align-items:center;gap:11px}.domain-mini{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(var(--domain-rgb),.35);color:var(--domain-color);background:rgba(var(--domain-rgb),.06);box-shadow:0 0 32px rgba(var(--domain-rgb),.1)}.domain-mini svg{width:31px;height:31px}
+.domain-id small{display:block;color:var(--domain-color);font-size:7px;letter-spacing:.15em;font-weight:950}.domain-id b{display:block;font:500 25px Georgia,serif;margin-top:3px}
+.close{width:43px;height:43px;border-radius:15px;border:1px solid var(--line);background:var(--soft);font-size:19px;cursor:pointer}
+.message{font:400 24px/1.14 Georgia,serif;letter-spacing:-.025em;margin:22px 0 15px}.sub{color:var(--muted);font-size:12px;line-height:1.62}.touch-signature{margin:17px 0;border:1px solid rgba(var(--domain-rgb),.25);border-radius:20px;padding:13px;background:rgba(var(--domain-rgb),.035)}.touch-signature small{color:var(--domain-color);font-size:7px;letter-spacing:.14em;font-weight:950}.touch-signature b{display:block;margin-top:6px;font-size:12px}.touch-signature p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.45}
+.vitals{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}.vital{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:rgba(255,255,255,.025);font-size:8px;letter-spacing:.07em;color:var(--muted);font-weight:900}.vital strong{color:var(--domain-color);font-size:10px;margin-right:4px}
+.paths{display:grid;gap:10px}.path{position:relative;width:100%;min-height:82px;border:1px solid rgba(255,255,255,.1);border-radius:23px;background:linear-gradient(140deg,rgba(255,255,255,.055),rgba(255,255,255,.012));padding:15px 49px 15px 17px;text-align:left;cursor:pointer;overflow:hidden}.path:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--domain-color);box-shadow:0 0 18px var(--domain-color)}.path:after{content:"→";position:absolute;right:17px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--domain-color)}.path b{display:block;font-size:13px}.path small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:5px}
+.panel.open .message,.panel.open .sub,.panel.open .touch-signature,.panel.open .vital,.panel.open .path{animation:rise .62s var(--ease) both}.panel.open .sub{animation-delay:.08s}.panel.open .touch-signature{animation-delay:.14s}.panel.open .vital:nth-child(1){animation-delay:.2s}.panel.open .vital:nth-child(2){animation-delay:.25s}.panel.open .vital:nth-child(3){animation-delay:.3s}.panel.open .path:nth-child(1){animation-delay:.28s}.panel.open .path:nth-child(2){animation-delay:.36s}.panel.open .path:nth-child(3){animation-delay:.44s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.modal{position:fixed;z-index:72;inset:0;display:grid;place-items:center;padding:16px;background:rgba(0,4,6,.68);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.open{opacity:1;pointer-events:auto}.modal-card{width:min(620px,100%);max-height:88svh;overflow:auto;border:1px solid var(--line);border-radius:31px;background:radial-gradient(circle at 50% 0,rgba(242,204,112,.1),transparent 24rem),rgba(4,13,17,.97);padding:23px;box-shadow:0 35px 120px rgba(0,0,0,.68);transform:translateY(18px) scale(.96);transition:transform .42s var(--ease)}.modal.open .modal-card{transform:none}
+.modal h2{font:500 31px Georgia,serif;text-align:center;margin:12px 0 8px}.modal p{color:var(--muted);font-size:11px;line-height:1.55;text-align:center}.modal textarea{width:100%;min-height:110px;resize:none;border:1px solid var(--line);border-radius:20px;background:var(--soft);color:var(--ink);padding:15px;outline:none;margin-top:11px}.modal textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,204,112,.08)}
+.actions{display:flex;gap:8px;margin-top:11px}.primary,.secondary{min-height:49px;border-radius:17px;padding:0 15px;font-weight:900;font-size:11px;cursor:pointer}.primary{flex:1;border:0;color:#171005;background:linear-gradient(135deg,var(--gold),#ffe5a1)}.secondary{border:1px solid var(--line);background:var(--soft)}
+.route{display:none;margin-top:13px;border:1px solid var(--line);border-radius:19px;padding:13px;background:rgba(255,255,255,.025)}.route.show{display:block;animation:rise .42s var(--ease)}.route small{color:var(--gold);font-size:7px;font-weight:950;letter-spacing:.12em}.route b{display:block;font:400 19px Georgia,serif;margin-top:6px}.route p{text-align:left;margin:7px 0 0;font-size:9px}
+
+.vault{position:fixed;z-index:75;inset:0;background:#020609;transform:translateX(105%);transition:transform .54s var(--ease);overflow:auto;padding:calc(16px + var(--safe-top)) 15px calc(35px + var(--safe-bottom))}
+.vault.open{transform:none}.vault-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3;background:rgba(2,6,9,.9);backdrop-filter:blur(15px);padding:7px 0 13px}.vault-head small{display:block;color:var(--gold);font-size:7px;letter-spacing:.15em;font-weight:950}.vault-head h2{font:500 29px Georgia,serif;margin:4px 0 0}.vault input{width:100%;border:1px solid var(--line);border-radius:18px;background:var(--soft);color:var(--ink);padding:14px;outline:none;margin:7px 0 12px}.vault-grid{display:grid;gap:8px}.asset{border:1px solid rgba(255,255,255,.09);border-radius:21px;padding:13px;background:rgba(255,255,255,.025)}.asset-top{display:flex;gap:11px}.asset-id{color:var(--gold);font:700 9px ui-monospace,monospace;padding-top:3px}.asset b{display:block;font-size:12px;overflow-wrap:anywhere}.asset small{display:block;color:var(--muted);font-size:9px;line-height:1.45;margin-top:4px;overflow-wrap:anywhere}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0 30px}.tag{border:1px solid var(--line);border-radius:999px;padding:5px 7px;font-size:7px;color:var(--muted);font-weight:900}
+
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.lab-button{min-height:93px;border:1px solid var(--line);border-radius:22px;background:var(--soft);display:grid;place-items:center;gap:3px;padding:12px;cursor:pointer}.lab-button svg{width:38px;height:38px}.lab-button b{font-size:10px}.lab-button small{color:var(--muted);font-size:7px}.capability{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:12px;color:var(--muted);font-size:9px;line-height:1.5}.capability strong{color:var(--gold)}
+.notice{position:fixed;z-index:90;left:50%;bottom:calc(18px + var(--safe-bottom));transform:translate(-50%,120px);opacity:0;max-width:calc(100% - 24px);border:1px solid var(--line);border-radius:16px;background:rgba(5,14,19,.94);backdrop-filter:blur(18px);padding:11px 14px;font-size:10px;text-align:center;transition:transform .4s var(--ease),opacity .35s}
+.notice.show{transform:translate(-50%,0);opacity:1}
+html[data-sensory="calm"] .ring,html[data-sensory="calm"] .sigil svg,html[data-sensory="calm"] .core,html[data-sensory="calm"] .world:before{animation-duration:calc(1s / .35)!important}
+html[data-sensory="still"] .ring,html[data-sensory="still"] .sigil svg,html[data-sensory="still"] .core,html[data-sensory="still"] .core:before,html[data-sensory="still"] .core:after,html[data-sensory="still"] .world:before,html[data-sensory="still"] .mark:after{animation:none!important}
+@media(max-width:600px){
+  .identity small{display:none}.identity b{font-size:7px;max-width:125px}.state{padding:7px 8px;font-size:5.5px}.state:first-child{display:none}
+  .dome{width:106vw;transform:translateY(-3vh)}.core{width:112px;height:112px}.core .star{font-size:35px}
+  .sigil{width:78px;height:78px;margin:-39px}.sigil svg{inset:9px;width:60px;height:60px}.sigil .touch-name{font-size:5.6px}
+  .prompt{max-width:225px}.prompt h1{font-size:28px}.prompt p{font-size:8.5px}.tool{width:42px;height:42px}
+}
+@media(max-width:365px){.identity b{max-width:92px}.prompt p{display:none}.tools{flex-direction:column}.lab-grid{grid-template-columns:1fr}}
+
+/* GLOBAL BENCHMARK 0.4 */
+html,body{
+  background:#000;
+}
+.world::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.34) 76%,rgba(0,0,0,.86) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.008),transparent 26%,rgba(0,0,0,.16));
+}
+.header{
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.7));
+}
+.mark{
+  background:
+    radial-gradient(circle at 28% 20%,#fff 0 4%,rgba(255,255,255,.25) 5% 9%,transparent 10%),
+    linear-gradient(145deg,#04161f,#0a3d4d 54%,#8d681f);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.72),
+    0 0 32px rgba(244,207,114,.065),
+    inset 0 0 0 1px rgba(255,255,255,.055);
+}
+.state{
+  background:rgba(0,0,0,.78);
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.45),
+    inset 0 0 0 1px rgba(255,255,255,.018);
+}
+.dome{
+  filter:drop-shadow(0 30px 90px rgba(0,0,0,.62));
+}
+.ring{
+  border-color:rgba(244,207,114,.14);
+  box-shadow:inset 0 0 45px rgba(244,207,114,.008);
+}
+.ring.r2{border-color:rgba(115,238,225,.13)}
+.ring.r3{border-color:rgba(169,147,255,.12)}
+.ring.r4{border-color:rgba(244,207,114,.22)}
+.core{
+  background:
+    radial-gradient(circle at 37% 27%,#fff 0 4%,rgba(255,255,255,.42) 5% 10%,transparent 11%),
+    radial-gradient(circle at 46% 45%,#fffbe2 0 6%,#f4cf72 20%,#12313e 53%,#000 80%);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.22),
+    0 0 72px rgba(244,207,114,.34),
+    0 0 170px rgba(115,238,225,.065),
+    inset -24px -22px 45px rgba(0,0,0,.78);
+}
+.sigil{
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.72));
+}
+.sigil .halo{
+  opacity:.58;
+}
+.tool{
+  background:rgba(0,0,0,.82);
+  box-shadow:
+    0 16px 34px rgba(0,0,0,.48),
+    inset 0 0 0 1px rgba(255,255,255,.015);
+}
+.panel{
+  background:rgba(0,0,0,.72);
+}
+.panel-card{
+  background:
+    radial-gradient(circle at 84% 0,rgba(var(--domain-rgb),.095),transparent 27rem),
+    linear-gradient(155deg,rgba(2,5,7,.995),rgba(0,0,0,.998));
+  box-shadow:
+    0 -38px 130px rgba(0,0,0,.88),
+    inset 0 1px 0 rgba(255,255,255,.018);
+}
+.path{
+  background:linear-gradient(140deg,rgba(255,255,255,.04),rgba(255,255,255,.008));
+  box-shadow:0 16px 36px rgba(0,0,0,.24);
+}
+.modal{
+  background:rgba(0,0,0,.78);
+}
+.modal-card{
+  background:
+    radial-gradient(circle at 50% 0,rgba(244,207,114,.08),transparent 24rem),
+    rgba(1,3,4,.99);
+  box-shadow:0 38px 130px rgba(0,0,0,.88);
+}
+.vault{
+  background:#000;
+}
+.vault-head{
+  background:rgba(0,0,0,.94);
+}
+.asset,.lab-button,.touch-signature,.route,.capability{
+  background:rgba(255,255,255,.018);
+}
+.notice{
+  background:rgba(0,0,0,.94);
+  box-shadow:0 22px 70px rgba(0,0,0,.72);
+}
+.prompt h1{
+  text-shadow:0 10px 35px rgba(0,0,0,.7);
+}
+
+
+/* GLOBAL BENCHMARK 0.4 */
+:root{
+  --platinum:#d9d6ce;
+  --platinum-dim:#918f89;
+  --champagne:#e8c982;
+  --obsidian:#000;
+}
+.header{
+  top:calc(var(--safe-top) + 2px);
+}
+.identity b{
+  font-size:11px;
+  letter-spacing:.22em;
+  color:#fffdf7;
+}
+.identity small{
+  display:block;
+  color:rgba(232,201,130,.66);
+  font-size:6px;
+  letter-spacing:.16em;
+  margin-top:4px;
+}
+.state.crown{
+  display:none;
+  color:var(--champagne);
+}
+.state.live{
+  color:var(--platinum);
+  border-color:rgba(217,214,206,.18);
+}
+.state.live::before{
+  background:var(--champagne);
+  box-shadow:0 0 12px var(--champagne);
+}
+.stage{
+  top:72px;
+  bottom:184px;
+}
+.dome{
+  width:min(90vw,590px);
+  transform:none;
+}
+.ring{
+  border-color:rgba(232,201,130,.10);
+}
+.ring.r2{
+  border-color:rgba(217,214,206,.07);
+}
+.ring.r3{
+  border-color:rgba(115,238,225,.055);
+}
+.ring.r4{
+  border-color:rgba(232,201,130,.17);
+}
+.core{
+  width:124px;
+  height:124px;
+  background:
+    radial-gradient(circle at 38% 27%,#fff 0 4%,rgba(255,255,255,.52) 5% 10%,transparent 11%),
+    radial-gradient(circle at 46% 45%,#fffef1 0 6%,#edcf87 21%,#25343a 53%,#000 80%);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.26),
+    0 0 72px rgba(232,201,130,.30),
+    0 0 160px rgba(255,255,255,.04),
+    inset -25px -22px 45px rgba(0,0,0,.82);
+}
+.sigil{
+  width:80px;
+  height:80px;
+  margin:-40px;
+  --domain-color:var(--platinum);
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.72));
+}
+.sigil svg{
+  inset:9px;
+  width:62px;
+  height:62px;
+}
+.sigil .halo{
+  opacity:.18;
+  background:radial-gradient(circle,rgba(var(--rgb),.11),transparent 67%);
+}
+.sigil .status-dot{
+  background:var(--domain-color);
+  box-shadow:0 0 10px var(--domain-color);
+  opacity:.82;
+}
+.sigil .touch-name{
+  color:rgba(217,214,206,.66);
+  font-size:5.7px;
+  letter-spacing:.16em;
+}
+.sigil:not(.pressed):not(.active){
+  --color:var(--platinum);
+}
+.sigil.pressed,.sigil.active{
+  --color:var(--domain-color);
+  filter:
+    drop-shadow(0 0 24px rgba(var(--rgb),.48))
+    drop-shadow(0 18px 22px rgba(0,0,0,.72));
+}
+.sigil.pressed .halo,.sigil.active .halo{
+  opacity:.72;
+}
+svg .fill{
+  fill:rgba(217,214,206,.025);
+}
+.sigil.pressed svg .fill,.sigil.active svg .fill{
+  fill:rgba(var(--rgb),.11);
+}
+.horizon{
+  left:22px;
+  right:22px;
+  bottom:calc(14px + var(--safe-bottom));
+}
+.prompt{
+  max-width:285px;
+}
+.prompt small{
+  color:rgba(232,201,130,.88);
+  letter-spacing:.18em;
+}
+.prompt h1{
+  font-family:ui-serif,"New York",Georgia,serif;
+  font-weight:500;
+  font-size:clamp(31px,8vw,46px);
+  line-height:.94;
+}
+.prompt p{
+  color:rgba(217,214,206,.64);
+}
+.tool{
+  width:47px;
+  height:47px;
+  border-radius:50%;
+  background:rgba(0,0,0,.92);
+  border-color:rgba(217,214,206,.18);
+}
+.tool.on{
+  border-color:rgba(232,201,130,.7);
+  box-shadow:0 0 28px rgba(232,201,130,.08);
+}
+#soundToggle.on{
+  color:var(--champagne);
+}
+.panel-card,.modal-card{
+  border-color:rgba(232,201,130,.20);
+}
+.path{
+  border-color:rgba(217,214,206,.10);
+}
+.path:hover{
+  border-color:rgba(232,201,130,.30);
+}
+.sound-gate{
+  position:fixed;
+  z-index:120;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(232,201,130,.08),transparent 28rem),
+    rgba(0,0,0,.91);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .34s ease;
+}
+.sound-gate.open{
+  opacity:1;
+  pointer-events:auto;
+}
+.sound-gate-card{
+  width:min(560px,100%);
+  border:1px solid rgba(232,201,130,.24);
+  border-radius:34px;
+  padding:27px 22px 22px;
+  background:
+    radial-gradient(circle at 50% 0,rgba(232,201,130,.09),transparent 22rem),
+    linear-gradient(155deg,rgba(4,5,6,.99),rgba(0,0,0,.995));
+  box-shadow:0 40px 130px rgba(0,0,0,.88);
+  text-align:center;
+}
+.sonic-mark{
+  width:68px;
+  height:68px;
+  margin:0 auto 16px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:var(--champagne);
+  border:1px solid rgba(232,201,130,.36);
+  box-shadow:
+    0 0 45px rgba(232,201,130,.14),
+    inset 0 0 30px rgba(232,201,130,.035);
+  font-size:28px;
+  animation:sonicPulse 2.3s ease-in-out infinite;
+}
+@keyframes sonicPulse{
+  50%{
+    transform:scale(1.06);
+    box-shadow:
+      0 0 70px rgba(232,201,130,.24),
+      inset 0 0 36px rgba(232,201,130,.055);
+  }
+}
+.sound-gate-card>small{
+  color:var(--champagne);
+  font-size:7px;
+  font-weight:950;
+  letter-spacing:.2em;
+}
+.sound-gate h2{
+  font:500 32px/1.04 ui-serif,"New York",Georgia,serif;
+  margin:12px 0 12px;
+}
+.sound-gate p{
+  color:rgba(217,214,206,.70);
+  font-size:12px;
+  line-height:1.55;
+  max-width:420px;
+  margin:0 auto;
+}
+.sound-gate-actions{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:9px;
+  margin-top:22px;
+}
+.sound-gate-actions button{
+  min-height:51px;
+  border-radius:17px;
+  font-weight:900;
+  cursor:pointer;
+}
+.quiet-entry{
+  color:var(--platinum);
+  border:1px solid rgba(217,214,206,.18);
+  background:rgba(255,255,255,.025);
+}
+.sound-entry{
+  color:#161007;
+  border:0;
+  background:linear-gradient(135deg,#c79e45,#f7dc99);
+  box-shadow:0 15px 42px rgba(232,201,130,.17);
+}
+.sound-result{
+  min-height:17px;
+  margin-top:13px;
+  color:rgba(217,214,206,.56);
+  font-size:9px;
+  line-height:1.4;
+}
+.sound-result.good{color:#8ae6bc}
+.sound-result.warn{color:#f0c878}
+@media(max-width:600px){
+  .stage{
+    top:67px;
+    bottom:205px;
+  }
+  .dome{
+    width:91vw;
+  }
+  .core{
+    width:111px;
+    height:111px;
+  }
+  .sigil{
+    width:72px;
+    height:72px;
+    margin:-36px;
+  }
+  .sigil svg{
+    inset:8px;
+    width:56px;
+    height:56px;
+  }
+  .prompt{
+    max-width:270px;
+  }
+  .tools{
+    gap:6px;
+  }
+  .tool{
+    width:45px;
+    height:45px;
+  }
+}
+@media(max-width:375px){
+  .state.live{display:none}
+  .stage{bottom:218px}
+  .prompt h1{font-size:31px}
+  .sound-gate-actions{grid-template-columns:1fr}
+}
+
+
+/* GLOBAL BENCHMARK 0.4 */
+html{scroll-behavior:smooth;background:#000}
+body{background:#000}
+.world{
+  box-shadow:0 40px 120px rgba(0,0,0,.8);
+}
+.world .prompt p{
+  max-width:260px;
+}
+.scroll-cue{
+  position:absolute;
+  z-index:18;
+  left:50%;
+  bottom:calc(10px + var(--safe-bottom));
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  color:rgba(255,255,255,.42);
+  font-size:6px;
+  font-weight:900;
+  letter-spacing:.16em;
+  pointer-events:none;
+}
+.scroll-cue i{
+  width:1px;height:24px;
+  background:linear-gradient(var(--gold),transparent);
+  animation:scrollCue 1.8s ease-in-out infinite;
+}
+@keyframes scrollCue{
+  0%,100%{transform:scaleY(.45);transform-origin:top;opacity:.35}
+  50%{transform:scaleY(1);opacity:1}
+}
+.benchmark-site{
+  position:relative;
+  z-index:4;
+  background:
+    radial-gradient(circle at 76% 4%,rgba(244,207,114,.045),transparent 28rem),
+    linear-gradient(180deg,#000 0%,#020304 38%,#000 100%);
+  color:var(--ink);
+}
+.benchmark-nav{
+  position:sticky;
+  z-index:40;
+  top:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 18px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(0,0,0,.82);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+}
+.benchmark-nav b{
+  font-size:8px;
+  letter-spacing:.18em;
+}
+.benchmark-links{
+  display:flex;gap:13px;align-items:center;
+}
+.benchmark-links button{
+  border:0;background:transparent;color:rgba(255,255,255,.62);
+  font-size:7px;font-weight:900;letter-spacing:.1em;cursor:pointer;
+}
+.benchmark-links button:hover{color:var(--gold)}
+.bench-section{
+  width:min(1180px,100%);
+  margin:0 auto;
+  padding:92px 24px;
+}
+.bench-section.tight{padding-top:54px;padding-bottom:54px}
+.bench-kicker{
+  color:var(--gold);
+  font-size:8px;
+  font-weight:950;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.bench-title{
+  max-width:850px;
+  font:500 clamp(42px,7vw,88px)/.94 ui-serif,"New York",Georgia,serif;
+  letter-spacing:-.055em;
+  margin:15px 0 24px;
+}
+.bench-lead{
+  max-width:720px;
+  color:rgba(255,255,255,.62);
+  font-size:clamp(16px,2vw,22px);
+  line-height:1.55;
+}
+.bench-actions{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;
+}
+.bench-button{
+  min-height:50px;
+  border-radius:999px;
+  padding:0 19px;
+  border:1px solid rgba(244,207,114,.26);
+  background:rgba(255,255,255,.025);
+  color:var(--ink);
+  font-size:10px;font-weight:900;cursor:pointer;
+}
+.bench-button.primary{
+  color:#171005;
+  border:0;
+  background:linear-gradient(135deg,#caa34e,#f7df9e);
+  box-shadow:0 18px 48px rgba(244,207,114,.13);
+}
+.bench-button:active{transform:scale(.98)}
+.proof-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.proof{
+  padding:28px 20px;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.proof:last-child{border-right:0}
+.proof strong{
+  display:block;
+  color:var(--gold);
+  font:500 42px ui-serif,Georgia,serif;
+}
+.proof span{
+  display:block;
+  margin-top:7px;
+  color:rgba(255,255,255,.48);
+  font-size:7px;font-weight:950;letter-spacing:.14em;
+}
+.chapter-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:36px;
+}
+.chapter{
+  position:relative;
+  min-height:320px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:30px;
+  padding:24px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 8%,rgba(244,207,114,.07),transparent 18rem),
+    linear-gradient(150deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+  transition:transform .38s var(--ease),border-color .3s ease;
+}
+.chapter:hover{
+  transform:translateY(-6px);
+  border-color:rgba(244,207,114,.28);
+}
+.chapter .chapter-number{
+  color:rgba(255,255,255,.26);
+  font-size:8px;font-weight:950;letter-spacing:.15em;
+}
+.chapter h3{
+  margin:90px 0 12px;
+  font:500 34px/1 ui-serif,Georgia,serif;
+}
+.chapter p{
+  color:rgba(255,255,255,.55);
+  font-size:12px;line-height:1.55;
+}
+.chapter button{
+  position:absolute;
+  left:24px;bottom:24px;
+  border:0;background:transparent;color:var(--gold);
+  padding:0;font-size:9px;font-weight:950;letter-spacing:.08em;cursor:pointer;
+}
+.trust-grid{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:18px;
+  margin-top:34px;
+}
+.trust-card{
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:32px;
+  padding:28px;
+  background:rgba(255,255,255,.018);
+}
+.trust-card h3{
+  margin:10px 0 12px;
+  font:500 33px ui-serif,Georgia,serif;
+}
+.trust-card p{
+  color:rgba(255,255,255,.55);
+  font-size:12px;line-height:1.6;
+}
+.trust-list{
+  display:grid;gap:8px;margin-top:20px;
+}
+.trust-item{
+  display:flex;justify-content:space-between;gap:18px;
+  padding:13px 0;
+  border-top:1px solid rgba(255,255,255,.07);
+  font-size:10px;
+}
+.trust-item span:last-child{color:var(--gold);font-weight:900}
+.institution-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;margin-top:34px;
+}
+.institution{
+  min-height:230px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:30px;padding:26px;
+  background:linear-gradient(145deg,rgba(255,255,255,.026),rgba(255,255,255,.006));
+}
+.institution small{
+  color:var(--gold);font-size:7px;font-weight:950;letter-spacing:.14em;
+}
+.institution h3{
+  margin:52px 0 10px;
+  font:500 31px ui-serif,Georgia,serif;
+}
+.institution p{color:rgba(255,255,255,.54);font-size:11px;line-height:1.55}
+.access-panel{
+  border:1px solid rgba(244,207,114,.22);
+  border-radius:38px;
+  padding:42px;
+  background:
+    radial-gradient(circle at 75% 20%,rgba(244,207,114,.10),transparent 24rem),
+    #020202;
+}
+.access-panel h2{
+  max-width:760px;
+  margin:0;
+  font:500 clamp(38px,6vw,72px)/.97 ui-serif,Georgia,serif;
+  letter-spacing:-.045em;
+}
+.access-panel p{
+  max-width:650px;color:rgba(255,255,255,.56);font-size:14px;line-height:1.55;margin-top:18px;
+}
+.benchmark-footer{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:20px;
+  align-items:end;
+  padding:34px 24px 46px;
+  border-top:1px solid rgba(255,255,255,.07);
+  color:rgba(255,255,255,.38);
+  font-size:8px;
+}
+.benchmark-footer b{
+  display:block;color:var(--ink);font-size:11px;letter-spacing:.16em;margin-bottom:6px;
+}
+@media(max-width:800px){
+  .benchmark-links button:nth-child(-n+2){display:none}
+  .bench-section{padding:72px 18px}
+  .proof-grid{grid-template-columns:1fr 1fr}
+  .proof:nth-child(2){border-right:0}
+  .proof:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.08)}
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter{min-height:250px}
+  .chapter h3{margin-top:55px}
+  .trust-grid,.institution-grid{grid-template-columns:1fr}
+  .access-panel{padding:29px 22px}
+  .benchmark-footer{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="nexus"></canvas>
+<div class="world" id="world">
+  <header class="header">
+    <div class="identity">
+      <div class="mark">W</div>
+      <div><b>NORTHSTAR</b><small>GOLDEN DOME NEXUS · PRIVATE</small></div>
+    </div>
+    <div class="states">
+      <span class="state crown">BLACK CROWN</span>
+      <span class="state live" id="sensoryState">FULL</span>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="dome" id="dome">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+      <button class="core" id="northstar" aria-label="Ask Northstar"><span class="star">✦</span><span class="label">ASK NORTHSTAR</span></button>
+      <div id="sigils"></div>
+    </div>
+  </main>
+  <footer class="horizon">
+    <div class="prompt"><small>THE WORLD BEGINS WITH A HUMAN NEED</small><h1>What needs care right now?</h1><p>Every domain has its own geometry, motion, sound, and touch response.</p></div>
+    <div class="tools">
+      <button class="tool on" id="sensoryToggle" aria-label="Change sensory mode" title="Full sensory">∞</button>
+      <button class="tool" id="soundToggle" aria-label="Toggle sound" title="Sound off">♪</button>
+      <button class="tool" id="labOpen" aria-label="Open touch lab" title="Touch lab">✋</button>
+    </div>
+  </footer>
+  <div class="scroll-cue"><span>EXPLORE THE SYSTEM</span><i></i></div>
+</div>
+
+<section class="benchmark-site" id="benchmarkSite">
+  <nav class="benchmark-nav">
+    <b>NORTHSTAR</b>
+    <div class="benchmark-links">
+      <button data-scroll="systemChapter">SYSTEM</button>
+      <button data-scroll="trustChapter">TRUST</button>
+      <button data-scroll="institutionChapter">INSTITUTIONS</button>
+      <button data-scroll="accessChapter">ACCESS</button>
+    </div>
+  </nav>
+
+  <section class="bench-section">
+    <div class="bench-kicker">A protected operating system for human life</div>
+    <h2 class="bench-title">One human need. One governed world. No silent authority.</h2>
+    <p class="bench-lead">Northstar orients the person. Golden Dome protects consent and authority. Nexus connects care, evidence, recovery, infrastructure, community, creation, governance, and enterprise without collapsing their boundaries.</p>
+    <div class="bench-actions">
+      <button class="bench-button primary" id="benchmarkAsk">Ask Northstar</button>
+      <button class="bench-button" id="benchmarkEvidence">Open the Evidence Vault</button>
+    </div>
+  </section>
+
+  <section class="bench-section tight">
+    <div class="proof-grid">
+      <div class="proof"><strong>75</strong><span>KNOWN ASSETS</span></div>
+      <div class="proof"><strong>62</strong><span>DIRECT EVIDENCE RECORDS</span></div>
+      <div class="proof"><strong>8</strong><span>LIVING DOMAINS</span></div>
+      <div class="proof"><strong>0</strong><span>SILENT COMMITS</span></div>
+    </div>
+  </section>
+
+  <section class="bench-section" id="systemChapter">
+    <div class="bench-kicker">The system in motion</div>
+    <h2 class="bench-title">Orientation, protection, and connection are separate powers.</h2>
+    <div class="chapter-grid">
+      <article class="chapter">
+        <div class="chapter-number">01 · NORTHSTAR</div>
+        <h3>Know where to begin.</h3>
+        <p>Start with an ordinary human need. Northstar identifies the relevant domain, states uncertainty, and proposes the safest meaningful path.</p>
+        <button id="chapterNorthstar">EXPERIENCE NORTHSTAR →</button>
+      </article>
+      <article class="chapter">
+        <div class="chapter-number">02 · GOLDEN DOME</div>
+        <h3>Know what is protected.</h3>
+        <p>Consent, identity, privacy, release state, and consequential authority remain visible before any system action.</p>
+        <button id="chapterDome">READ THE TRUST BOUNDARY →</button>
+      </article>
+      <article class="chapter">
+        <div class="chapter-number">03 · NEXUS</div>
+        <h3>Connect without surrender.</h3>
+        <p>External platforms become replaceable adapters. The owner-controlled system retains evidence, recovery, and a sovereign exit.</p>
+        <button id="chapterNexus">SEE THE RUNTIME MESH →</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="bench-section" id="trustChapter">
+    <div class="bench-kicker">Built to be believed</div>
+    <h2 class="bench-title">Luxury attracts attention. Evidence earns authority.</h2>
+    <div class="trust-grid">
+      <article class="trust-card">
+        <div class="bench-kicker">Trust center</div>
+        <h3>Every claim carries its boundary.</h3>
+        <p>Northstar distinguishes directly observed evidence, owner-reported facts, assumptions, hypotheses, and blocked claims. A polished interface never upgrades evidence by appearance alone.</p>
+        <div class="trust-list">
+          <div class="trust-item"><span>Public release</span><span>BLOCKED</span></div>
+          <div class="trust-item"><span>External AI authority</span><span>NOT BOUND</span></div>
+          <div class="trust-item"><span>Owner approval</span><span>REQUIRED</span></div>
+          <div class="trust-item"><span>Sovereign export</span><span>AVAILABLE</span></div>
+        </div>
+      </article>
+      <article class="trust-card">
+        <div class="bench-kicker">Proof before promise</div>
+        <h3>75 records remain recoverable.</h3>
+        <p>The recovered estate stays available inside Evidence, while the public experience begins with meaning rather than an inventory screen.</p>
+        <div class="bench-actions">
+          <button class="bench-button" id="trustVault">VIEW MEMORY VAULT</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bench-section" id="institutionChapter">
+    <div class="bench-kicker">One sovereign core, many governed surfaces</div>
+    <h2 class="bench-title">Built for people, operators, institutions, and builders.</h2>
+    <div class="institution-grid">
+      <article class="institution">
+        <small>CARE & HUMAN SERVICES</small>
+        <h3>Documentation without pretending to be clinical truth.</h3>
+        <p>Care operations, family continuity, accountability, and safe escalation remain evidence-first and role-bound.</p>
+      </article>
+      <article class="institution">
+        <small>GOVERNMENT & PUBLIC SYSTEMS</small>
+        <h3>Authority that leaves a visible trail.</h3>
+        <p>Policies, approvals, public evidence, and administrative decisions move through explicit governed states.</p>
+      </article>
+      <article class="institution">
+        <small>ENTERPRISE</small>
+        <h3>Operations without platform captivity.</h3>
+        <p>Identity, infrastructure, business processes, evidence, and recovery stay connected through replaceable adapters.</p>
+      </article>
+      <article class="institution">
+        <small>BUILDERS & DEVELOPERS</small>
+        <h3>AI tools with declared scope.</h3>
+        <p>Agents can prepare, analyze, and build in controlled workspaces. The human owner approves consequential commitments.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bench-section" id="accessChapter">
+    <div class="access-panel">
+      <div class="bench-kicker">Private review</div>
+      <h2>The public story begins only after the evidence survives inspection.</h2>
+      <p>This benchmark edition is still private. The next gate is functional depth, native sensory execution, and independent review, not a premature public launch.</p>
+      <div class="bench-actions">
+        <button class="bench-button primary" id="accessExplore">EXPLORE THE LOCAL SYSTEM</button>
+        <button class="bench-button" id="accessStatus">VIEW CURRENT STATUS</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="benchmark-footer">
+    <div><b>NORTHSTAR</b>Golden Dome Nexus · Webster Integrity Systems LLC</div>
+    <div>PRIVATE · LOCAL · PUBLIC RELEASE BLOCKED</div>
+  </footer>
+</section>
+
+<section class="sound-gate open" id="soundGate" aria-hidden="false">
+  <div class="sound-gate-card">
+    <div class="sonic-mark">◉</div>
+    <small>SONIC ENTRY</small>
+    <h2>This world is designed to be heard.</h2>
+    <p>Turn off iPhone Silent Mode and raise the volume. Then activate the eight domain sound signatures.</p>
+    <div class="sound-gate-actions">
+      <button class="quiet-entry" id="quietEntry">Continue quietly</button>
+      <button class="sound-entry" id="soundEntry">Enter with sound</button>
+    </div>
+    <div class="sound-result" id="soundResult">Sound has not been activated.</div>
+  </div>
+</section>
+
+<div class="touch-cursor" id="touchCursor"></div><div class="effect-layer" id="effects"></div>
+
+<section class="panel" id="domainPanel" aria-hidden="true">
+  <div class="panel-card" id="panelCard">
+    <div class="panel-top"><div class="domain-id"><div class="domain-mini" id="domainMini"></div><div><small>LIVING DOMAIN</small><b id="domainTitle"></b></div></div><button class="close" id="panelClose">×</button></div>
+    <div class="message" id="domainMessage"></div><div class="sub" id="domainSub"></div>
+    <div class="touch-signature"><small>TOUCH SIGNATURE</small><b id="touchName"></b><p id="touchDescription"></p></div>
+    <div class="vitals" id="vitals"></div><div class="paths" id="paths"></div>
+  </div>
+</section>
+
+<section class="modal" id="northstarModal" aria-hidden="true">
+  <div class="modal-card">
+    <div style="text-align:center;color:var(--gold);font-size:31px">✦</div>
+    <h2>Northstar listens before it routes.</h2>
+    <p>Describe the need in ordinary language. This local prototype does not transmit your words.</p>
+    <textarea id="need" placeholder="I need to protect a record, recover a project, organize evidence, make a decision, or create something new."></textarea>
+    <div class="actions"><button class="secondary" id="northstarClose">Not now</button><button class="primary" id="routeNeed">Find the path</button></div>
+    <div class="route" id="routeBox"><small id="routeDomain"></small><b id="routeTitle"></b><p id="routeWhy"></p></div>
+  </div>
+</section>
+
+<section class="modal" id="touchLab" aria-hidden="true">
+  <div class="modal-card">
+    <h2>Touch Language Lab</h2>
+    <p>Compare each domain. On this web prototype, the sensation is expressed through pressure response, motion, light, sound, and device vibration where supported.</p>
+    <div class="lab-grid" id="labGrid"></div>
+    <div class="capability" id="capability"></div>
+    <div class="actions"><button class="primary" id="labClose">Return to the Dome</button></div>
+  </div>
+</section>
+
+<section class="vault" id="vault" aria-hidden="true">
+  <div class="vault-head"><div><small>EVIDENCE LAYER · NOT THE FRONT DOOR</small><h2>Memory Vault</h2></div><button class="close" id="vaultClose">×</button></div>
+  <input id="vaultSearch" placeholder="Search the 75 recovered records"><div class="vault-grid" id="vaultGrid"></div>
+</section>
+<div class="notice" id="notice"></div>
+
+<script>
+const BUILD_ID='NORTHSTAR_GOLDEN_DOME_NEXUS_GLOBAL_BENCHMARK_0_4';
+const ASSETS=[{"id": "A001", "platform": "File Library", "account": "Sara / Webster Integrity Systems", "accountEmail": "", "name": "webster-os-master-control-onefile.app.html", "type": "Canonical design artifact", "visibility": "PRIVATE", "evidence": "VERIFIED_FILE", "classification": "CANONICAL_DESIGN_AUTHORITY", "group": "control_plane", "bindingStatus": "CANDIDATE", "notes": "Provisional canonical design authority; repository of record not established."}, {"id": "A002", "platform": "File Library", "account": "Sara / Webster Integrity Systems", "accountEmail": "", "name": "UNIVERSAL_GLOBAL_OS_CANONICAL_ONEFILE_RC3.html", "type": "One-file control plane", "visibility": "PRIVATE", "evidence": "VERIFIED_FILE", "classification": "LATEST_PARENT_ARCHITECTURE", "group": "control_plane", "bindingStatus": "CANDIDATE", "notes": "Parent architecture with local consolidation, adapters, evidence, recovery, and public gate."}, {"id": "A003", "platform": "File Library", "account": "Sara / Webster Integrity Systems", "accountEmail": "", "name": "WEBSTER_OS_V1_TO_V20_RELEASE(2).zip", "type": "Historical release lineage", "visibility": "PRIVATE", "evidence": "FILE_REFERENCED", "classification": "HISTORICAL_LINEAGE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Historical lineage; not authoritative by filename alone."}, {"id": "A004", "platform": "iPhone / Edge", "account": "Sara local device", "accountEmail": "", "name": "WEBSTER-OS-PRIVATE-REVIEW-V3.1", "type": "One-file HTML runtime", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_AND_EXPORTED_JSON", "classification": "PHONE_VERIFIED_WORKING_CANDIDATE", "group": "control_plane", "bindingStatus": "RUNTIME_VERIFIED", "notes": "Synthetic workflow closed; self-test passed; publicLive false; ownerApproved false."}, {"id": "A005", "platform": "Local Artifact", "account": "Sara local device", "accountEmail": "", "name": "webster-os-private-review-v3-1-edge-fix.html", "type": "Phone candidate", "visibility": "LOCAL_PRIVATE", "evidence": "PRIOR_VERIFICATION_RECORD", "classification": "PRIVATE_PHONE_CANDIDATE", "group": "control_plane", "bindingStatus": "RUNTIME_VERIFIED", "notes": "Private phone candidate; public release blocked."}, {"id": "A006", "platform": "Google Drive", "account": "Sara", "accountEmail": "", "name": "Creator Hub Private Interface Shell V1", "type": "Google Docs blueprint", "visibility": "PRIVATE", "evidence": "VERIFIED_METADATA_AND_CONTENT", "classification": "DOCUMENTATION_SHELL", "group": "documentation", "bindingStatus": "DISCOVERED", "notes": "Blueprint, not a live app."}, {"id": "A007", "platform": "Local Artifact", "account": "Sara local device", "accountEmail": "", "name": "webster_os_private_creator_hub_lab_v4_export_safe.html", "type": "Private Creator Hub lab", "visibility": "LOCAL_PRIVATE", "evidence": "PRIOR_VERIFICATION_RECORD", "classification": "PRIVATE_LAB", "group": "creator_ai", "bindingStatus": "CANDIDATE", "notes": "Private phone-first UI lab; export safe; no public deployment."}, {"id": "A008", "platform": "Local Artifact", "account": "Sara local device", "accountEmail": "", "name": "webster_sovereign_os_unified_private_review.html", "type": "Unified private review shell", "visibility": "LOCAL_PRIVATE", "evidence": "PRIOR_VERIFICATION_RECORD", "classification": "UNIFIED_REVIEW_SHELL", "group": "control_plane", "bindingStatus": "CANDIDATE", "notes": "Unified review shell across the core planes."}, {"id": "A009", "platform": "Local Artifact", "account": "Sara local device", "accountEmail": "", "name": "creator-hub-v0.2-phone-root-install", "type": "Phone-root package", "visibility": "LOCAL_PRIVATE", "evidence": "PRIOR_VERIFICATION_RECORD", "classification": "OWNER_ROOT_BUILD", "group": "creator_ai", "bindingStatus": "CANDIDATE", "notes": "Earlier chosen Creator Hub authority; no public deployment."}, {"id": "A010", "platform": "GitHub", "account": "createaiplatform-netizen", "accountEmail": "createai.platform@gmail.com", "name": "createai-brain", "type": "Repository", "visibility": "PUBLIC", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_MONOREPO_CANDIDATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Screenshot observed; described as a large full-stack AI monorepo. Source not fully inspected."}, {"id": "A011", "platform": "GitHub", "account": "createaiplatform-netizen", "accountEmail": "createai.platform@gmail.com", "name": "zenith-worlds", "type": "Repository", "visibility": "PUBLIC", "evidence": "VERIFIED_SCREENSHOT", "classification": "WORLD_ENVIRONMENT_CANDIDATE", "group": "marketplace_finance", "bindingStatus": "DISCOVERED", "notes": "Screenshot observed; Python repository."}, {"id": "A012", "platform": "GitHub", "account": "createaiplatform-netizen", "accountEmail": "createai.platform@gmail.com", "name": "webster-node", "type": "Repository", "visibility": "PUBLIC", "evidence": "VERIFIED_SCREENSHOT", "classification": "WEBSTER_NODE_LINEAGE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Screenshot observed; source authority unresolved."}, {"id": "A013", "platform": "GitHub", "account": "createaiplatform-netizen", "accountEmail": "createai.platform@gmail.com", "name": "Global-Jubilee", "type": "Repository", "visibility": "PUBLIC", "evidence": "VERIFIED_SCREENSHOT", "classification": "GOVERNANCE_LINEAGE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Screenshot observed."}, {"id": "A014", "platform": "GitHub", "account": "createaiplatform-netizen", "accountEmail": "createai.platform@gmail.com", "name": "Global-Healthcare-AI", "type": "Repository", "visibility": "PUBLIC", "evidence": "VERIFIED_SCREENSHOT", "classification": "HEALTHCARE_REPOSITORY", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Screenshot observed; public repository requires secret/history scan."}, {"id": "A015", "platform": "GitHub", "account": "createaiplatform-netizen", "accountEmail": "createai.platform@gmail.com", "name": "webster-node-origin", "type": "Repository", "visibility": "PUBLIC", "evidence": "VERIFIED_SCREENSHOT", "classification": "WEBSTER_NODE_ORIGIN", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Screenshot observed; TypeScript repository."}, {"id": "A016", "platform": "GitHub", "account": "createaiplatform-netizen", "accountEmail": "createai.platform@gmail.com", "name": "hyperscale-cloud-native-design", "type": "Repository", "visibility": "PUBLIC", "evidence": "VERIFIED_SCREENSHOT", "classification": "INFRASTRUCTURE_DESIGN", "group": "deployment", "bindingStatus": "DISCOVERED", "notes": "Screenshot observed; TypeScript repository."}, {"id": "A017", "platform": "GitHub", "account": "lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "IntegratedOperationsAI", "type": "Repository reference", "visibility": "UNKNOWN", "evidence": "HISTORICAL_REFERENCE", "classification": "LEGACY_REPOSITORY_REFERENCE", "group": "control_plane", "bindingStatus": "BLOCKED", "notes": "Previously referenced; current accessibility unresolved."}, {"id": "A018", "platform": "Replit", "account": "@SIVH", "accountEmail": "SIVH@mail.com", "name": "Attached Assets", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR_AND_SCREENSHOT", "classification": "ASSET_COLLECTION", "group": "recovery_export", "bindingStatus": "DISCOVERED", "notes": "Owned by the connected Replit workspace; read-only inspection timed out."}, {"id": "A019", "platform": "Replit", "account": "@SIVH", "accountEmail": "SIVH@mail.com", "name": "Care Facility Hub", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR_AND_SCREENSHOT", "classification": "CARE_SYSTEM_PRIVATE", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Owned by the connected Replit workspace; read-only inspection timed out."}, {"id": "A020", "platform": "Replit", "account": "@SIVH", "accountEmail": "SIVH@mail.com", "name": "AI Agent You", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR_AND_SCREENSHOT", "classification": "AI_PROTOTYPE_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Owned by the connected Replit workspace; read-only inspection timed out."}, {"id": "A021", "platform": "Replit", "account": "@SIVH", "accountEmail": "SIVH@mail.com", "name": "Agent Deployer", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR_AND_SCREENSHOT", "classification": "DEPLOYMENT_TOOL_PRIVATE", "group": "deployment", "bindingStatus": "DISCOVERED", "notes": "Owned by the connected Replit workspace; read-only inspection timed out."}, {"id": "A022", "platform": "Replit", "account": "@SIVH", "accountEmail": "SIVH@mail.com", "name": "Asset Manager", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR_AND_SCREENSHOT", "classification": "ASSET_REGISTRY_CANDIDATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Owned by the connected Replit workspace; read-only inspection timed out."}, {"id": "A023", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Global Health AI", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "HEALTH_AI_PRIVATE", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A024", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "QTruthIntel (done)", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_PROTOTYPE_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A025", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Source Exporter", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "SOURCE_EXPORT_TOOL_PRIVATE", "group": "recovery_export", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A026", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "CareFlow Nexus", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "CARE_SYSTEM_PRIVATE", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A027", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "CreateAI.Digital AI [partial title]", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_PROTOTYPE_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A028", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Ultimate AI Brain", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_PROTOTYPE_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A029", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Intelligence Installer", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_INFRASTRUCTURE_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A030", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Holistic Health AI [partial title]", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "HEALTH_AI_PRIVATE", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A031", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "ApexCare Nexus", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "CARE_SYSTEM_PRIVATE", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A032", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "AI Brain Platform", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_PLATFORM_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A033", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Platform Foundation", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "PLATFORM_FOUNDATION_CANDIDATE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A034", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Looking Screenshot", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "UI_PROTOTYPE_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A035", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Scroll Demo", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "UI_DEMO_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A036", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Global Health Connect [partial title]", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "HEALTH_AI_PRIVATE", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A037", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Private AI Brain", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_PLATFORM_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A038", "platform": "Replit", "account": "@lakesidetrinity", "accountEmail": "lakesidetrinitycarehomes@gmail.com", "name": "Infinite HealthBot", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "HEALTH_AI_PRIVATE", "group": "care", "bindingStatus": "DISCOVERED", "notes": "Observed in Recent Projects; source and deployment state not inspected."}, {"id": "A039", "platform": "Replit", "account": "@createaiplatfor [truncated]", "accountEmail": "createai.platform@gmail.com", "name": "Asset Manager", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "ASSET_REGISTRY_CANDIDATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Exact handle truncated in screenshot."}, {"id": "A040", "platform": "Replit", "account": "@kapeslakeside", "accountEmail": "kapeslakeside@gmail.com", "name": "AI Agent Master", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT", "classification": "AI_AGENT_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Source and runtime state unknown."}, {"id": "A041", "platform": "Replit", "account": "@kapeslakeside", "accountEmail": "kapeslakeside@gmail.com", "name": "Agent Master Plan", "type": "App / Project", "visibility": "PRIVATE", "evidence": "VERIFIED_SCREENSHOT_AND_EMAIL", "classification": "PLANNING_ARTIFACT_PRIVATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Replit notification also observed."}, {"id": "A042", "platform": "Base44", "account": "Sara's Workspace", "accountEmail": "sarajostadler@gmail.com", "name": "Sovereign Agent", "type": "App", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "PRIVATE_PROTOTYPE_PENDING_INSPECTION", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Owner shown in Base44 screenshot."}, {"id": "A043", "platform": "Base44", "account": "Sara's Workspace", "accountEmail": "sarajostadler@gmail.com", "name": "ForgeAI", "type": "App", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "PRIVATE_PROTOTYPE_PENDING_INSPECTION", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Owner shown in Base44 screenshot."}, {"id": "A044", "platform": "Base44", "account": "Sara's Workspace", "accountEmail": "sarajostadler@gmail.com", "name": "CodeLoop AI", "type": "App", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "PRIVATE_PROTOTYPE_PENDING_INSPECTION", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Owner shown in Base44 screenshot."}, {"id": "A045", "platform": "Base44", "account": "Sara's Workspace", "accountEmail": "sarajostadler@gmail.com", "name": "Jarvis — App", "type": "App", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "PRIVATE_PROTOTYPE_PENDING_INSPECTION", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Owner shown in Base44 screenshot."}, {"id": "A046", "platform": "Base44", "account": "Lakeside Trinity session", "accountEmail": "admin@lakesidetrinity.com", "name": "Private Recovery Cockpit", "type": "App", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR_AND_ADMIN_RECORD", "classification": "RECOVERY_TOOL_PRIVATE", "group": "recovery_export", "bindingStatus": "SCHEMA_INSPECTED", "notes": "Schemas found for RecoveryItem, RecoveryTask, SourceIntake, IdentityClue, and User. SourceIntake currently empty; visible recovery records appear template-like and are not the master digital sweep."}, {"id": "A047", "platform": "Base44", "account": "Lakeside Trinity session", "accountEmail": "admin@lakesidetrinity.com", "name": "FlowState", "type": "App", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR_AND_ADMIN_RECORD", "classification": "UNKNOWN_PENDING_INSPECTION", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Admin identity verified; deeper schema inspection blocked."}, {"id": "A048", "platform": "Base44", "account": "Lakeside Trinity session", "accountEmail": "UNKNOWN", "name": "MetaHub", "type": "App", "visibility": "PRIVATE", "evidence": "VERIFIED_CONNECTOR", "classification": "PLATFORM_PROTOTYPE_PRIVATE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Exists in connected account; deeper inspection blocked."}, {"id": "A049", "platform": "Lovable", "account": "Sara's Lovable", "accountEmail": "kapeslakeside@gmail.com", "name": "Webster Assurance", "type": "Project", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "WEBSTER_PROTOTYPE_PRIVATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Webster Node Totality / Golden Build / Zero-Drift interface observed."}, {"id": "A050", "platform": "Lovable", "account": "Sara's Lovable", "accountEmail": "kapeslakeside@gmail.com", "name": "Sovereign App Craft", "type": "Project", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "APP_BUILDER_SOURCE_CANDIDATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Builder project; TanStack route migration was previously reported."}, {"id": "A051", "platform": "v0", "account": "Sara workspace", "accountEmail": "", "name": "v0/admin-bdb70e7a", "type": "Workspace / Project", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "V0_ADMIN_WORKSPACE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Workspace existence observed; contents not inspected."}, {"id": "A052", "platform": "v0", "account": "Sara workspace", "accountEmail": "", "name": "Webster Node Origin", "type": "Workspace / Project", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "V0_WEBSTER_WORKSPACE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Workspace existence observed; contents not inspected."}, {"id": "A053", "platform": "v0", "account": "Sara workspace", "accountEmail": "", "name": "Hyperscale cloud-native…", "type": "Workspace / Project", "visibility": "UNKNOWN", "evidence": "VERIFIED_SCREENSHOT", "classification": "V0_INFRASTRUCTURE_WORKSPACE", "group": "deployment", "bindingStatus": "DISCOVERED", "notes": "Workspace existence observed; contents not inspected."}, {"id": "A054", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "unlimited.js", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "SOURCE_CANDIDATE", "group": "creator_ai", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A055", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "manifest.js", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "SOURCE_CANDIDATE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A056", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "index.js", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "SOURCE_CANDIDATE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A057", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "index.html", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "RUNTIME_CANDIDATE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A058", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "send_mail.py", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "SENSITIVE_CODE_REVIEW_REQUIRED", "group": "identity_comms", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A059", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "anchor.py", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "SOURCE_CANDIDATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A060", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "StadlerGold.py", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "FINANCIAL_OR_TRADING_REVIEW_REQUIRED", "group": "marketplace_finance", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A061", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "SovereignBridge.py", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "INTEGRATION_SOURCE_CANDIDATE", "group": "deployment", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A062", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "main.py", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "SOURCE_CANDIDATE", "group": "control_plane", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A063", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "document (1).txt", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "UNKNOWN_LOCAL_ARTIFACT", "group": "documentation", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A064", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "schema.yml", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "SCHEMA_CANDIDATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A065", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "table-2026-06-05.csv", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "DATA_ARTIFACT_PRIVATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A066", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "table-2026-06-05 (1).csv", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "DATA_ARTIFACT_PRIVATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A067", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "table-2026-06-05 (2).csv", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "DATA_ARTIFACT_PRIVATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A068", "platform": "Koder / iPhone Local", "account": "Local device", "accountEmail": "", "name": "table-2026-06-05 (3).csv", "type": "Local file", "visibility": "LOCAL_PRIVATE", "evidence": "VERIFIED_SCREENSHOT_FILENAME_ONLY", "classification": "DATA_ARTIFACT_PRIVATE", "group": "governance_evidence", "bindingStatus": "DISCOVERED", "notes": "Filename observed only; bytes and integrity not inspected."}, {"id": "A069", "platform": "Streamlit", "account": "Deployment account unresolved", "accountEmail": "", "name": "Autonomous Trading System (Advanced Single File)", "type": "Hosted runtime / deployment", "visibility": "WEB_OR_UNKNOWN", "evidence": "USER_REPORTED_OR_SCREENSHOT", "classification": "FINANCIAL_SYSTEM_QUARANTINE", "group": "deployment", "bindingStatus": "UNVERIFIED", "notes": "Page load observed only; broker, credentials, paper mode, and kill switch unverified."}, {"id": "A070", "platform": "Netlify", "account": "Deployment account unresolved", "accountEmail": "", "name": "webster-os-master-control.netlify.app", "type": "Hosted runtime / deployment", "visibility": "WEB_OR_UNKNOWN", "evidence": "USER_REPORTED_OR_SCREENSHOT", "classification": "DEPLOYMENT_COPY", "group": "deployment", "bindingStatus": "UNVERIFIED", "notes": "Previously reported READY; UI buttons reportedly incomplete."}, {"id": "A071", "platform": "Custom Domain", "account": "Deployment account unresolved", "accountEmail": "", "name": "os.websterintegrity.com", "type": "Hosted runtime / deployment", "visibility": "WEB_OR_UNKNOWN", "evidence": "USER_REPORTED_OR_SCREENSHOT", "classification": "PUBLIC_RUNTIME_LEAD", "group": "deployment", "bindingStatus": "UNVERIFIED", "notes": "Previously observed/reported; current runtime not rechecked in this assembly."}, {"id": "A072", "platform": "Vercel", "account": "Deployment account unresolved", "accountEmail": "", "name": "webster-os-framework-phi.vercel.app", "type": "Hosted runtime / deployment", "visibility": "WEB_OR_UNKNOWN", "evidence": "USER_REPORTED_OR_SCREENSHOT", "classification": "DEPLOYMENT_COPY", "group": "deployment", "bindingStatus": "UNVERIFIED", "notes": "Previously reported production deployment."}, {"id": "A073", "platform": "Vercel", "account": "Deployment account unresolved", "accountEmail": "", "name": "webster-class-infrastructure.vercel.app", "type": "Hosted runtime / deployment", "visibility": "WEB_OR_UNKNOWN", "evidence": "USER_REPORTED_OR_SCREENSHOT", "classification": "PUBLIC_DEMO_COPY", "group": "deployment", "bindingStatus": "UNVERIFIED", "notes": "Previously reported public demo."}, {"id": "A074", "platform": "Vercel", "account": "Deployment account unresolved", "accountEmail": "", "name": "v0-sovereign-os-ui.vercel.app", "type": "Hosted runtime / deployment", "visibility": "WEB_OR_UNKNOWN", "evidence": "USER_REPORTED_OR_SCREENSHOT", "classification": "DEPLOYMENT_COPY", "group": "deployment", "bindingStatus": "UNVERIFIED", "notes": "Previously used as canonical runtime candidate."}, {"id": "A075", "platform": "Vercel", "account": "Deployment account unresolved", "accountEmail": "", "name": "os-webster.vercel.app", "type": "Hosted runtime / deployment", "visibility": "WEB_OR_UNKNOWN", "evidence": "USER_REPORTED_OR_SCREENSHOT", "classification": "DEPLOYMENT_COPY", "group": "deployment", "bindingStatus": "UNVERIFIED", "notes": "Historical deployment reference."}];
+const KNOWN_ASSETS=75, DIRECT_EVIDENCE=62;
+const DOMAIN_ORDER=['care','creation','evidence','governance','community','infrastructure','recovery','enterprise'];
+
+const DOMAINS={
+ care:{title:'Care',color:'#72dca8',rgb:'114,220,168',touch:'Protective fold',touchDesc:'A soft enclosing swell that gathers inward before opening the care world.',sound:'warm rise',vibrate:[18,34,34],message:'Care should feel human before it feels administrative.',sub:'A documentation-first environment for residential care, family continuity, accountability, and safe escalation. It captures evidence without pretending to be clinical truth.',vitals:[['8','CARE LINEAGES'],['1','GOVERNED SURFACE'],['72H','PARTITION INTENT']],paths:[['Enter the Care Governance Console','Unify ApexCare, CareFlow, facility operations, and health-connect lineages.','care-console'],['Protect a human record','Begin from consent, identity, safety, and evidence boundaries.','protect-record'],['See care lineage','Reveal the eight recovered care systems and their proper authority.','care-lineage']]},
+ creation:{title:'Creation',color:'#aa93ff',rgb:'170,147,255',touch:'Bloom and release',touchDesc:'A light flutter expands outward, signaling possibility without silently committing anything.',sound:'rising shimmer',vibrate:[9,22,13,20,18],message:'Creation begins as possibility, not a project ticket.',sub:'A private owner-rooted world where ideas become isolated rooms, AI remains advisory, and builds cannot silently cross into public life.',vitals:[['21','CREATOR & AI'],['17','CONTROL PLANE'],['PRIVATE','OWNER ROOT']],paths:[['Begin with an intention','Open a room centered on purpose, affected humans, and the smallest honest first step.','new-intention'],['Convene the AI circle','Bring agents into an advisory orbit around the owner.','ai-circle'],['Trace the system ancestry','See which builders, nodes, and prototypes fed the current system.','creator-lineage']]},
+ evidence:{title:'Evidence',color:'#f2cc70',rgb:'242,204,112',touch:'Crystal lock',touchDesc:'A crisp double snap and faceted flash signal that identity has been recorded, not that truth has been proven.',sound:'faceted double chime',vibrate:[12,38,12],message:'Evidence is memory with boundaries.',sub:'Proof, lineage, receipts, and truth limits live here. A hash may establish identity, never authenticity, completeness, clinical judgment, or legal sufficiency.',vitals:[[String(KNOWN_ASSETS),'KNOWN ASSETS'],[String(DIRECT_EVIDENCE),'DIRECT EVIDENCE'],['FAIL-CLOSED','CLAIMS']],paths:[['Open the Memory Vault','Search every recovered account, build, repository, runtime, and artifact.','open-vault'],['Capture a proof','Begin a local evidence intake with explicit truth limits.','capture-proof'],['Read the truth boundary','Separate facts, reports, assumptions, hypotheses, and blocked claims.','truth-boundary']]},
+ governance:{title:'Governance',color:'#82bfff',rgb:'130,191,255',touch:'Weighted seal',touchDesc:'A deliberate press gathers weight, closes the boundary, and resolves with a firm final lock.',sound:'low seal',vibrate:[40,45,65],message:'Power must leave a trail.',sub:'The GMF nervous system separates advice from authority and requires visible progression through PENDING, LOCKED, APPROVED, and COMMITTED.',vitals:[['4','DECISION STATES'],['1','OWNER GATE'],['0','SILENT COMMITS']],paths:[['Open a governed decision','Begin with the decision, affected humans, evidence, and refusal conditions.','new-decision'],['Inspect authority','See who can propose, approve, commit, reject, and recover.','authority-map'],['Test the boundary','Pressure-test against safety, statutory, facility, and administrative precedence.','boundary-test']]},
+ community:{title:'Community',color:'#ff9cac',rgb:'255,156,172',touch:'Connected echoes',touchDesc:'Two linked pulses meet, separate, and return as a shared ripple.',sound:'paired resonance',vibrate:[16,45,16,70,16],message:'A universal system must recognize people without flattening them.',sub:'Family, neighbors, collaborators, public services, identity, and communication connect through consent and role-specific views.',vitals:[['HUMAN','FIRST'],['CONSENT','REQUIRED'],['ONE','IDENTITY LAYER']],paths:[['Find my people','Explore a consent-based relationship map rather than a harvested profile.','people-map'],['Enter the Public Commons','Open knowledge, services, work, and participation outside the private root.','commons'],['Choose how I am seen','Define identity and communication boundaries for each world.','identity-boundary']]},
+ infrastructure:{title:'Infrastructure',color:'#72e2d7',rgb:'114,226,215',touch:'Lattice assembly',touchDesc:'Precise ticks assemble into a connected structure, then settle into continuity.',sound:'mechanical sequence',vibrate:[7,18,7,18,7,18,24],message:'Infrastructure should be felt as continuity, not dependency.',sub:'Local nodes, rural connectivity, adapters, deployment copies, and the Runtime Mesh serve the human system without becoming its landlord.',vitals:[['11','RUNTIME RECORDS'],['LOCAL','FIRST'],['ADAPTERS','REPLACEABLE']],paths:[['See the Runtime Mesh','Map devices, hosting copies, domains, repositories, and unresolved authority.','runtime-mesh'],['Check continuity','Review offline behavior, recovery paths, receipts, and fail-closed degradation.','continuity'],['Bind an adapter','Require scope, identity, receipts, recovery, and exit before connection.','bind-adapter']]},
+ recovery:{title:'Recovery',color:'#ffd48a',rgb:'255,212,138',touch:'Reverse ripple',touchDesc:'Scattered energy returns inward, pauses, and lands in a stable last-known-good state.',sound:'descending resolve',vibrate:[22,22,18,22,14,45,32],message:'Recovery is the right to reconstruct.',sub:'Digital Mirror, source exports, snapshots, local packages, and SSI lineage preserve the ability to leave, rebuild, and prove what returned.',vitals:[['3','RECOVERY SYSTEMS'],['SSI','PIPELINE'],['EXIT','SOVEREIGN']],paths:[['Reconstruct my world','Begin from identities, evidence, source packages, and last-known-good state.','reconstruct'],['Create a Digital Mirror','Capture state, lineage, limitations, and the reconstruction recipe.','mirror'],['Prepare a sovereign exit','Name every dependency, export, credential boundary, and receipt.','sovereign-exit']]},
+ enterprise:{title:'Enterprise',color:'#c3cfdd',rgb:'195,207,221',touch:'Structured alignment',touchDesc:'Several distinct points move into order without losing their separate roles.',sound:'grounded chord',vibrate:[30,35,30],message:'Organizations are living responsibilities, not collections of software.',sub:'Business operations, procurement, finance, facilities, marketplaces, and accountability remain connected while preserving liability boundaries.',vitals:[['2','ENTERPRISE LINEAGES'],['1','PARENT AUTHORITY'],['PUBLIC','SEPARATE']],paths:[['See the operating world','Connect organizations, facilities, obligations, resources, and evidence.','operating-world'],['Trace a liability boundary','Mark where documentation ends and professional authority begins.','liability'],['Prepare public participation','Design the marketplace and commons as a separate governed surface.','public-participation']]}
+};
+
+function svgFor(key){
+ const common='viewBox="0 0 64 64" aria-hidden="true"';
+ if(key==='care')return `<svg ${common}><path class="fill glow" d="M12 30c0-11 8-20 20-20s20 9 20 20c0 15-20 25-20 25S12 45 12 30Z"/><path class="stroke" d="M22 32h20M32 22v20"/></svg>`;
+ if(key==='creation')return `<svg ${common}><path class="stroke glow" d="M32 5l5.5 19.5L58 32l-20.5 7.5L32 59l-5.5-19.5L6 32l20.5-7.5Z"/><circle class="fill" cx="32" cy="32" r="7"/></svg>`;
+ if(key==='evidence')return `<svg ${common}><path class="fill glow" d="M32 5 54 24 43 56H21L10 24Z"/><path class="stroke" d="M10 24h44M21 56l11-51 11 51M10 24l22 12 22-12"/></svg>`;
+ if(key==='governance')return `<svg ${common}><path class="fill glow" d="M32 5c7 6 14 8 22 9v17c0 14-9 23-22 28C19 54 10 45 10 31V14c8-1 15-3 22-9Z"/><path class="stroke" d="M21 31h22M27 23l-6 8 6 8M37 23l6 8-6 8"/></svg>`;
+ if(key==='community')return `<svg ${common}><circle class="stroke glow" cx="23" cy="27" r="13"/><circle class="stroke glow" cx="41" cy="27" r="13"/><circle class="stroke" cx="32" cy="42" r="13"/></svg>`;
+ if(key==='infrastructure')return `<svg ${common}><path class="stroke glow dash" d="M12 18 32 7l20 11v28L32 57 12 46Z"/><circle class="fill" cx="12" cy="18" r="4"/><circle class="fill" cx="32" cy="7" r="4"/><circle class="fill" cx="52" cy="18" r="4"/><circle class="fill" cx="52" cy="46" r="4"/><circle class="fill" cx="32" cy="57" r="4"/><circle class="fill" cx="12" cy="46" r="4"/><path class="stroke" d="M12 18 52 46M52 18 12 46M32 7v50"/></svg>`;
+ if(key==='recovery')return `<svg ${common}><path class="stroke glow" d="M47 18A21 21 0 1 0 53 35"/><path class="stroke" d="m47 8 1 11-11-1"/><path class="stroke" d="M32 19a13 13 0 1 0 11 20"/><circle class="fill" cx="32" cy="32" r="5"/></svg>`;
+ return `<svg ${common}><path class="stroke glow" d="M11 47 22 35l11 7 20-25M11 47l22-29 20 24"/><circle class="fill" cx="11" cy="47" r="4"/><circle class="fill" cx="22" cy="35" r="4"/><circle class="fill" cx="33" cy="42" r="4"/><circle class="fill" cx="33" cy="18" r="4"/><circle class="fill" cx="53" cy="17" r="4"/><circle class="fill" cx="53" cy="42" r="4"/></svg>`;
+}
+
+const sigilRoot=document.getElementById('sigils');
+sigilRoot.innerHTML=DOMAIN_ORDER.map(key=>{const d=DOMAINS[key];return `<button class="sigil ${key}" data-domain="${key}" style="--domain-color:${d.color};--color:var(--platinum);--rgb:${d.rgb}" aria-label="Enter ${d.title}"><span class="halo"></span>${svgFor(key)}<span class="status-dot"></span><span class="touch-name">${d.title.toUpperCase()}</span></button>`}).join('');
+const sigils=[...document.querySelectorAll('.sigil')];
+const dome=document.getElementById('dome');
+let phase=0,lastFrame=0,sensoryMode='full',soundOn=false,audioCtx=null,masterGain=null,compressor=null;
+
+function positionSigils(dt=16){
+ const compact=innerWidth<600, radius=Math.min(dome.getBoundingClientRect().width*(compact?.35:.37),compact?174:235);
+ const speed=sensoryMode==='full'?.000065:sensoryMode==='calm'?.000022:0; phase+=dt*speed;
+ sigils.forEach((s,i)=>{const a=(-Math.PI/2)+(i*2*Math.PI/sigils.length)+phase;const wobble=sensoryMode==='still'?0:Math.sin(phase*2+i*.9)*(sensoryMode==='calm'?1.5:4);const x=Math.cos(a)*(radius+wobble),y=Math.sin(a)*(radius+wobble);s.style.transform=`translate(${x}px,${y}px)`});
+}
+addEventListener('resize',()=>positionSigils(0));
+
+async function ensureAudio(){
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C)return {ok:false,reason:'Web Audio is unavailable in this browser.'};
+ try{
+  if(!audioCtx){
+   audioCtx=new C();
+   masterGain=audioCtx.createGain();
+   masterGain.gain.value=.78;
+   compressor=audioCtx.createDynamicsCompressor();
+   compressor.threshold.value=-18;
+   compressor.knee.value=16;
+   compressor.ratio.value=5;
+   compressor.attack.value=.004;
+   compressor.release.value=.22;
+   masterGain.connect(compressor).connect(audioCtx.destination);
+  }
+  if(audioCtx.state!=='running')await audioCtx.resume();
+  const silent=audioCtx.createBuffer(1,1,audioCtx.sampleRate);
+  const source=audioCtx.createBufferSource();
+  source.buffer=silent;
+  source.connect(masterGain);
+  source.start(0);
+  return {
+   ok:audioCtx.state==='running',
+   reason:audioCtx.state==='running'?'Audio engine running.':`Audio engine state: ${audioCtx.state}.`
+  };
+ }catch(error){
+  return {ok:false,reason:error?.message||'Audio activation failed.'};
+ }
+}
+function tone(freq,start,duration,type='sine',gain=.075,detune=0){
+ if(!soundOn||!audioCtx||audioCtx.state!=='running'||!masterGain)return;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ const now=audioCtx.currentTime;
+ o.type=type;
+ o.frequency.setValueAtTime(freq,now+start);
+ o.detune.setValueAtTime(detune,now+start);
+ g.gain.setValueAtTime(.0001,now+start);
+ g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),now+start+.014);
+ g.gain.exponentialRampToValueAtTime(.0001,now+start+duration);
+ o.connect(g).connect(masterGain);
+ o.start(now+start);
+ o.stop(now+start+duration+.035);
+}
+function playSound(key){
+ if(!soundOn||!audioCtx||audioCtx.state!=='running')return;
+ const patterns={
+  care:[
+   [262,0,.24,'sine',.075,-4],
+   [330,.12,.30,'sine',.060,3],
+   [392,.25,.34,'triangle',.035,0]
+  ],
+  creation:[
+   [440,0,.11,'triangle',.066,-5],
+   [554,.08,.13,'triangle',.060,3],
+   [659,.17,.17,'sine',.055,0],
+   [880,.29,.28,'sine',.032,4]
+  ],
+  evidence:[
+   [988,0,.09,'sine',.080,0],
+   [1319,.12,.10,'sine',.072,0],
+   [659,.245,.18,'triangle',.035,0]
+  ],
+  governance:[
+   [196,0,.34,'triangle',.075,0],
+   [294,.18,.27,'sine',.055,-4],
+   [392,.31,.20,'sine',.034,0]
+  ],
+  community:[
+   [349,0,.20,'sine',.066,-3],
+   [523,.10,.23,'sine',.060,3],
+   [698,.27,.24,'triangle',.036,0]
+  ],
+  infrastructure:[
+   [523,0,.055,'square',.040,0],
+   [659,.085,.055,'square',.037,0],
+   [784,.17,.065,'square',.034,0],
+   [988,.27,.13,'triangle',.044,0]
+  ],
+  recovery:[
+   [784,0,.11,'sine',.054,0],
+   [659,.10,.12,'sine',.055,-3],
+   [523,.21,.13,'sine',.058,2],
+   [392,.33,.24,'triangle',.054,0],
+   [494,.47,.28,'sine',.033,0]
+  ],
+  enterprise:[
+   [220,0,.31,'triangle',.067,0],
+   [330,.02,.31,'sine',.052,-3],
+   [440,.04,.31,'sine',.040,3],
+   [550,.18,.25,'sine',.026,0]
+  ],
+  northstar:[
+   [440,0,.20,'sine',.062,-3],
+   [660,.14,.28,'sine',.057,2],
+   [880,.31,.38,'triangle',.045,0],
+   [1320,.50,.31,'sine',.026,4]
+  ]
+ };
+ (patterns[key]||patterns.northstar).forEach(p=>tone(...p));
+}
+async function activateSound(){
+ const result=await ensureAudio();
+ const resultEl=document.getElementById('soundResult');
+ if(!result.ok){
+  soundOn=false;
+  document.documentElement.dataset.sound='off';
+  resultEl.textContent=result.reason;
+  resultEl.className='sound-result warn';
+  return false;
+ }
+ soundOn=true;
+ document.documentElement.dataset.sound='on';
+ const toggle=document.getElementById('soundToggle');
+ toggle.classList.add('on');
+ toggle.title='Sound on';
+ document.getElementById('sensoryState').textContent='SOUND ON';
+ resultEl.textContent='Audio engine active. If you still hear nothing, turn off iPhone Silent Mode and raise the volume.';
+ resultEl.className='sound-result good';
+ playSound('northstar');
+ return true;
+}
+function vibrate(key){const p=DOMAINS[key]?.vibrate||[18,25,28];try{if(navigator.vibrate)navigator.vibrate(p)}catch(_){}}
+
+function effect(key,el,clientX,clientY){
+ const r=el.getBoundingClientRect(),x=clientX||r.left+r.width/2,y=clientY||r.top+r.height/2,d=DOMAINS[key],layer=document.getElementById('effects');
+ const add=(cls,styles={})=>{const n=document.createElement('i');n.className='fx '+cls;n.style.setProperty('--x',x+'px');n.style.setProperty('--y',y+'px');n.style.setProperty('--color',d.color);Object.entries(styles).forEach(([k,v])=>n.style.setProperty(k,v));layer.appendChild(n);setTimeout(()=>n.remove(),900)};
+ if(key==='care'){add('ring');setTimeout(()=>add('ring'),120)}
+ else if(key==='creation'){for(let i=0;i<9;i++){const a=i*2*Math.PI/9,dist=45+Math.random()*25;add('spark',{'--dx':Math.cos(a)*dist+'px','--dy':Math.sin(a)*dist+'px'})}}
+ else if(key==='evidence'){for(let i=0;i<6;i++){const a=i*Math.PI/3,dist=34+Math.random()*20;add('shard',{'--dx':Math.cos(a)*dist+'px','--dy':Math.sin(a)*dist+'px','--rot':(i*30)+'deg'})}}
+ else if(key==='governance'){add('grid');setTimeout(()=>add('ring'),140)}
+ else if(key==='community'){add('ring');setTimeout(()=>add('ring'),170);setTimeout(()=>add('ring'),340)}
+ else if(key==='infrastructure'){for(let i=0;i<3;i++)setTimeout(()=>add('grid'),i*110)}
+ else if(key==='recovery'){for(let i=0;i<8;i++){const a=i*2*Math.PI/8,dist=55;add('spark',{'--dx':Math.cos(a)*-dist+'px','--dy':Math.sin(a)*-dist+'px'})}}
+ else {add('grid');setTimeout(()=>add('grid'),160)}
+}
+function touchSignature(key,el,e){
+ el.classList.add('pressed','active');
+ clearTimeout(el._activeTimer);
+ el._activeTimer=setTimeout(()=>el.classList.remove('pressed'),520);
+ setTimeout(()=>el.classList.remove('active'),1450);
+ playSound(key);
+ vibrate(key);
+ effect(key,el,e?.clientX,e?.clientY);
+}
+
+const panel=document.getElementById('domainPanel');
+function openDomain(key){
+ const d=DOMAINS[key];panel.style.setProperty('--domain-color',d.color);panel.style.setProperty('--domain-rgb',d.rgb);
+ document.getElementById('domainMini').innerHTML=svgFor(key);document.getElementById('domainTitle').textContent=d.title;document.getElementById('domainMessage').textContent=d.message;document.getElementById('domainSub').textContent=d.sub;
+ document.getElementById('touchName').textContent=d.touch;document.getElementById('touchDescription').textContent=d.touchDesc;
+ document.getElementById('vitals').innerHTML=d.vitals.map(v=>`<span class="vital"><strong>${v[0]}</strong>${v[1]}</span>`).join('');
+ document.getElementById('paths').innerHTML=d.paths.map(p=>`<button class="path" data-action="${p[2]}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join('');
+ document.querySelectorAll('.path').forEach(b=>b.onclick=()=>runPath(key,b.dataset.action));panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.getElementById('panelCard').scrollTop=0
+}
+function closePanel(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true')}
+sigils.forEach(s=>{
+ s.addEventListener('pointerdown',e=>{s.setPointerCapture?.(e.pointerId);touchSignature(s.dataset.domain,s,e)});
+ s.addEventListener('click',()=>openDomain(s.dataset.domain))
+});
+document.getElementById('panelClose').onclick=closePanel;panel.onclick=e=>{if(e.target===panel)closePanel()};
+
+function runPath(domain,action){
+ if(action==='open-vault'){closePanel();openVault();return}
+ const messages={
+ 'care-console':'The Care world opens as a warm human timeline with consent and safety before workflow.',
+ 'protect-record':'The Golden Dome encloses identity, consent, safety, and evidence before the record can move.',
+ 'care-lineage':'Eight care lineages remain preserved beneath one accountable surface.',
+ 'new-intention':'A private creation room forms around purpose, affected humans, evidence, and the smallest honest first step.',
+ 'ai-circle':'AI enters as named advisors with visible scope and no silent authority.',
+ 'creator-lineage':'The Nexus traces builders, agents, repositories, and local artifacts back to evidence.',
+ 'capture-proof':'Evidence intake begins with source, claim, limitation, owner confirmation, and local fingerprint.',
+ 'truth-boundary':'Facts, reports, assumptions, hypotheses, and blocked claims remain visibly separate.',
+ 'new-decision':'A PENDING decision forms and cannot advance without evidence and explicit authority.',
+ 'authority-map':'Authority becomes a visible constellation, not a hidden permission table.',
+ 'boundary-test':'The decision is tested in order: Safety, Statutory, Facility, Administrative.',
+ 'people-map':'Relationships appear as consented pathways rather than harvested profiles.',
+ 'commons':'The Public Commons stays outside the private root and receives only released material.',
+ 'identity-boundary':'Each relationship receives purpose, duration, identity, and revocation.',
+ 'runtime-mesh':'The Runtime Mesh distinguishes local nodes, adapters, deployment copies, and unresolved authority.',
+ 'continuity':'Connectivity loss produces a named safe state instead of silent corruption.',
+ 'bind-adapter':'No provider binds without scope, identity, receipt, recovery, and exit.',
+ 'reconstruct':'Recovery starts from last-known-good evidence rather than the newest copy.',
+ 'mirror':'A Digital Mirror captures state, lineage, limitations, and reconstruction instructions.',
+ 'sovereign-exit':'The exit plan proves the system can leave without losing itself.',
+ 'operating-world':'Organizations, facilities, people, obligations, and resources connect without collapsing into one database.',
+ 'liability':'The system marks where evidence ends and professional authority begins.',
+ 'public-participation':'Public participation opens through a separate governed surface with release receipts.'
+ };notice(messages[action]||'This pathway is preserved for the next functional layer.')
+}
+
+const northstarModal=document.getElementById('northstarModal');
+document.getElementById('northstar').addEventListener('pointerdown',e=>{playSound('northstar');effect('creation',document.getElementById('northstar'),e.clientX,e.clientY)});
+document.getElementById('northstar').onclick=()=>{northstarModal.classList.add('open');northstarModal.setAttribute('aria-hidden','false');setTimeout(()=>document.getElementById('need').focus(),350)};
+document.getElementById('northstarClose').onclick=()=>northstarModal.classList.remove('open');
+document.getElementById('routeNeed').onclick=()=>{
+ const input=document.getElementById('need').value.trim().toLowerCase();if(!input){notice('Tell Northstar what needs care.');return}
+ const lex={recovery:['recover','lost','restore','backup','export','missing','rebuild'],care:['resident','care','med','facility','health','staff','client','patient'],evidence:['evidence','proof','verify','receipt','record','audit','document','hash'],governance:['approve','decision','policy','rule','permission','authority','compliance','risk'],creation:['create','build','idea','app','design','invent','project','ai'],infrastructure:['deploy','server','cloud','domain','offline','network','github','replit','vercel'],community:['people','community','family','contact','public','neighbor','message','identity'],enterprise:['business','company','money','market','operations','procurement','job']};
+ let best='creation',score=-1;Object.entries(lex).forEach(([k,words])=>{const s=words.reduce((n,w)=>n+(input.includes(w)?1:0),0);if(s>score){score=s;best=k}});
+ const d=DOMAINS[best];document.getElementById('routeDomain').textContent='NORTHSTAR PATH · '+d.title.toUpperCase();document.getElementById('routeTitle').textContent=d.message;document.getElementById('routeWhy').textContent=score>0?'Your words point toward '+d.title+'. Northstar begins there while keeping the other domains visible.':'The need is not specific enough to classify safely. Creation is offered only as a starting point.';document.getElementById('routeBox').classList.add('show');playSound(best);setTimeout(()=>{northstarModal.classList.remove('open');openDomain(best)},1900)
+};
+
+const vault=document.getElementById('vault');
+function openVault(){vault.classList.add('open');drawVault('');setTimeout(()=>document.getElementById('vaultSearch').focus(),400)}
+function drawVault(q){q=(q||'').toLowerCase().trim();const rows=ASSETS.filter(a=>!q||JSON.stringify(a).toLowerCase().includes(q));document.getElementById('vaultGrid').innerHTML=rows.map(a=>`<article class="asset"><div class="asset-top"><span class="asset-id">${esc(a.id)}</span><div><b>${esc(a.name)}</b><small>${esc(a.platform)} · ${esc(a.account||'account unresolved')}</small></div></div><div class="tags"><span class="tag">${esc(a.group)}</span><span class="tag">${esc(a.evidence)}</span><span class="tag">${esc(a.bindingStatus)}</span></div></article>`).join('')}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('vaultClose').onclick=()=>vault.classList.remove('open');document.getElementById('vaultSearch').oninput=e=>drawVault(e.target.value);
+
+const lab=document.getElementById('touchLab');
+document.getElementById('labOpen').onclick=()=>{lab.classList.add('open');drawLab()};
+document.getElementById('labClose').onclick=()=>lab.classList.remove('open');
+function drawLab(){
+ document.getElementById('labGrid').innerHTML=DOMAIN_ORDER.map(k=>{const d=DOMAINS[k];return `<button class="lab-button" data-domain="${k}" style="--color:${d.color};--rgb:${d.rgb}">${svgFor(k)}<b>${d.title}</b><small>${d.touch}</small></button>`}).join('');
+ document.querySelectorAll('.lab-button').forEach(b=>b.onclick=e=>touchSignature(b.dataset.domain,b,e));
+ const vib=!!navigator.vibrate, audioCap=!!(window.AudioContext||window.webkitAudioContext), pressure='PointerEvent' in window;
+ document.getElementById('capability').innerHTML=`<strong>THIS DEVICE</strong><br>Custom web audio: ${audioCap?'available':'unavailable'} · Browser vibration: ${vib?'available':'not exposed'} · Touch pressure events: ${pressure?'available':'limited'}<br><br>On iPhone, true differentiated physical haptics require the future native Core Haptics shell. This web build provides distinct motion, light, pressure response, and optional sound now.`
+}
+
+const modes=['full','calm','still'];
+document.getElementById('sensoryToggle').onclick=()=>{const i=modes.indexOf(sensoryMode);sensoryMode=modes[(i+1)%modes.length];document.documentElement.dataset.sensory=sensoryMode;document.getElementById('sensoryState').textContent=sensoryMode.toUpperCase()+' SENSORY';document.getElementById('sensoryToggle').textContent=sensoryMode==='full'?'∞':sensoryMode==='calm'?'◌':'•';notice(sensoryMode==='full'?'Full sensory world engaged.':sensoryMode==='calm'?'Calm sensory world engaged.':'Motion is still. Touch again to restore it.')};
+document.getElementById('soundEntry').onclick=async()=>{
+ const ok=await activateSound();
+ if(ok){
+  setTimeout(()=>{
+   document.getElementById('soundGate').classList.remove('open');
+   document.getElementById('soundGate').setAttribute('aria-hidden','true');
+  },520);
+ }
+};
+document.getElementById('quietEntry').onclick=()=>{
+ document.getElementById('soundGate').classList.remove('open');
+ document.getElementById('soundGate').setAttribute('aria-hidden','true');
+ notice('Quiet mode entered. Tap the music control to activate sound later.');
+};
+
+document.getElementById('soundToggle').onclick=async()=>{
+ if(soundOn){
+  soundOn=false;
+  document.documentElement.dataset.sound='off';
+  document.getElementById('soundToggle').classList.remove('on');
+  document.getElementById('soundToggle').title='Sound off';
+  document.getElementById('sensoryState').textContent=sensoryMode==='full'?'FULL':sensoryMode.toUpperCase();
+  notice('Sound signatures are off.');
+ }else{
+  const ok=await activateSound();
+  notice(ok?'Sound signatures are active.':'Sound could not be activated.');
+ }
+};
+
+const cursor=document.getElementById('touchCursor');
+addEventListener('pointerdown',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';cursor.classList.add('show')},{passive:true});
+addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'){cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'}},{passive:true});
+addEventListener('pointerup',()=>cursor.classList.remove('show'),{passive:true});
+
+let noticeTimer;function notice(t){const n=document.getElementById('notice');n.textContent=t;n.classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.classList.remove('show'),3200)}
+
+const sky=document.getElementById('sky'),sx=sky.getContext('2d'),nexus=document.getElementById('nexus'),nx=nexus.getContext('2d');let stars=[];
+function resize(){const d=Math.min(devicePixelRatio||1,2);[sky,nexus].forEach(c=>{c.width=innerWidth*d;c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'});sx.setTransform(d,0,0,d,0,0);nx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(135,Math.floor(innerWidth/3.2))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.2,v:Math.random()*.15+.025,p:Math.random()*Math.PI*2}));positionSigils(0)}
+addEventListener('resize',resize);resize();
+function qpt(p0,p1,p2,t){const u=1-t;return{x:u*u*p0.x+2*u*t*p1.x+t*t*p2.x,y:u*u*p0.y+2*u*t*p1.y+t*t*p2.y}}
+function animate(t){
+ const dt=lastFrame?Math.min(40,t-lastFrame):16;lastFrame=t;positionSigils(dt);sx.clearRect(0,0,innerWidth,innerHeight);
+ for(const s of stars){if(sensoryMode!=='still'){const f=sensoryMode==='full'?1:.35;s.y-=s.v*f;s.p+=.006*f;if(s.y<0)s.y=innerHeight}sx.globalAlpha=.08+Math.sin(s.p)*.03+s.r*.055;sx.fillStyle=s.r>1?'#f2cc70':'#72e2d7';sx.beginPath();sx.arc(s.x,s.y,s.r,0,Math.PI*2);sx.fill()}
+ nx.clearRect(0,0,innerWidth,innerHeight);const c=document.getElementById('northstar').getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2;
+ sigils.forEach((s,i)=>{const r=s.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,d=DOMAINS[s.dataset.domain],p0={x:cx,y:cy},p2={x:tx,y:ty},p1={x:(cx+tx)/2+(ty-cy)*.08,y:(cy+ty)/2-(tx-cx)*.08};nx.strokeStyle=d.color;nx.globalAlpha=.1;nx.lineWidth=.8;nx.beginPath();nx.moveTo(cx,cy);nx.quadraticCurveTo(p1.x,p1.y,tx,ty);nx.stroke();if(sensoryMode!=='still'){const packets=sensoryMode==='full'?2:1;for(let k=0;k<packets;k++){const p=((t/(1900+i*52)+i*.11+k*.5)%1),pt=qpt(p0,p1,p2,p);nx.globalAlpha=.32;nx.fillStyle=d.color;nx.beginPath();nx.arc(pt.x,pt.y,sensoryMode==='full'?2:1.4,0,Math.PI*2);nx.fill()}}});
+ requestAnimationFrame(animate)
+}
+requestAnimationFrame(animate);
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(vault.classList.contains('open'))vault.classList.remove('open');else if(lab.classList.contains('open'))lab.classList.remove('open');else if(northstarModal.classList.contains('open'))northstarModal.classList.remove('open');else closePanel()}})
+
+// Global Benchmark website interactions
+document.querySelectorAll('[data-scroll]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.getElementById(button.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+document.getElementById('benchmarkAsk')?.addEventListener('click',()=>document.getElementById('northstar')?.click());
+document.getElementById('chapterNorthstar')?.addEventListener('click',()=>document.getElementById('northstar')?.click());
+document.getElementById('benchmarkEvidence')?.addEventListener('click',openVault);
+document.getElementById('trustVault')?.addEventListener('click',openVault);
+document.getElementById('chapterDome')?.addEventListener('click',()=>notice('Trust boundary: private by default, explicit consent, owner approval, and no silent commits.'));
+document.getElementById('chapterNexus')?.addEventListener('click',()=>openDomain('infrastructure'));
+document.getElementById('accessExplore')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('accessStatus')?.addEventListener('click',()=>notice('PRIVATE · LOCAL · 75 KNOWN ASSETS · PUBLIC RELEASE BLOCKED'));
+
+</script>
+</body>
+</html>

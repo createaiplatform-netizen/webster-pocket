@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<title>Creator Hub v0.2</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#f7f4ee; --panel:#fffdf8; --panel2:#f1ede4; --ink:#202124; --muted:#6b675f;
+  --line:#ded8cb; --gold:#b69251; --green:#4f7f5f; --red:#a95454; --blue:#557b9d;
+  --shadow:0 18px 45px rgba(48,40,25,.12); --radius:22px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:linear-gradient(180deg,#faf8f3 0%,var(--bg) 70%);
+  color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;
+  min-height:100vh; padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom)) 0;
+}
+header{
+  position:sticky; top:0; z-index:10; backdrop-filter:blur(18px);
+  background:rgba(247,244,238,.86); border-bottom:1px solid rgba(222,216,203,.65);
+  padding:14px 18px 12px;
+}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-size:25px;line-height:1.05;margin:4px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+main{padding:16px; max-width:900px; margin:auto}
+.card{
+  background:rgba(255,253,248,.94); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:16px; margin:12px 0;
+}
+.card.flat{box-shadow:none;background:#fffdf8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid.one{grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+button,.btn{
+  width:100%; border:1px solid var(--line); border-radius:18px; background:#fffdf8; color:var(--ink);
+  padding:13px 12px; font-size:15px; font-weight:800; text-align:left;
+  box-shadow:0 8px 18px rgba(47,39,23,.08);
+}
+button:active{transform:translateY(1px)}
+button.primary{background:#243026;color:white;border-color:#243026}
+button.green{background:#e9f2e8;border-color:#bfd4bc;color:#25442d}
+button.red{background:#f6eaea;border-color:#e1c2c2;color:#743131}
+button.gold{background:#fbf3df;border-color:#e8d4a6;color:#6c5422}
+button:disabled{opacity:.55}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  padding:7px 10px;font-size:12px;font-weight:800;background:#fffdf8;color:var(--muted);margin:3px 3px 3px 0;
+}
+.badge.green{border-color:#bed6c0;color:#315e3c;background:#eff8ef}
+.badge.red{border-color:#e2c0c0;color:#823939;background:#fff0ef}
+.badge.gold{border-color:#e7d19c;color:#71551b;background:#fff8e9}
+.badge.blue{border-color:#c4d7e7;color:#3d617d;background:#eef7ff}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:18px;padding:12px;background:#fffefb}
+.item h3{font-size:16px;margin:0 0 5px}
+.item p{margin:2px 0;color:var(--muted);font-size:13px}
+.split{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:pre-wrap;background:#f5f1e8;border:1px solid var(--line);padding:12px;border-radius:16px;overflow:auto}
+input,textarea,select{
+  width:100%;border:1px solid var(--line);border-radius:16px;background:#fffdf8;padding:12px;font:inherit;margin:6px 0 10px;
+}
+textarea{min-height:110px}
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(255,253,248,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
+}
+nav button{
+  text-align:center;padding:9px 3px;border-radius:16px;font-size:11px;box-shadow:none;background:transparent;border-color:transparent;color:var(--muted)
+}
+nav button.active{background:#efe8d8;color:#1f2620;border-color:#e1d5bf}
+.hidden{display:none!important}
+.small{font-size:12px;color:var(--muted)}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.statusbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Private Phone Root • Creator Hub v0.2</div>
+  <h1 id="screenTitle">Command Center</h1>
+  <p class="sub" id="screenSub">Private root vault. Public release blocked. Sensitive systems sealed.</p>
+</header>
+
+<main id="app"></main>
+
+<nav id="bottomNav">
+  <button data-screen="command" class="active">⌂<br>Home</button>
+  <button data-screen="atlas">◎<br>Atlas</button>
+  <button data-screen="mirror">◆<br>Mirror</button>
+  <button data-screen="evidence">▣<br>Vault</button>
+  <button data-screen="more">☰<br>More</button>
+</nav>
+
+<input id="fileInput" type="file" class="hidden" multiple>
+
+<script>
+(function harden(){
+  const blocked = function(){ throw new Error("Network calls are blocked by Creator Hub v0.2 private mode."); };
+  try { window.fetch = blocked; } catch(e){}
+  try { window.XMLHttpRequest = function(){ throw new Error("XMLHttpRequest blocked."); }; } catch(e){}
+  try { window.WebSocket = function(){ throw new Error("WebSocket blocked."); }; } catch(e){}
+  try { window.EventSource = function(){ throw new Error("EventSource blocked."); }; } catch(e){}
+})();
+
+const STORE_KEY="creatorHubV02State";
+const now=()=>new Date().toISOString();
+
+const lifePillars=[
+"Identity Vault","Digital Account Vault","Business / Brand Vault","Creative / Product Vault",
+"Home / Household Vault","Finance / Risk Vault","Healthcare / Care Vault","Legal / Compliance Vault",
+"Education / Training Vault","Work / Jobs Vault","Family / Children Vault","Government / Civic Vault",
+"Device / Phone Vault","Social / Public Exposure Vault","Vehicles / Travel Vault","Emergency / Safety Vault"
+];
+
+const chambers=[
+"AI Judge / Adjudication Bench","Security Officer","Evidence Archivist","Life Atlas Librarian",
+"Legal / Compliance Reviewer","Finance / Risk Reviewer","Healthcare Safety Reviewer","Business Architect",
+"Product / Clothing Builder","Website / App Builder","Marketplace Strategist","Family / Children Workspace Guardian",
+"Public Release Auditor","Trust / Entity Advisor","Justice / Rights / Records Chamber"
+];
+
+const judgeDecisions=[
+"ALLOW_INTERNAL","IMPORT_EVIDENCE_ONLY","CREATE_PROJECT_ROOM","CREATE_CASE_ROOM","CREATE_MARKETPLACE_DRAFT",
+"REQUEST_RECORDS","FLAG_DUE_PROCESS_REVIEW","FLAG_FRAUD_INDICATOR","FLAG_LICENSE_REVIEW","FLAG_TAX_ADVOCATE_REVIEW",
+"ESCALATE_HUMAN_REVIEW","ESCALATE_ATTORNEY_REVIEW","ESCALATE_CPA_REVIEW","ESCALATE_TAXPAYER_ADVOCATE_REVIEW",
+"ESCALATE_LICENSING_COUNSEL_REVIEW","SENSITIVE_SEAL","BLOCK","BLOCK_PUBLIC_USE"
+];
+
+const testGroups={
+"Creator Hub / OS Phone Labs":["Creator Hub v0.1 private local prototype","Creator Hub mobile shell","Owner Command Center","Evidence Vault","Review Gate","Marketplace Router","Digital Mirror interface"],
+"Replit / SIVH / App Trails":["SIVH workspace","AI Agent You","Attached Assets","Care Facility Hub","Agent Deployer","Asset Manager","Agent-Master-Plan","Private AI Brain","AI Brain Platform","Ultimate AI Brain","Create AI Platform","Platform Foundation","Omega AI","Lakeside Trinity Integrated Operations AI","KareFlow Nexus","Global Health Connect","Apex Care Nexus","Nexus Global Health AI"],
+"GitHub / Repo Trails":["createaiplatform-netizen GitHub identity","webster-integrity-systems/gmf-core-node","sovereign-arch/gmf-standard-lib","Repo with unpulled changes / merge conflict risk"],
+"Vercel / v0 / Deployment Trails":["v0-sovereign-os-ui","kapeslakeside-1453’s projects","admin-59481226’s projects","vusercontent.net preview hosting","failed Vercel production deployment emails"],
+"Google Drive / Workspace / Apps Script":["O.S. Platform Archive","Sovereign Lattice","JubileeEngine Apps Script","Stadler Sovereign OS Platform Audit","Google Keep / Docs / Sheets / Slides evidence"],
+"Brand / Product / Marketplace":["TrendyVibes","Trendy Vibes","TrendyVibes Boutique","trendyvibes@mail.com","Product / Clothing Marketplace drafts","Design Studio concepts","Cricut / Canva / Adobe / Zazzle / Etsy / Shopify references"],
+"Website / No-Code / App Builder":["Wix","Wix Studio","Spaces by Wix","Weebly","Webador","AppSheet","Base44","Lovable","CodeSandbox","Make.com","Adalo","Universe","AppDeploy"],
+"Business / Governance / Compliance":["Webster Integrity Systems","Governance Modernization Framework","GMF-Core-Node","MVGK","SSI","Webster Node","Justice / Rights / Records Engine","Universal Council Protocol"],
+"Local iPhone / Files / Device Trails":["On My iPhone","Koder","OnionShare","Termius","Canva local folder","Word local files","PDF Expert","Dropbox","OneDrive","iCloud Drive","Recently Deleted"]
+};
+
+const screens = {
+command:["Command Center","Private root command shell. Nothing public. Nothing writes outside the app."],
+atlas:["Life Atlas","Sixteen locked life categories. External apps are sources, not the vault."],
+mirror:["Digital Mirror","Approval console and mirrored recovery operator."],
+evidence:["Evidence Vault","Local evidence intake, import, export, and sealed records."],
+source:["Source Registry","Every source is classified before use."],
+test:["Test Registry","All old prototypes, repos, apps, folders, and test environments."],
+council:["AI Council","Professional chambers route evidence and decisions."],
+judge:["AI Judge Bench","Internal decision engine with cautious language only."],
+justice:["Justice Chamber","Court, licensing, tax, rights, fraud indicators, and records gaps."],
+cases:["Case Rooms","Private case templates and review packets."],
+timeline:["Timeline Builder","Evidence-supported timelines and record gaps."],
+requests:["Record Request Center","Draft requests only. Outbound transmission is gated."],
+redaction:["Redaction Console","Seal or redact sensitive data before any review."],
+projects:["Project Rooms","Private workspaces created from evidence."],
+builders:["Builder Modules","Internal replacements for design, app, document, product, and ops tools."],
+market:["Marketplace Drafts","Drafts only. Publishing blocked."],
+public:["Public Sandbox","Future public product layer. Locked and demo-data only."],
+release:["Public Release Gate","Public release checklist. All unchecked by default."],
+trust:["Trust / Entity Review","Attorney/CPA/IP review queue. No legal structure chosen here."],
+ip:["IP Asset Registry","Brand, copyright, trademark candidate, and contributor evidence."],
+seals:["Sensitive Seals","Finance, healthcare, crypto, identity, children, and secrets sealed."],
+redlock:["Red Lock Queue","One-by-one approval required for sensitive actions."],
+handoff:["AI Handoff Room","Paste or import Gemini/ChatGPT outputs here. Creator Hub becomes the shared review room."],
+settings:["Settings / Export","Local JSON import/export and full snapshot download."],
+more:["More","All Creator Hub rooms and tools."]
+};
+
+function seedState(){
+  const tests=[];
+  Object.entries(testGroups).forEach(([group,items])=>{
+    items.forEach((name,i)=>tests.push({
+      id:"test_"+(tests.length+1), name, group, evidence_status:"USER_REPORTED",
+      public_status:name.includes("Vercel")||name.includes("v0")?"PUBLIC_STATUS_UNKNOWN":"PRIVATE",
+      quarantine_status:"QUARANTINED_DEFAULT", next_safe_action:"Verify evidence and import read-only proof", blocked_actions:["merge","deploy","delete","publish"]
+    }));
+  });
+  return {
+    created: now(), globalStatus:"PRIVATE", publicDeploy:"BLOCKED", publishing:"BLOCKED",
+    lifePillars, chambers, judgeDecisions,
+    permissions:[{id:"perm_001",level:"L0_EVIDENCE_ONLY",scope:"Local review only",status:"ACTIVE",created:now()}],
+    sources:[
+      {id:"src_001",name:"Gmail evidence",access_state:"CONNECTED_READ_ONLY",classification:"EVIDENCE_SOURCE",sensitivity:"STANDARD"},
+      {id:"src_002",name:"Google Drive evidence",access_state:"CONNECTED_READ_ONLY",classification:"EVIDENCE_SOURCE",sensitivity:"STANDARD"},
+      {id:"src_003",name:"Finance apps",access_state:"SENSITIVE_BLOCKED",classification:"SENSITIVE_BLOCKED_SOURCE",sensitivity:"RED_LOCK"},
+      {id:"src_004",name:"Crypto wallets",access_state:"SENSITIVE_BLOCKED",classification:"SENSITIVE_BLOCKED_SOURCE",sensitivity:"RED_LOCK"}
+    ],
+    evidence:[
+      {id:"ev_001",title:"TrendyVibes Gmail evidence lead",pillar:"Business / Brand Vault",type:"EMAIL_EVIDENCE_TRAIL",status:"NEEDS_VERIFICATION",seal:"STANDARD"},
+      {id:"ev_002",title:"SIVH Replit GitHub active screenshot lead",pillar:"Digital Account Vault",type:"SCREENSHOT_VERIFIED",status:"NEEDS_REVIEW",seal:"STANDARD"}
+    ],
+    recoveryLeads:[{
+      id:"lead_trendyvibes",title:"TrendyVibes / Trendy Vibes / TrendyVibes Boutique",
+      identifiers:["TrendyVibes","Trendy Vibes","TrendyVibes Boutique","trendyvibes@mail.com"],
+      pillar:"Business / Brand Vault",tags:["Creative / Product Vault","Digital Account Vault","Legal / Compliance Vault","Social / Public Exposure Vault"],
+      judge:["IMPORT_EVIDENCE_ONLY","CREATE_PROJECT_ROOM","CREATE_MARKETPLACE_DRAFT","REQUEST_RECORDS","ESCALATE_HUMAN_REVIEW"],
+      status:"ACTIVE_PRIVATE"
+    }],
+    cases:[{
+      id:"case_lpn_covid_tax",title:"LPN License / COVID Business Harm / Tax Consequence Review",
+      type:"Licensing + Tax Harm",pillar:"Legal / Compliance Vault",
+      tags:["Healthcare / Care Vault","Work / Jobs Vault","Finance / Risk Vault","Government / Civic Vault","Business / Brand Vault"],
+      judge:["CREATE_CASE_ROOM","IMPORT_EVIDENCE_ONLY","REQUEST_RECORDS","FLAG_DUE_PROCESS_REVIEW","FLAG_TAX_ADVOCATE_REVIEW","ESCALATE_ATTORNEY_REVIEW","ESCALATE_CPA_REVIEW","SENSITIVE_SEAL","BLOCK_PUBLIC_USE"],
+      status:"PRIVATE_TEMPLATE"
+    }],
+    tests, projects:[], marketplaceDrafts:[], aiHandoffs:[], logs:[{ts:now(),event:"Creator Hub v0.2 initialized",decision:"ALLOW_INTERNAL"}]
+  };
+}
+let state = JSON.parse(localStorage.getItem(STORE_KEY)||"null") || seedState();
+function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+function badge(text,cls=""){ return `<span class="badge ${cls}">${text}</span>`; }
+function card(title,body,extra=""){return `<section class="card"><div class="split"><div><h2 style="margin:0 0 5px;font-size:19px">${title}</h2><p class="sub">${body}</p></div></div>${extra}</section>`;}
+function item(title,body,badges=""){return `<div class="item"><h3>${title}</h3><p>${body}</p><div class="statusbar">${badges}</div></div>`;}
+
+function render(screen="command"){
+  const [title,sub]=screens[screen]||screens.command;
+  document.getElementById("screenTitle").textContent=title;
+  document.getElementById("screenSub").textContent=sub;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===screen));
+  const app=document.getElementById("app");
+  app.innerHTML = views[screen] ? views[screen]() : views.command();
+  bind();
+}
+const views={
+command(){
+ return `
+ ${card("Private Root Status","The phone shell is local, private, and fail-closed.",`
+ <div class="statusbar">
+ ${badge("PRIVATE","green")}${badge("PUBLIC DEPLOY BLOCKED","red")}${badge("EXTERNAL WRITES BLOCKED","red")}${badge("SENSITIVE SEALED","gold")}
+ </div>`)}
+ <section class="card">
+ <h2>Self-Test</h2>
+ <div class="grid">
+ ${item("External scripts","NONE",badge("PASS","green"))}
+ ${item("External API calls","BLOCKED",badge("PASS","green"))}
+ ${item("Storage mode","localStorage",badge("LOCAL","blue"))}
+ ${item("Publishing","BLOCKED",badge("LOCKED","red"))}
+ ${item("Finance / health / crypto / identity","SEALED",badge("RED LOCK","gold"))}
+ ${item("Public product","SANDBOX LOCKED",badge("LOCKED","red"))}
+ </div></section>
+ <section class="card"><h2>Quick Actions</h2><div class="grid">
+ <button class="primary" data-go="mirror">Open Mirror Approval</button>
+ <button data-go="atlas">Open Life Atlas</button>
+ <button data-go="evidence">Import Evidence</button>
+ <button data-go="test">Review Test Registry</button>
+ <button data-go="justice">Open Justice Chamber</button>
+ <button data-go="settings">Export Snapshot</button>
+ <button data-go="handoff">Open AI Handoff Room</button>
+ </div></section>`;
+},
+atlas(){
+ return `<section class="card"><h2>Locked Life Pillars</h2><p class="sub">All evidence routes into one primary pillar and optional tags.</p><div class="list">`+
+ state.lifePillars.map((p,i)=>item(`${i+1}. ${p}`,"Master category locked. External apps are sources only.",badge("LOCKED","green"))).join("")+
+ `</div></section>`;
+},
+mirror(){
+ return `${card("Digital Mirror","Authorized recovery operator inside Creator Hub only. It pauses for red-lock work.",`
+ <div class="grid">
+ <button class="green" data-log="GREEN_SWEEP_REQUESTED">Approve Safe Recovery Sweep</button>
+ <button class="gold" data-go="atlas">Choose Life Pillars</button>
+ <button class="red" data-go="redlock">Review Red-Lock Requests</button>
+ </div>`)}
+ <section class="card"><h2>Permission Levels</h2><div class="list">
+ ${["L0_EVIDENCE_ONLY","L1_READ_ONLY_IMPORT","L2_DRAFT_ONLY","L3_OWNER_CONFIRMED_ACTION","L4_RESTRICTED_SANDBOX_AUTOMATION","L5_BLOCKED"].map(x=>item(x,"Default safe permission level.",badge(x.includes("BLOCKED")?"BLOCKED":"DEFINED",x.includes("BLOCKED")?"red":"blue"))).join("")}
+ </div></section>`;
+},
+evidence(){
+ return `<section class="card"><h2>Evidence Vault</h2><p class="sub">Local proof layer. No network uploads.</p><div class="grid"><button class="primary" id="importEvidence">Import Evidence File</button><button data-export="evidence">Export Evidence Vault JSON</button></div></section><section class="card"><div class="list">`+
+ state.evidence.map(e=>item(e.title,`${e.type} • ${e.pillar}`,badge(e.status,"gold")+badge(e.seal,e.seal==="STANDARD"?"blue":"red"))).join("")+
+ `</div></section>`;
+},
+source(){
+ return `<section class="card"><h2>Source Registry</h2><div class="grid"><button data-export="sources">Export Source Registry JSON</button></div><div class="list">`+
+ state.sources.map(s=>item(s.name,`${s.classification} • ${s.access_state}`,badge(s.sensitivity,s.sensitivity==="RED_LOCK"?"red":"blue"))).join("")+
+ `</div></section>`;
+},
+test(){
+ return `<section class="card"><h2>Test Environment Registry</h2><p class="sub">${state.tests.length} seeded environments. All quarantined until verified.</p><div class="grid"><button data-export="tests">Export Test Registry JSON</button></div><div class="list">`+
+ state.tests.map(t=>item(t.name,t.group,badge(t.evidence_status,"gold")+badge(t.quarantine_status,"red"))).join("")+
+ `</div></section>`;
+},
+council(){
+ return `<section class="card"><h2>AI Professional Council</h2><p class="sub">Chambers organize and route. Licensed humans review when required.</p><div class="list">`+
+ state.chambers.map(c=>item(c,"Triage, classify, route, or escalate.",badge("CHAMBER","blue"))).join("")+
+ `</div></section>`;
+},
+judge(){
+ return `<section class="card"><h2>AI Judge Bench</h2><p class="sub">Internal decisions only. No legal conclusions.</p><div class="list">`+
+ state.judgeDecisions.map(d=>item(d,"Allowed internal decision token.",badge(d.includes("BLOCK")?"BLOCKABLE":"DECISION",d.includes("BLOCK")?"red":"green"))).join("")+
+ `</div></section>`;
+},
+justice(){
+ return `<section class="card"><h2>Justice / Rights / Records Chamber</h2><p class="sub">Court, licensing, tax, records gaps, due-process flags, and fraud indicators.</p><div class="grid one">
+ ${["Court Record Review","Licensing Action Review","Tax Harm / Business Impact","Fraud Indicator Review","Government / Civic Records","Rights & Due Process Review"].map(x=>`<button data-go="cases">${x}</button>`).join("")}
+ </div></section>`;
+},
+cases(){
+ return `<section class="card"><h2>Case Rooms</h2><div class="list">`+
+ state.cases.map(c=>item(c.title,`${c.type} • ${c.pillar}`,c.judge.map(j=>badge(j,j.includes("SEAL")||j.includes("BLOCK")?"red":"gold")).join(""))).join("")+
+ `</div></section>`;
+},
+timeline(){return card("Timeline Builder","Create evidence-supported timelines. Missing records become Record Gaps.",`<textarea placeholder="Add timeline note locally..."></textarea><button data-log="TIMELINE_NOTE_DRAFTED">Save local note</button>`);},
+requests(){return card("Record Request Center","Draft only. Outbound transmission requires owner approval.",`<textarea placeholder="Draft record request..."></textarea><button class="gold" data-log="RECORD_REQUEST_DRAFTED">Save Draft Locally</button>`);},
+redaction(){return card("Redaction Console","Prepare redacted copies before professional/public review.",`<button class="red" data-log="REDACTION_REVIEW_OPENED">Open Redaction Review</button>`);},
+projects(){return card("Project Rooms","Private workspaces created from evidence.",`<div class="list">${state.recoveryLeads.map(l=>item(l.title,l.pillar,badge("PRIVATE PROJECT ROOM READY","green"))).join("")}</div>`);},
+builders(){return card("Builder Modules","Internal replacements for external tool functions.",`<div class="grid">${["Design Studio","Product / Clothing Builder","Website / App Builder","Document Builder","Business Operations","Legal / Compliance Builder","Agent / Digital Mirror Builder"].map(x=>`<button>${x}</button>`).join("")}</div>`);},
+market(){return card("Marketplace Drafts","Draft creation allowed. Publishing blocked.",`${badge("PUBLISHING BLOCKED","red")} ${badge("OWNER REVIEW REQUIRED","gold")}`);},
+public(){return card("Public Product Sandbox","Locked. Future tenant-based version uses synthetic/demo data only.",`${badge("SANDBOX LOCKED","red")} ${badge("NO SARA PRIVATE DATA","red")}`);},
+release(){
+ const checks=["private data removed","synthetic/demo data only","no personal emails","no phone numbers","no SSN","no healthcare/resident data","no finance/crypto data","no credentials/secrets/tokens","no unlicensed third-party assets","IP ownership reviewed","trademark candidates reviewed","copyright evidence logged","contributor rights reviewed","security review passed","accessibility review passed","public messaging reviewed","owner approval complete","legal/tax/entity review marked complete or pending"];
+ return `<section class="card"><h2>Public Release Gate</h2><p class="sub">All unchecked by default.</p><div class="list">`+checks.map(c=>item(c,"Required before public release.",badge("BLOCKING CHECK","red"))).join("")+`</div></section>`;
+},
+trust(){return card("Trust / Entity Review","No legal structure chosen here. Attorney/CPA/IP review required.",`${badge("ATTORNEY_REVIEW_REQUIRED","gold")} ${badge("CPA_REVIEW_REQUIRED","gold")} ${badge("IP_COUNSEL_REVIEW_REQUIRED","gold")}`);},
+ip(){return card("IP Asset Registry","Brand, copyright, trademark candidate, contributor evidence.",`<button data-log="IP_ASSET_DRAFTED">Add IP Asset Draft</button>`);},
+seals(){return card("Sensitive Seals","Red-lock sensitive categories.",`<div class="grid">${["Finance","Healthcare","Crypto","Identity","Children","Secrets","Government / Tax"].map(x=>`<button class="red">${x} SEALED</button>`).join("")}</div>`);},
+redlock(){return card("Red Lock Queue","One-by-one approval required.",`<div class="list">${["Finance records","Healthcare records","Crypto wallets","Government/tax/identity","Phone carrier records","Legal filings","Public posting","Public deployment","Repo write/merge"].map(x=>item(x,"Requires exact owner confirmation.",badge("RED LOCK","red"))).join("")}</div>`);},,
+handoff(){
+ return `<section class="card"><h2>AI Handoff Room</h2><p class="sub">This is the shared sandbox bridge. Paste Gemini or ChatGPT output here, capture it as evidence, then export/import it between systems without public deployment.</p>
+ <div class="statusbar">${badge("PRIVATE","green")}${badge("NO LIVE CROSS-APP CONTROL","gold")}${badge("MANUAL HANDOFF UNTIL CONNECTORS EXIST","blue")}</div>
+ <textarea id="handoffText" placeholder="Paste Gemini response, ChatGPT review notes, code chunk, or build instruction here..."></textarea>
+ <div class="grid">
+   <button class="primary" id="captureHandoff">Capture AI Output</button>
+   <button data-export="handoffs">Export AI Handoff JSON</button>
+ </div></section>
+ <section class="card"><h2>Captured Handoffs</h2><div class="list">${
+   (state.aiHandoffs||[]).slice().reverse().map(h=>item(h.title,h.summary,badge(h.source,"blue")+badge("PRIVATE_CAPTURE","green"))).join("") || item("No handoffs captured yet","Paste a Gemini or ChatGPT response above to turn it into vault evidence.",badge("READY","gold"))
+ }</div></section>
+ <section class="card"><h2>How this replaces Gmail</h2><p class="sub">Gmail was only a temporary bridge. The correct architecture is Creator Hub as the source-of-truth room, with AI outputs pasted/imported here until direct approved connectors exist.</p></section>`;
+}
+settings(){return `<section class="card"><h2>Settings / Export</h2><div class="grid">
+<button id="importJson">Import Source Registry JSON</button>
+<button data-export="sources">Export Source Registry JSON</button>
+<button data-export="evidence">Export Evidence Vault JSON</button>
+<button data-export="tests">Export Test Registry JSON</button>
+<button data-export="permissions">Export Permission Ledger JSON</button>
+<button data-export="all" class="primary">Export Full Creator Hub Snapshot JSON</button>
+</div><div class="hr"></div><button class="red" id="resetApp">Reset local app data</button></section><section class="card"><h2>Local State Preview</h2><div class="mono">${escapeHtml(JSON.stringify({globalStatus:state.globalStatus,publicDeploy:state.publicDeploy,publishing:state.publishing,counts:{evidence:state.evidence.length,tests:state.tests.length,sources:state.sources.length,aiHandoffs:(state.aiHandoffs||[]).length}},null,2))}</div></section>`;},
+more(){
+ const more=["source","test","council","judge","justice","cases","timeline","requests","redaction","projects","builders","market","public","release","trust","ip","seals","redlock","handoff","settings"];
+ return `<section class="card"><h2>All Screens</h2><div class="grid">${more.map(k=>`<button data-go="${k}">${screens[k][0]}</button>`).join("")}</div></section>`;
+}
+};
+
+function bind(){
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>render(b.dataset.go));
+ document.querySelectorAll("[data-log]").forEach(b=>b.onclick=()=>{state.logs.push({ts:now(),event:b.dataset.log,decision:"ALLOW_INTERNAL"});save();alert("Saved locally: "+b.dataset.log);});
+ document.querySelectorAll("[data-export]").forEach(b=>b.onclick=()=>download(b.dataset.export));
+ const imp=document.getElementById("importEvidence"); if(imp) imp.onclick=()=>document.getElementById("fileInput").click();
+ const impJson=document.getElementById("importJson"); if(impJson) impJson.onclick=()=>document.getElementById("fileInput").click();
+ const cap=document.getElementById("captureHandoff"); if(cap) cap.onclick=()=>{
+ const t=document.getElementById("handoffText").value.trim();
+ if(!t){alert("Paste an AI response or build note first."); return;}
+ state.aiHandoffs = state.aiHandoffs || [];
+ state.aiHandoffs.push({id:"handoff_"+Date.now(),title:"AI handoff captured",source:"Gemini/ChatGPT manual bridge",summary:t.slice(0,220)+(t.length>220?"...":""),content:t,created:now(),status:"PRIVATE_CAPTURE"});
+ state.logs.push({ts:now(),event:"AI_HANDOFF_CAPTURED",decision:"IMPORT_EVIDENCE_ONLY"});
+ save(); render("handoff");
+};
+ const reset=document.getElementById("resetApp"); if(reset) reset.onclick=()=>{ if(confirm("Reset local Creator Hub data on this device only?")){localStorage.removeItem(STORE_KEY); state=seedState(); save(); render("command");}};
+}
+document.getElementById("fileInput").addEventListener("change", async (e)=>{
+ for(const f of e.target.files){
+   state.evidence.push({id:"ev_"+Date.now()+"_"+Math.random().toString(16).slice(2),title:f.name,pillar:"Digital Account Vault",type:"USER_SELECTED_FILE",status:"IMPORTED_LOCAL_ONLY",seal:"STANDARD",size:f.size,lastModified:f.lastModified});
+ }
+ state.logs.push({ts:now(),event:"LOCAL_FILES_IMPORTED",decision:"IMPORT_EVIDENCE_ONLY"});
+ save(); alert("Imported metadata locally. File contents are not uploaded."); render("evidence");
+});
+function download(kind){
+ let data=state, name="creator-hub-snapshot.json";
+ if(kind==="sources"){data=state.sources;name="source-registry.json";}
+ if(kind==="evidence"){data=state.evidence;name="evidence-vault.json";}
+ if(kind==="tests"){data=state.tests;name="test-registry.json";}
+ if(kind==="permissions"){data=state.permissions;name="permission-ledger.json";}
+ if(kind==="handoffs"){data=state.aiHandoffs||[];name="ai-handoff-room.json";}
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>render(b.dataset.screen));
+save(); render("command");
+</script>
+</body>
+</html>

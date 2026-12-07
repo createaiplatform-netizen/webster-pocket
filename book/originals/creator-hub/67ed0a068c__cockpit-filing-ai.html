@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <title>Recovery Cockpit Filing AI</title>
+  <link rel="stylesheet" href="./public.css" />
+  <style>
+    .shell{max-width:900px;margin:0 auto;padding:24px 18px 70px}.hero{padding:8px 0 10px}.eyebrow{font-size:.75rem;letter-spacing:.16em;font-weight:800;opacity:.62}.card{border:1px solid rgba(127,127,127,.28);border-radius:20px;padding:18px;margin:14px 0;background:rgba(127,127,127,.06)}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.metric{border:1px solid rgba(127,127,127,.22);border-radius:14px;padding:12px}.metric strong{display:block;font-size:1.45rem}.chat{display:flex;flex-direction:column;gap:12px;min-height:260px;max-height:54vh;overflow:auto;padding:4px}.bubble{max-width:86%;padding:12px 14px;border-radius:16px;line-height:1.45}.bubble.user{align-self:flex-end;border:1px solid rgba(127,127,127,.35)}.bubble.ai{align-self:flex-start;background:rgba(127,127,127,.13)}.composer{display:flex;gap:10px;align-items:flex-end;margin-top:12px}.composer textarea{flex:1;min-height:54px;max-height:150px;border-radius:16px;padding:13px;font:inherit;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;resize:vertical}.button{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:750;cursor:pointer}.button.primary{background:currentColor}.button.primary span{filter:invert(1)}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid rgba(127,127,127,.3);border-radius:999px;padding:7px 10px;background:transparent;color:inherit;cursor:pointer}.results{display:grid;gap:8px;margin-top:10px}.result{border:1px solid rgba(127,127,127,.22);border-radius:14px;padding:11px}.result strong{display:block;word-break:break-word}.result small{display:block;opacity:.74;margin-top:4px;word-break:break-word}.question{border-left:4px solid currentColor;padding-left:12px}.muted{opacity:.72}.good{font-weight:750}.hidden{display:none!important}@media(max-width:650px){.composer{flex-direction:column}.composer .button{width:100%}.bubble{max-width:96%}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <p><a href="./workspace.html">← Creator Hub</a></p>
+    <section class="hero">
+      <p class="eyebrow">RECOVERY COCKPIT</p>
+      <h1>Filing AI</h1>
+      <p class="muted">I file Recovery and OmniLink arrivals automatically, keep a living manual of what everything is, and search the same ledger I use for filing. Ask normally.</p>
+    </section>
+
+    <section class="card">
+      <div class="metrics">
+        <div class="metric"><strong id="filed">—</strong>filed records</div>
+        <div class="metric"><strong id="unique">—</strong>unique byte identities</div>
+        <div class="metric"><strong id="duplicates">—</strong>duplicate occurrences</div>
+        <div class="metric"><strong id="review">—</strong>need review</div>
+      </div>
+      <p id="status" class="good" aria-live="polite">Loading Cockpit filing memory…</p>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">ASK THE FILING AI</p>
+      <div class="chips" aria-label="Example questions">
+        <button class="chip" data-question="What do you have filed?">What do you have?</button>
+        <button class="chip" data-question="Show me duplicates">Duplicates</button>
+        <button class="chip" data-question="What needs my review?">Needs review</button>
+        <button class="chip" data-question="Show private healthcare files">Private files</button>
+        <button class="chip" data-question="Show the filing manual">Filing manual</button>
+        <button class="chip" data-question="Find Wingman files">Find Wingman</button>
+      </div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="form" class="composer">
+        <textarea id="question" placeholder="Find Zenith… What is creator-hub-main.zip? Where are my healthcare files?" aria-label="Ask Filing AI"></textarea>
+        <button class="button primary" type="submit"><span>Ask Filing AI</span></button>
+      </form>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <p class="eyebrow">MATCHING FILES</p>
+      <div id="results" class="results"></div>
+    </section>
+
+    <section id="reviewCard" class="card hidden">
+      <p class="eyebrow">ONLY WHEN I REALLY NEED YOU</p>
+      <div id="reviewQuestions"></div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">AUTOMATIC RULE</p>
+      <p class="muted">Recovery/OmniLink arrival → local byte hash → Filing AI classification → Source/Evidence/Private History/Client/Patent Vault or Cockpit quarantine → lineage ledger → normal Compiler/Judge/Code Scanner gates. Filing never deletes, overwrites, publishes, or canonically promotes the original.</p>
+    </section>
+  </main>
+  <script type="module" src="./cockpit-filing-ai.mjs"></script>
+</body>
+</html>

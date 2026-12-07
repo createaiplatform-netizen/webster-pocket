@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <title>Recovery Access AI</title>
+  <link rel="stylesheet" href="./public.css" />
+  <style>
+    .recovery-shell{max-width:760px;margin:0 auto;padding:24px 18px 64px}.recovery-card{border:1px solid rgba(127,127,127,.28);border-radius:20px;padding:20px;margin:16px 0;background:rgba(127,127,127,.06)}.recovery-actions{display:flex;gap:12px;flex-wrap:wrap}.recovery-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;font:inherit;font-weight:700;cursor:pointer}.recovery-button.primary{background:currentColor}.recovery-button.primary span{filter:invert(1)}.recovery-button[disabled]{opacity:.45;cursor:not-allowed}.recovery-file-input{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.recovery-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}.recovery-stat{border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:12px}.recovery-stat strong{display:block;font-size:1.35rem}.recovery-progress{width:100%;height:10px;margin-top:12px}.recovery-log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;font-size:.86rem}.recovery-note{opacity:.78;line-height:1.5}.recovery-good{font-weight:700}.recovery-hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <main class="recovery-shell">
+    <p><a href="./workspace.html">← Creator Hub</a></p>
+    <h1>Recovery Access AI</h1>
+    <p class="recovery-note">Choose one recovery folder from Files. On iPhone, OneDrive can appear as a Files provider. The browser inventories the entire selected directory tree in one batch. Nothing is deleted, moved, published, or admitted automatically.</p>
+
+    <section class="recovery-card" aria-labelledby="choose-heading">
+      <h2 id="choose-heading">1. Give this scan folder access</h2>
+      <p class="recovery-note">Pick the highest OneDrive folder you want Wingman to inspect. This browser lane does not retain folder permission after the browser session ends.</p>
+      <input id="folderInput" class="recovery-file-input" type="file" webkitdirectory directory multiple />
+      <div class="recovery-actions">
+        <label class="recovery-button primary" for="folderInput"><span>Choose recovery folder</span></label>
+        <button id="clearButton" class="recovery-button" type="button" disabled>Clear scan</button>
+      </div>
+      <div id="selectionSummary" class="recovery-stat-grid recovery-hidden" aria-live="polite">
+        <div class="recovery-stat"><strong id="fileCount">0</strong>files indexed</div>
+        <div class="recovery-stat"><strong id="sourceCount">0</strong>source-like files</div>
+        <div class="recovery-stat"><strong id="verifiedCount">0</strong>browser SHA-256</div>
+        <div class="recovery-stat"><strong id="deferredCount">0</strong>large files deferred</div>
+      </div>
+    </section>
+
+    <section class="recovery-card" aria-labelledby="process-heading">
+      <h2 id="process-heading">2. Let the agent inventory and hash</h2>
+      <p class="recovery-note">Files at or below 50 MB are SHA-256 hashed one at a time in your browser. Larger files stay metadata-only for the existing exact-path OneDrive/OmniLink fetch lane.</p>
+      <div class="recovery-actions">
+        <button id="processButton" class="recovery-button" type="button" disabled>Run Recovery Access AI</button>
+      </div>
+      <progress id="progress" class="recovery-progress recovery-hidden" value="0" max="1"></progress>
+      <p id="status" class="recovery-good" aria-live="polite">No folder selected yet.</p>
+      <pre id="log" class="recovery-log" aria-live="polite"></pre>
+    </section>
+
+    <section id="outputs" class="recovery-card recovery-hidden" aria-labelledby="output-heading">
+      <h2 id="output-heading">3. One small handoff, not thousands of files</h2>
+      <p class="recovery-note">The catalog is metadata only. The source hash index contains SHA-256 only for files whose bytes were actually read. Either file can be handed to Wingman/OmniLink as one batch authority.</p>
+      <div class="recovery-actions">
+        <button id="downloadCatalog" class="recovery-button" type="button">Download phone catalog</button>
+        <button id="downloadHashes" class="recovery-button" type="button">Download verified source index</button>
+      </div>
+    </section>
+
+    <section class="recovery-card">
+      <h2>Truth boundary</h2>
+      <p class="recovery-note">Selecting a folder proves only that this browser session was allowed to see the returned files. Metadata is not byte proof. A browser SHA-256 is byte evidence, but still remains pre-admission until Compiler, repair/retest, Judge, World Code Scanner, Evidence Ledger, and placement gates pass.</p>
+    </section>
+  </main>
+  <script type="module" src="./recovery-access.mjs"></script>
+</body>
+</html>

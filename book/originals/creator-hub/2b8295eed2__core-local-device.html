@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Webster CORE_LOCAL 4B</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#071018;color:#f6fbff}
+    *{box-sizing:border-box}html{min-height:100%;background:radial-gradient(circle at 20% 0%,#173653 0,#071018 42%,#04080d 100%)}
+    body{margin:0;min-height:100vh;padding:max(24px,env(safe-area-inset-top)) 18px max(30px,env(safe-area-inset-bottom))}main{width:min(720px,100%);margin:0 auto}
+    .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#9fc8e8;font-weight:800}h1{font-size:clamp(2rem,8vw,3.4rem);line-height:.98;margin:.55rem 0 1rem;letter-spacing:-.045em}.lead{color:#c7d6e4;font-size:1.02rem;line-height:1.55;margin:0 0 22px}
+    .card{border:1px solid rgba(177,215,244,.18);background:rgba(8,20,31,.82);border-radius:24px;padding:20px;box-shadow:0 18px 60px rgba(0,0,0,.28);backdrop-filter:blur(18px);margin-bottom:16px}.status{display:flex;gap:10px;align-items:center;font-weight:800;margin-bottom:12px}.dot{width:11px;height:11px;border-radius:50%;background:#f4b942;box-shadow:0 0 0 5px rgba(244,185,66,.12)}.dot.ready{background:#54d69a;box-shadow:0 0 0 5px rgba(84,214,154,.12)}.dot.error{background:#ff6d7a;box-shadow:0 0 0 5px rgba(255,109,122,.12)}
+    .facts{display:grid;grid-template-columns:1fr;gap:10px}.fact{padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}.fact b{display:block;margin-bottom:4px;font-size:.82rem;color:#93b9d7}.fact span{word-break:break-word;font-size:.92rem}
+    label{display:block;font-weight:800;margin:4px 0 8px}input{width:100%;min-height:52px;border-radius:15px;border:1px solid rgba(179,216,244,.22);background:#091725;color:#fff;padding:0 15px;font-size:16px;outline:none}input:focus{border-color:#89c8f4;box-shadow:0 0 0 4px rgba(76,168,235,.13)}
+    .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}button,a.button{min-height:52px;border-radius:15px;border:0;padding:0 16px;font:inherit;font-weight:850;cursor:pointer;display:flex;justify-content:center;align-items:center;text-decoration:none}.primary{background:#eef8ff;color:#071018}.secondary,a.button{background:#10273a;color:#eaf6ff;border:1px solid rgba(174,216,247,.16)}button:disabled{opacity:.5;cursor:not-allowed}.note{color:#9fb6c9;font-size:.91rem;line-height:1.55;margin:12px 0 0}.success{color:#9ff0c9}.errorText{color:#ff9ca5}.hidden{display:none!important}pre{white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;background:#02070b;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;font-size:.77rem;line-height:1.45}
+    @media(min-width:620px){.facts{grid-template-columns:1fr 1fr}.actions.two{grid-template-columns:1fr 1fr}}
+  </style>
+  <style id="owner-session-pending">html{visibility:hidden!important}</style>
+  <script>
+    (async()=>{try{const r=await fetch('/api/uch/webster/owner-session',{method:'GET',credentials:'include',cache:'no-store',headers:{accept:'application/json'}});const b=await r.json().catch(()=>null);if(r.ok&&b&&b.authorized===true&&b.role==='owner'){window.__WEBSTER_OWNER_SESSION_VERIFIED__=true;document.getElementById('owner-session-pending')?.remove();return}}catch{}location.replace('./secure-entry.html?reason=owner-session-required')})();
+  </script>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Webster CORE_LOCAL</div>
+    <h1>Authorize the sealed 4B compute proof.</h1>
+    <p class="lead">The real Qwen3 4B model has already executed in Webster's replaceable cloud compute cell. This iPhone does not download or run the 1.06 GB model. It only unlocks your existing Vault long enough to sign the frozen, hash-addressed compute witness for durable admission.</p>
+
+    <section class="card">
+      <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Checking durable proof state…</span></div>
+      <div class="facts">
+        <div class="fact"><b>Model</b><span>Qwen3 4B · IQ1_S · 1,055,256,352 bytes</span></div>
+        <div class="fact"><b>Execution</b><span id="executionElapsed">Webster cloud compute cell</span></div>
+        <div class="fact"><b>Architecture</b><span>qwen3 · 36 layers · 2,560 embedding</span></div>
+        <div class="fact"><b>Compute receipt</b><span id="computeReceipt">Checking…</span></div>
+        <div class="fact"><b>Execution SHA</b><span id="executionSha">Checking…</span></div>
+        <div class="fact"><b>Evidence seal</b><span id="evidenceSeal">Checking…</span></div>
+        <div class="fact"><b>Evidence commit</b><span id="evidenceCommit">Checking…</span></div>
+        <div class="fact"><b>Phone model RAM</b><span>Not required</span></div>
+      </div>
+      <p class="note">Evidence boundary: Webster sealed a hash-addressed execution proof on <code>webster-node</code> main, and the production runtime log independently corroborates the same deployment, receipt, model metadata, response hash, and terminal success. The original protocol response body is not reconstructed, so this page does not claim that it is. Your Vault signature authorizes durable admission of this exact sealed witness.</p>
+    </section>
+
+    <section class="card" id="actionCard">
+      <label for="vaultPassword">Vault password</label>
+      <input id="vaultPassword" type="password" autocomplete="current-password" placeholder="Used only on this device to sign the compute witness" />
+      <div class="actions two">
+        <button id="authorizeButton" class="primary" type="button" disabled>Authorize CORE_LOCAL 4B receipt</button>
+        <a class="button" href="./vault-custody.html">Open Vault custody</a>
+      </div>
+      <p id="message" class="note" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card hidden" id="receiptCard">
+      <div class="eyebrow success">Durably admitted</div>
+      <h2>CORE_LOCAL compute admission</h2>
+      <div class="facts">
+        <div class="fact"><b>Status</b><span id="proofStatus"></span></div>
+        <div class="fact"><b>Admission receipt</b><span id="admissionReceipt"></span></div>
+        <div class="fact"><b>Compute receipt</b><span id="admittedComputeReceipt"></span></div>
+        <div class="fact"><b>Vault identity</b><span id="vaultThumbprint"></span></div>
+      </div>
+      <pre id="receiptJson"></pre>
+      <div class="actions"><a class="button" href="./workspace.html#finish">Back to Finish Webster</a></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as vaultApi from './vault/sovereign-browser-vault.mjs';
+    import {
+      CORE_COMPUTE_AUTH_SCHEMA,
+      CORE_COMPUTE_RUNTIME_WITNESS,
+      CORE_COMPUTE_STATUS,
+      coreComputeSignedPayload,
+      coreComputeStable,
+    } from './webster-core-compute-cell-contract.mjs';
+
+    const $ = (id) => document.getElementById(id);
+    const authorizeButton = $('authorizeButton');
+    const password = $('vaultPassword');
+    const message = $('message');
+    const statusDot = $('statusDot');
+    const statusText = $('statusText');
+    const receiptCard = $('receiptCard');
+    const API_PATH = '/api/uch/core-compute-cell';
+
+    $('executionElapsed').textContent = `Webster cloud compute cell · ${Number(CORE_COMPUTE_RUNTIME_WITNESS.elapsedMs).toLocaleString()} ms`;
+    $('computeReceipt').textContent = `${CORE_COMPUTE_RUNTIME_WITNESS.computeReceiptSha256.slice(0, 16)}…`;
+    $('executionSha').textContent = `${CORE_COMPUTE_RUNTIME_WITNESS.executionDeploymentSha.slice(0, 16)}…`;
+    $('evidenceSeal').textContent = `${CORE_COMPUTE_RUNTIME_WITNESS.evidenceSource.evidenceSha256.slice(0, 16)}…`;
+    $('evidenceCommit').textContent = `${CORE_COMPUTE_RUNTIME_WITNESS.evidenceSource.commit.slice(0, 16)}…`;
+
+    function setStatus(text, kind = '') { statusText.textContent = text; statusDot.className = `dot ${kind}`.trim(); }
+    function setMessage(text, kind = '') { message.textContent = text; message.className = `note ${kind}`.trim(); }
+
+    function renderAdmission(admission) {
+      if (!admission || admission.status !== CORE_COMPUTE_STATUS) return false;
+      $('proofStatus').textContent = admission.status;
+      $('admissionReceipt').textContent = admission.admissionReceiptSha256 || '—';
+      $('admittedComputeReceipt').textContent = admission.computeReceiptSha256 || '—';
+      $('vaultThumbprint').textContent = admission.vaultThumbprint || '—';
+      $('receiptJson').textContent = JSON.stringify(admission, null, 2);
+      receiptCard.classList.remove('hidden');
+      setStatus('CORE_LOCAL 4B compute proof is Vault-authorized and durably admitted.', 'ready');
+      authorizeButton.disabled = true;
+      authorizeButton.textContent = 'CORE_LOCAL 4B admitted';
+      return true;
+    }
+
+    async function readApi(path) {
+      const response = await fetch(path, { method:'GET', credentials:'include', cache:'no-store', headers:{accept:'application/json'} });
+      const body = await response.json().catch(()=>null);
+      if (!response.ok) throw new Error(body?.error || `HTTP_${response.status}`);
+      return body;
+    }
+
+    async function refresh() {
+      try {
+        const [vaultStatus, computeState, custodyState] = await Promise.all([
+          vaultApi.getVaultStatus(),
+          readApi(API_PATH),
+          readApi('/api/uch/vault-custody-device'),
+        ]);
+        if (computeState?.status === CORE_COMPUTE_STATUS && renderAdmission(computeState.admission)) return;
+
+        if (vaultStatus?.state !== 'READY') {
+          authorizeButton.disabled = true;
+          setStatus('Vault must be ready before compute authorization.', 'error');
+          setMessage(`Vault state: ${vaultStatus?.state || 'UNKNOWN'}. Open Vault custody first.`, 'errorText');
+          return;
+        }
+        if (custodyState?.status !== 'WEBSTER_OWNER_DEVICE_VAULT_CUSTODY_PROVEN' || !custodyState?.admission?.vaultThumbprint) {
+          authorizeButton.disabled = true;
+          setStatus('Durable Vault custody must be proven first.', 'error');
+          setMessage('Seal Vault custody first. The compute admission must use the same already-admitted Vault identity.', 'errorText');
+          return;
+        }
+
+        const identity = await vaultApi.getVaultIdentity();
+        if (identity.thumbprint !== custodyState.admission.vaultThumbprint) {
+          authorizeButton.disabled = true;
+          setStatus('Current Vault identity does not match durable custody.', 'error');
+          setMessage('Fail-closed: the browser Vault key is not the same identity as the admitted custody seal.', 'errorText');
+          return;
+        }
+
+        authorizeButton.disabled = false;
+        setStatus('Sealed compute proof and Vault custody are ready.', 'ready');
+        setMessage('Enter the Vault password once. Webster will sign the sealed compute witness and durably admit it. The 4B model will not run on this phone.');
+      } catch (error) {
+        authorizeButton.disabled = true;
+        setStatus('CORE_LOCAL readiness check failed.', 'error');
+        setMessage(String(error?.message || error || 'Readiness check failed'), 'errorText');
+      }
+    }
+
+    authorizeButton.addEventListener('click', async () => {
+      try {
+        authorizeButton.disabled = true;
+        setStatus('Signing sealed compute witness with the owner Vault…');
+        setMessage('No model is downloading or executing on this phone.');
+
+        const vaultIdentity = await vaultApi.getVaultIdentity();
+        const witnessSha256 = await vaultApi.sha256Hex(coreComputeStable(CORE_COMPUTE_RUNTIME_WITNESS));
+        const base = {
+          schema: CORE_COMPUTE_AUTH_SCHEMA,
+          status: CORE_COMPUTE_STATUS,
+          authorizationClass: 'OWNER_VAULT_AUTHORIZATION_OF_PROVEN_COMPUTE_WITNESS',
+          witnessSha256,
+          computeReceiptSha256: CORE_COMPUTE_RUNTIME_WITNESS.computeReceiptSha256,
+          executionDeploymentSha: CORE_COMPUTE_RUNTIME_WITNESS.executionDeploymentSha,
+          modelId: CORE_COMPUTE_RUNTIME_WITNESS.model.modelId,
+          baseModel: CORE_COMPUTE_RUNTIME_WITNESS.model.baseModel,
+          modelRepository: CORE_COMPUTE_RUNTIME_WITNESS.model.repository,
+          modelRevision: CORE_COMPUTE_RUNTIME_WITNESS.model.revision,
+          quantization: CORE_COMPUTE_RUNTIME_WITNESS.model.quantization,
+          runtime: CORE_COMPUTE_RUNTIME_WITNESS.runtime,
+          vaultIdentity,
+          ownerAuthorizesDurableAdmission: true,
+          ownerDeviceModelExecutionRequired: false,
+          providerExecutionAuthorityGranted: false,
+          providerSubstrateUsed: true,
+          externalInferenceApiUsed: false,
+          newPaidCapacityProvisioned: false,
+          phase395Touched: false,
+          newNumberedPhaseCreated: false,
+          authorizedAt: new Date().toISOString(),
+        };
+        const signedText = coreComputeStable(coreComputeSignedPayload(base));
+        const signature = await vaultApi.signContent(signedText, password.value);
+        const signedPayloadSha256 = await vaultApi.sha256Hex(signedText);
+        const unsigned = { ...base, signedPayloadSha256, signature };
+        const receiptSha256 = await vaultApi.sha256Hex(coreComputeStable(unsigned));
+        const receipt = { ...unsigned, receiptSha256 };
+
+        setStatus('Vault signature complete. Durably admitting through the Webster primary cell…');
+        const response = await fetch(API_PATH, {
+          method:'POST', credentials:'include', cache:'no-store',
+          headers:{'content-type':'application/json',accept:'application/json'},
+          body: JSON.stringify({ receipt }),
+        });
+        const admission = await response.json().catch(()=>null);
+        if (!response.ok) throw new Error(admission?.error || `CORE_COMPUTE_ADMISSION_HTTP_${response.status}`);
+        password.value = '';
+        renderAdmission(admission);
+        setMessage('The sealed cloud execution, the same durable Vault identity, and the Webster primary cell are now bound into one attributable admission receipt.', 'success');
+      } catch (error) {
+        password.value = '';
+        authorizeButton.disabled = false;
+        setStatus('CORE_LOCAL authorization did not complete.', 'error');
+        setMessage(String(error?.message || error || 'CORE_LOCAL authorization failed'), 'errorText');
+      }
+    });
+
+    await refresh();
+  </script>
+</body>
+</html>

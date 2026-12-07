@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Finish Webster</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#071018;color:#f6fbff}*{box-sizing:border-box}html{min-height:100%;background:radial-gradient(circle at 20% 0%,#173653 0,#071018 42%,#04080d 100%)}body{margin:0;min-height:100vh;padding:max(24px,env(safe-area-inset-top)) 18px max(30px,env(safe-area-inset-bottom))}main{width:min(760px,100%);margin:0 auto}.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#9fc8e8;font-weight:800}h1{font-size:clamp(2rem,8vw,3.4rem);line-height:.96;margin:.55rem 0 1rem;letter-spacing:-.045em}.lead{color:#c7d6e4;font-size:1.02rem;line-height:1.55;margin:0 0 22px}.card{border:1px solid rgba(177,215,244,.18);background:rgba(8,20,31,.82);border-radius:24px;padding:20px;box-shadow:0 18px 60px rgba(0,0,0,.28);backdrop-filter:blur(18px);margin-bottom:16px}.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#10273a;font-weight:900}.step b{display:block}.step small{display:block;color:#9fb6c9;margin-top:3px}.state{font-size:.76rem;font-weight:900;letter-spacing:.05em}.state.pass{color:#9ff0c9}.state.run{color:#f4d27d}.state.fail{color:#ff9ca5}label{display:block;font-weight:800;margin:4px 0 8px}input{width:100%;min-height:52px;border-radius:15px;border:1px solid rgba(179,216,244,.22);background:#091725;color:#fff;padding:0 15px;font-size:16px;outline:none}input:focus{border-color:#89c8f4;box-shadow:0 0 0 4px rgba(76,168,235,.13)}button,a.button{width:100%;min-height:54px;border-radius:15px;border:0;padding:0 16px;font:inherit;font-weight:850;cursor:pointer;display:flex;justify-content:center;align-items:center;text-decoration:none}.primary{background:#eef8ff;color:#071018}.secondary,a.button{background:#10273a;color:#eaf6ff;border:1px solid rgba(174,216,247,.16)}button:disabled{opacity:.5;cursor:not-allowed}.note{color:#9fb6c9;font-size:.91rem;line-height:1.55;margin:12px 0 0}.success{color:#9ff0c9}.error{color:#ff9ca5}.actions{display:grid;gap:10px;margin-top:14px}pre{white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;background:#02070b;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;font-size:.77rem;line-height:1.45}.hidden{display:none!important}
+  </style>
+  <style id="owner-session-pending">html{visibility:hidden!important}</style>
+  <script>
+    (async()=>{try{const r=await fetch('/api/uch/webster/owner-session',{method:'GET',credentials:'include',cache:'no-store',headers:{accept:'application/json'}});const b=await r.json().catch(()=>null);if(r.ok&&b&&b.authorized===true&&b.role==='owner'){window.__WEBSTER_OWNER_SESSION_VERIFIED__=true;document.getElementById('owner-session-pending')?.remove();return}}catch{}location.replace('./secure-entry.html?reason=owner-session-required')})();
+  </script>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Webster final durable closure</div>
+  <h1>Finish everything here.</h1>
+  <p class="lead">One governed run closes the three remaining receipts in order: FAST_LOCAL, Vault custody, then owner authorization of the already-proven CORE_LOCAL 4B cloud execution. Green only means a real attributable receipt was verified and durably admitted.</p>
+
+  <section class="card">
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>FAST_LOCAL</b><small>Tiny real on-device inference witness.</small></div><span id="fastState" class="state">CHECKING</span></div>
+      <div class="step"><span class="num">2</span><div><b>Vault custody</b><small>Device-held signing key. Password and private key never leave this device.</small></div><span id="vaultState" class="state">CHECKING</span></div>
+      <div class="step"><span class="num">3</span><div><b>CORE_LOCAL 4B</b><small>Proven cloud execution + same Vault identity + durable Webster admission.</small></div><span id="coreState" class="state">CHECKING</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <label for="vaultPassword">Vault password</label>
+    <input id="vaultPassword" type="password" autocomplete="current-password" placeholder="Used only on this device" />
+    <div class="actions">
+      <button id="finishButton" class="primary" type="button" disabled>Finish Webster</button>
+      <a class="button" href="./workspace.html#finish">Back to Finish Webster</a>
+    </div>
+    <p id="message" class="note" role="status" aria-live="polite">Checking durable proof state…</p>
+    <p class="note"><strong>CORE_LOCAL note:</strong> the real 1.06 GB Qwen3 4B model has already executed in Webster's replaceable cloud compute cell. This phone signs the frozen execution witness; it does not download or run the 4B model.</p>
+  </section>
+
+  <section id="receiptCard" class="card hidden">
+    <div class="eyebrow success">Webster finish receipt</div>
+    <h2>Final durable closure</h2>
+    <pre id="receiptJson"></pre>
+  </section>
+</main>
+<script type="module">
+  import * as vaultApi from './vault/sovereign-browser-vault.mjs';
+  import { requestWebsterBrowserFastReply } from './webster-browser-fast-model.mjs';
+  import { createOwnerDeviceCustodySeal, readOwnerDeviceCustodySeal, verifyOwnerDeviceCustodySeal } from './owner-device-custody-seal.mjs';
+  import {
+    CORE_COMPUTE_AUTH_SCHEMA,
+    CORE_COMPUTE_RUNTIME_WITNESS,
+    CORE_COMPUTE_STATUS,
+    coreComputeSignedPayload,
+    coreComputeStable,
+  } from './webster-core-compute-cell-contract.mjs';
+
+  const FAST_STATUS='WEBSTER_FAST_LOCAL_DEVICE_PROVEN';
+  const VAULT_STATUS='WEBSTER_OWNER_DEVICE_VAULT_CUSTODY_PROVEN';
+  const $=(id)=>document.getElementById(id);
+  const finishButton=$('finishButton');
+  const password=$('vaultPassword');
+  const message=$('message');
+  const receiptCard=$('receiptCard');
+  const receiptJson=$('receiptJson');
+
+  function setMessage(text,kind=''){message.textContent=text;message.className=`note ${kind}`.trim()}
+  function setState(id,state,kind=''){const el=$(id);el.textContent=state;el.className=`state ${kind}`.trim()}
+  async function readStatus(path){const r=await fetch(path,{method:'GET',credentials:'include',cache:'no-store',headers:{accept:'application/json'}});const b=await r.json().catch(()=>null);if(!r.ok)throw new Error(b?.error||`STATUS_HTTP_${r.status}`);return b}
+  async function postReceipt(path,receipt){const r=await fetch(path,{method:'POST',credentials:'include',cache:'no-store',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({receipt})});const b=await r.json().catch(()=>null);if(!r.ok)throw new Error(b?.error||`ADMISSION_HTTP_${r.status}`);return b}
+
+  async function currentProofs(){
+    const [fast,vault,core]=await Promise.all([
+      readStatus('/api/uch/fast-local-device'),
+      readStatus('/api/uch/vault-custody-device'),
+      readStatus('/api/uch/core-compute-cell'),
+    ]);
+    const fastPass=fast?.status===FAST_STATUS;
+    const vaultPass=vault?.status===VAULT_STATUS;
+    const corePass=core?.status===CORE_COMPUTE_STATUS;
+    setState('fastState',fastPass?'PROVEN':'WAITING',fastPass?'pass':'');
+    setState('vaultState',vaultPass?'PROVEN':'WAITING',vaultPass?'pass':'');
+    setState('coreState',corePass?'PROVEN':'WAITING',corePass?'pass':'');
+    return {fast,vault,core,fastPass,vaultPass,corePass};
+  }
+
+  async function ensureFast(existing){
+    if(existing?.fastPass)return existing.fast?.admission;
+    setState('fastState','RUNNING','run');
+    setMessage('1 of 3: running the tiny real FAST_LOCAL witness on this device…');
+    const result=await requestWebsterBrowserFastReply({message:'Reply with a short confirmation that Webster FAST_LOCAL is running on this device.',projectContext:{purpose:'Finish Webster one-screen durable closure'},progressCallback:(event)=>setMessage(`1 of 3: ${event?.stage||'FAST_LOCAL running…'}`)});
+    if(result?.kind!=='WEBSTER_BROWSER_FAST_LOCAL_RESPONSE'||!result?.receipt)throw new Error('FAST_LOCAL_DEVICE_RECEIPT_MISSING');
+    const admission=await postReceipt('/api/uch/fast-local-device',result.receipt);
+    if(admission?.status!==FAST_STATUS)throw new Error('FAST_LOCAL_DURABLE_ADMISSION_INVALID');
+    setState('fastState','PROVEN','pass');
+    return admission;
+  }
+
+  async function ensureVault(existing,pwd){
+    if(existing?.vaultPass)return existing.vault?.admission;
+    if(!pwd)throw new Error('VAULT_PASSWORD_REQUIRED_ON_DEVICE');
+    setState('vaultState','RUNNING','run');
+    setMessage('2 of 3: preparing the owner-device Vault custody seal…');
+    let status=await vaultApi.getVaultStatus();
+    if(status?.state==='NOT_CREATED'){
+      await vaultApi.createVault(pwd);
+      status=await vaultApi.getVaultStatus();
+    }else if(status?.state==='LEGACY_UPGRADE_REQUIRED'){
+      await vaultApi.upgradeLegacyVault(pwd);
+      status=await vaultApi.getVaultStatus();
+    }
+    if(status?.state!=='READY')throw new Error(`VAULT_NOT_READY:${status?.state||'UNKNOWN'}`);
+    let receipt=readOwnerDeviceCustodySeal();
+    if(!receipt||!await verifyOwnerDeviceCustodySeal(receipt,vaultApi))receipt=await createOwnerDeviceCustodySeal({password:pwd,vaultApi});
+    if(!await verifyOwnerDeviceCustodySeal(receipt,vaultApi))throw new Error('VAULT_CUSTODY_DEVICE_VERIFY_FAILED');
+    const admission=await postReceipt('/api/uch/vault-custody-device',receipt);
+    if(admission?.status!==VAULT_STATUS||admission?.signatureVerifiedByAdmission!==true)throw new Error('VAULT_CUSTODY_DURABLE_ADMISSION_INVALID');
+    setState('vaultState','PROVEN','pass');
+    return admission;
+  }
+
+  async function ensureCore(existing,pwd){
+    if(existing?.corePass)return existing.core?.admission;
+    if(!pwd)throw new Error('VAULT_PASSWORD_REQUIRED_ON_DEVICE');
+    setState('coreState','RUNNING','run');
+    setMessage('3 of 3: signing the already-proven CORE_LOCAL 4B compute witness with the owner Vault…');
+
+    const vaultIdentity=await vaultApi.getVaultIdentity();
+    const witnessSha256=await vaultApi.sha256Hex(coreComputeStable(CORE_COMPUTE_RUNTIME_WITNESS));
+    const base={
+      schema:CORE_COMPUTE_AUTH_SCHEMA,
+      status:CORE_COMPUTE_STATUS,
+      authorizationClass:'OWNER_VAULT_AUTHORIZATION_OF_PROVEN_COMPUTE_WITNESS',
+      witnessSha256,
+      computeReceiptSha256:CORE_COMPUTE_RUNTIME_WITNESS.computeReceiptSha256,
+      executionDeploymentSha:CORE_COMPUTE_RUNTIME_WITNESS.executionDeploymentSha,
+      modelId:CORE_COMPUTE_RUNTIME_WITNESS.model.modelId,
+      baseModel:CORE_COMPUTE_RUNTIME_WITNESS.model.baseModel,
+      modelRepository:CORE_COMPUTE_RUNTIME_WITNESS.model.repository,
+      modelRevision:CORE_COMPUTE_RUNTIME_WITNESS.model.revision,
+      quantization:CORE_COMPUTE_RUNTIME_WITNESS.model.quantization,
+      runtime:CORE_COMPUTE_RUNTIME_WITNESS.runtime,
+      vaultIdentity,
+      ownerAuthorizesDurableAdmission:true,
+      ownerDeviceModelExecutionRequired:false,
+      providerExecutionAuthorityGranted:false,
+      providerSubstrateUsed:true,
+      externalInferenceApiUsed:false,
+      newPaidCapacityProvisioned:false,
+      phase395Touched:false,
+      newNumberedPhaseCreated:false,
+      authorizedAt:new Date().toISOString(),
+    };
+    const signedText=coreComputeStable(coreComputeSignedPayload(base));
+    const signature=await vaultApi.signContent(signedText,pwd);
+    const signedPayloadSha256=await vaultApi.sha256Hex(signedText);
+    const unsigned={...base,signedPayloadSha256,signature};
+    const receiptSha256=await vaultApi.sha256Hex(coreComputeStable(unsigned));
+    const receipt={...unsigned,receiptSha256};
+    const admission=await postReceipt('/api/uch/core-compute-cell',receipt);
+    if(admission?.status!==CORE_COMPUTE_STATUS||admission?.ownerVaultAuthorizationVerified!==true||admission?.vaultCustodyIdentityMatched!==true)throw new Error('CORE_COMPUTE_DURABLE_ADMISSION_INVALID');
+    setState('coreState','PROVEN','pass');
+    return admission;
+  }
+
+  async function refresh(){
+    try{
+      const current=await currentProofs();
+      if(current.fastPass&&current.vaultPass&&current.corePass){
+        finishButton.disabled=true;
+        setMessage('Webster is already fully closed at the three durable finish gates.','success');
+        receiptCard.classList.remove('hidden');
+        receiptJson.textContent=JSON.stringify({fast:current.fast.admission,vault:current.vault.admission,core:current.core.admission},null,2);
+      }else{
+        finishButton.disabled=false;
+        setMessage('Ready. Enter the Vault password once, then run the single finish control. The 4B model will not run on this phone.');
+      }
+    }catch(error){finishButton.disabled=true;setMessage(error?.message||'Final proof state check failed','error')}
+  }
+
+  finishButton.addEventListener('click',async()=>{
+    const pwd=password.value;
+    try{
+      finishButton.disabled=true;
+      const current=await currentProofs();
+      const fast=await ensureFast(current);
+      const vault=await ensureVault(current,pwd);
+      const core=await ensureCore(current,pwd);
+      password.value='';
+      const final=await currentProofs();
+      if(!final.fastPass||!final.vaultPass||!final.corePass)throw new Error('FINAL_DURABLE_READBACK_INCOMPLETE');
+      receiptCard.classList.remove('hidden');
+      receiptJson.textContent=JSON.stringify({status:'WEBSTER_FINISH_COMPLETE',fast,vault,core,verifiedReadback:{fast:true,vault:true,core:true}},null,2);
+      setMessage('Complete. FAST_LOCAL, Vault custody, and the Vault-authorized CORE_LOCAL 4B compute proof are all durably proven.','success');
+    }catch(error){password.value='';setMessage(`Webster stayed fail-closed: ${error?.message||'finish failed'}`,'error');await currentProofs().catch(()=>{});finishButton.disabled=false}
+  });
+
+  await refresh();
+</script>
+</body>
+</html>
