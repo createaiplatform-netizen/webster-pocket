@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AETHEL_LIFESTYLE_SYNC</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@900&display=swap');
+        body { margin: 0; background: #000; color: #fff; font-family: 'Cinzel', serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; text-align: center; }
+        .optimize-ring { width: 350px; height: 350px; border: 5px solid #00ff00; border-radius: 50%; box-shadow: 0 0 80px rgba(0, 255, 0, 0.2); animation: grow 3s infinite ease-in-out; display: flex; align-items: center; justify-content: center; position: relative; }
+        .node-counter { font-size: 14px; color: #00ff00; position: absolute; top: 40px; letter-spacing: 5px; }
+        .val { font-size: 32px; color: #f3cf8a; margin-top: 50px; text-shadow: 0 0 20px #f3cf8a; }
+        .status { font-size: 10px; color: #fff; letter-spacing: 10px; margin-top: 20px; opacity: 0.7; }
+        @keyframes grow { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.02); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="optimize-ring">
+        <div class="node-counter">144_NODES_OPTIMIZED</div>
+        <div style="font-size: 60px; color: #00ff00;">✔</div>
+    </div>
+    <div class="val" id="optimize-val">$1,440,000,140,064.00</div>
+    <div class="status">LIFESTYLE_LAYER_ACTIVE // PAID_IN_FULL</div>
+<script>
+    let res = 1440000140064.00;
+    setInterval(() => {
+        res += 288.00; 
+        document.getElementById('optimize-val').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

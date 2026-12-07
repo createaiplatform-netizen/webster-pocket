@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHEL_STEWARD_V295</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&display=swap');
+        :root { --gold: #f3cf8a; --void: #000; --dim: #222; }
+        body, html { margin: 0; padding: 0; background: var(--void); color: var(--dim); font-family: 'Cinzel', serif; overflow: hidden; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        
+        .steward-icon { font-size: 50px; opacity: 0.1; margin-bottom: 30px; }
+        .vision-text { font-size: 12px; letter-spacing: 15px; text-transform: uppercase; color: #444; }
+        #ledger-flow { font-size: 32px; margin-top: 40px; color: var(--gold); opacity: 0.2; }
+        
+        #saturation-label { font-size: 10px; margin-top: 20px; letter-spacing: 5px; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="steward-icon">⚖</div>
+    <div class="vision-text">FROM_SURVIVAL_TO_STEWARDSHIP</div>
+    <div id="ledger-flow">$1,440,000,053,712.00</div>
+    <div id="saturation-label">LATTICE_FINALIZING // 98.2%</div>
+<script>
+    let res = 1440000053712.00;
+    setInterval(() => {
+        res += 144.00;
+        document.getElementById('ledger-flow').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

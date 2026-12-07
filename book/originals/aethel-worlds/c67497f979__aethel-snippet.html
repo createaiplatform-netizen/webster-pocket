@@ -1,0 +1,59 @@
+// --- THE_17_OF_17_REGISTRY (Empire Bloodline) ---
+
+let members = []; // This will hold your 17 Sovereign Stakeholders
+
+app.use(express.urlencoded({ extended: true }));
+
+// --- ROUTE: REGISTRATION_PORTAL ---
+app.get('/register', (req, res) => {
+  res.send(`<html><head><style>${CSS}</style></head><body>
+    <div class="gold-orb"></div>
+    <h1>MEMBER_REGISTRATION</h1>
+    <p>SOVEREIGN_STATUS: AWAITING_BLOODLINE_ENTRY</p>
+    
+    <div class="box" style="max-width:400px; margin:auto;">
+      <form action="/register-member" method="POST">
+        <label>LEGAL_NAME:</label><br>
+        <input type="text" name="name" required style="width:100%; background:#111; border:1px solid #d4af37; color:#d4af37; padding:10px; margin:10px 0;"><br>
+        <label>INDUSTRY_NODE (1-17):</label><br>
+        <select name="industry" style="width:100%; background:#111; border:1px solid #d4af37; color:#d4af37; padding:10px; margin:10px 0;">
+          ${EMPIRE.industries.map(i => `<option value="${i}">${i}</option>`).join('')}
+        </select><br>
+        <button type="submit" class="btn" style="width:100%; background:#d4af37; color:#000;">LOCK_IN_SOVEREIGNTY</button>
+      </form>
+    </div>
+    <a href="/" class="btn" style="max-width:400px; margin:20px auto;">RETURN_TO_HUB</a>
+  </body></html>`);
+});
+
+// --- ROUTE: PROCESS_REGISTRATION ---
+app.post('/register-member', (req, res) => {
+  const { name, industry } = req.body;
+  if (members.length < 17) {
+    members.push({ name, industry, joined: new Date().toLocaleString(), credits: "144,000" });
+    res.send(`<html><head><style>${CSS}</style></head><body>
+      <h1>REGISTRATION_SUCCESSFUL</h1>
+      <div class="box">
+        <p><b>NAME:</b> ${name}</p>
+        <p><b>NODE:</b> ${industry}</p>
+        <p><b>STATUS:</b> 144K_ACTIVE</p>
+      </div>
+      <a href="/" class="btn">ENTER_THE_GATE</a>
+    </body></html>`);
+  } else {
+    res.send("<h1>ERROR: 17_OF_17_CAPACITY_REACHED</h1>");
+  }
+});
+
+// --- UPDATE_ADMIN_TO_SEE_MEMBERS ---
+app.get('/admin/members', (req, res) => {
+  const memberList = members.map(m => `<tr><td>${m.name}</td><td>${m.industry}</td><td>${m.joined}</td></tr>`).join('');
+  res.send(`<html><head><style>${CSS}</style></head><body>
+    <h1>BLOODLINE_LEDGER</h1>
+    <table style="width:100%; color:#d4af37; border-collapse:collapse;">
+      <tr style="border-bottom:2px solid #d4af37;"><th>NAME</th><th>NODE</th><th>JOIN_DATE</th></tr>
+      ${memberList || '<tr><td colspan="3">NO_MEMBERS_YET</td></tr>'}
+    </table>
+    <a href="/admin" class="btn">RETURN_TO_COMMAND</a>
+  </body></html>`);
+});

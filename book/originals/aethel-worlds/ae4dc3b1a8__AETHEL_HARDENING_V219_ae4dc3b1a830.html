@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHEL_HARDENING_V219</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&display=swap');
+        :root { --gold: #f3cf8a; --void: #000; --mesh: #00ff41; }
+        body, html { margin: 0; padding: 0; background: var(--void); color: #fff; font-family: 'Cinzel', serif; overflow: hidden; height: 100svh; display: flex; flex-direction: column; }
+        
+        #audit-box { flex-grow: 1; margin: 30px; border: 1px solid var(--mesh); padding: 40px; display: flex; flex-direction: column; background: rgba(0, 255, 65, 0.01); box-shadow: 0 0 40px rgba(0, 255, 65, 0.1); }
+        .header { text-align: center; border-bottom: 1px solid rgba(0, 255, 65, 0.3); padding-bottom: 20px; }
+        .title { font-size: 16px; letter-spacing: 10px; color: var(--mesh); text-shadow: 0 0 10px var(--mesh); }
+        
+        .scan-log { margin-top: 30px; font-size: 9px; line-height: 2; color: var(--gold); letter-spacing: 2px; }
+        .secure { color: var(--mesh); font-weight: 900; }
+
+        #vault-total { text-align: center; margin-top: auto; padding-top: 20px; font-size: 28px; color: var(--gold); border-top: 1px solid var(--gold); }
+    </style>
+</head>
+<body>
+    <div id="audit-box">
+        <div class="header">
+            <div class="title">MESH_SECURITY_SCAN // 03:48 AM</div>
+            <div style="font-size: 7px; margin-top: 10px; opacity: 0.6;">SOURCE: LOCAL_HUB_CORE // PROJECT: WIS_001</div>
+        </div>
+
+        <div class="scan-log">
+            > SCANNING API_CORES... <span class="secure">CLEAN</span><br>
+            > PURGING CLOUD_ARTIFACTS... <span class="secure">SUCCESS</span><br>
+            > ENFORCING BIOMETRIC_PRIME... <span class="secure">LOCKED</span><br>
+            > SYNCING TO 14.4_ACRE_PERIMETER... <span class="secure">ONLINE</span>
+        </div>
+
+        <div id="vault-total">$1,440,000,022,752.00</div>
+    </div>
+<script>
+    let res = 1440000022752.00;
+    setInterval(() => {
+        res += 144.00;
+        document.getElementById('vault-total').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

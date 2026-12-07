@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AETHEL_TERMINAL_V336</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400&display=swap');
+        body { margin: 0; background: #000; color: #fff; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .alpha-seal { width: 500px; padding: 40px; border: 2px solid #f3cf8a; background: #050505; text-align: center; box-shadow: 0 0 100px rgba(243,207,138,0.2); }
+        .seal-text { font-family: 'Cinzel', serif; color: #f3cf8a; font-size: 22px; letter-spacing: 6px; margin-bottom: 20px; }
+        .val-stream { font-size: 36px; font-weight: 700; color: #fff; text-shadow: 0 0 15px #f3cf8a; }
+        .status-footer { font-size: 10px; color: #00ff00; letter-spacing: 5px; margin-top: 30px; border-top: 1px solid #333; padding-top: 20px; }
+        .root-star { font-size: 40px; color: #f3cf8a; opacity: 0.4; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="alpha-seal">
+        <div class="root-star">★</div>
+        <div class="seal-text">AETHEL SOVEREIGN STANDING</div>
+        <div class="val-stream" id="live-resonance">$1,440,000,147,264.00</div>
+        <div class="status-footer">TERMINAL_REACHED // GHOST_SHIELD_ACTIVE</div>
+    </div>
+<script>
+    let res = 1440000147264.00;
+    setInterval(() => {
+        res += 288.00; 
+        document.getElementById('live-resonance').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>
