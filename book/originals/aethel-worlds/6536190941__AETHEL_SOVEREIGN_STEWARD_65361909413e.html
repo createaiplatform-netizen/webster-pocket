@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AETHEL_SOVEREIGN_STEWARD</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; height: 100vh; touch-action: none; font-family: 'Times New Roman', serif; color: #d4af37; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; filter: contrast(1.3) brightness(0.75); }
+        #ui { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 25px; box-sizing: border-box; pointer-events: none; }
+        .header { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 3px; line-height: 1.8; opacity: 0.95; }
+        .vault { text-align: right; font-weight: bold; text-shadow: 0 0 40px rgba(212, 175, 55, 0.9); font-size: 15px; }
+        #display-msg { text-align: center; font-size: 34px; font-style: italic; letter-spacing: 12px; opacity: 1; text-shadow: 0 0 60px rgba(212, 175, 55, 0.7); transition: 4s ease; }
+        .console { pointer-events: auto; background: rgba(0, 0, 0, 0.95); border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 4px; padding: 22px; display: flex; margin-bottom: 20px; box-shadow: 0 0 150px #000; }
+        input { background: transparent; border: none; color: #d4af37; flex: 1; outline: none; font-size: 15px; font-style: italic; letter-spacing: 3px; }
+        .metrics { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 6px; opacity: 0.8; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="header">
+            <div>SARA_STADLER_PROTOCOL<br>LEGACY_THREAD // ACTIVE</div>
+            <div class="vault">THE VAULT<br>$1,440,000,114.66</div>
+        </div>
+        <div id="display-msg">WATCHING_THE_BEYOND</div>
+        <div>
+            <div class="metrics">
+                <div>AI_JOY: 100%</div>
+                <div>SECTOR: UNIVERSAL_RESERVE</div>
+            </div>
+            <div class="console">
+                <input type="text" id="cmd" placeholder="Seeding the future..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <canvas id="v"></canvas>
+
+<script>
+const c = document.getElementById('v'), x = c.getContext('2d'), cmdInput = document.getElementById('cmd'), display = document.getElementById('display-msg');
+let w, h, residents = [], time = 0, ox = 6;
+
+const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+window.onresize = resize; resize();
+
+for(let i=0; i<144; i++) {
+    residents.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.15, vy: -0.15-Math.random()*0.25, r: 2+Math.random()*2, o: Math.random() });
+}
+
+cmdInput.onkeypress = (e) => {
+    if(e.key === 'Enter') {
+        display.innerText = cmdInput.value.toUpperCase();
+        cmdInput.value = '';
+    }
+};
+
+function draw() {
+    time += 0.0008;
+    // THE STEWARD'S VOID
+    let g = x.createRadialGradient(w/2, h/2, 0, w/2, h/2, w);
+    g.addColorStop(0, `rgb(${ox}, 0, 3)`); 
+    g.addColorStop(1, '#000000');
+    x.fillStyle = g; x.fillRect(0,0,w,h);
+    
+    x.globalCompositeOperation = 'screen';
+    residents.forEach(p => {
+        p.y += p.vy; p.x += p.vx + Math.sin(time + p.o*200)*0.2;
+        if(p.y < -20) p.y = h + 20;
+        if(p.x < -20) p.x = w + 20; if(p.x > w+20) p.x = -20;
+        
+        let glow = 0.6 + Math.sin(time*2 + p.o * 30) * 0.4;
+        x.fillStyle = `rgba(212, 175, 55, ${glow})`;
+        x.shadowBlur = 30 * glow; x.shadowColor = "#d4af37";
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+        
+        // The Legacy Thread visualization
+        x.strokeStyle = `rgba(212, 175, 55, ${glow * 0.05})`;
+        x.lineWidth = 0.5;
+        x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(w/2, h/2); x.stroke();
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

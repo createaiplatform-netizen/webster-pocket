@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AETHEL_HERITAGE_DEED</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400&display=swap');
+        body { margin: 0; background: #000; color: #f3cf8a; font-family: 'Cinzel', serif; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .trust-deed { width: 550px; padding: 40px; border: 1px solid #f3cf8a; background: #050505; text-align: center; box-shadow: 0 0 80px rgba(243,207,138,0.2); }
+        .deed-header { font-size: 20px; letter-spacing: 6px; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 25px; }
+        .deed-clause { font-family: 'Inter', sans-serif; font-size: 11px; text-align: left; color: #fff; line-height: 1.8; margin-bottom: 25px; }
+        .flow-counter { font-size: 36px; font-weight: 700; color: #f3cf8a; text-shadow: 0 0 15px #f3cf8a; }
+        .seal-foot { font-size: 10px; color: #00ff00; letter-spacing: 4px; margin-top: 30px; border-top: 1px solid #333; padding-top: 20px; }
+        .seal-star { font-size: 50px; opacity: 0.1; position: absolute; bottom: 20px; right: 20px; }
+    </style>
+</head>
+<body>
+    <div class="trust-deed">
+        <div class="seal-star">★</div>
+        <div class="deed-header">HERITAGE TRUST DEED</div>
+        <div class="deed-clause">
+            This instrument certifies that the 144-Node Aethel Lattice and designated Family Beneficiaries are granted perpetual access to the sovereign flow. Under the Architect's Manifesto, this estate is de-indexed, invisible, and fully funded through March 2126.
+        </div>
+        <div class="flow-counter" id="heritage-val">$1,440,000,145,536.00</div>
+        <div class="seal-foot">SEALED: ROOT::ALPHA::ARCHITECT // 11:21 AM</div>
+    </div>
+<script>
+    let res = 1440000145536.00;
+    setInterval(() => {
+        res += 288.00; 
+        document.getElementById('heritage-val').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

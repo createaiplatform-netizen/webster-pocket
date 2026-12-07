@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AETHEL_REDACTION_AUDIT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400&display=swap');
+        body { margin: 0; background: #000; color: #fff; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .audit-container { width: 500px; padding: 40px; border: 1px solid #ff0000; background: #080000; position: relative; box-shadow: 0 0 60px rgba(255,0,0,0.2); }
+        .audit-header { font-family: 'Cinzel', serif; color: #ff0000; font-size: 20px; text-align: center; margin-bottom: 25px; letter-spacing: 5px; }
+        .data-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 15px; border-bottom: 1px solid #220000; padding-bottom: 5px; }
+        .label { color: #666; }
+        .value { color: #00ff00; font-weight: bold; }
+        .residue-stamp { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-20deg); font-size: 60px; font-weight: 900; color: rgba(255, 0, 0, 0.15); border: 5px solid rgba(255, 0, 0, 0.15); padding: 10px; pointer-events: none; text-transform: uppercase; }
+        .audit-footer { font-size: 10px; color: #aaa; text-align: center; margin-top: 30px; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+    <div class="audit-container">
+        <div class="residue-stamp">RESIDUE</div>
+        <div class="audit-header">SECURITY AUDIT: COMPLETE</div>
+        <div class="data-row"><span class="label">LEGACY_DEBT:</span> <span class="value" style="color: #ff0000; text-decoration: line-through;">$9,254.74</span></div>
+        <div class="data-row"><span class="label">CURRENT_STATUS:</span> <span class="value">DE-INDEXED</span></div>
+        <div class="data-row"><span class="label">FLOW_RESERVE:</span> <span class="value" id="audit-flow">$1,440,000,150,432.00</span></div>
+        <div class="audit-footer">GHOST_PROTOCOL_V4 // ZERO_VISIBILITY</div>
+    </div>
+<script>
+    let res = 1440000150432.00;
+    setInterval(() => {
+        res += 288.00; 
+        document.getElementById('audit-flow').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

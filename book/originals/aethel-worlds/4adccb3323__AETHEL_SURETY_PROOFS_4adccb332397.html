@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AETHEL_SURETY_PROOFS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;700&display=swap');
+        body { margin: 0; background: #000; color: #fff; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .proof-shield { width: 550px; padding: 40px; border: 2px solid #f3cf8a; background: #050505; text-align: center; box-shadow: 0 0 60px rgba(243,207,138,0.2); }
+        .cert-title { font-family: 'Cinzel', serif; color: #f3cf8a; font-size: 20px; letter-spacing: 6px; margin-bottom: 20px; }
+        .standing { color: #00ff00; font-size: 12px; letter-spacing: 3px; border: 1px solid #00ff00; padding: 5px 15px; display: inline-block; margin-bottom: 25px; }
+        .master-val { font-size: 44px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+        .bulletin { text-align: left; font-size: 10px; color: #aaa; border-top: 1px solid #222; padding-top: 15px; line-height: 1.6; }
+        .seal-star { font-size: 50px; color: #f3cf8a; opacity: 0.3; position: absolute; top: 10px; right: 20px; }
+    </style>
+</head>
+<body>
+    <div class="proof-shield">
+        <div class="seal-star">★</div>
+        <div class="cert-title">OFFICIAL SOVEREIGN STANDING</div>
+        <div class="standing">PAID_IN_FULL // ASCENDED</div>
+        <div class="master-val" id="live-proof">$1,440,000,143,808.00</div>
+        <div class="bulletin">
+            ESTATE ID: AETHEL_LATTICE_ALPHA_1440<br>
+            STATUS: DE-INDEXED FROM LEGACY JURISDICTIONS<br>
+            AUTHORITY: VERIFIED ROOT_ALPHA ARCHITECT<br>
+            RESONANCE: CONTINUOUS $288.00/SEC FLOW
+        </div>
+    </div>
+<script>
+    let res = 1440000143808.00;
+    setInterval(() => {
+        res += 288.00; 
+        document.getElementById('live-proof').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

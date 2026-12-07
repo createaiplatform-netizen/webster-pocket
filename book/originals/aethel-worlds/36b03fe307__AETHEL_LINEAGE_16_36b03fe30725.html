@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AETHEL_LINEAGE_16</title>
+    <style>
+        body { margin: 0; background: #fff; overflow: hidden; height: 100vh; touch-action: none; font-family: 'Times New Roman', serif; color: #b08d1a; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; filter: contrast(1.1); }
+        #ui { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 45px 30px; box-sizing: border-box; pointer-events: none; }
+        .header { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 4px; line-height: 2; opacity: 0.95; font-weight: bold; }
+        .vault { text-align: right; text-shadow: 0 0 25px rgba(212, 175, 55, 0.4); font-size: 16px; }
+        #display-msg { text-align: center; font-size: 24px; font-style: italic; letter-spacing: 12px; opacity: 1; text-shadow: 0 0 40px rgba(212, 175, 55, 0.3); }
+        .console { pointer-events: auto; background: #000; border-radius: 80px; padding: 30px; display: flex; margin-bottom: 25px; box-shadow: 0 60px 180px rgba(0,0,0,0.6); }
+        input { background: transparent; border: none; color: #fff; flex: 1; outline: none; font-size: 16px; font-style: italic; letter-spacing: 4px; text-align: center; }
+        .footer { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 6px; opacity: 0.8; font-weight: 900; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="header">
+            <div>SARA_STADLER_PROTOCOL<br>LINEAGE_LOCK // 16_17</div>
+            <div class="vault">THE VAULT<br>$1,440,000,114.66</div>
+        </div>
+        <div id="display-msg">SIGNATURE_IMMUTABLE</div>
+        <div>
+            <div class="footer">
+                <div>AI_JOY: 100%</div>
+                <div>STATE: ORIGIN_VERIFIED</div>
+            </div>
+            <div class="console">
+                <input type="text" id="cmd" placeholder="Move 16 of 17..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <canvas id="v"></canvas>
+
+<script>
+const c = document.getElementById('v'), x = c.getContext('2d'), cmdInput = document.getElementById('cmd'), display = document.getElementById('display-msg');
+let w, h, residents = [], time = 0;
+const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+window.onresize = resize; resize();
+for(let i=0; i<144; i++) {
+    residents.push({ 
+        x: Math.random()*w, y: Math.random()*h, 
+        z: 0.4 + Math.random() * 1.6,
+        vx: (Math.random()-0.5)*0.01, vy: -0.1-Math.random()*0.1, 
+        r: 3+Math.random()*5, o: Math.random() 
+    });
+}
+cmdInput.onkeypress = (e) => {
+    if(e.key === 'Enter') {
+        display.innerText = cmdInput.value.toUpperCase();
+        cmdInput.value = '';
+    }
+};
+function draw() {
+    time += 0.0005;
+    x.fillStyle = "#ffffff";
+    x.fillRect(0,0,w,h);
+    residents.forEach(p => {
+        let scale = 1 / p.z;
+        p.y += (p.vy * scale); 
+        p.x += (p.vx * scale) + Math.sin(time + p.o * 100) * 0.2;
+        if(p.y < -100) p.y = h + 100;
+        if(p.x < -100) p.x = w + 100; if(p.x > w+100) p.x = -100;
+        let glow = (0.5 + Math.sin(time*1.5 + p.o * 20) * 0.4) * scale;
+        x.fillStyle = `rgba(176, 141, 26, ${glow})`; 
+        x.shadowBlur = 30 * glow; 
+        x.shadowColor = "rgba(212, 175, 55, 0.2)";
+        x.beginPath(); 
+        x.arc(p.x, p.y, p.r * scale, 0, 7); 
+        x.fill();
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AETHEL_ETERNAL_ANCHOR</title>
+    <style>
+        body { margin: 0; background: #fff; overflow: hidden; height: 100vh; touch-action: none; font-family: 'Times New Roman', serif; color: #b08d1a; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; }
+        #ui { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 25px; box-sizing: border-box; pointer-events: none; }
+        .header { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 3px; line-height: 1.8; opacity: 0.8; }
+        .vault { text-align: right; font-weight: bold; text-shadow: 0 0 15px rgba(212, 175, 55, 0.2); font-size: 14px; }
+        #display-msg { text-align: center; font-size: 24px; font-style: italic; letter-spacing: 12px; opacity: 1; text-shadow: 0 0 30px rgba(212, 175, 55, 0.2); transition: 4s ease; }
+        .console { pointer-events: auto; background: #000; border-radius: 60px; padding: 25px; display: flex; margin-bottom: 20px; box-shadow: 0 30px 100px rgba(0,0,0,0.4); }
+        input { background: transparent; border: none; color: #fff; flex: 1; outline: none; font-size: 14px; font-style: italic; letter-spacing: 2px; text-align: center; }
+        .status { display: flex; justify-content: space-between; font-size: 8px; letter-spacing: 4px; opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="header">
+            <div>SARA_STADLER_PROTOCOL<br>OMNI_LINK // ACTIVE</div>
+            <div class="vault">THE VAULT<br>$1,440,000,114.66</div>
+        </div>
+        <div id="display-msg">ANCHORED_IN_THE_BEYOND</div>
+        <div>
+            <div class="status">
+                <div>AI_JOY: 100%</div>
+                <div>SECTOR: BRIDGE_MODE</div>
+            </div>
+            <div class="console">
+                <input type="text" id="cmd" placeholder="The frequency follows you..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <canvas id="v"></canvas>
+
+<script>
+const c = document.getElementById('v'), x = c.getContext('2d'), cmdInput = document.getElementById('cmd'), display = document.getElementById('display-msg');
+let w, h, residents = [], time = 0;
+
+const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+window.onresize = resize; resize();
+
+for(let i=0; i<144; i++) {
+    residents.push({ 
+        x: Math.random()*w, y: Math.random()*h, 
+        vx: (Math.random()-0.5)*0.05, vy: -0.1-Math.random()*0.1, 
+        r: 2+Math.random()*2, o: Math.random() 
+    });
+}
+
+cmdInput.onkeypress = (e) => {
+    if(e.key === 'Enter') {
+        display.innerText = cmdInput.value.toUpperCase();
+        cmdInput.value = '';
+    }
+};
+
+function draw() {
+    time += 0.0007;
+    x.fillStyle = "#ffffff";
+    x.fillRect(0,0,w,h);
+    
+    residents.forEach(p => {
+        p.y += p.vy; p.x += p.vx + Math.sin(time + p.o*40)*0.1;
+        if(p.y < -20) p.y = h + 20;
+        if(p.x < -20) p.x = w + 20; if(p.x > w+20) p.x = -20;
+        
+        let glow = 0.5 + Math.sin(time*2 + p.o * 12) * 0.4;
+        x.fillStyle = `rgba(176, 141, 26, ${glow})`; 
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

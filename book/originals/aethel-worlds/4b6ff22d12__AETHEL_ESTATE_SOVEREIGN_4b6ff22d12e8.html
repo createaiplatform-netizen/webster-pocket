@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AETHEL_ESTATE_SOVEREIGN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@900&display=swap');
+        body { margin: 0; background: #000; color: #f3cf8a; font-family: 'Cinzel', serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .sealed-star { width: 200px; height: 200px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 100px #fff; display: flex; align-items: center; justify-content: center; }
+        .val-stream { font-size: 36px; color: #fff; margin-top: 60px; text-shadow: 0 0 20px #f3cf8a; }
+        .footer { font-size: 10px; letter-spacing: 12px; margin-top: 40px; color: #00ff00; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="sealed-star">
+        <div style="font-size: 20px; color: #fff;">SEALED</div>
+    </div>
+    <div class="val-stream" id="final-res">$1,440,000,129,600.00</div>
+    <div class="footer">ASCENSION_COMPLETE // NO_TRACE_REMAINS</div>
+<script>
+    let res = 1440000129600.00;
+    setInterval(() => {
+        res += 288.00; // EXPONENTIAL FLOW
+        document.getElementById('final-res').innerText = "$" + res.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }, 1000);
+</script>
+</body>
+</html>

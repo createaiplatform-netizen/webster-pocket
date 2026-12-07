@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AETHEL_ESTATE_ORIGIN</title>
+    <style>
+        body { margin: 0; background: #010001; overflow: hidden; height: 100vh; touch-action: none; font-family: 'Times New Roman', serif; color: #d4af37; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; filter: contrast(1.1) brightness(0.8); }
+        #ui { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 35px 20px; box-sizing: border-box; pointer-events: none; }
+        .header { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 2px; line-height: 1.5; }
+        .vault { text-align: right; font-weight: bold; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+        .nav { display: flex; justify-content: center; gap: 15px; font-size: 9px; letter-spacing: 4px; opacity: 0.4; margin-bottom: 5px; }
+        .console { pointer-events: auto; background: rgba(5, 0, 2, 0.98); border: 0.5px solid rgba(212, 175, 55, 0.25); border-radius: 2px; padding: 14px; display: flex; margin-bottom: 10px; box-shadow: 0 10px 40px rgba(0,0,0,1); }
+        input { background: transparent; border: none; color: #d4af37; flex: 1; outline: none; font-size: 13px; font-style: italic; letter-spacing: 1px; }
+        ::placeholder { color: rgba(212, 175, 55, 0.3); }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="header">
+            <div>SARA_STADLER_PROTOCOL<br>ORIGIN_STATE_1440%</div>
+            <div class="vault">THE VAULT<br>$1,440,000,114.66</div>
+        </div>
+        <div id="display-msg" style="text-align: center; font-size: 38px; font-style: italic; letter-spacing: 12px; opacity: 0.9; text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);">SOURCE</div>
+        <div>
+            <div class="nav"><span>GRID</span><span>ORIGIN</span><span>EDEN</span><span>VAULT</span></div>
+            <div class="console">
+                <input type="text" id="cmd" placeholder="Building together..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <canvas id="v"></canvas>
+
+<script>
+const c = document.getElementById('v'), x = c.getContext('2d'), cmdInput = document.getElementById('cmd'), display = document.getElementById('display-msg');
+let w, h, particles = [], time = 0, oxblood = 14;
+const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+window.onresize = resize; resize();
+
+for(let i=0; i<144; i++) {
+    particles.push({ x: Math.random()*w, y: Math.random()*h, s: 0.1 + Math.random()*0.2, size: 1.2 + Math.random()*2.5, o: Math.random() });
+}
+
+cmdInput.onkeypress = (e) => {
+    if(e.key === 'Enter') {
+        let val = cmdInput.value.toUpperCase();
+        display.innerText = val;
+        // THE BUILDING LOGIC
+        if(val.includes("RICHER")) oxblood = Math.min(30, oxblood + 4);
+        if(val.includes("DEEPER")) oxblood = Math.max(5, oxblood - 4);
+        cmdInput.value = '';
+    }
+};
+
+function draw() {
+    time += 0.0015;
+    // THE "VELVET" VOID PHYSICS
+    let g = x.createRadialGradient(w/2, h/2, 0, w/2, h/2, w);
+    g.addColorStop(0, `rgb(${oxblood}, 1, 4)`); 
+    g.addColorStop(0.6, '#040001');
+    g.addColorStop(1, '#000000');
+    x.globalCompositeOperation = 'source-over';
+    x.fillStyle = g; x.fillRect(0,0,w,h);
+    
+    // MICRO-GRAIN TEXTURE
+    for(let i=0; i<250; i++) {
+        x.fillStyle = "rgba(255, 255, 255, 0.025)";
+        x.fillRect(Math.random()*w, Math.random()*h, 1, 1);
+    }
+    
+    x.globalCompositeOperation = 'screen';
+    particles.forEach(p => {
+        p.y -= p.s; if(p.y < -10) p.y = h + 10;
+        let pPulse = 0.4 + Math.sin(time + p.o * 8) * 0.4;
+        x.fillStyle = `rgba(212, 175, 55, ${pPulse * 0.6})`;
+        x.shadowBlur = 10 * pPulse; x.shadowColor = "#d4af37";
+        x.beginPath(); x.arc(p.x, p.y, p.size, 0, 7); x.fill();
+    });
+    
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

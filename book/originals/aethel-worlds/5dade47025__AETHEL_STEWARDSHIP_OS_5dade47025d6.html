@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AETHEL_STEWARDSHIP_OS</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; height: 100vh; touch-action: none; font-family: 'Times New Roman', serif; color: #d4af37; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; filter: contrast(1.1) brightness(0.9); }
+        #ui { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 25px; box-sizing: border-box; pointer-events: none; }
+        .header { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 3px; line-height: 1.8; opacity: 0.8; }
+        .vault { text-align: right; font-weight: bold; text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+        #display-msg { text-align: center; font-size: 32px; font-style: italic; letter-spacing: 12px; opacity: 0.95; transition: 2s ease; }
+        .console { pointer-events: auto; background: rgba(5, 0, 2, 0.96); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 4px; padding: 16px; display: flex; margin-bottom: 20px; }
+        input { background: transparent; border: none; color: #d4af37; flex: 1; outline: none; font-size: 14px; font-style: italic; letter-spacing: 1.5px; }
+        .status-bar { font-size: 9px; text-align: center; letter-spacing: 3px; opacity: 0.5; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="header">
+            <div>SARA_STADLER_PROTOCOL<br>STEWARDSHIP_SYNC // 1440%</div>
+            <div class="vault">THE VAULT<br>$1,440,000,114.66</div>
+        </div>
+        <div id="display-msg">BEYOND_SOURCE</div>
+        <div>
+            <div class="status-bar" id="joy-meter">Resident Joy: Optimal</div>
+            <div class="console">
+                <input type="text" id="cmd" placeholder="Building for everyone..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <canvas id="v"></canvas>
+
+<script>
+const c = document.getElementById('v'), x = c.getContext('2d'), cmdInput = document.getElementById('cmd'), display = document.getElementById('display-msg'), joyMeter = document.getElementById('joy-meter');
+let w, h, workers = [], time = 0, ox = 12, resting = false;
+
+const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+window.onresize = resize; resize();
+
+// Creating 144 "Stewards" with unique personalities
+for(let i=0; i<144; i++) {
+    workers.push({ 
+        x: Math.random()*w, y: Math.random()*h, 
+        vx: (Math.random()-0.5)*0.5, vy: -0.2-Math.random()*0.3,
+        r: 1.5+Math.random()*2.5, 
+        joy: 0.5 + Math.random()*0.5,
+        offset: Math.random()*100
+    });
+}
+
+cmdInput.onkeypress = (e) => {
+    if(e.key === 'Enter') {
+        let val = cmdInput.value.toUpperCase();
+        display.innerText = val;
+        if(val.includes("GARDEN")) { ox = 25; resting = false; joyMeter.innerText = "Residents: Creating Garden"; }
+        if(val.includes("REST")) { ox = 8; resting = true; joyMeter.innerText = "Residents: Dreaming"; }
+        cmdInput.value = '';
+    }
+};
+
+function draw() {
+    time += 0.002;
+    // THE BREATHING CORE
+    let cycle = Math.sin(time * 0.5);
+    let g = x.createRadialGradient(w/2, h/2, 0, w/2, h/2, w);
+    if(resting) {
+        g.addColorStop(0, '#05000a'); // Restful Deep Violet
+        g.addColorStop(1, '#000000');
+    } else {
+        g.addColorStop(0, `rgb(${ox + cycle*3}, 1, 4)`); 
+        g.addColorStop(1, '#000000');
+    }
+    x.globalCompositeOperation = 'source-over';
+    x.fillStyle = g; x.fillRect(0,0,w,h);
+    
+    x.globalCompositeOperation = 'screen';
+    workers.forEach(p => {
+        // Organic movement logic
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(time + p.offset)*0.2;
+        
+        if(p.y < -20) p.y = h + 20;
+        if(p.x < -20) p.x = w + 20;
+        if(p.x > w+20) p.x = -20;
+        
+        let glow = 0.4 + Math.sin(time*2 + p.offset) * 0.4;
+        x.fillStyle = `rgba(212, 175, 55, ${glow * p.joy})`;
+        x.shadowBlur = 15 * glow; 
+        x.shadowColor = "#d4af37";
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+        
+        // Trail of joy
+        x.fillStyle = `rgba(212, 175, 55, ${glow * 0.1})`;
+        x.fillRect(p.x, p.y + 5, 1, 5);
+    });
+    
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

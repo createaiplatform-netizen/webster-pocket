@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Webster OS">
+<title>Webster OS · Golden Dome Local Deploy RC12</title>
+<style>
+:root{--bg:#0a1628;--bg2:#071425;--gold:#d4af37;--gold2:#f0d78e;--gold3:#b8860b;--blue:#75abe0;--ink:#f6f0df;--muted:#9aa8ba;--green:#62d4a7;--amber:#f2be63;--red:#ff8176;--line:rgba(212,175,55,.27);--glass:rgba(7,20,37,.64)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}body{overflow-x:hidden}button,a{font:inherit;cursor:pointer}#dome{position:fixed;inset:0;width:100%;height:100%;z-index:0}.veil{position:fixed;inset:0;z-index:1;background:radial-gradient(circle at 70% 42%,rgba(212,175,55,.12),transparent 25%),radial-gradient(circle at 18% 18%,rgba(117,171,224,.10),transparent 20%),linear-gradient(90deg,rgba(10,22,40,.98) 0%,rgba(10,22,40,.84) 46%,rgba(10,22,40,.36) 76%,rgba(10,22,40,.78) 100%);pointer-events:none}.topbar,.hero,.ticker,.auditPanel{position:relative;z-index:2}.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,54px)}.brand{display:flex;align-items:center;gap:12px}.brand b{display:block;letter-spacing:.16em;font-size:.85rem}.brand small{color:var(--muted);letter-spacing:.12em;font-size:.62rem}.seal{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);color:var(--gold2);font-family:Georgia,serif;font-size:1.25rem;transform:rotate(45deg);background:rgba(255,255,255,.025);box-shadow:0 0 28px rgba(212,175,55,.12)}.seal span{transform:rotate(-45deg)}.audit-link{border:1px solid var(--line);background:rgba(7,20,37,.56);color:var(--gold2);padding:10px 15px;letter-spacing:.12em;font-size:.68rem;text-decoration:none}.hero{min-height:calc(100svh - 82px);display:flex;flex-direction:column;justify-content:center;padding:4vh clamp(20px,7vw,96px) 110px;max-width:1120px}.eyebrow{font-size:.68rem;letter-spacing:.17em;color:var(--gold2);font-weight:800;display:flex;align-items:center;gap:10px}.eyebrow i{width:30px;height:1px;background:var(--gold)}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,8vw,7.4rem);font-weight:400;line-height:.9;letter-spacing:-.045em;max-width:980px;margin:18px 0 24px}h1 em{color:var(--gold2);font-style:italic}.hero>p{max-width:760px;color:#c6d0da;font-size:clamp(1rem,2vw,1.25rem);line-height:1.65}.proof-row{display:flex;gap:12px 22px;flex-wrap:wrap;margin:24px 0;color:#9fb0c1;font-size:.66rem;letter-spacing:.11em;font-weight:800}.proof-row span{display:flex;align-items:center}.dot{width:8px;height:8px;border-radius:50%;margin-right:7px;display:inline-block}.green{background:var(--green);box-shadow:0 0 14px rgba(98,212,167,.5)}.amber{background:var(--amber);box-shadow:0 0 14px rgba(242,190,99,.4)}.red{background:var(--red);box-shadow:0 0 14px rgba(255,129,118,.4)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:5px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:rgba(7,20,37,.65);color:var(--ink);padding:14px 20px;min-height:48px;font-size:.73rem;font-weight:900;letter-spacing:.09em;border-radius:0;backdrop-filter:blur(14px)}.btn.primary,.goldButton{background:linear-gradient(135deg,var(--gold2),var(--gold),var(--gold3));color:#091525;border-color:transparent;box-shadow:0 14px 42px rgba(212,175,55,.18)}.btn.danger{border-color:rgba(255,129,118,.34);color:#ffd1cc}.switch{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);background:rgba(7,20,37,.65);font-size:.68rem;font-weight:900;letter-spacing:.09em;color:var(--muted)}.switch input{display:none}.track{width:52px;height:28px;border-radius:999px;background:#243245;border:1px solid var(--line);position:relative;transition:.25s}.track:before{content:"";position:absolute;width:22px;height:22px;left:2px;top:2px;border-radius:50%;background:#7b8794;transition:.25s}.switch input:checked+.track{background:linear-gradient(135deg,var(--gold3),var(--gold));box-shadow:0 0 22px rgba(212,175,55,.26)}.switch input:checked+.track:before{transform:translateX(24px);background:#fff1ba}.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px solid var(--line);margin-top:36px;background:var(--glass);backdrop-filter:blur(18px)}.status-grid article{padding:18px;border-right:1px solid var(--line);border-bottom:1px solid rgba(212,175,55,.08)}.status-grid small{color:var(--muted);letter-spacing:.11em;font-size:.58rem;font-weight:800}.status-grid strong{display:block;font-family:Georgia,serif;color:var(--gold2);font-size:1.85rem;font-weight:400;margin:8px 0}.status-grid p{font-size:.76rem;color:#a8b5c3;margin:0;line-height:1.45}.ticker{position:fixed;left:0;right:0;bottom:0;padding:11px 18px;background:#040b14;border-top:1px solid rgba(212,175,55,.18);font:700 .62rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8d9cad;letter-spacing:.09em;white-space:nowrap;overflow:hidden}.ticker span{display:inline-block;animation:tick 22s linear infinite}@keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-120%)}}dialog{width:min(920px,calc(100% - 28px));border:1px solid var(--line);background:#08192c;color:var(--ink);padding:0;box-shadow:0 40px 120px rgba(0,0,0,.65)}dialog::backdrop{background:rgba(1,5,10,.84);backdrop-filter:blur(8px)}.dialog-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:22px;border-bottom:1px solid var(--line)}.dialog-head small{color:var(--gold2);letter-spacing:.15em;font-weight:800}.dialog-head h2{font-family:Georgia,serif;font-weight:400;margin:4px 0 0;font-size:2rem}.dialog-head button{border:1px solid var(--line);color:var(--muted);background:transparent;padding:9px 11px;font-size:.65rem;font-weight:900}.install-steps{padding:22px 48px;line-height:2;color:#c5cfda}.note{margin:0;padding:0 22px 24px;color:var(--amber)}.auditPanel{display:none;margin:0 clamp(18px,7vw,96px) 100px;border:1px solid var(--line);background:#06111f;color:#d8e1eb;backdrop-filter:blur(18px)}.auditPanel.open{display:block}.auditPanel h2{font-family:Georgia,serif;color:var(--gold2);font-weight:400;margin:0;padding:18px 20px;border-bottom:1px solid var(--line)}pre{white-space:pre-wrap;overflow:auto;margin:0;padding:18px;max-height:48vh;font-size:12px;line-height:1.55;color:#d8e1eb}.audit-mode #dome,.audit-mode .veil{display:none}.audit-mode *{animation:none!important}.audit-mode body,.audit-mode{background:#050910!important}.audit-mode .hero h1,.audit-mode .hero p,.audit-mode .proof-row,.audit-mode .status-grid{display:none}@media(max-width:760px){.topbar{padding:14px 16px}.audit-link{padding:9px 10px}.hero{padding:5vh 18px 100px;justify-content:flex-start}.hero h1{margin-top:8vh}.btn,.switch{width:100%}.status-grid{grid-template-columns:repeat(2,1fr)}.proof-row{font-size:.58rem}.install-steps{padding:18px 32px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="dome" aria-hidden="true"></canvas><div class="veil"></div>
+<header class="topbar"><div class="brand"><span class="seal"><span>W</span></span><div><b>WEBSTER OS</b><small>GOLDEN DOME · LOCAL RC12</small></div></div><button class="audit-link" id="auditToggle">AUDIT GLASS</button></header>
+<main class="hero">
+  <div class="eyebrow"><i></i> OWNER-ROOTED LOCAL CONTROL PLANE</div>
+  <h1>Golden Dome restored. <em>No third-party host.</em></h1>
+  <p>This is the dark navy and gold Golden Dome launch surface. DEPLOY & LOCK records a local receipt on this device. GO LIVE is owner authorization only; it does not pretend to create a public URL.</p>
+  <div class="proof-row"><span><b class="dot green"></b> GOLDEN DOME VISUAL SURFACE</span><span><b class="dot green"></b> LOCAL RECEIPT STORAGE</span><span><b class="dot amber"></b> PUBLIC INTERNET DEPLOYMENT NOT CLAIMED</span></div>
+  <div class="actions">
+    <button class="btn primary" id="deployLock">DEPLOY & LOCK LOCAL RECEIPT</button>
+    <label class="switch"><input id="goLive" type="checkbox"><span class="track"></span><span>GO LIVE OWNER SWITCH</span></label>
+    <button class="btn" id="installBtn">INSTALL ON IPHONE</button>
+    <button class="btn" id="receiptBtn">SHOW RECEIPT</button>
+    <button class="btn danger" id="clearBtn">RESET LOCAL RECEIPT</button>
+  </div>
+  <section class="status-grid" aria-label="Runtime status">
+    <article><small>BUILD</small><strong>RC12</strong><p>WEBSTER_OS_SOVEREIGN_UNIVERSE_RC12 deployment candidate.</p></article>
+    <article><small>VISUAL</small><strong>GOLDEN DOME</strong><p>Dark navy, metallic gold, orbital rings, particles, glass overlays.</p></article>
+    <article><small>DEPLOYMENT</small><strong id="deployState">READY</strong><p>Local device receipt only. No Vercel, Netlify, or external host.</p></article>
+    <article><small>GO LIVE</small><strong id="liveState">OFF</strong><p>Owner authorization gate. Public URL remains unverified unless separately hosted by your own node.</p></article>
+    <article><small>ARTIFACT HASH</small><strong>VERIFIED</strong><p>Uploaded ZIP hashes recorded inside Audit Glass.</p></article>
+    <article><small>TRUTH BOUNDARY</small><strong>FAIL-CLOSED</strong><p>Offline interface ≠ public internet deployment.</p></article>
+  </section>
+</main>
+<section class="auditPanel" id="auditPanel"><h2>Audit Glass · Raw Evidence Mode</h2><pre id="auditText"></pre></section>
+<div class="ticker" aria-live="polite"><span id="tickerText">GOLDEN DOME LOCAL DEPLOY · OWNER CONTROLLED · NO THIRD PARTY · WAITING FOR DEPLOY & LOCK</span></div>
+<dialog id="installDialog"><div class="dialog-head"><div><small>IPHONE INSTALL</small><h2>Add Webster OS to Home Screen.</h2></div><button id="closeInstall">CLOSE</button></div><ol class="install-steps"><li>Save this HTML file to your iPhone Files app.</li><li>Open the file in Safari.</li><li>Tap <b>DEPLOY & LOCK LOCAL RECEIPT</b>.</li><li>Tap Safari Share.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Name it <b>Webster OS</b> and tap Add.</li></ol><p class="note">iOS requires the owner gesture. A file cannot silently install itself.</p></dialog>
+<script>
+const BUILD_EVIDENCE = {
+  "build": "WEBSTER_OS_SOVEREIGN_UNIVERSE_RC12",
+  "visual": "Golden Dome restored from RC12 index/style/app visual pattern",
+  "created_utc": "2026-06-24T04:04:23.053196+00:00",
+  "artifact_hashes": {
+    "RC12_FINAL_ZIP": {
+      "file": "RC12-FINAL(1).zip",
+      "bytes": 885832,
+      "sha256": "571040d4eccbe5726e8591ea404ed167c2158e6df4c76b5f987fdaca0641f899"
+    },
+    "UNIFIED_SWEEP_ZIP": {
+      "file": "WEBSTER_OS_UNIFIED_ACCESSIBLE_SWEEP(1).zip",
+      "bytes": 4032719,
+      "sha256": "2be7410a24e0a260d5edfdcac0d0352ecb7ab624d6249971f4e7932c18c8b490"
+    },
+    "LOCAL_DEPLOY_PREVIOUS": {
+      "file": "WEBSTER_OS_SOVEREIGN_LOCAL_DEPLOY_RC12.html",
+      "bytes": 1190771,
+      "sha256": "7564ea629b383647b88cc95abbbafc9be498c25c5f1862584020799bba6ff9e4"
+    }
+  },
+  "local_file_receipt_sha256": "2cd742fe18f63dae83a4dfc2d45397a4ee3a3908e572a7190fd9405e3585b9ad",
+  "truth_boundary": [
+    "No third-party deployment was performed.",
+    "DEPLOY & LOCK records a local device receipt only.",
+    "GO LIVE is owner authorization only, not proof of a public live URL.",
+    "Public URL requires owner-controlled node or separately verified hosting."
+  ]
+};
+const canvas=document.getElementById('dome');const ctx=canvas.getContext('2d',{alpha:false});const state={w:0,h:0,dpr:1,t:0,points:[],particles:[]};const golden='rgba(224,188,100,';
+function resize(){state.dpr=Math.min(devicePixelRatio||1,2);state.w=innerWidth;state.h=innerHeight;canvas.width=state.w*state.dpr;canvas.height=state.h*state.dpr;canvas.style.width=state.w+'px';canvas.style.height=state.h+'px';ctx.setTransform(state.dpr,0,0,state.dpr,0,0)}
+function buildDome(){state.points=[];const rings=9,cols=24;for(let r=0;r<=rings;r++){const phi=(r/rings)*Math.PI;for(let c=0;c<cols;c++){const th=(c/cols)*Math.PI*2;state.points.push({r,c,x:Math.sin(phi)*Math.cos(th),y:Math.cos(phi),z:Math.sin(phi)*Math.sin(th)})}}state.particles=Array.from({length:170},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()*2+1,s:Math.random()*1.6+.3}))}
+function project(p,rx,ry,scale,cx,cy){let{x,y,z}=p;let x1=x*Math.cos(ry)-z*Math.sin(ry),z1=x*Math.sin(ry)+z*Math.cos(ry);let y1=y*Math.cos(rx)-z1*Math.sin(rx),z2=y*Math.sin(rx)+z1*Math.cos(rx);const q=3.8/(3.8+z2);return{x:cx+x1*scale*q,y:cy+y1*scale*q,z:z2,q}}
+function frame(ms){state.t=ms*.001;ctx.fillStyle='#0a1628';ctx.fillRect(0,0,state.w,state.h);const cx=state.w*.72,cy=state.h*.46,scale=Math.min(state.w,state.h)*.29,rx=-.15+Math.sin(state.t*.16)*.05,ry=state.t*.08;const projected=state.points.map(p=>project(p,rx,ry,scale,cx,cy));ctx.lineWidth=.8;for(let i=0;i<projected.length;i++){const p=state.points[i],a=projected[i],next=projected[p.r*24+((p.c+1)%24)];ctx.strokeStyle=golden+(0.12+Math.max(0,a.q-.7)*.8)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(next.x,next.y);ctx.stroke();if(p.r<9){const down=projected[(p.r+1)*24+p.c];ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(down.x,down.y);ctx.stroke()}}for(let k=0;k<26;k++){const a=state.t*(.09+(k%5)*.015)+k,rad=scale*(1.18+(k%7)*.028),tilt=.25+(k%6)*.08;ctx.strokeStyle=k<14?'rgba(224,188,100,.16)':'rgba(117,171,224,.12)';ctx.beginPath();for(let j=0;j<=80;j++){const u=j/80*Math.PI*2,x=cx+Math.cos(u)*rad,y=cy+Math.sin(u)*rad*tilt+Math.sin(a+u)*9;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}state.particles.forEach((p,i)=>{p.z-=.0025;if(p.z<.2)p.z=3;const q=1/p.z,x=cx+p.x*scale*q+Math.sin(state.t*.2+i)*4,y=cy+p.y*scale*q;ctx.fillStyle='rgba(240,215,142,'+(0.16+q*.15)+')';ctx.fillRect(x,y,p.s,p.s)});requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();buildDome();requestAnimationFrame(frame);
+const receiptKey='WEBSTER_OS_GOLDEN_DOME_RC12_LOCAL_RECEIPT';
+function currentReceipt(){try{return JSON.parse(localStorage.getItem(receiptKey)||'null')}catch(e){return null}}
+async function sha256(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function writeReceipt(kind){const receipt={kind,build:BUILD_EVIDENCE.build,visual:'Golden Dome',timestamp:new Date().toISOString(),user_agent:navigator.userAgent,go_live_owner_authorized:document.getElementById('goLive').checked,public_url_verified:false,third_party_deployment:false,truth_boundary:BUILD_EVIDENCE.truth_boundary,artifact_hashes:BUILD_EVIDENCE.artifact_hashes};receipt.receipt_sha256=await sha256(JSON.stringify(receipt,Object.keys(receipt).sort()));localStorage.setItem(receiptKey,JSON.stringify(receipt,null,2));renderAudit();document.getElementById('deployState').textContent='LOCKED';document.getElementById('tickerText').textContent='LOCAL RECEIPT LOCKED · '+receipt.receipt_sha256+' · '+receipt.timestamp;return receipt}
+function renderAudit(){const receipt=currentReceipt();document.getElementById('auditText').textContent=JSON.stringify({status:receipt?'LOCAL_RECEIPT_FOUND':'NO_LOCAL_RECEIPT_YET',receipt,build_evidence:BUILD_EVIDENCE},null,2)}
+document.getElementById('deployLock').onclick=()=>writeReceipt('DEPLOY_AND_LOCK_LOCAL');
+document.getElementById('installBtn').onclick=()=>document.getElementById('installDialog').showModal();
+document.getElementById('closeInstall').onclick=()=>document.getElementById('installDialog').close();
+document.getElementById('receiptBtn').onclick=()=>{document.getElementById('auditPanel').classList.add('open');renderAudit();scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
+document.getElementById('auditToggle').onclick=()=>{document.documentElement.classList.toggle('audit-mode');document.getElementById('auditPanel').classList.toggle('open');renderAudit()};
+document.getElementById('goLive').onchange=(e)=>{document.getElementById('liveState').textContent=e.target.checked?'OWNER AUTH':'OFF';document.getElementById('liveState').style.color=e.target.checked?'#f0d78e':'';renderAudit()};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('Reset local deploy receipt on this device?')){localStorage.removeItem(receiptKey);document.getElementById('deployState').textContent='READY';document.getElementById('tickerText').textContent='LOCAL RECEIPT RESET · WAITING FOR DEPLOY & LOCK';renderAudit()}};
+renderAudit();
+</script>
+</body>
+</html>

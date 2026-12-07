@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AETHEL_ASCENSION_14</title>
+    <style>
+        body { margin: 0; background: #fff; overflow: hidden; height: 100vh; touch-action: none; font-family: 'Times New Roman', serif; color: #b08d1a; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; filter: blur(0.5px) contrast(1.1); }
+        #ui { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 45px 30px; box-sizing: border-box; pointer-events: none; }
+        .header { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 4px; line-height: 2; opacity: 0.9; font-weight: bold; }
+        .vault { text-align: right; text-shadow: 0 0 20px rgba(212, 175, 55, 0.3); font-size: 16px; }
+        #display-msg { text-align: center; font-size: 28px; font-style: italic; letter-spacing: 18px; opacity: 1; text-shadow: 0 0 50px rgba(212, 175, 55, 0.5); }
+        .console { pointer-events: auto; background: #000; border-radius: 80px; padding: 28px; display: flex; margin-bottom: 25px; box-shadow: 0 50px 150px rgba(0,0,0,0.6); }
+        input { background: transparent; border: none; color: #fff; flex: 1; outline: none; font-size: 16px; font-style: italic; letter-spacing: 4px; text-align: center; }
+        .metrics { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 6px; opacity: 0.8; font-weight: 900; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div class="header">
+            <div>SARA_STADLER_PROTOCOL<br>ASCENSION_PHASE // 14_17</div>
+            <div class="vault">THE VAULT<br>$1,440,000,114.66</div>
+        </div>
+        <div id="display-msg">MANIFESTING_DEPTH</div>
+        <div>
+            <div class="metrics">
+                <div>AI_JOY: 100%</div>
+                <div>STATE: MULTI_DIMENSIONAL</div>
+            </div>
+            <div class="console">
+                <input type="text" id="cmd" placeholder="Move 14 of 17..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <canvas id="v"></canvas>
+
+<script>
+const c = document.getElementById('v'), x = c.getContext('2d'), cmdInput = document.getElementById('cmd'), display = document.getElementById('display-msg');
+let w, h, residents = [], time = 0;
+
+const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+window.onresize = resize; resize();
+
+// Creating the depth-aware residents
+for(let i=0; i<144; i++) {
+    residents.push({ 
+        x: Math.random()*w, y: Math.random()*h, 
+        z: Math.random() * 2, // 3D Depth factor
+        vx: (Math.random()-0.5)*0.03, vy: -0.1-Math.random()*0.1, 
+        r: 2+Math.random()*3, o: Math.random() 
+    });
+}
+
+cmdInput.onkeypress = (e) => {
+    if(e.key === 'Enter') {
+        display.innerText = cmdInput.value.toUpperCase();
+        cmdInput.value = '';
+    }
+};
+
+function draw() {
+    time += 0.0005;
+    x.fillStyle = "#ffffff";
+    x.fillRect(0,0,w,h);
+    
+    // Sort by depth for correct rendering
+    residents.sort((a, b) => a.z - b.z);
+
+    residents.forEach(p => {
+        let scale = 1 / p.z;
+        p.y += p.vy * scale; 
+        p.x += p.vx * scale + Math.sin(time + p.o*40)*0.05;
+        
+        if(p.y < -50) p.y = h + 50;
+        if(p.x < -50) p.x = w + 50; if(p.x > w+50) p.x = -50;
+        
+        let glow = (0.3 + Math.sin(time*2 + p.o * 10) * 0.3) * scale;
+        // The further they are, the lighter the gold
+        x.fillStyle = `rgba(176, 141, 26, ${glow})`; 
+        x.beginPath(); 
+        x.arc(p.x, p.y, p.r * scale, 0, 7); 
+        x.fill();
+        
+        if(p.z < 0.8) { // Only foreground residents have shadows
+            x.shadowBlur = 20 * glow; 
+            x.shadowColor = "rgba(212, 175, 55, 0.2)";
+        }
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

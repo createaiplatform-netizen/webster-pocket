@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#03070d" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>WEBSTER OS — Living Golden Dome RC13</title>
+<style>
+:root{
+  --black:#03070d; --navy:#07111f; --gold:#d7ad45; --gold2:#a87922; --cream:#f7eddc;
+  --blue:#4fa3ff; --green:#57ce9e; --red:#ff665f; --line:rgba(215,173,69,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--black);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;color:var(--cream);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 72% 24%,rgba(215,173,69,.18),transparent 30%),radial-gradient(circle at 35% 70%,rgba(79,163,255,.12),transparent 35%),linear-gradient(145deg,#02050a,#07111f 60%,#03070d)}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.header{position:absolute;top:env(safe-area-inset-top,0);left:0;right:0;z-index:10;padding:18px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(to bottom,rgba(3,7,13,.88),rgba(3,7,13,0));pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:28px;box-shadow:inset 0 0 28px rgba(215,173,69,.08),0 0 28px rgba(215,173,69,.08)}
+.brand h1{font-family:Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.14em;line-height:1}
+.brand p{font-size:8px;font-weight:800;letter-spacing:.26em;color:rgba(247,237,220,.52);margin-top:4px}
+.badge{border:1px solid rgba(215,173,69,.28);border-radius:999px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.14em;padding:9px 12px;background:rgba(3,7,13,.68);backdrop-filter:blur(14px)}
+.hero{position:absolute;left:20px;right:20px;top:105px;z-index:8;pointer-events:none}
+.kicker{display:inline-flex;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.22em;margin-bottom:12px}
+.hero h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(44px,12vw,88px);line-height:.9;letter-spacing:-.052em;text-shadow:0 20px 70px rgba(0,0,0,.62)}
+.hero h2 span{color:var(--gold)}
+.hero p{max-width:420px;margin-top:18px;color:rgba(247,237,220,.75);font-size:15px;line-height:1.45}
+.status{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0) + 18px);z-index:12;display:grid;gap:12px}
+.controlRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font-family:inherit}
+.btn{border:1px solid var(--line);border-radius:18px;padding:15px 14px;background:rgba(3,7,13,.70);color:var(--cream);backdrop-filter:blur(18px);font-size:12px;font-weight:900;letter-spacing:.08em;box-shadow:0 18px 60px rgba(0,0,0,.25);transition:.18s;touch-action:manipulation}
+.btn:active{transform:scale(.97);filter:brightness(1.18)}
+.btn.gold{background:linear-gradient(135deg,#f3d275,#a87922);color:#03070d;border-color:#f3d275}
+.readout{border:1px solid rgba(215,173,69,.20);border-radius:20px;background:rgba(3,7,13,.66);backdrop-filter:blur(18px);padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.readout strong{display:block;font-family:Georgia,serif;color:var(--gold);font-size:24px;font-weight:400}
+.readout span{display:block;margin-top:3px;font-size:9px;letter-spacing:.12em;color:rgba(247,237,220,.52);font-weight:900}
+.moduleDock{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0) + 144px);z-index:11;display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.moduleDock::-webkit-scrollbar{display:none}
+.module{min-width:126px;border:1px solid rgba(215,173,69,.22);border-radius:18px;background:rgba(3,7,13,.66);backdrop-filter:blur(16px);padding:12px;color:var(--cream);box-shadow:0 16px 50px rgba(0,0,0,.24)}
+.module.active{border-color:rgba(215,173,69,.78);box-shadow:0 0 34px rgba(215,173,69,.18),0 16px 50px rgba(0,0,0,.28)}
+.module .icon{font-size:22px;margin-bottom:6px;color:var(--gold)}
+.module h3{font-size:11px;letter-spacing:.12em;margin-bottom:5px}
+.module p{font-size:10px;line-height:1.35;color:rgba(247,237,220,.55)}
+.panel{position:absolute;inset:auto 14px calc(env(safe-area-inset-bottom,0) + 16px) 14px;z-index:30;display:none;max-height:72vh;overflow:auto;border:1px solid rgba(215,173,69,.36);border-radius:24px;background:rgba(3,7,13,.94);backdrop-filter:blur(22px);box-shadow:0 0 100px rgba(0,0,0,.68);padding:18px}
+.panel.show{display:block}
+.panel h2{font-family:Georgia,serif;color:var(--gold);font-size:26px;margin-bottom:10px}
+.panel pre{white-space:pre-wrap;word-break:break-word;color:#9de7ff;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.close{margin-top:12px;border:0;border-radius:999px;background:var(--gold);color:#03070d;font-weight:900;padding:10px 18px}
+.toast{position:absolute;left:20px;right:20px;top:50%;z-index:40;transform:translateY(-50%) scale(.94);opacity:0;pointer-events:none;border:1px solid rgba(215,173,69,.32);border-radius:22px;background:rgba(3,7,13,.82);backdrop-filter:blur(18px);padding:16px;text-align:center;color:var(--cream);font-weight:900;letter-spacing:.08em;transition:.25s;box-shadow:0 0 80px rgba(0,0,0,.42)}
+.toast.show{opacity:1;transform:translateY(-50%) scale(1)}
+.hint{position:absolute;left:20px;right:20px;top:76px;z-index:9;text-align:center;color:rgba(247,237,220,.32);font-size:10px;font-weight:900;letter-spacing:.12em;animation:hint 4s infinite;pointer-events:none}
+@keyframes hint{50%{opacity:.35}0%,100%{opacity:.12}}
+.scanline{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 0 42%,rgba(247,215,139,.08) 50%,transparent 58%);transform:translateX(-125%);animation:scan 8s ease-in-out infinite}
+@keyframes scan{0%,46%{transform:translateX(-125%)}78%,100%{transform:translateX(125%)}}
+@media(min-width:760px){
+ .hero{top:130px;left:44px}.hero p{font-size:18px}.moduleDock{left:44px;right:44px;bottom:160px}.status{left:44px;right:44px}.header{padding:22px 44px}.controlRow{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="world"></canvas>
+<div class="scanline"></div>
+<header class="header">
+ <div class="brand"><div class="logo">W</div><div><h1>WEBSTER OS</h1><p>LIVING GOLDEN DOME</p></div></div>
+ <div class="badge">RC13 · LOCAL</div>
+</header>
+<div class="hint">TOUCH ANY NODE · DRAG COINS · SHAKE PHONE · FLICK THE DOME</div>
+<section class="hero">
+ <div class="kicker">◆ ONE CONTROL PLANE · TOUCH PHYSICS</div>
+ <h2>Evidence should <span>feel</span> verifiable.</h2>
+ <p>Golden Dome, coin vault, trust cube, governance flow, digital mirror, and living integrations in one local phone test.</p>
+</section>
+<div class="moduleDock" id="dock"></div>
+<section class="status">
+ <div class="readout">
+  <div><strong id="coinCount">8</strong><span>COINS</span></div>
+  <div><strong id="recordCount">0</strong><span>RECORDS</span></div>
+  <div><strong id="modeLabel">DOME</strong><span>MODE</span></div>
+  <div><strong>0</strong><span>WRITES</span></div>
+ </div>
+ <div class="controlRow">
+  <button class="btn gold" onclick="setMode('vault')">EVIDENCE VAULT</button>
+  <button class="btn" onclick="setMode('trust')">TRUST MACHINE</button>
+  <button class="btn" onclick="setMode('governance')">GOVERNANCE</button>
+  <button class="btn" onclick="showAudit()">AUDIT GLASS</button>
+ </div>
+</section>
+<div class="panel" id="panel"><h2 id="panelTitle">Audit Glass</h2><pre id="panelText"></pre><button class="close" onclick="hidePanel()">EXIT</button></div>
+<div class="toast" id="toast">RECORDED</div>
+</div>
+<script>
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
+let W=0,H=0,DPR=1,t=0,mode='dome',activeModule='dome',drag=null,last={x:0,y:0},shakeArmed=true;
+const KEY='webster_living_dome_rc13_ledger';
+let ledger=[];try{ledger=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){ledger=[]}
+const modules=[
+ {id:'dome',icon:'◉',title:'GOLDEN DOME',desc:'Touch routes. Flick orbit.'},
+ {id:'vault',icon:'🪙',title:'EVIDENCE VAULT',desc:'Coins drop, drag, flick.'},
+ {id:'trust',icon:'◇',title:'TRUST MACHINE',desc:'Tap cube faces.'},
+ {id:'governance',icon:'⚖',title:'GOVERNANCE',desc:'Send approval packets.'},
+ {id:'mirror',icon:'◌',title:'DIGITAL MIRROR',desc:'Ripple recovery.'},
+ {id:'care',icon:'♡',title:'CARE OPS',desc:'Human nodes bloom.'},
+ {id:'integrations',icon:'✦',title:'INTEGRATIONS',desc:'Connect systems.'}
+];
+const dock=document.getElementById('dock');
+modules.forEach(m=>{const el=document.createElement('button');el.className='module';el.id='mod_'+m.id;el.innerHTML=`<div class="icon">${m.icon}</div><h3>${m.title}</h3><p>${m.desc}</p>`;el.onclick=()=>setMode(m.id);dock.appendChild(el)});
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);resize();
+function haptic(p=20){if(navigator.vibrate) navigator.vibrate(p)}
+function simpleHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+async function sha256(text){if(crypto&&crypto.subtle){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}return 'FNV-'+simpleHash(text)}
+async function record(event,data={}){const base={event,data,timestamp:new Date().toISOString(),mode};const hash=await sha256(JSON.stringify(base));ledger.push({id:'WOS-'+Date.now().toString(36).toUpperCase(),...base,hash});localStorage.setItem(KEY,JSON.stringify(ledger));document.getElementById('recordCount').textContent=ledger.length;return ledger.at(-1)}
+document.getElementById('recordCount').textContent=ledger.length;
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),900)}
+function setMode(m){mode=m;activeModule=m;document.getElementById('modeLabel').textContent=m.toUpperCase().slice(0,5);modules.forEach(x=>document.getElementById('mod_'+x.id).classList.toggle('active',x.id===m));haptic(25);record('MODE_SELECTED',{mode:m});toast(m.toUpperCase()+' ONLINE')}
+setMode('dome');
+
+// State objects
+let orbitKick=0;
+const nodes=[
+ {id:'governance',label:'GOVERNANCE',icon:'⚖',a:-Math.PI/2,r:.28,color:'#d7ad45'},
+ {id:'identity',label:'IDENTITY',icon:'◌',a:Math.PI,color:'#4fa3ff'},
+ {id:'operations',label:'OPERATIONS',icon:'⚙',a:0,color:'#d7ad45'},
+ {id:'evidence',label:'EVIDENCE',icon:'▣',a:Math.PI/2,color:'#d7ad45'},
+ {id:'recovery',label:'RECOVERY',icon:'∞',a:Math.PI*.75,color:'#4fa3ff'},
+ {id:'integrations',label:'INTEGRATIONS',icon:'✦',a:Math.PI*.25,color:'#4fa3ff'}
+];
+let pulses=Array.from({length:18},(_,i)=>({u:i/18,track:i%6,color:i%2?'#4fa3ff':'#d7ad45'}));
+class Coin{
+ constructor(x=Math.random()*W,y=80,vx=(Math.random()-.5)*7,vy=-Math.random()*6){
+  this.x=x;this.y=y;this.vx=vx;this.vy=vy;this.r=18+Math.random()*8;this.spin=Math.random()*6.28;this.rs=(Math.random()-.5)*.18;this.id=Math.random().toString(36).slice(2,6)
+ }
+ update(){if(drag===this)return;this.vy+=.34;this.vx*=.987;this.vy*=.989;this.x+=this.vx;this.y+=this.vy;this.spin+=this.rs;if(this.y+this.r>H-172){this.y=H-172-this.r;this.vy=-Math.abs(this.vy)*.55;this.vx*=.94;if(Math.abs(this.vy)<.35)this.vy=0}if(this.x-this.r<0){this.x=this.r;this.vx=Math.abs(this.vx)*.8}if(this.x+this.r>W){this.x=W-this.r;this.vx=-Math.abs(this.vx)*.8}if(this.y-this.r<0){this.y=this.r;this.vy=Math.abs(this.vy)*.8}}
+ draw(){ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=18;ctx.shadowOffsetY=5;let g=ctx.createRadialGradient(this.x-this.r*.35,this.y-this.r*.35,2,this.x,this.y,this.r);g.addColorStop(0,'#fff4c9');g.addColorStop(.22,'#f3d275');g.addColorStop(.7,'#d7ad45');g.addColorStop(1,'#6c4b10');ctx.fillStyle=g;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,240,180,.4)';ctx.lineWidth=1.2;ctx.stroke();ctx.beginPath();ctx.arc(this.x,this.y,this.r*.66,0,Math.PI*2);ctx.strokeStyle='rgba(3,7,13,.28)';ctx.stroke();ctx.fillStyle='rgba(3,7,13,.44)';ctx.font=`900 ${this.r*.68}px Georgia`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('W',this.x,this.y+1);ctx.restore()}
+ hit(x,y){return (this.x-x)**2+(this.y-y)**2<this.r*this.r}
+}
+let coins=Array.from({length:8},()=>new Coin(Math.random()*W,Math.random()*180+90));
+function addCoins(n){for(let i=0;i<n;i++)coins.push(new Coin(W*.25+Math.random()*W*.5,40+Math.random()*100,(Math.random()-.5)*8,-Math.random()*8));document.getElementById('coinCount').textContent=coins.length;record('COINS_ADDED',{count:n,total:coins.length});haptic(35)}
+function scatterCoins(){coins.forEach(c=>{c.vx+=(Math.random()-.5)*18;c.vy-=Math.random()*14+4});haptic([30,20,40]);record('COINS_SCATTERED',{total:coins.length})}
+
+// Pointer
+function pos(e){const r=canvas.getBoundingClientRect();let p=e.touches?e.touches[0]:e;return{x:p.clientX-r.left,y:p.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{const p=pos(e);last=p;drag=null;if(mode==='vault'){for(let i=coins.length-1;i>=0;i--)if(coins[i].hit(p.x,p.y)){drag=coins[i];coins.splice(i,1);coins.push(drag);break}if(!drag){coins.push(new Coin(p.x,p.y,0,-4));drag=coins.at(-1);document.getElementById('coinCount').textContent=coins.length;record('COIN_CREATED',{x:p.x,y:p.y,total:coins.length})}}else{touchWorld(p.x,p.y)}haptic(20)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e),dx=p.x-last.x,dy=p.y-last.y;drag.x=p.x;drag.y=p.y;drag.vx=dx*.9;drag.vy=dy*.9;last=p});
+canvas.addEventListener('pointerup',()=>{drag=null});
+canvas.addEventListener('dblclick',e=>{const p=pos(e);coins.push(new Coin(p.x,p.y,(Math.random()-.5)*10,-9));document.getElementById('coinCount').textContent=coins.length;record('COIN_DOUBLE_TAP',{total:coins.length})});
+if(window.DeviceMotionEvent){addEventListener('devicemotion',e=>{let a=e.accelerationIncludingGravity;if(!a||!shakeArmed)return;let m=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);if(m>19){shakeArmed=false;scatterCoins();setTimeout(()=>shakeArmed=true,800)}})}
+
+function nodePositions(){const cx=W*.64,cy=H*.35,R=Math.min(W,H)*.32;return nodes.map(n=>({...n,x:cx+Math.cos(n.a+t*.08)*R,y:cy+Math.sin(n.a+t*.08)*R*.72}))}
+function touchWorld(x,y){let hit=nodePositions().find(n=>(n.x-x)**2+(n.y-y)**2<46**2);if(hit){setMode(hit.id==='evidence'?'vault':hit.id);record('NODE_TOUCHED',{node:hit.id});return}orbitKick+=.08;record('DOME_FLICK',{x,y})}
+
+function drawBackground(){let g=ctx.createRadialGradient(W*.65,H*.3,0,W*.65,H*.3,Math.max(W,H)*.8);g.addColorStop(0,'rgba(215,173,69,.13)');g.addColorStop(.35,'rgba(79,163,255,.08)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.17;ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=.5;for(let x=0;x<W;x+=70){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=70){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.globalAlpha=1}
+function drawDome(){const cx=W*.64,cy=H*.35,R=Math.min(W,H)*.32;ctx.save();ctx.translate(cx,cy);for(let i=0;i<22;i++){ctx.save();ctx.rotate(t*.12+orbitKick+i*.31);ctx.scale(1,.32+.018*(i%8));ctx.beginPath();ctx.ellipse(0,0,R*(.66+i*.017),R*(.66+i*.017),0,0,Math.PI*2);ctx.strokeStyle=i<14?'rgba(215,173,69,.36)':'rgba(79,163,255,.25)';ctx.lineWidth=1;ctx.shadowColor=i<14?'#d7ad45':'#4fa3ff';ctx.shadowBlur=11;ctx.stroke();ctx.restore()}ctx.restore();
+const pts=nodePositions();pts.forEach(n=>{ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.strokeStyle=n.color+'55';ctx.lineWidth=1;ctx.shadowBlur=12;ctx.shadowColor=n.color;ctx.stroke()});
+pulses.forEach(p=>{let n=pts[p.track%pts.length];p.u=(p.u+.004+(mode==='dome'?0:.003))%1;let x=cx+(n.x-cx)*p.u,y=cy+(n.y-cy)*p.u;ctx.beginPath();ctx.arc(x,y,3+5*(1-p.u),0,Math.PI*2);ctx.fillStyle=p.color+Math.floor((1-p.u)*160).toString(16).padStart(2,'0');ctx.fill()});
+ctx.save();ctx.translate(cx,cy);let pulse=1+Math.sin(t*3)*.07;let rg=ctx.createRadialGradient(0,0,0,0,0,54*pulse);rg.addColorStop(0,'rgba(255,235,170,.9)');rg.addColorStop(.45,'rgba(215,173,69,.42)');rg.addColorStop(1,'rgba(215,173,69,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,0,54*pulse,0,Math.PI*2);ctx.fill();ctx.fillStyle='#03070d';ctx.font='900 46px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('W',0,2);ctx.restore();
+pts.forEach(n=>{ctx.save();ctx.translate(n.x,n.y);ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fillStyle='rgba(3,7,13,.78)';ctx.strokeStyle=n.color;ctx.lineWidth=1.4;ctx.shadowColor=n.color;ctx.shadowBlur=22;ctx.fill();ctx.stroke();ctx.fillStyle=n.color;ctx.font='22px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.icon,0,-1);ctx.font='900 9px system-ui';ctx.fillStyle='rgba(247,237,220,.8)';ctx.fillText(n.label,0,48);ctx.restore()})}
+function drawVault(){coins.forEach(c=>{c.update();c.draw()});ctx.fillStyle='rgba(215,173,69,.06)';ctx.fillRect(0,H-172,W,3)}
+function drawTrust(){const cx=W*.62,cy=H*.38,S=Math.min(W,H)*.16;ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.6);ctx.shadowColor='#4fa3ff';ctx.shadowBlur=26;for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.strokeStyle=i%2?'rgba(79,163,255,.75)':'rgba(215,173,69,.75)';ctx.strokeRect(-S/2,-S/2,S,S)}ctx.fillStyle='rgba(79,163,255,.08)';ctx.fillRect(-S/2,-S/2,S,S);ctx.fillStyle='#d7ad45';ctx.font='900 22px ui-monospace';ctx.textAlign='center';ctx.fillText('HASH',0,7);ctx.restore();drawStreams(cx,cy,S)}
+function drawStreams(cx,cy,S){for(let i=0;i<12;i++){let y=cy-S*1.3+i*18;ctx.beginPath();ctx.moveTo(cx-S*2,y);ctx.lineTo(cx-S*.8+Math.sin(t+i)*18,y);ctx.strokeStyle=i%2?'rgba(79,163,255,.45)':'rgba(215,173,69,.38)';ctx.stroke()}}
+function drawGovernance(){const xs=[W*.18,W*.38,W*.58,W*.78], y=H*.38, labels=['EVIDENCE','APPROVAL','COMMIT','AUDIT'];xs.forEach((x,i)=>{ctx.beginPath();ctx.arc(x,y,32,0,Math.PI*2);ctx.fillStyle='rgba(3,7,13,.78)';ctx.strokeStyle=i===1?'#d7ad45':'#4fa3ff';ctx.shadowColor=i===1?'#d7ad45':'#4fa3ff';ctx.shadowBlur=20;ctx.fill();ctx.stroke();ctx.fillStyle='#f7eddc';ctx.font='900 10px system-ui';ctx.textAlign='center';ctx.fillText(labels[i],x,y+52)});for(let i=0;i<3;i++){let a=xs[i]+42,b=xs[i+1]-42;ctx.beginPath();ctx.moveTo(a,y);ctx.lineTo(b,y);ctx.strokeStyle='rgba(215,173,69,.45)';ctx.lineWidth=2;ctx.stroke();let u=(t*.4+i*.27)%1;ctx.beginPath();ctx.arc(a+(b-a)*u,y,5,0,Math.PI*2);ctx.fillStyle='#d7ad45';ctx.fill()}}
+function drawMirror(){const cx=W*.62,cy=H*.38;for(let i=0;i<12;i++){ctx.beginPath();ctx.arc(cx,cy,30+i*17+Math.sin(t*2+i)*5,0,Math.PI*2);ctx.strokeStyle=i%2?'rgba(79,163,255,.20)':'rgba(215,173,69,.18)';ctx.stroke()}ctx.fillStyle='rgba(247,237,220,.82)';ctx.font='900 16px system-ui';ctx.textAlign='center';ctx.fillText('RECOVERY MIRROR',cx,cy)}
+function drawCare(){const cx=W*.62,cy=H*.38;for(let i=0;i<8;i++){let a=i/8*Math.PI*2+t*.1,r=80+Math.sin(t+i)*12,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.7;ctx.beginPath();ctx.arc(x,y,12+Math.sin(t*2+i)*3,0,Math.PI*2);ctx.fillStyle='rgba(215,173,69,.5)';ctx.fill();ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle='rgba(215,173,69,.18)';ctx.stroke()}ctx.fillStyle='rgba(247,237,220,.86)';ctx.font='900 15px system-ui';ctx.textAlign='center';ctx.fillText('CARE PATHS',cx,cy)}
+function drawIntegrations(){const cx=W*.62,cy=H*.38;let pts=Array.from({length:18},(_,i)=>{let a=i/18*Math.PI*2+t*.08,r=60+(i%4)*35;return{x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.7}});pts.forEach((p,i)=>{pts.slice(i+1).forEach((q,j)=>{if((i+j)%7===0){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(79,163,255,.18)';ctx.stroke()}});ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle=i%3?'#4fa3ff':'#d7ad45';ctx.fill()})}
+
+function draw(){ctx.clearRect(0,0,W,H);drawBackground();drawDome();if(mode==='vault')drawVault();if(mode==='trust')drawTrust();if(mode==='governance')drawGovernance();if(mode==='mirror')drawMirror();if(mode==='care')drawCare();if(mode==='integrations')drawIntegrations();t+=.016+orbitKick*.02;orbitKick*=.985;requestAnimationFrame(draw)}
+draw();
+
+function showAudit(){const data={build:'WEBSTER_OS_LIVING_GOLDEN_DOME_RC13',status:'LOCAL_PHONE_TEST',verified:['touchable golden dome nodes','evidence coin physics','drag/flick coins','shake scatter','trust cube animation','governance packet flow','digital mirror ripples','care node bloom','integration network','local evidence ledger'],truth_boundary:{public_url:false,external_writes:false,clinical_data:false,local_storage:true,canvas_interaction:true,haptics_device_dependent:true},records:ledger.length,recent:ledger.slice(-8)};document.getElementById('panelTitle').textContent='Audit Glass';document.getElementById('panelText').textContent=JSON.stringify(data,null,2);document.getElementById('panel').classList.add('show')}
+function hidePanel(){document.getElementById('panel').classList.remove('show')}
+</script>
+</body>
+</html>
