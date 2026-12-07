@@ -1,0 +1,63 @@
+<!-- WEBSTER POCKET ADDITIVE INTEGRATION LAYER (Appended to Infinity-Integrated.html without modifying existing engines) -->
+<section id="webster-pocket-additive-panel" style="margin:16px;padding:20px;border:1px solid #166548;background:#f6f4ee;color:#111b17;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif">
+  <h2>Webster Pocket · Additive Continuity &amp; Passkey Entrance</h2>
+  <p>Preserves all existing Infinity-Integrated.html engines (WebsterCapsuleStreaming, WebsterArchiveStreaming, WebsterLogicalStorage, Semantic Atlas, Foundry, Live Brain, and Worldwide Code Scanner).</p>
+  <div style="display:grid;gap:8px;max-width:640px">
+    <label>Pinned Owner Credential ID: <input id="wpa-cred-id" placeholder="Owner WebAuthn Credential ID"></label>
+    <label>Pinned Owner SPKI Public Key (Base64URL): <input id="wpa-spki" placeholder="Base64URL ES256 SPKI"></label>
+    <label>Signed WebAuthn Assertion JSON: <textarea id="wpa-assertion" rows="3" placeholder='{"credentialId":"...","clientDataJSONBase64Url":"...","authenticatorDataBase64Url":"...","signatureBase64Url":"..."}'></textarea></label>
+    <button id="wpa-verify-passkey">Verify Genuine WebAuthn Passkey Assertion</button>
+    <label><input type="checkbox" id="wpa-online-auth"> Explicitly Authorize Narrowly-Scoped Native Runtime Connection (/advisory)</label>
+    <input id="wpa-bearer" type="password" autocomplete="off" placeholder="Optional Native Runtime Bearer Token">
+    <button id="wpa-mount-capsule">Authenticate &amp; Mount Preserved Capsule (1,078 files)</button>
+    <pre id="wpa-output" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:10px;border:1px solid #ccc">Awaiting genuine WebAuthn assertion or capsule file unlock...</pre>
+  </div>
+</section>
+<script type="module">
+  import {
+    verifyWebAuthnOwnerAssertion,
+    authenticateAndMountOriginalCapsule,
+    PocketContinuityController
+  } from './webster-infinity-pocket-additive-runtime.mjs';
+
+  const el = (id) => document.getElementById(id);
+  const report = (obj) => { el('wpa-output').textContent = JSON.stringify(obj, null, 2); };
+  const continuity = new PocketContinuityController();
+
+  el('wpa-verify-passkey').onclick = async () => {
+    try {
+      const assertion = JSON.parse(el('wpa-assertion').value);
+      const pinnedCredential = {
+        ownerApproved: true,
+        algorithm: 'ES256',
+        credentialId: el('wpa-cred-id').value.trim(),
+        publicKeySpkiBase64: el('wpa-spki').value.trim(),
+      };
+      const res = await verifyWebAuthnOwnerAssertion({
+        assertion,
+        pinnedCredential,
+        expectedChallenge: assertion.expectedChallenge,
+        expectedOrigin: window.location.origin,
+        expectedRpId: window.location.hostname || 'os.createai.digital',
+      });
+      report({ ...res, snapshot: continuity.getSnapshot() });
+    } catch (e) {
+      report({ verified: false, reason: e.message });
+    }
+  };
+
+  el('wpa-mount-capsule').onclick = async () => {
+    try {
+      const fileInput = document.getElementById('wis-file');
+      const passInput = document.getElementById('wis-pass');
+      const receipt = await authenticateAndMountOriginalCapsule({
+        capsuleFile: fileInput?.files?.[0] || null,
+        passphrase: passInput?.value || '',
+      });
+      if (passInput) passInput.value = '';
+      report(receipt);
+    } catch (e) {
+      report({ status: 'HOLD_FAIL_CLOSED', reason: e.message });
+    }
+  };
+</script>

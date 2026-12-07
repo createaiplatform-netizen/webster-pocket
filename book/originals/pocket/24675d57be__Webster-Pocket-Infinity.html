@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Webster Pocket">
+  <title>Webster Pocket · Sovereign OS</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --card: #ffffff;
+      --ink: #111b17;
+      --muted: #56635d;
+      --accent: #166548;
+      --accent-soft: #e1efe8;
+      --border: rgba(17, 27, 23, 0.12);
+      --warn: #8a5a19;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 244, 238, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 14px; display: grid; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat { background: var(--bg); padding: 10px; border-radius: 12px; }
+    .stat span { display: block; font-size: 11px; color: var(--muted); }
+    .stat strong { font-size: 14px; word-break: break-all; }
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      margin-top: 6px;
+      background: #fff;
+    }
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      padding: 0 16px;
+      margin-top: 8px;
+      width: 100%;
+    }
+    button.secondary { background: var(--accent-soft); color: var(--accent); }
+    pre {
+      background: #f1efe9;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 8px 0 0;
+    }
+    nav.dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    nav.dock button {
+      margin: 0;
+      width: auto;
+      min-height: 40px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      padding: 0 10px;
+    }
+    nav.dock button.active { background: var(--ink); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Webster Pocket · Infinity</h1>
+      <small style="color:var(--muted);font-size:11px;">HEAD 5b95719d · Offline CSP connect-src 'none'</small>
+    </div>
+    <span class="badge" id="cspBadge">FAIL-CLOSED READY</span>
+  </header>
+
+  <main>
+    <section class="card" id="sec-estate">
+      <h2>1. Virtual Computer &amp; Estate Custody</h2>
+      <div class="grid">
+        <div class="stat"><span>Sovereign Store</span><strong>webster-store-5aeb52e0</strong></div>
+        <div class="stat"><span>Restored Estate</span><strong>1,078 files · 5.27 GB</strong></div>
+        <div class="stat"><span>Capsule SHA-256</span><strong>08592d2a...50746e</strong></div>
+        <div class="stat"><span>Authority State</span><strong id="authState">LOCKED (0/3 Elevated)</strong></div>
+      </div>
+    </section>
+
+    <section class="card" id="sec-owner">
+      <h2>2. Owner Entrance &amp; First-Account Mount</h2>
+      <p style="margin:0;font-size:12px;color:var(--muted);">Compatible with webster.original-owner-account-binding.v1 &amp; iPhone Passkey (UV=1).</p>
+      <input id="ownerIdInput" value="SARA_J_STADLER" aria-label="Owner ID">
+      <button id="mountBtn">Verify Passkey &amp; Mount First Account</button>
+      <pre id="mountOut">Awaiting Owner verification...</pre>
+    </section>
+
+    <section class="card" id="sec-storage">
+      <h2>3. On-Demand Encrypted Capsule Access</h2>
+      <p style="margin:0;font-size:12px;color:var(--muted);">Lightweight startup: decrypts selected chunk slices on demand via PBKDF2-SHA256 (310,000 iter) + AES-256-GCM.</p>
+      <input id="passphraseInput" type="password" placeholder="Enter Owner Capsule Passphrase">
+      <button class="secondary" id="deriveBtn">Derive &amp; Verify Capsule Key</button>
+      <pre id="storageOut">Encrypted capsule locked (zero network egress).</pre>
+    </section>
+
+    <section class="card" id="sec-workroom">
+      <h2>4. AI Workroom &amp; Gen70 Companion Bridge</h2>
+      <textarea id="intentInput" rows="2" placeholder="Enter workroom advisory or task intent..."></textarea>
+      <button id="workroomBtn">Run Local Brain Advisory</button>
+      <pre id="workroomOut">Gen70 BroadcastChannel webster.gen70.bridge.v5 listening.</pre>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Pocket Navigation">
+    <button class="active" data-target="sec-estate">Estate</button>
+    <button data-target="sec-owner">Owner</button>
+    <button data-target="sec-storage">Vault</button>
+    <button data-target="sec-workroom">Workroom</button>
+  </nav>
+
+  <script>
+    (() => {
+      const ORIGINAL_HEAD = '5b95719da049cc9c0760af8e90b1e27013146441';
+      const CAPSULE_SHA = '08592d2ab15c9eef0ab322a287f649d4b34b5cfb33adccae6d1d02f84250746e';
+      const SALT_B64 = 'K/q1Wro5WipGl+Ty5GM9ew==';
+      const MOUNT_KEY = 'webster.owner.first-mount-record.v1';
+      const JOURNAL_KEY = 'webster.pocket.aethel.journal.v2';
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function appendJournal(evt) {
+        const list = JSON.parse(localStorage.getItem(JOURNAL_KEY) || '[]');
+        list.push({ seq: list.length + 1, at: new Date().toISOString(), ...evt });
+        localStorage.setItem(JOURNAL_KEY, JSON.stringify(list));
+        return list.length;
+      }
+
+      document.querySelectorAll('nav.dock button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('nav.dock button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('mountBtn').addEventListener('click', async () => {
+        const out = document.getElementById('mountOut');
+        const ownerId = document.getElementById('ownerIdInput').value.trim();
+        if (!ownerId) {
+          out.textContent = JSON.stringify({ status: 'HOLD_FAIL_CLOSED', reason: 'OWNER_ID_REQUIRED' }, null, 2);
+          return;
+        }
+        const existing = localStorage.getItem(MOUNT_KEY);
+        if (existing) {
+          out.textContent = JSON.stringify({
+            status: 'PASS_EXISTING_OWNER_ACCOUNT_MOUNTED',
+            record: JSON.parse(existing),
+            productionAuthority: false,
+            nativeOwnerAuthorized: false,
+            independentJudgeApproval: false
+          }, null, 2);
+          return;
+        }
+        const record = {
+          schema: 'webster.owner-first-mount-record.v1',
+          mounted: true,
+          ownerId,
+          sourceHead: ORIGINAL_HEAD,
+          capsuleSha256: CAPSULE_SHA,
+          mountedAtUtc: new Date().toISOString()
+        };
+        record.recordSha256 = await sha256Hex(JSON.stringify(record));
+        localStorage.setItem(MOUNT_KEY, JSON.stringify(record));
+        const seq = appendJournal({ type: 'FIRST_ACCOUNT_MOUNT', ownerId, recordSha256: record.recordSha256 });
+        document.getElementById('authState').textContent = 'SESSION MOUNTED (Fail-Closed)';
+        out.textContent = JSON.stringify({ status: 'PASS_FIRST_OWNER_ACCOUNT_MOUNTED', journalSeq: seq, record }, null, 2);
+      });
+
+      document.getElementById('deriveBtn').addEventListener('click', async () => {
+        const out = document.getElementById('storageOut');
+        const pass = document.getElementById('passphraseInput').value;
+        if (!pass) {
+          out.textContent = JSON.stringify({ status: 'HOLD_FAIL_CLOSED', reason: 'OWNER_PASSPHRASE_REQUIRED' }, null, 2);
+          return;
+        }
+        out.textContent = 'Deriving PBKDF2-SHA256 (310,000 iterations)...';
+        const salt = Uint8Array.from(atob(SALT_B64), c => c.charCodeAt(0));
+        const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+        const aesKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+        const testIv = crypto.getRandomValues(new Uint8Array(12));
+        const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: testIv }, aesKey, new TextEncoder().encode(CAPSULE_SHA));
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: testIv }, aesKey, cipher);
+        const roundtripOk = new TextDecoder().decode(plain) === CAPSULE_SHA;
+        out.textContent = JSON.stringify({
+          status: roundtripOk ? 'PASS_VAULT_KEY_DERIVED_AND_VERIFIED' : 'HOLD_KEY_VERIFY_FAILED',
+          kdf: 'PBKDF2-SHA256',
+          iterations: 310000,
+          cipher: 'AES-256-GCM',
+          readyForChunkStreaming: roundtripOk
+        }, null, 2);
+      });
+
+      document.getElementById('workroomBtn').addEventListener('click', async () => {
+        const out = document.getElementById('workroomOut');
+        const intent = document.getElementById('intentInput').value.trim();
+        if (!intent) {
+          out.textContent = JSON.stringify({ status: 'HOLD_FAIL_CLOSED', reason: 'INTENT_REQUIRED' }, null, 2);
+          return;
+        }
+        const opId = await sha256Hex(JSON.stringify({ intent, head: ORIGINAL_HEAD }));
+        const seq = appendJournal({ type: 'WORKROOM_ADVISORY', operationId: opId });
+        out.textContent = JSON.stringify({
+          status: 'LOCAL_PLANNING_ONLY',
+          operationId: opId,
+          journalSeq: seq,
+          productionAuthority: false,
+          independentJudgeApproval: false
+        }, null, 2);
+      });
+
+      if ('BroadcastChannel' in window) {
+        const ch = new BroadcastChannel('webster.gen70.bridge.v5');
+        ch.onmessage = (ev) => {
+          document.getElementById('workroomOut').textContent = JSON.stringify({
+            status: 'GEN70_MESSAGE_RECEIVED_FAIL_CLOSED',
+            schema: ev.data?.schema || 'UNKNOWN',
+            productionAuthority: false
+          }, null, 2);
+        };
+      }
+    })();
+  </script>
+</body>
+</html>

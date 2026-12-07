@@ -1,0 +1,417 @@
+<!--
+  webster-pocket-additive-gen70-v3.html — Pocket additive block v3 (Gen70 governed bridge)
+  ========================================================================================
+  INSERTION: paste this whole file immediately before the only </body> of
+  Webster-Canonical-Pocket-Integrated-v2-20261129.html (SHA-256
+  4dbedbedbaf1f7306fa94f3c6b70a15dbcc2009c85d9a677d342a18787622736).
+  It ADDS the governed Gen70 bridge on top of canonical v2. It does NOT modify,
+  remove, or reorder any canonical v2 content. Canonical v2 is untouched;
+  removing this block byte-for-byte restores canonical v2.
+
+  PROVENANCE (all verified 2026-11-29, Obj8/Obj9):
+  - Repaired Gen70 v5 ecosystem bridge:
+    obj9/gen70/webster-gen70-repaired-bridge-v2.mjs, 17,302 bytes,
+    SHA-256 7e7e2466513aa4d3d5596710d081968f214c9e5658694723ce3562094d590b74
+    (node --check PASS). Base: Docs-only v5 bridge, 13,675 bytes,
+    SHA-256 b1830866fc348d4af4e32e6918108881f6eb013a9779ee1eea4f5c5452488fde.
+  - Principal registry (pinned repo, Obj8):
+    obj9/gen70/workspace-ai-principal-registry.mjs, 6,309 bytes,
+    SHA-256 c24099a086141c6b944368fc0acaa3f9f48afb5a676d84297d7d6d754577ed76.
+  - Revocation (implemented Obj8, original governed style):
+    obj9/gen70/webster-principal-revocation.mjs, 9,524 bytes,
+    SHA-256 db23fd5620ac6379dd308963ce9e67c837e75d34e12b9e2fc70b7094240a87ca.
+
+  WHAT v2 REPAIRS vs Docs-only v5 (recorded in the v2 header):
+  1. canonicalize() was BROKEN: its object branch emitted the literal text
+     `{canonicalize(value[k])}` once per key, dropping BOTH keys and values,
+     so a signature did not bind task values at all (a WORKSPACE_STATUS
+     signature verified for a WORK_ORDER task). The repaired form below is
+     deterministic, recursive, keys sorted, every key and every value bound.
+     Signing label WEBSTER_GEN70_ED25519_V5 and signed field set
+     {principalId, providerId, issuedAt, task} are UNCHANGED.
+  2. verifyAuthenticatedPrincipal() accepts an optional refreshRegistry
+     callback, awaited BEFORE the registry lookup, so every admission
+     decision re-reads the registry source and a revocation takes effect
+     immediately, without restart.
+  3. loadPrincipalBrokerRegistry() ALSO rejects entries whose
+     revocationEpoch is present and > 0.
+
+  FAIL-CLOSED DEFAULTS (this block):
+  - Bridge state DISCONNECTED by default. It connects only on an explicit
+    Owner tap of the "Connect governed bridge" button AND a non-empty
+    admitted registry. There is no auto-connect.
+  - External AI adapters are OFF: Pocket supplies no authorized port and
+    no env-gating; connectExternalAiTransport is not wired to any adapter
+    here. CSP connect-src 'none' is preserved: this block performs NO
+    network fetch at all.
+  - Registry source is runtime-supplied ONLY (window.websterProtectedRegistry
+    and, if present, window.websterPrincipalBroker). It holds PUBLIC keys
+    only (ed25519PublicKeySpkiBase64). No private key, bearer token,
+    passphrase, password, secret, or API key appears in this block, is
+    pasted into it, or is accepted by it — SENSITIVE_PATTERN rejects any
+    envelope whose intent carries one.
+  - Owner admission is separate from AI principal admission: the Owner
+    enters through the EXISTING iPhone Passkey ceremony
+    (/login?destination=creator-hub&source=pwa). Gen70 admits AI
+    principals (chatgpt/gemini) only. Do not conflate the two.
+  - No principal is registered by this block. Registration is a runtime
+    act on an authorised host (ChatGPT bootstrap, Obj8 enrollment
+    procedure). With an empty registry the bridge admits nobody
+    (PRINCIPAL_NOT_IN_APPROVED_REGISTRY).
+-->
+<section id="webster-pocket-gen70-v3" aria-label="Governed Gen70 bridge">
+  <h2>Governed Gen70 bridge (v3)</h2>
+  <p>Bridge: <strong id="webster-gen70-v3-state">DISCONNECTED</strong></p>
+  <p>Registry: <span id="webster-gen70-v3-registry">not loaded — no principals admitted</span></p>
+  <p>Last verification: <span id="webster-gen70-v3-last">none yet</span></p>
+  <p>
+    <a id="webster-gen70-v3-login" href="/login?destination=creator-hub&amp;source=pwa">Owner sign-in (iPhone Passkey)</a>
+  </p>
+  <p>
+    <button id="webster-gen70-v3-connect" type="button">Connect governed bridge</button>
+    <button id="webster-gen70-v3-refresh" type="button">Refresh registry (revocation check)</button>
+    <button id="webster-gen70-v3-disconnect" type="button">Disconnect</button>
+  </p>
+  <p id="webster-gen70-v3-note">Fail-closed: disconnected until the Owner connects it and an admitted principal registry is present. No keys are stored here.</p>
+</section>
+<script id="webster-gen70-v3-core">
+(function () {
+  "use strict";
+  var GEN70_ECOSYSTEM_SCHEMA = "webster.gen70.ecosystem-bridge.v5";
+  var GEN70_TASK_SCHEMA = "webster.terminal-task.v1";
+  var GEN70_RESULT_SCHEMA = "webster.terminal-result.v1";
+  var GEN70_WORK_ORDER_SCHEMA = "webster.governed-work-order.v1";
+  var GEN70_CHANNEL_NAME = "webster.gen70.bridge.v5";
+  var SIGNING_LABEL = "WEBSTER_GEN70_ED25519_V5";
+
+  var PRINCIPAL_PERMISSIONS = {
+    chatgpt: {
+      BROWSER_PWA: ["WORKSPACE_STATUS", "MEMORY_READER_TEST", "FIRST_READ", "BRIDGE_CAPABILITY_DISCOVERY", "WORK_ORDER", "RELAY_HEALTH_DIAGNOSTICS", "RELAY_STOPPED_STATUS"],
+      VIRTUAL_COMPUTER: ["WORKSPACE_STATUS", "MEMORY_READER_TEST", "FIRST_READ", "BRIDGE_CAPABILITY_DISCOVERY", "WORK_ORDER"]
+    },
+    gemini: {
+      BROWSER_PWA: ["WORKSPACE_STATUS", "MEMORY_READER_TEST", "FIRST_READ", "BRIDGE_CAPABILITY_DISCOVERY", "WORK_ORDER", "RELAY_HEALTH_DIAGNOSTICS", "RELAY_STOPPED_STATUS"],
+      VIRTUAL_COMPUTER: ["WORKSPACE_STATUS", "MEMORY_READER_TEST", "FIRST_READ", "BRIDGE_CAPABILITY_DISCOVERY"]
+    }
+  };
+  var SAFE_WORK_OPERATIONS = {
+    BROWSER_PWA: ["TRACKED_SOURCE_DIGEST", "DRIVE_HISTORY_READBACK", "RELAY_HEALTH_DIAGNOSTICS", "RELAY_STOPPED_STATUS"],
+    VIRTUAL_COMPUTER: ["TRACKED_SOURCE_DIGEST", "DRIVE_HISTORY_READBACK"]
+  };
+
+  var SENSITIVE_PATTERN = /(?:-----BEGIN|bearer\s+\S+|(?:password|secret|access[_ -]?token|api[_ -]?key)\s*[:=]\s*\S+|gh[pousr]_[A-Za-z0-9_]{18,}|sk-[A-Za-z0-9_-]{16,})/i;
+
+  // REPAIRED canonicalize (v2, 2026-11-29). Deterministic, recursive,
+  // keys sorted, every key and every value bound. The v5 original emitted
+  // the literal text `{canonicalize(value[k])}` once per key and dropped
+  // keys and values, so a signature never bound task values.
+  function canonicalize(value) {
+    if (value === null) return "null";
+    if (Array.isArray(value)) return "[" + value.map(canonicalize).join(",") + "]";
+    if (typeof value === "object") {
+      return "{" + Object.keys(value).sort().map(function (k) {
+        return JSON.stringify(k) + ":" + canonicalize(value[k]);
+      }).join(",") + "}";
+    }
+    var encoded = JSON.stringify(value);
+    return typeof encoded === "string" ? encoded : "null";
+  }
+
+  async function sha256Hex(input) {
+    var bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
+    var digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  // Loads and validates entries from an existing Principal Broker /
+  // protected identity registry. Never fabricates owner approval or
+  // exposes private keys. v2: ALSO rejects revocationEpoch > 0.
+  function loadPrincipalBrokerRegistry(opts) {
+    opts = opts || {};
+    var principalBroker = opts.principalBroker || null;
+    var protectedRegistry = opts.protectedRegistry || {};
+    var merged = new Map();
+    function ingestRecord(principalId, rec) {
+      if (!principalId || typeof principalId !== "string" || !rec || typeof rec !== "object") return;
+      var providerId = String(rec.providerId == null ? "" : rec.providerId).trim().toLowerCase();
+      if (providerId !== "chatgpt" && providerId !== "gemini") return;
+      if (rec.revoked === true || rec.revokedAt) return;
+      if (typeof rec.revocationEpoch === "number" && rec.revocationEpoch > 0) return;
+      var ownerApproved = rec.ownerApproved === true;
+      var isolatedLabTestOnly = rec.isolatedLabTestOnly === true;
+      if (!ownerApproved && !isolatedLabTestOnly) return;
+      if (typeof rec.ed25519PublicKeySpkiBase64 !== "string" || !rec.ed25519PublicKeySpkiBase64.trim()) return;
+      merged.set(principalId, {
+        principalId: principalId,
+        providerId: providerId,
+        ownerApproved: ownerApproved,
+        isolatedLabTestOnly: isolatedLabTestOnly,
+        ed25519PublicKeySpkiBase64: rec.ed25519PublicKeySpkiBase64.trim(),
+        delegatedScopes: Array.isArray(rec.delegatedScopes) ? rec.delegatedScopes.slice() : []
+      });
+    }
+    if (protectedRegistry && typeof protectedRegistry === "object") {
+      Object.entries(protectedRegistry).forEach(function (pair) { ingestRecord(pair[0], pair[1]); });
+    }
+    if (principalBroker && typeof principalBroker.listApprovedPrincipals === "function") {
+      var brokerEntries = principalBroker.listApprovedPrincipals();
+      if (Array.isArray(brokerEntries)) {
+        brokerEntries.forEach(function (item) { ingestRecord(item ? (item.principalId || item.id) : null, item); });
+      } else if (brokerEntries && typeof brokerEntries === "object") {
+        Object.entries(brokerEntries).forEach(function (pair) { ingestRecord(pair[0], pair[1]); });
+      }
+    }
+    return merged;
+  }
+
+  // v2: optional refreshRegistry callback, awaited BEFORE the registry
+  // lookup, so every admission decision re-reads the registry source and
+  // a revocation takes effect immediately, without restart. A thrown or
+  // malformed refresh fails closed (REGISTRY_REFRESH_FAILED).
+  async function verifyAuthenticatedPrincipal(opts) {
+    opts = opts || {};
+    var auth = opts.auth;
+    var task = opts.task;
+    var principalBroker = opts.principalBroker || null;
+    var registryMap = opts.registryMap || new Map();
+    var nowMs = opts.nowMs || Date.now();
+    var refreshRegistry = opts.refreshRegistry || null;
+    if (!auth || typeof auth !== "object" || Array.isArray(auth)) return { ok: false, reason: "AUTH_REQUIRED" };
+    if (typeof refreshRegistry === "function") {
+      try {
+        var fresh = await refreshRegistry();
+        var next = fresh instanceof Map ? fresh : (fresh ? fresh.registryMap : null);
+        if (!(next instanceof Map)) return { ok: false, reason: "REGISTRY_REFRESH_FAILED" };
+        registryMap = next;
+      } catch (e) {
+        return { ok: false, reason: "REGISTRY_REFRESH_FAILED" };
+      }
+    }
+    var principalId = String(auth.principalId == null ? "" : auth.principalId);
+    var providerId = String(auth.providerId == null ? "" : auth.providerId).trim().toLowerCase();
+    if (providerId !== "chatgpt" && providerId !== "gemini") return { ok: false, reason: "INVALID_PROVIDER" };
+    if (principalBroker && typeof principalBroker.verifyEnvelopeAuth === "function") {
+      var brokerVerdict = await principalBroker.verifyEnvelopeAuth({ auth: auth, task: task, nowMs: nowMs });
+      if (!brokerVerdict || !brokerVerdict.ok) return { ok: false, reason: (brokerVerdict && brokerVerdict.reason) || "PRINCIPAL_BROKER_REJECTED" };
+    }
+    var entry = registryMap.get(principalId);
+    if (!entry || entry.providerId !== providerId) return { ok: false, reason: "PRINCIPAL_NOT_IN_APPROVED_REGISTRY" };
+    if (!entry.ownerApproved && !entry.isolatedLabTestOnly) return { ok: false, reason: "OWNER_APPROVAL_REQUIRED" };
+    if (typeof auth.issuedAt !== "string" || !Number.isFinite(Date.parse(auth.issuedAt))) return { ok: false, reason: "ISSUED_AT_INVALID" };
+    var issuedMs = Date.parse(auth.issuedAt);
+    if (issuedMs > nowMs + 30000 || nowMs - issuedMs > 4 * 3600 * 1000) return { ok: false, reason: "AUTH_WINDOW_EXPIRED" };
+    if (typeof auth.signatureBase64 !== "string" || !/^[A-Za-z0-9+/]+={0,2}$/.test(auth.signatureBase64)) return { ok: false, reason: "SIGNATURE_ENCODING_INVALID" };
+    var sigBytes, spkiBytes;
+    try {
+      var rawSig = atob(auth.signatureBase64);
+      if (rawSig.length !== 64) return { ok: false, reason: "ED25519_SIGNATURE_BYTES_INVALID" };
+      sigBytes = new Uint8Array(rawSig.length);
+      for (var i = 0; i < rawSig.length; i++) sigBytes[i] = rawSig.charCodeAt(i);
+      var rawKey = atob(entry.ed25519PublicKeySpkiBase64);
+      spkiBytes = new Uint8Array(rawKey.length);
+      for (var j = 0; j < rawKey.length; j++) spkiBytes[j] = rawKey.charCodeAt(j);
+    } catch (e) {
+      return { ok: false, reason: "BASE64_DECODE_FAILED" };
+    }
+    var cryptoKey;
+    try {
+      cryptoKey = await globalThis.crypto.subtle.importKey("spki", spkiBytes, { name: "Ed25519" }, false, ["verify"]);
+    } catch (e) {
+      return { ok: false, reason: "ED25519_KEY_IMPORT_FAILED" };
+    }
+    var signingBytes = new TextEncoder().encode(SIGNING_LABEL + "\n" + canonicalize({ principalId: principalId, providerId: providerId, issuedAt: auth.issuedAt, task: task }));
+    var verified = await globalThis.crypto.subtle.verify({ name: "Ed25519" }, cryptoKey, sigBytes, signingBytes);
+    if (!verified) return { ok: false, reason: "ED25519_SIGNATURE_INVALID" };
+    return { ok: true, principalId: principalId, providerId: providerId, ownerApproved: entry.ownerApproved, isolatedLabTestOnly: entry.isolatedLabTestOnly, publicKeySha256: await sha256Hex(spkiBytes) };
+  }
+
+  function validateStrictWorkOrder(order, target) {
+    if (!order || typeof order !== "object" || Array.isArray(order)) return false;
+    var keys = Object.keys(order).sort();
+    var expected = ["capability", "intent", "mode", "operation", "path", "schema"].sort();
+    if (keys.length !== expected.length || keys.some(function (k, i) { return k !== expected[i]; })) return false;
+    if (order.schema !== GEN70_WORK_ORDER_SCHEMA) return false;
+    if (order.mode !== "PREPARE" && order.mode !== "EXECUTE") return false;
+    if (typeof order.capability !== "string" || !/^[A-Z][A-Z0-9_]{0,39}$/.test(order.capability)) return false;
+    if (typeof order.intent !== "string" || order.intent.length < 8 || order.intent.length > 240) return false;
+    if (/[\x00-\x1f]/.test(order.intent) || SENSITIVE_PATTERN.test(order.intent)) return false;
+    if (typeof order.operation !== "string" || typeof order.path !== "string") return false;
+    if (order.path.indexOf("..") !== -1 || order.path.charAt(0) === "/" || order.path.indexOf("\\") !== -1) return false;
+    if (order.mode === "PREPARE") return order.operation === "NONE" && order.path === "";
+    return (SAFE_WORK_OPERATIONS[target] || []).indexOf(order.operation) !== -1;
+  }
+
+  function validateStrictTask(task, providerId, target, nowMs) {
+    nowMs = nowMs || Date.now();
+    if (!task || typeof task !== "object" || Array.isArray(task)) return false;
+    if (task.schema !== GEN70_TASK_SCHEMA || task.target !== target) return false;
+    var allowed = (PRINCIPAL_PERMISSIONS[providerId] || {})[target];
+    if (!allowed || typeof task.action !== "string" || allowed.indexOf(task.action) === -1) return false;
+    if (typeof task.taskId !== "string" || !/^[A-Za-z0-9_-]{10,80}$/.test(task.taskId)) return false;
+    if (typeof task.expiresAt !== "string") return false;
+    var expMs = Date.parse(task.expiresAt);
+    if (!Number.isFinite(expMs) || nowMs >= expMs || expMs > nowMs + 4 * 3600 * 1000) return false;
+    var expectedKeys = task.action === "WORK_ORDER"
+      ? ["action", "expiresAt", "schema", "target", "taskId", "workOrder"]
+      : ["action", "expiresAt", "schema", "target", "taskId"];
+    var actualKeys = Object.keys(task);
+    if (actualKeys.length !== expectedKeys.length || expectedKeys.some(function (k) { return actualKeys.indexOf(k) === -1; })) return false;
+    return task.action === "WORK_ORDER" ? validateStrictWorkOrder(task.workOrder, target) : true;
+  }
+
+  globalThis.websterGen70V3 = {
+    schema: GEN70_ECOSYSTEM_SCHEMA,
+    taskSchema: GEN70_TASK_SCHEMA,
+    resultSchema: GEN70_RESULT_SCHEMA,
+    workOrderSchema: GEN70_WORK_ORDER_SCHEMA,
+    channelName: GEN70_CHANNEL_NAME,
+    signingLabel: SIGNING_LABEL,
+    canonicalize: canonicalize,
+    sha256Hex: sha256Hex,
+    loadPrincipalBrokerRegistry: loadPrincipalBrokerRegistry,
+    verifyAuthenticatedPrincipal: verifyAuthenticatedPrincipal,
+    validateStrictWorkOrder: validateStrictWorkOrder,
+    validateStrictTask: validateStrictTask
+  };
+})();
+</script>
+<script id="webster-gen70-v3-registry">
+(function () {
+  "use strict";
+  // Registry refresh (v2 verified revocation refresh, browser side).
+  // The registry source is runtime-supplied ONLY and holds PUBLIC keys:
+  //   window.websterProtectedRegistry — object { principalId: record }
+  //   window.websterPrincipalBroker  — optional broker with
+  //     listApprovedPrincipals() / verifyEnvelopeAuth()
+  // The host supplies these after Owner enrollment on the authorised host
+  // (.webster/ai-principals/*.json, public keys as SPKI base64).
+  // NO network fetch happens here (CSP connect-src 'none' preserved) and
+  // NO private key is ever read, stored, or accepted.
+  // Every call re-runs the loader over the CURRENT source, so a revocation
+  // (revoked === true, revokedAt set, or revocationEpoch > 0) excludes the
+  // principal from the very next admission decision, without restart.
+  var core = globalThis.websterGen70V3;
+  var state = { registryMap: new Map(), loadedAt: null, admitted: 0, excluded: 0 };
+  function refreshRegistry() {
+    var source = globalThis.websterProtectedRegistry || {};
+    var broker = globalThis.websterPrincipalBroker || null;
+    var before = state.registryMap.size;
+    var fresh = core.loadPrincipalBrokerRegistry({ principalBroker: broker, protectedRegistry: source });
+    var sourceCount = Object.keys(source).length;
+    state.registryMap = fresh;
+    state.loadedAt = new Date().toISOString();
+    state.admitted = fresh.size;
+    state.excluded = sourceCount - fresh.size;
+    return { registryMap: fresh, admitted: fresh.size, excludedFromSource: state.excluded, previousSize: before, loadedAt: state.loadedAt };
+  }
+  function registryStatus() {
+    return { admitted: state.admitted, excluded: state.excluded, loadedAt: state.loadedAt, ids: Array.from(state.registryMap.keys()) };
+  }
+  globalThis.websterGen70RegistryV3 = {
+    refresh: refreshRegistry,
+    status: registryStatus,
+    getMap: function () { return state.registryMap; }
+  };
+  // Load once at startup so the UI shows the true state; an empty source
+  // yields an empty map and the bridge admits nobody.
+  refreshRegistry();
+})();
+</script>
+<script id="webster-gen70-v3-bridge">
+(function () {
+  "use strict";
+  // Governed bridge wiring. BroadcastChannel webster.gen70.bridge.v5.
+  // DISCONNECTED by default; connects only on explicit Owner action AND
+  // a non-empty admitted registry. External AI adapters are OFF in Pocket:
+  // no authorized port is supplied and no env-gating exists in the browser,
+  // so no external transport is ever connected here.
+  var core = globalThis.websterGen70V3;
+  var registry = globalThis.websterGen70RegistryV3;
+  var state = "DISCONNECTED";
+  var channel = null;
+  var ledger = [];
+  function $(id) { return document.getElementById(id); }
+  function render() {
+    var s = $("webster-gen70-v3-state"); if (s) s.textContent = state;
+    var r = $("webster-gen70-v3-registry"); if (r) {
+      var st = registry.status();
+      r.textContent = st.admitted === 0
+        ? "not loaded — no principals admitted" + (st.loadedAt ? " (checked " + st.loadedAt + ")" : "")
+        : st.admitted + " admitted principal(s): " + st.ids.join(", ") + (st.excluded > 0 ? " (" + st.excluded + " excluded)" : "");
+    }
+  }
+  function note(text) {
+    var el = $("webster-gen70-v3-last"); if (el) el.textContent = text;
+  }
+  async function handleEnvelope(envelope) {
+    // Every envelope is verified with a FRESH registry read first.
+    // Order: strict task shape first (provider from the envelope auth),
+    // then Ed25519 verification over the exact task bytes via the
+    // repaired canonicalize. A signature over a malformed, expired, or
+    // out-of-scope task never reaches verification.
+    if (!envelope || typeof envelope !== "object") return { ok: false, reason: "ENVELOPE_REQUIRED" };
+    var task = envelope.task;
+    var auth = envelope.auth || {};
+    var providerId = String(auth.providerId == null ? "" : auth.providerId).trim().toLowerCase();
+    if (!task || typeof task !== "object") return { ok: false, reason: "TASK_INVALID" };
+    if (!core.validateStrictTask(task, providerId, task.target)) return { ok: false, reason: "TASK_INVALID" };
+    var verdict = await core.verifyAuthenticatedPrincipal({
+      auth: auth,
+      task: task,
+      principalBroker: globalThis.websterPrincipalBroker || null,
+      registryMap: registry.getMap(),
+      refreshRegistry: function () { return registry.refresh(); }
+    });
+    var record = { at: new Date().toISOString(), principalId: (envelope.auth && envelope.auth.principalId) || null, action: task.action, ok: verdict.ok, reason: verdict.reason || null };
+    ledger.push(record);
+    note(record.at + " " + (record.principalId || "unknown") + " " + record.action + " " + (verdict.ok ? "VERIFIED" : "REJECTED " + verdict.reason));
+    render();
+    return verdict;
+  }
+  function connect() {
+    if (state === "CONNECTED") return;
+    var st = registry.refresh();
+    if (st.admitted === 0) {
+      note("CONNECT_REFUSED: registry empty — no principals admitted");
+      render();
+      return;
+    }
+    try {
+      channel = new BroadcastChannel(core.channelName);
+    } catch (e) {
+      note("CONNECT_FAILED: BroadcastChannel unavailable");
+      return;
+    }
+    channel.onmessage = function (ev) {
+      var data = ev && ev.data;
+      if (!data || typeof data !== "object" || !data.envelope) return;
+      handleEnvelope(data.envelope).then(function (verdict) {
+        if (channel) channel.postMessage({ type: "webster.gen70.verdict.v1", taskId: (data.envelope.task && data.envelope.task.taskId) || null, verdict: verdict });
+      });
+    };
+    state = "CONNECTED";
+    note("connected " + new Date().toISOString() + " (" + st.admitted + " admitted principal(s))");
+    render();
+  }
+  function disconnect() {
+    if (channel) { try { channel.close(); } catch (e) {} channel = null; }
+    state = "DISCONNECTED";
+    note("disconnected " + new Date().toISOString());
+    render();
+  }
+  globalThis.websterGen70BridgeV3 = {
+    connect: connect,
+    disconnect: disconnect,
+    handleEnvelope: handleEnvelope,
+    getState: function () { return state; },
+    ledger: ledger
+  };
+  document.addEventListener("DOMContentLoaded", function () {
+    var c = $("webster-gen70-v3-connect"); if (c) c.addEventListener("click", connect);
+    var d = $("webster-gen70-v3-disconnect"); if (d) d.addEventListener("click", disconnect);
+    var r = $("webster-gen70-v3-refresh"); if (r) r.addEventListener("click", function () { registry.refresh(); render(); note("registry refreshed " + new Date().toISOString()); });
+    render();
+  });
+  render();
+})();
+</script>
