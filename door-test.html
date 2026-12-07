@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Door Test — Webster</title>
+<style>
+  :root{ --teal:#07332e; --teal2:#0b4a42; --gold:#c9a25a; --cream:#f6efdd; --ink:#12211e; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system, "Segoe UI", Roboto, sans-serif; background:var(--teal); color:var(--cream); padding:20px 16px 40px; }
+  .crown{ font-size:40px; text-align:center; }
+  h1{ text-align:center; font-size:24px; margin:6px 0 2px; color:var(--gold); }
+  .sub{ text-align:center; opacity:.85; font-size:14px; margin-bottom:18px; }
+  .card{ background:var(--cream); color:var(--ink); border-radius:14px; padding:16px; margin:14px 0; box-shadow:0 4px 18px rgba(0,0,0,.35); }
+  .card h2{ margin:0 0 8px; font-size:17px; color:var(--teal2); }
+  .big{ font-size:20px; font-weight:700; word-break:break-all; letter-spacing:.5px; }
+  .code{ font-family:ui-monospace, Menlo, monospace; font-size:15px; word-break:break-all; background:#efe6cd; border:1px dashed var(--gold); border-radius:8px; padding:10px; }
+  button{ display:block; width:100%; padding:14px; margin:10px 0; font-size:17px; font-weight:700; border:0; border-radius:10px; background:var(--gold); color:var(--ink); }
+  button:active{ transform:scale(.98); }
+  textarea{ width:100%; min-height:74px; font-family:ui-monospace, Menlo, monospace; font-size:14px; border-radius:8px; border:1px solid #bbb; padding:10px; }
+  .pass{ background:#0b4a42; color:#ffe9a8; text-align:center; font-weight:800; font-size:18px; border-radius:10px; padding:12px; }
+  .note{ font-size:12.5px; opacity:.75; text-align:center; margin-top:16px; line-height:1.5; }
+  .heart{ color:#ff8fa3; }
+</style>
+</head>
+<body>
+  <div class="crown">👑</div>
+  <h1>The Door Test <span class="heart">♥</span></h1>
+  <div class="sub">Your entrance should recognize <b>you</b> — not the device, not the browser.</div>
+
+  <div class="card" id="whoCard">
+    <h2>Who is this browser?</h2>
+    <div id="whoState">Checking…</div>
+    <button id="mintBtn" style="display:none">Begin as Owner — make my test identity here</button>
+  </div>
+
+  <div class="card" id="carryCard" style="display:none">
+    <h2>Step 2 — Carry yourself to another browser</h2>
+    <p>Copy this travel code. Then open <b>this same page</b> in a <i>different</i> browser on your phone (for example Edge instead of Safari) and paste the code there.</p>
+    <div class="code" id="travelCode"></div>
+    <button id="copyBtn">Copy travel code</button>
+  </div>
+
+  <div class="card">
+    <h2>Arrive somewhere new</h2>
+    <p>Paste a travel code from another browser:</p>
+    <textarea id="arriveBox" placeholder="Paste travel code here"></textarea>
+    <button id="arriveBtn">Arrive as Owner</button>
+    <div id="arriveResult"></div>
+  </div>
+
+  <div class="note">Test fixture — not the real Webster. No network, nothing leaves this phone.<br>The two fingerprints matching is the whole test: the door knew <i>you</i>, not the glass you knocked on.</div>
+
+<script>
+const LS_KEY = "door-test-seed-v1";
+function b64encode(bytes){ let s=""; bytes.forEach(b=>s+=String.fromCharCode(b)); return btoa(s); }
+function b64decode(str){ const s=atob(str.trim()); const out=new Uint8Array(s.length); for(let i=0;i<s.length;i++) out[i]=s.charCodeAt(i); return out; }
+async function fingerprint(seedBytes){
+  const digest = await crypto.subtle.digest("SHA-256", seedBytes);
+  const hex = [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  return hex.slice(0,4)+"-"+hex.slice(4,8)+"-"+hex.slice(8,12);
+}
+async function showIdentity(seedBytes){
+  const fp = await fingerprint(seedBytes);
+  document.getElementById("whoState").innerHTML =
+    "This browser knows the Owner.<br>Identity fingerprint: <span class='big'>"+fp+"</span>";
+  document.getElementById("mintBtn").style.display="none";
+  document.getElementById("travelCode").textContent = b64encode(seedBytes);
+  document.getElementById("carryCard").style.display="block";
+  return fp;
+}
+async function init(){
+  const saved = localStorage.getItem(LS_KEY);
+  if(saved){
+    await showIdentity(b64decode(saved));
+  } else {
+    document.getElementById("whoState").innerHTML =
+      "This browser is a <b>stranger</b>. It has never met the Owner.";
+    document.getElementById("mintBtn").style.display="block";
+  }
+}
+document.getElementById("mintBtn").onclick = async () => {
+  const seed = crypto.getRandomValues(new Uint8Array(24));
+  localStorage.setItem(LS_KEY, b64encode(seed));
+  await showIdentity(seed);
+};
+document.getElementById("copyBtn").onclick = async () => {
+  const code = document.getElementById("travelCode").textContent;
+  try{ await navigator.clipboard.writeText(code); document.getElementById("copyBtn").textContent="Copied ✓"; }
+  catch(e){ document.getElementById("copyBtn").textContent="Long-press the code to copy"; }
+};
+document.getElementById("arriveBtn").onclick = async () => {
+  const box = document.getElementById("arriveBox");
+  const res = document.getElementById("arriveResult");
+  try{
+    const seed = b64decode(box.value);
+    if(seed.length < 8) throw new Error("short");
+    const fp = await fingerprint(seed);
+    localStorage.setItem(LS_KEY, b64encode(seed));
+    await showIdentity(seed);
+    res.innerHTML = "<div class='pass'>RECOGNIZED ✓ — identity "+fp+"<br>The door knew you, not the device.</div>";
+  }catch(e){
+    res.innerHTML = "<div class='pass' style='background:#7a2020;color:#ffd7d7'>That code didn't check out — nothing was let in.</div>";
+  }
+};
+init();
+</script>
+</body>
+</html>
