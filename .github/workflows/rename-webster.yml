@@ -1,0 +1,17 @@
+name: Rename Webster file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file
+        run: |
+          git config user.name "createaiplatform-netizen"
+          git config user.email "createaiplatform-netizen@users.noreply.github.com"
+          git mv Webster-Infinity-Everything.html webster-everything.html
+          git commit -m "Rename Webster-Infinity-Everything.html to webster-everything.html"
+          git push
