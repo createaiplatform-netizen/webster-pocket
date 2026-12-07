@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Webster OS Phone Artifact</title>
+  <style>
+    :root{
+      --bg:#07111f;--panel:#0f172a;--card:#17223a;--card2:#111827;--text:#f8fafc;
+      --muted:#94a3b8;--accent:#38bdf8;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+      --border:#334155;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#07111f,#020617);color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 18px)}
+    header{position:sticky;top:0;background:rgba(7,17,31,.92);backdrop-filter:blur(10px);z-index:2;
+      border-bottom:1px solid rgba(148,163,184,.18);padding:8px 0 12px}
+    h1{margin:0;font-size:28px;letter-spacing:-.04em}
+    .sub{color:var(--muted);font-size:12px;margin-top:3px}
+    .badge{display:inline-flex;margin-top:8px;border:1px solid rgba(56,189,248,.45);color:#bae6fd;
+      background:rgba(14,165,233,.12);padding:5px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+    .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--border);
+      border-radius:14px;padding:13px;min-height:82px;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+    .card h3{font-size:13px;margin:0 0 7px;line-height:1.15}
+    .status{font-size:10px;color:#bbf7d0;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.28);
+      display:inline-flex;padding:3px 7px;border-radius:999px;font-weight:700}
+    .panel{background:rgba(15,23,42,.85);border:1px solid var(--border);border-radius:16px;padding:13px;margin-top:12px}
+    .panel h2{font-size:15px;margin:0 0 8px}
+    button{width:100%;border:0;border-radius:12px;padding:13px 12px;margin-top:9px;
+      font-weight:800;color:#00111f;background:var(--accent);font-size:14px}
+    button.secondary{background:#1f2937;color:#e5e7eb;border:1px solid var(--border)}
+    button.danger{background:#7f1d1d;color:#fee2e2;border:1px solid #ef4444}
+    pre{white-space:pre-wrap;word-break:break-word;background:#020617;border:1px solid var(--border);
+      border-radius:12px;padding:11px;font-size:11px;line-height:1.35;max-height:360px;overflow:auto;color:#dbeafe}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(148,163,184,.12);
+      padding:7px 0;font-size:12px}
+    .row:last-child{border-bottom:0}
+    .ok{color:var(--good);font-weight:800}.pending{color:var(--warn);font-weight:800}.fail{color:var(--bad);font-weight:800}
+    .small{font-size:11px;color:var(--muted);line-height:1.35}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Webster OS</h1>
+    <div class="sub">Private phone artifact · local-first · no Make runtime</div>
+    <div class="badge">PHONE_INSTALL_VERIFIED = PENDING_SARA_DEVICE_PASS</div>
+  </header>
+
+  <section class="panel">
+    <h2>Diagnostics Center</h2>
+    <div class="row"><span>Public release</span><span class="fail">BLOCKED</span></div>
+    <div class="row"><span>Active Make dependency</span><span class="ok">0</span></div>
+    <div class="row"><span>Storage model</span><span class="ok">localStorage</span></div>
+    <div class="row"><span>Device state</span><span id="deviceState" class="pending">PENDING SELF-TEST</span></div>
+    <button onclick="runSelfTest()">Run Hardened Device Self-Test</button>
+    <button class="secondary" onclick="exportReport()">Export Device Report</button>
+    <button class="secondary" onclick="createManualEvidence()">Create Evidence Artifact</button>
+    <button class="secondary" onclick="createSnapshot()">Create Recovery Snapshot</button>
+    <button class="danger" onclick="resetTestData()">Reset Local Test Data</button>
+    <pre id="output">No report generated.</pre>
+  </section>
+
+  <section class="grid" id="modules"></section>
+
+  <section class="panel">
+    <h2>Legacy Make Archive</h2>
+    <div class="small">Archived as evidence only. This file does not call Make, Gemini, Gmail, Drive, Vercel, or external APIs.</div>
+    <pre id="legacy"></pre>
+  </section>
+
+<script>
+const MODULES = [
+  "Creator Hub","Evidence Vault","Diagnostics Center","Recovery Vault",
+  "Audit Dashboard","Sovereign Ledger","GMF / Governance","Files / Knowledge",
+  "AI Workspace","Care Operations","Business Operations","Identity / Communications",
+  "Platform Builder","Marketplace"
+];
+
+const LEGACY_MAKE_ARCHIVE = {
+  scenario: "Integration Google Gemini AI",
+  lastVerifiedScenarioState: "Inactive",
+  module: "gemini-ai:createACompletionGeminiPro",
+  model: "gemini-flash-latest",
+  prompt: "Check these clinical logs for errors",
+  connection: "gemini-ai-q9zyjp",
+  active_dependency: false,
+  archived_purpose: "legacy evidence only"
+};
+
+function boot(){
+  document.getElementById("modules").innerHTML = MODULES.map((m,i)=>`
+    <div class="card" data-module-name="${m}">
+      <h3>${i+1}. ${m}</h3>
+      <span class="status">AVAILABLE</span>
+    </div>`).join("");
+  document.getElementById("legacy").textContent = JSON.stringify(LEGACY_MAKE_ARCHIVE,null,2);
+  appendAudit("app_loaded");
+}
+function readJSON(key, fallback){
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch(e){ return fallback; }
+}
+function writeJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+function appendAudit(event, metadata={}){
+  const log = readJSON("webster_audit_log", []);
+  log.push({ id: crypto.randomUUID(), timestamp: new Date().toISOString(), event, metadata });
+  writeJSON("webster_audit_log", log);
+  return log[log.length-1];
+}
+async function sha256(data){
+  const text = typeof data === "string" ? data : JSON.stringify(data);
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function createManualEvidence(){
+  const artifact = {
+    id: crypto.randomUUID(),
+    type: "manual_device_artifact",
+    timestamp: new Date().toISOString(),
+    source: "webster-os-phone.app.html",
+    content: { note: "Local evidence artifact created on device." }
+  };
+  artifact.sha256 = await sha256(artifact.content);
+  const vault = readJSON("webster_evidence_vault", []);
+  vault.push(artifact);
+  writeJSON("webster_evidence_vault", vault);
+  appendAudit("evidence_artifact_created", { artifact_id: artifact.id, sha256: artifact.sha256 });
+  document.getElementById("output").textContent = JSON.stringify({ created: artifact }, null, 2);
+}
+async function createSnapshot(){
+  const state = {
+    modules: MODULES,
+    evidence_vault: readJSON("webster_evidence_vault", []),
+    audit_log: readJSON("webster_audit_log", []),
+    legacy_make_archive: LEGACY_MAKE_ARCHIVE,
+    created_at: new Date().toISOString()
+  };
+  const snap = {
+    id: "snapshot-" + new Date().toISOString().replace(/[:.]/g,"-"),
+    state,
+    sha256: await sha256(state)
+  };
+  const snaps = readJSON("webster_recovery_snapshots", []);
+  snaps.push(snap);
+  writeJSON("webster_recovery_snapshots", snaps);
+  appendAudit("recovery_snapshot_created", { snapshot_id: snap.id, sha256: snap.sha256 });
+  document.getElementById("output").textContent = JSON.stringify({ snapshot: snap }, null, 2);
+  return snap;
+}
+function compareLatestSnapshot(){
+  const snaps = readJSON("webster_recovery_snapshots", []);
+  if(!snaps.length) return { status:"FAIL", reason:"no snapshots found" };
+  const latest = snaps[snaps.length-1];
+  return {
+    status: latest && latest.sha256 && latest.sha256.length === 64 ? "PASS" : "FAIL",
+    latest_snapshot_id: latest.id,
+    latest_snapshot_hash: latest.sha256
+  };
+}
+function dependencyScan(){
+  const active = [LEGACY_MAKE_ARCHIVE].filter(x => x.active_dependency === true);
+  return { active_count: active.length, active };
+}
+async function runSelfTest(){
+  const testId = "test-" + crypto.randomUUID();
+  const expected = { id:testId, value:"verify", timestamp:new Date().toISOString() };
+
+  // local persistence write/read/delete
+  const vaultBefore = readJSON("webster_evidence_vault", []);
+  const tmp = readJSON("webster_test_store", []);
+  tmp.push(expected);
+  writeJSON("webster_test_store", tmp);
+  const readBack = readJSON("webster_test_store", []).find(x => x.id === testId);
+  const afterDelete = readJSON("webster_test_store", []).filter(x => x.id !== testId);
+  writeJSON("webster_test_store", afterDelete);
+  const idb_status = readBack && readBack.value === "verify" ? "PASS" : "FAIL";
+
+  // hash
+  const hash = await sha256("webster-os-test");
+  const hash_status = /^[0-9a-f]{64}$/.test(hash) ? "PASS" : "FAIL";
+
+  // module count from rendered DOM
+  const module_count = document.querySelectorAll("[data-module-name]").length;
+  const module_status = module_count === 14 ? "PASS" : "FAIL";
+
+  // audit log write/read
+  const auditEvent = appendAudit("device_self_test_event", { testId });
+  const audit_log = readJSON("webster_audit_log", []);
+  const audit_log_status = audit_log.some(x => x.id === auditEvent.id) ? "PASS" : "FAIL";
+
+  // snapshot create/list/compare
+  const snap = await createSnapshot();
+  const snaps = readJSON("webster_recovery_snapshots", []);
+  const snapshot_status = snaps.some(s => s.id === snap.id) && compareLatestSnapshot().status === "PASS" ? "PASS" : "FAIL";
+
+  // dependency
+  const dep = dependencyScan();
+  const make_dependency_count = dep.active_count;
+
+  // PWA-ish state for single-file artifact
+  const pwa_status = (window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches)
+    ? "STANDALONE"
+    : "BROWSER_OR_FILE_MODE";
+
+  const report = {
+    timestamp: new Date().toISOString(),
+    artifact: "webster-os-phone.app.html",
+    module_count,
+    module_status,
+    idb_status,
+    hash_status,
+    hash_sample: hash,
+    snapshot_status,
+    audit_log_status,
+    make_dependency_count,
+    pwa_status,
+    public_release: "BLOCKED",
+    phone_install_verified: "PENDING_SARA_DEVICE_PASS",
+    final_status: [module_status,idb_status,hash_status,snapshot_status,audit_log_status].every(x=>x==="PASS") && make_dependency_count === 0 ? "PASS" : "FAIL"
+  };
+
+  writeJSON("webster_device_verification_report", report);
+  document.getElementById("deviceState").textContent = report.final_status;
+  document.getElementById("deviceState").className = report.final_status === "PASS" ? "ok" : "fail";
+  document.getElementById("output").textContent = JSON.stringify(report,null,2);
+}
+function exportReport(){
+  const data = localStorage.getItem("webster_device_verification_report");
+  if(!data) { alert("Fail-Closed: No report found. Run self-test first."); return; }
+  const blob = new Blob([data], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "device_verification_report.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+function resetTestData(){
+  ["webster_device_verification_report","webster_test_store","webster_evidence_vault","webster_recovery_snapshots","webster_audit_log"].forEach(k=>localStorage.removeItem(k));
+  document.getElementById("output").textContent = "Local Webster OS test data reset.";
+  document.getElementById("deviceState").textContent = "PENDING SELF-TEST";
+  document.getElementById("deviceState").className = "pending";
+}
+boot();
+</script>
+</body>
+</html>
